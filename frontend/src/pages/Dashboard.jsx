@@ -20,7 +20,12 @@ export default function Dashboard() {
   const kpiData = kpis.data;
   const kpiCards = [
     { title: "Hogares con Internet", value: kpiData?.hogares_con_acceso_a_internet?.valor, unit: "%", color: "#7c83ff" },
-    { title: "Usan Internet", value: kpiData?.personas_que_utilizan_interneta?.valor, unit: "%", color: "#36d399" },
+    {
+      title: "Usan Internet",
+      value: kpiData?.personas_que_utilizan_internet?.valor ?? kpiData?.personas_que_utilizan_interneta?.valor,
+      unit: "%",
+      color: "#36d399",
+    },
     { title: "Smartphone", value: kpiData?.["personas_que_tienen_teléfono_inteligente"]?.valor || kpiData?.[Object.keys(kpiData).find(k => k.includes("inteligente"))]?.valor, unit: "%", color: "#5bbcff" },
     { title: "Analfabetismo Digital", value: kpiData?.analfabetismo_digital?.valor, unit: "%", color: "#ff6b8a" },
     { title: "Pobreza", value: kpiData?.pobreza?.valor, unit: "%", color: "#f7b955" },
@@ -107,7 +112,7 @@ function buildSeriesChart(data) {
   const byYear = {};
   data.forEach((d) => {
     if (!byYear[d.anio]) byYear[d.anio] = { anio: d.anio };
-    const label = d.indicador.replace(/ \(.*/, "").replace(/a$/, "").trim();
+    const label = d.indicador.replace(/interneta/gi, "internet").replace(/ \(.*/, "").trim();
     byYear[d.anio][label.length > 30 ? label.slice(0, 28) + "…" : label] = d.valor;
   });
   return Object.values(byYear).sort((a, b) => a.anio - b.anio);

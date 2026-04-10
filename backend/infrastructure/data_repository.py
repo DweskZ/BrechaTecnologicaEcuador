@@ -41,12 +41,27 @@ class DataRepository:
         self.empleo = pd.read_csv(self._data_dir / "inec_empleo_tasas.csv")
         self.pobreza = pd.read_csv(self._data_dir / "inec_pobreza.csv")
 
+        self._normalizar_indicadores_tic()
+
         self._loaded = True
         total = sum(len(df) for df in [
             self.banco_mundial, self.tic_series, self.tic_porcentajes,
             self.empleo, self.pobreza
         ])
         print(f"[DataRepository] {total:,} registros cargados desde {self._data_dir}")
+
+    def _normalizar_indicadores_tic(self):
+        """Corrige typos conocidos para estandarizar etiquetas en la API."""
+        for df in (self.tic_series, self.tic_porcentajes):
+            if "indicador" not in df.columns:
+                continue
+            df["indicador"] = (
+                df["indicador"]
+                .astype(str)
+                .str.replace("interneta", "internet", case=False, regex=False)
+                .str.replace("  (%)", " (%)", regex=False)
+                .str.strip()
+            )
 
     @property
     def summary(self) -> dict:
