@@ -1,0 +1,53 @@
+;;;;;;;;
+;;;;;;;Índice;
+;;;;;;;;
+;;;;;;;;
+Matriz de Transición de la Sectorizacion de la Población con empleo dic18-dic19 - Urbano;;;;;;;;
+;;;;;;;;
+1. Población en edad de trabajar (PET)¹;;;;;;;;
+Sectorización del empleo;;dic-19;;;;;;
+;;Sector Formal;Sector Informal;Empleo Doméstico;No Clasificados por Sector;Población Económicamente Inactiva;Desempleados;Total
+dic-18;Sector Formal;2.204.374;336.684;10.122;81.092;186.292;61.239;2.879.803
+;Sector Informal;317.802;1.025.917;30.137;78.374;302.065;43.111;1.797.406
+;Empleo Doméstico;13.343;17.325;118.734;3.167;33.774;4.239;190.582
+;No Clasificados por Sector;62.682;62.987;1.012;28.385;18.794;6.827;180.687
+;Población Económicamente Inactiva;185.173;303.759;25.884;32.116;2.510.800;97.791;3.155.523
+;Desempleados;67.024;49.264;6.571;13.758;71.002;50.504;258.121
+;Menores de 15 años;1.047;4.367;0;272;116.091;1.214;122.992
+;Total;2.851.445;1.800.303;192.459;237.164;3.238.817;264.926;8.585.115
+;;;;;;;;
+2. Porcentaje de la población en edad de trabajar;;;;;;;;
+Sectorización del empleo;;dic-19;;;;;;
+;;Sector Formal;Sector Informal;Empleo Doméstico;No Clasificados por Sector;Población Económicamente Inactiva;Desempleados;Total
+dic-18;Sector Formal; 25,68 ; 3,92 ; 0,12 ; 0,94 ; 2,17 ; 0,71 ;33,54
+;Sector Informal; 3,70 ; 11,95 ; 0,35 ; 0,91 ; 3,52 ; 0,50 ;20,94
+;Empleo Doméstico; 0,16 ; 0,20 ; 1,38 ; 0,04 ; 0,39 ; 0,05 ;2,22
+;No Clasificados por Sector; 0,73 ; 0,73 ; 0,01 ; 0,33 ; 0,22 ; 0,08 ;2,10
+;Población Económicamente Inactiva; 2,16 ; 3,54 ; 0,30 ; 0,37 ; 29,25 ; 1,14 ;36,76
+;Desempleados; 0,78 ; 0,57 ; 0,08 ; 0,16 ; 0,83 ; 0,59 ;3,01
+;Menores de 15 años; 0,01 ; 0,05 ; -   ; 0,00 ; 1,35 ; 0,01 ;1,43
+;Total;33,21;20,97;2,24;2,76;37,73;3,09;100,00
+;;;;;;;;
+3. Perfil Fila;;;;;;;;
+Sectorización del empleo;;dic-19;;;;;;
+;;Sector Formal;Sector Informal;Empleo Doméstico;No Clasificados por Sector;Población Económicamente Inactiva;Desempleados;Total
+dic-18;Sector Formal; 76,55 ; 11,69 ; 0,35 ; 2,82 ; 6,47 ; 2,13 ;100,00
+;Sector Informal; 17,68 ; 57,08 ; 1,68 ; 4,36 ; 16,81 ; 2,40 ;100,00
+;Empleo Doméstico; 7,00 ; 9,09 ; 62,30 ; 1,66 ; 17,72 ; 2,22 ;100,00
+;No Clasificados por Sector; 34,69 ; 34,86 ; 0,56 ; 15,71 ; 10,40 ; 3,78 ;100,00
+;Población Económicamente Inactiva; 5,87 ; 9,63 ; 0,82 ; 1,02 ; 79,57 ; 3,10 ;100,00
+;Desempleados; 25,97 ; 19,09 ; 2,55 ; 5,33 ; 27,51 ; 19,57 ;100,00
+;Menores de 15 años; 0,85 ; 3,55 ; -   ; 0,22 ; 94,39 ; 0,99 ;100,00
+;Total;33,21;20,97;2,24;2,76;37,73;3,09;100,00
+;;;;;;;;
+4. Perfil Columna;;;;;;;;
+Sectorización del empleo;;dic-19;;;;;;
+;;Sector Formal;Sector Informal;Empleo Doméstico;No Clasificados por Sector;Población Económicamente Inactiva;Desempleados;Total
+dic-18;Sector Formal; 77,31 ; 18,70 ; 5,26 ; 34,19 ; 5,75 ; 23,12 ;33,54
+;Sector Informal; 11,15 ; 56,99 ; 15,66 ; 33,05 ; 9,33 ; 16,27 ;20,94
+;Empleo Doméstico; 0,47 ; 0,96 ; 61,69 ; 1,34 ; 1,04 ; 1,60 ;2,22
+;No Clasificados por Sector; 2,20 ; 3,50 ; 0,53 ; 11,97 ; 0,58 ; 2,58 ;2,10
+;Población Económicamente Inactiva; 6,49 ; 16,87 ; 13,45 ; 13,54 ; 77,52 ; 36,91 ;36,76
+;Desempleados; 2,35 ; 2,74 ; 3,41 ; 5,80 ; 2,19 ; 19,06 ;3,01
+;Menores de 15 años; 0,04 ; 0,24 ; -   ; 0,11 ; 3,58 ; 0,46 ;1,43
+;Total;100,00;100,00;100,00;100,00;100,00;100,00;100,00

@@ -1,0 +1,28 @@
+{
+  "fecha_ejecucion": "2026-04-09 19:39:36",
+  "resultados": {
+    "banco_mundial": {
+      "filas": 207,
+      "estado": "OK"
+    },
+    "inec_tic_series": {
+      "filas": 198,
+      "estado": "OK"
+    },
+    "inec_tic_porcentajes": {
+      "filas": 432,
+      "estado": "OK"
+    },
+    "inec_empleo": {
+      "filas": 6999,
+      "estado": "OK"
+    }
+  },
+  "archivos_generados": [
+    "data\\processed\\banco_mundial_indicadores.csv",
+    "data\\processed\\banco_mundial_pivot.csv",
+    "data\\processed\\inec_empleo_tasas.csv",
+    "data\\processed\\inec_tic_porcentajes_2025.csv",
+    "data\\processed\\inec_tic_series.csv"
+  ]
+}

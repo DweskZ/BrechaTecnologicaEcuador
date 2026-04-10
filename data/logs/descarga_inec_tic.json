@@ -1,0 +1,223 @@
+{
+  "fecha_ejecucion": "2026-04-09 19:24:41",
+  "fuente": "INEC - Tecnologías de la Información y Comunicación (TIC)",
+  "url_base": "https://www.ecuadorencifras.gob.ec",
+  "licencia": "Creative Commons Atribución 4.0 Internacional",
+  "resultados_por_anio": [
+    {
+      "anio": 2025,
+      "pagina": "https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic",
+      "archivos": [
+        {
+          "archivo": "data\\raw\\inec_tic\\2025\\202507_Tabulados_TICs_CSV.zip",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2025/202507_Tabulados_TICs_CSV.zip",
+          "tamano_bytes": 6193,
+          "md5": "878bf583649a1e709a8fa193e1363617"
+        },
+        {
+          "archivo": "data\\raw\\inec_tic\\2025\\2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2025_07_CSV.zip",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2025/2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2025_07_CSV.zip",
+          "tamano_bytes": 1447247,
+          "md5": "35c4a49f873d30e4160cb187af6dac40"
+        },
+        {
+          "archivo": "data\\raw\\inec_tic\\2025\\202507_Tabulados_TICs_EXCEL.xlsx",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2025/202507_Tabulados_TICs_EXCEL.xlsx",
+          "tamano_bytes": 630872,
+          "md5": "a1ceff5ffff39772cb3559920b687cd5"
+        }
+      ],
+      "enlaces_encontrados": [
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2025/1_BDD_ENEMDU_TICS_2025_07_SPSS.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2025/202507_Indicadores_TICs_y_uso_de_internet_sintaxis_SPSS.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2025/202507_Tabulados_TICs_CSV.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2025/202507_Tabulados_TICs_EXCEL.xlsx",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2025/2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2025_07_CSV.zip"
+      ],
+      "estado": "EXITOSO"
+    },
+    {
+      "anio": 2024,
+      "pagina": "https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic-2024/",
+      "archivos": [
+        {
+          "archivo": "data\\raw\\inec_tic\\2024\\202407_ Tabulados_Tecnologia_de_la_Informacion_y_Comunicacion-TICs_CSV.zip",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2024/202407_ Tabulados_Tecnologia_de_la_Informacion_y_Comunicacion-TICs_CSV.zip",
+          "tamano_bytes": 5060,
+          "md5": "1622a6b44f4be39c7dfdb953b3986426"
+        },
+        {
+          "archivo": "data\\raw\\inec_tic\\2024\\2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2024_07_CSV.zip",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2024/2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2024_07_CSV.zip",
+          "tamano_bytes": 1715180,
+          "md5": "0d78c0d2f62e8e397e9684fc90c81e86"
+        },
+        {
+          "archivo": "data\\raw\\inec_tic\\2024\\202407_ Tabulados_Tecnologia_de_la_Informacion_y_Comunicacion-TICs_EXCEL.xlsx",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2024/202407_ Tabulados_Tecnologia_de_la_Informacion_y_Comunicacion-TICs_EXCEL.xlsx",
+          "tamano_bytes": 117988,
+          "md5": "2b3eb013910d74d1e1482b439e1126c2"
+        }
+      ],
+      "enlaces_encontrados": [
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2024/1_BDD_ENEMDU_TICS_2024_07_SPSS.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2024/202407_ Tabulados_Tecnologia_de_la_Informacion_y_Comunicacion-TICs_CSV.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2024/202407_ Tabulados_Tecnologia_de_la_Informacion_y_Comunicacion-TICs_EXCEL.xlsx",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2024/202407_Indicadores_de_TICs_y_uso_de_internet_sintaxis_SPSS.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2024/2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2024_07_CSV.zip"
+      ],
+      "estado": "EXITOSO"
+    },
+    {
+      "anio": 2023,
+      "pagina": "https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic-2023/",
+      "archivos": [
+        {
+          "archivo": "data\\raw\\inec_tic\\2023\\2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2023_07_CSV.zip",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2023/2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2023_07_CSV.zip",
+          "tamano_bytes": 1388975,
+          "md5": "3b308d60adbc33aaad38dddec3fd51e1"
+        },
+        {
+          "archivo": "data\\raw\\inec_tic\\2023\\202307_ Tabulados_Tecnologia_de_la_Informacion_y_Comunicacion-TICs_EXCEL.xlsx",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2023/202307_ Tabulados_Tecnologia_de_la_Informacion_y_Comunicacion-TICs_EXCEL.xlsx",
+          "tamano_bytes": 113937,
+          "md5": "002605637e79a3c4fe33a0f882cda441"
+        }
+      ],
+      "enlaces_encontrados": [
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2023/1_BDD_ENEMDU_TICS_2023_07_SPSS.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2023/202307_ Tabulados_Tecnologia_de_la_Informacion_y_Comunicacion-TICs_EXCEL.xlsx",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2023/202307_Indicadores_de_TICs_y_uso_de_internet_sintaxis_SPSS.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2023/202307_Tabulados_Tecnologia_de_la_Informacion_y_Comunicacion-TICs_CSV.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2023/2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2023_07_CSV.zip"
+      ],
+      "estado": "EXITOSO"
+    },
+    {
+      "anio": 2022,
+      "pagina": "https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic-2022/",
+      "archivos": [
+        {
+          "archivo": "data\\raw\\inec_tic\\2022\\2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2022_07_CSV.zip",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2022/2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2022_07_CSV.zip",
+          "tamano_bytes": 1800465,
+          "md5": "73642604237043cb2308f47cb09a509d"
+        },
+        {
+          "archivo": "data\\raw\\inec_tic\\2022\\202207_ Tabulados_Tecnología de la Información y Comunicación - TIC's_EXCEL.xlsx",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2022/202207_ Tabulados_Tecnología de la Información y Comunicación - TIC's_EXCEL.xlsx",
+          "tamano_bytes": 108093,
+          "md5": "6a7c96b7d237f021bbb6eb77fe951f8b"
+        }
+      ],
+      "enlaces_encontrados": [
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2022/1_BDD_ENEMDU_TICS_2022_07_SPSS.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2022/202207_ Tabulados_Tecnología de la Información y Comunicación - TIC's_EXCEL.xlsx",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2022/202207_Indicadores de TICs y uso de internet_sintaxis_SPSS.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2022/2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2022_07_CSV.zip"
+      ],
+      "estado": "EXITOSO"
+    },
+    {
+      "anio": 2021,
+      "estado": "SIN_ENLACES",
+      "pagina": "https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic-2021/"
+    },
+    {
+      "anio": 2020,
+      "pagina": "https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic-2020/",
+      "archivos": [
+        {
+          "archivo": "data\\raw\\inec_tic\\2020\\202012_Tabulado_TIC_Multiproposito_CSV.zip",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2020/202012_Tabulado_TIC_Multiproposito_CSV.zip",
+          "tamano_bytes": 14908,
+          "md5": "b8367ebfcd8e0b2ae6e5152c0e515c22"
+        },
+        {
+          "archivo": "data\\raw\\inec_tic\\2020\\BDD_DATOS_ABIERTOS_MULTI_2020_12_CSV.zip",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2020/BDD_DATOS_ABIERTOS_MULTI_2020_12_CSV.zip",
+          "tamano_bytes": 1079913,
+          "md5": "9f7549f824be50c6ea615d9337ec1d2a"
+        }
+      ],
+      "enlaces_encontrados": [
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2020/202012_Sintaxis_TIC_Multiproposito.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2020/202012_Tabulado_TIC_Multiproposito_CSV.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2020/BDD_DATOS_ABIERTOS_MULTI_2020_12_CSV.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2020/BDD_MULTI_2020_12_SPSS.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2020/BDD_MULTI_2020_12_STATA14.zip"
+      ],
+      "estado": "EXITOSO"
+    },
+    {
+      "anio": 2019,
+      "pagina": "https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic-2019/",
+      "archivos": [
+        {
+          "archivo": "data\\raw\\inec_tic\\2019\\201912_Tabulado_TIC_Multiproposito_CSV.zip",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2019/201912_Tabulado_TIC_Multiproposito_CSV.zip",
+          "tamano_bytes": 14131,
+          "md5": "bbb32b0108b10262b47aab58179b8a84"
+        },
+        {
+          "archivo": "data\\raw\\inec_tic\\2019\\BDD_DATOS_ABIERTOS_MULTI%20_TIC_2019_12_CSV.zip",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2019/BDD_DATOS_ABIERTOS_MULTI%20_TIC_2019_12_CSV.zip",
+          "tamano_bytes": 1297147,
+          "md5": "dfe6fa82971d0ac3aa6d816ac0cd9a34"
+        }
+      ],
+      "enlaces_encontrados": [
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2019/201912_Sintaxis_TIC_Multiproposito.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2019/201912_Tabulado_TIC_Multiproposito_CSV.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2019/BDD_DATOS_ABIERTOS_MULTI%20_TIC_2019_12_CSV.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2019/BDD_MULTI_TIC_2019_12_%20STATA14.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2019/BDD_MULTI_TIC_2019_12_SPSS.zip"
+      ],
+      "estado": "EXITOSO"
+    },
+    {
+      "anio": 2018,
+      "pagina": "https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic-2018/",
+      "archivos": [
+        {
+          "archivo": "data\\raw\\inec_tic\\2018\\201812_Tabulados%20_TIC_Multiproposito_CSV.zip",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2018/201812_Tabulados%20_TIC_Multiproposito_CSV.zip",
+          "tamano_bytes": 13077,
+          "md5": "8d70980b713d6807b839387b98bc724a"
+        },
+        {
+          "archivo": "data\\raw\\inec_tic\\2018\\Bases_datos_multiproposito_TIC_spss_stata_csv.zip",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2018/Bases_datos_multiproposito_TIC_spss_stata_csv.zip",
+          "tamano_bytes": 9574261,
+          "md5": "fce40efa6529a9148d886a15b937578f"
+        }
+      ],
+      "enlaces_encontrados": [
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2018/201812_Sintaxis_TIC_Multiproposito.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2018/201812_Tabulado_TIC_Multiproposito.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2018/201812_Tabulados%20_TIC_Multiproposito_CSV.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2018/Bases_datos_multiproposito_TIC_spss_stata_csv.zip"
+      ],
+      "estado": "EXITOSO"
+    },
+    {
+      "anio": 2017,
+      "pagina": "https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic-2017/",
+      "archivos": [
+        {
+          "archivo": "data\\raw\\inec_tic\\2017\\122017_Tabulado%20TICS%20CSV.zip",
+          "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2017/122017_Tabulado%20TICS%20CSV.zip",
+          "tamano_bytes": 9639,
+          "md5": "17ad2275f942976f88ba36b4e52b9f2d"
+        }
+      ],
+      "enlaces_encontrados": [
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2017/Diciembre/BASES_DATOS-ENEMDU-SPSS.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2017/122017_Tabulado%20TICS%2027072018_Excel.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2017/122017_Tabulado%20TICS%20CSV.zip"
+      ],
+      "estado": "EXITOSO"
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+[
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2025",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2024",
+    "value": 77.17273115,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2023",
+    "value": 72.6943146,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2022",
+    "value": 69.71811356,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2021",
+    "value": 69.1147995,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2020",
+    "value": 70.7,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2019",
+    "value": 59.2,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2018",
+    "value": 57.5,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2017",
+    "value": 55.79999924,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2016",
+    "value": 54.0629247288864,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2015",
+    "value": 48.9404337892669,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2014",
+    "value": 45.5903906666095,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2013",
+    "value": 40.279121941,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2012",
+    "value": 35.1351464545516,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2011",
+    "value": 31.3668083587433,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2010",
+    "value": 29.03,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2009",
+    "value": 24.6,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2008",
+    "value": 18.8,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2007",
+    "value": 10.80000019,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2006",
+    "value": 7.199999809,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2005",
+    "value": 5.994299889,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2004",
+    "value": 4.83444263759525,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2003",
+    "value": 4.46022834472698,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2002",
+    "value": 4.26079691519764,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2001",
+    "value": 2.67044367376705,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.USER.ZS",
+      "value": "Individuals using the Internet (% of population)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2000",
+    "value": 1.46218853556457,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  }
+]

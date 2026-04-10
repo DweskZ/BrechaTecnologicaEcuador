@@ -1,0 +1,433 @@
+periodo,indicador,categoria_tipo,categoria_valor,valor
+jul-22,Hogares con Equipamiento tecnologico* (%),Nacional,Total,40.4
+jul-22,Hogares con Equipamiento tecnologico* (%),Area,Urbana,49.6
+jul-22,Hogares con Equipamiento tecnologico* (%),Area,Rural,19.3
+jul-22,Hogares con Equipamiento tecnologico* (%),Sexo,Hombre,42.3
+jul-22,Hogares con Equipamiento tecnologico* (%),Sexo,Mujer,36.6
+jul-22,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 1,21.4
+jul-22,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 2,26.3
+jul-22,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 3,39.9
+jul-22,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 4,51.0
+jul-22,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 5,64.4
+jul-22,Hogares con Equipamiento tecnologico* (%),Educacion,Ninguno,11.9
+jul-22,Hogares con Equipamiento tecnologico* (%),Educacion,Educacion Basica,25.9
+jul-22,Hogares con Equipamiento tecnologico* (%),Educacion,Educacion Media / Bachillerato,46.3
+jul-22,Hogares con Equipamiento tecnologico* (%),Educacion,Superior,81.3
+jul-22,Hogares con Equipamiento tecnologico* (%),Etnia,Indigena,17.8
+jul-22,Hogares con Equipamiento tecnologico* (%),Etnia,Afroecuatoriano,34.4
+jul-22,Hogares con Equipamiento tecnologico* (%),Etnia,Montubio,23.7
+jul-22,Hogares con Equipamiento tecnologico* (%),Etnia,Mestizo,44.6
+jul-22,Hogares con acceso a Internet (%),Nacional,Total,60.4
+jul-22,Hogares con acceso a Internet (%),Area,Urbana,70.1
+jul-22,Hogares con acceso a Internet (%),Area,Rural,38.0
+jul-22,Hogares con acceso a Internet (%),Sexo,Hombre,61.4
+jul-22,Hogares con acceso a Internet (%),Sexo,Mujer,58.4
+jul-22,Hogares con acceso a Internet (%),Quintil,Quintil 1,39.3
+jul-22,Hogares con acceso a Internet (%),Quintil,Quintil 2,51.3
+jul-22,Hogares con acceso a Internet (%),Quintil,Quintil 3,62.4
+jul-22,Hogares con acceso a Internet (%),Quintil,Quintil 4,70.3
+jul-22,Hogares con acceso a Internet (%),Quintil,Quintil 5,79.2
+jul-22,Hogares con acceso a Internet (%),Educacion,Ninguno,25.6
+jul-22,Hogares con acceso a Internet (%),Educacion,Educacion Basica,49.3
+jul-22,Hogares con acceso a Internet (%),Educacion,Educacion Media / Bachillerato,70.6
+jul-22,Hogares con acceso a Internet (%),Educacion,Superior,86.0
+jul-22,Hogares con acceso a Internet (%),Etnia,Indigena,29.5
+jul-22,Hogares con acceso a Internet (%),Etnia,Afroecuatoriano,53.7
+jul-22,Hogares con acceso a Internet (%),Etnia,Montubio,44.6
+jul-22,Hogares con acceso a Internet (%),Etnia,Mestizo,65.5
+jul-22,Personas que utilizan internet (%),Nacional,Total,69.7
+jul-22,Personas que utilizan internet (%),Area,Urbana,78.5
+jul-22,Personas que utilizan internet (%),Area,Rural,50.5
+jul-22,Personas que utilizan internet (%),Sexo,Hombre,69.8
+jul-22,Personas que utilizan internet (%),Sexo,Mujer,69.6
+jul-22,Personas que utilizan internet (%),Quintil,Quintil 1,49.6
+jul-22,Personas que utilizan internet (%),Quintil,Quintil 2,65.3
+jul-22,Personas que utilizan internet (%),Quintil,Quintil 3,72.5
+jul-22,Personas que utilizan internet (%),Quintil,Quintil 4,77.8
+jul-22,Personas que utilizan internet (%),Quintil,Quintil 5,82.4
+jul-22,Personas que utilizan internet (%),Educacion,Ninguno,9.8
+jul-22,Personas que utilizan internet (%),Educacion,Educacion Basica,59.6
+jul-22,Personas que utilizan internet (%),Educacion,Educacion Media / Bachillerato,85.4
+jul-22,Personas que utilizan internet (%),Educacion,Superior,89.9
+jul-22,Personas que utilizan internet (%),Etnia,Indigena,40.2
+jul-22,Personas que utilizan internet (%),Etnia,Afroecuatoriano,71.5
+jul-22,Personas que utilizan internet (%),Etnia,Montubio,53.2
+jul-22,Personas que utilizan internet (%),Etnia,Mestizo,74.8
+jul-22,Personas que tienen teléfono celular activadoa (%),Nacional,Total,58.8
+jul-22,Personas que tienen teléfono celular activadoa (%),Area,Urbana,65.1
+jul-22,Personas que tienen teléfono celular activadoa (%),Area,Rural,45.2
+jul-22,Personas que tienen teléfono celular activadoa (%),Sexo,Hombre,59.4
+jul-22,Personas que tienen teléfono celular activadoa (%),Sexo,Mujer,58.3
+jul-22,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 1,35.7
+jul-22,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 2,49.0
+jul-22,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 3,59.9
+jul-22,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 4,68.6
+jul-22,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 5,79.1
+jul-22,Personas que tienen teléfono celular activadoa (%),Educacion,Ninguno,24.7
+jul-22,Personas que tienen teléfono celular activadoa (%),Educacion,Educacion Basica,41.9
+jul-22,Personas que tienen teléfono celular activadoa (%),Educacion,Educacion Media / Bachillerato,78.0
+jul-22,Personas que tienen teléfono celular activadoa (%),Educacion,Superior,89.8
+jul-22,Personas que tienen teléfono celular activadoa (%),Etnia,Indigena,32.4
+jul-22,Personas que tienen teléfono celular activadoa (%),Etnia,Afroecuatoriano,57.4
+jul-22,Personas que tienen teléfono celular activadoa (%),Etnia,Montubio,58.9
+jul-22,Personas que tienen teléfono celular activadoa (%),Etnia,Mestizo,62.9
+jul-22,Personas que tienen teléfono inteligenteb (%),Nacional,Total,52.2
+jul-22,Personas que tienen teléfono inteligenteb (%),Area,Urbana,60.2
+jul-22,Personas que tienen teléfono inteligenteb (%),Area,Rural,34.8
+jul-22,Personas que tienen teléfono inteligenteb (%),Sexo,Hombre,51.9
+jul-22,Personas que tienen teléfono inteligenteb (%),Sexo,Mujer,52.5
+jul-22,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 1,29.7
+jul-22,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 2,41.1
+jul-22,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 3,52.6
+jul-22,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 4,62.2
+jul-22,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 5,73.6
+jul-22,Personas que tienen teléfono inteligenteb (%),Educacion,Ninguno,6.4
+jul-22,Personas que tienen teléfono inteligenteb (%),Educacion,Educacion Basica,33.1
+jul-22,Personas que tienen teléfono inteligenteb (%),Educacion,Educacion Media / Bachillerato,74.5
+jul-22,Personas que tienen teléfono inteligenteb (%),Educacion,Superior,88.0
+jul-22,Personas que tienen teléfono inteligenteb (%),Etnia,Indigena,25.4
+jul-22,Personas que tienen teléfono inteligenteb (%),Etnia,Afroecuatoriano,51.9
+jul-22,Personas que tienen teléfono inteligenteb (%),Etnia,Montubio,42.1
+jul-22,Personas que tienen teléfono inteligenteb (%),Etnia,Mestizo,56.7
+jul-22,Analfabetismo digitalc (%),Nacional,Total,8.2
+jul-22,Analfabetismo digitalc (%),Area,Urbana,3.6
+jul-22,Analfabetismo digitalc (%),Area,Rural,19.0
+jul-22,Analfabetismo digitalc (%),Sexo,Hombre,6.8
+jul-22,Analfabetismo digitalc (%),Sexo,Mujer,9.5
+jul-22,Analfabetismo digitalc (%),Quintil,Quintil 1,23.0
+jul-22,Analfabetismo digitalc (%),Quintil,Quintil 2,10.6
+jul-22,Analfabetismo digitalc (%),Quintil,Quintil 3,6.4
+jul-22,Analfabetismo digitalc (%),Quintil,Quintil 4,2.0
+jul-22,Analfabetismo digitalc (%),Quintil,Quintil 5,0.8
+jul-22,Analfabetismo digitalc (%),Educacion,Ninguno,21.9
+jul-22,Analfabetismo digitalc (%),Educacion,Educacion Basica,18.3
+jul-22,Analfabetismo digitalc (%),Educacion,Educacion Media / Bachillerato,4.5
+jul-22,Analfabetismo digitalc (%),Educacion,Superior,0.4
+jul-22,Analfabetismo digitalc (%),Etnia,Indigena,31.0
+jul-22,Analfabetismo digitalc (%),Etnia,Afroecuatoriano,11.1
+jul-22,Analfabetismo digitalc (%),Etnia,Montubio,8.3
+jul-22,Analfabetismo digitalc (%),Etnia,Mestizo,4.6
+jul-23,Hogares con Equipamiento tecnologico* (%),Nacional,Total,33.1
+jul-23,Hogares con Equipamiento tecnologico* (%),Area,Urbana,39.9
+jul-23,Hogares con Equipamiento tecnologico* (%),Area,Rural,16.8
+jul-23,Hogares con Equipamiento tecnologico* (%),Sexo,Hombre,35.1
+jul-23,Hogares con Equipamiento tecnologico* (%),Sexo,Mujer,28.9
+jul-23,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 1,13.3
+jul-23,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 2,20.7
+jul-23,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 3,32.6
+jul-23,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 4,40.0
+jul-23,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 5,58.9
+jul-23,Hogares con Equipamiento tecnologico* (%),Educacion,Ninguno,8.1
+jul-23,Hogares con Equipamiento tecnologico* (%),Educacion,Educacion Basica,19.4
+jul-23,Hogares con Equipamiento tecnologico* (%),Educacion,Educacion Media / Bachillerato,39.3
+jul-23,Hogares con Equipamiento tecnologico* (%),Educacion,Superior,74.6
+jul-23,Hogares con Equipamiento tecnologico* (%),Etnia,Indigena,13.8
+jul-23,Hogares con Equipamiento tecnologico* (%),Etnia,Afroecuatoriano,18.3
+jul-23,Hogares con Equipamiento tecnologico* (%),Etnia,Montubio,17.3
+jul-23,Hogares con Equipamiento tecnologico* (%),Etnia,Mestizo,37.3
+jul-23,Hogares con acceso a Internet (%),Nacional,Total,62.2
+jul-23,Hogares con acceso a Internet (%),Area,Urbana,69.7
+jul-23,Hogares con acceso a Internet (%),Area,Rural,44.4
+jul-23,Hogares con acceso a Internet (%),Sexo,Hombre,63.2
+jul-23,Hogares con acceso a Internet (%),Sexo,Mujer,60.3
+jul-23,Hogares con acceso a Internet (%),Quintil,Quintil 1,43.7
+jul-23,Hogares con acceso a Internet (%),Quintil,Quintil 2,53.8
+jul-23,Hogares con acceso a Internet (%),Quintil,Quintil 3,63.3
+jul-23,Hogares con acceso a Internet (%),Quintil,Quintil 4,71.8
+jul-23,Hogares con acceso a Internet (%),Quintil,Quintil 5,79.4
+jul-23,Hogares con acceso a Internet (%),Educacion,Ninguno,21.3
+jul-23,Hogares con acceso a Internet (%),Educacion,Educacion Basica,53.6
+jul-23,Hogares con acceso a Internet (%),Educacion,Educacion Media / Bachillerato,71.8
+jul-23,Hogares con acceso a Internet (%),Educacion,Superior,86.6
+jul-23,Hogares con acceso a Internet (%),Etnia,Indigena,31.0
+jul-23,Hogares con acceso a Internet (%),Etnia,Afroecuatoriano,53.5
+jul-23,Hogares con acceso a Internet (%),Etnia,Montubio,45.8
+jul-23,Hogares con acceso a Internet (%),Etnia,Mestizo,67.6
+jul-23,Personas que utilizan internet (%),Nacional,Total,72.7
+jul-23,Personas que utilizan internet (%),Area,Urbana,81.1
+jul-23,Personas que utilizan internet (%),Area,Rural,54.5
+jul-23,Personas que utilizan internet (%),Sexo,Hombre,72.4
+jul-23,Personas que utilizan internet (%),Sexo,Mujer,73.0
+jul-23,Personas que utilizan internet (%),Quintil,Quintil 1,51.0
+jul-23,Personas que utilizan internet (%),Quintil,Quintil 2,69.3
+jul-23,Personas que utilizan internet (%),Quintil,Quintil 3,75.0
+jul-23,Personas que utilizan internet (%),Quintil,Quintil 4,81.7
+jul-23,Personas que utilizan internet (%),Quintil,Quintil 5,85.7
+jul-23,Personas que utilizan internet (%),Educacion,Ninguno,7.7
+jul-23,Personas que utilizan internet (%),Educacion,Educacion Basica,63.4
+jul-23,Personas que utilizan internet (%),Educacion,Educacion Media / Bachillerato,88.8
+jul-23,Personas que utilizan internet (%),Educacion,Superior,93.3
+jul-23,Personas que utilizan internet (%),Etnia,Indigena,40.0
+jul-23,Personas que utilizan internet (%),Etnia,Afroecuatoriano,74.7
+jul-23,Personas que utilizan internet (%),Etnia,Montubio,60.5
+jul-23,Personas que utilizan internet (%),Etnia,Mestizo,78.3
+jul-23,Personas que tienen teléfono celular activadoa (%),Nacional,Total,59.6
+jul-23,Personas que tienen teléfono celular activadoa (%),Area,Urbana,66.6
+jul-23,Personas que tienen teléfono celular activadoa (%),Area,Rural,44.3
+jul-23,Personas que tienen teléfono celular activadoa (%),Sexo,Hombre,59.6
+jul-23,Personas que tienen teléfono celular activadoa (%),Sexo,Mujer,59.5
+jul-23,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 1,35.1
+jul-23,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 2,50.6
+jul-23,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 3,59.3
+jul-23,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 4,70.4
+jul-23,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 5,80.6
+jul-23,Personas que tienen teléfono celular activadoa (%),Educacion,Ninguno,18.8
+jul-23,Personas que tienen teléfono celular activadoa (%),Educacion,Educacion Basica,41.8
+jul-23,Personas que tienen teléfono celular activadoa (%),Educacion,Educacion Media / Bachillerato,82.0
+jul-23,Personas que tienen teléfono celular activadoa (%),Educacion,Superior,93.3
+jul-23,Personas que tienen teléfono celular activadoa (%),Etnia,Indigena,30.2
+jul-23,Personas que tienen teléfono celular activadoa (%),Etnia,Afroecuatoriano,60.6
+jul-23,Personas que tienen teléfono celular activadoa (%),Etnia,Montubio,55.7
+jul-23,Personas que tienen teléfono celular activadoa (%),Etnia,Mestizo,64.4
+jul-23,Personas que tienen teléfono inteligenteb (%),Nacional,Total,55.6
+jul-23,Personas que tienen teléfono inteligenteb (%),Area,Urbana,63.1
+jul-23,Personas que tienen teléfono inteligenteb (%),Area,Rural,39.4
+jul-23,Personas que tienen teléfono inteligenteb (%),Sexo,Hombre,55.0
+jul-23,Personas que tienen teléfono inteligenteb (%),Sexo,Mujer,56.1
+jul-23,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 1,32.1
+jul-23,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 2,45.7
+jul-23,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 3,54.8
+jul-23,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 4,66.8
+jul-23,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 5,76.8
+jul-23,Personas que tienen teléfono inteligenteb (%),Educacion,Ninguno,6.4
+jul-23,Personas que tienen teléfono inteligenteb (%),Educacion,Educacion Basica,36.6
+jul-23,Personas que tienen teléfono inteligenteb (%),Educacion,Educacion Media / Bachillerato,80.2
+jul-23,Personas que tienen teléfono inteligenteb (%),Educacion,Superior,92.3
+jul-23,Personas que tienen teléfono inteligenteb (%),Etnia,Indigena,27.4
+jul-23,Personas que tienen teléfono inteligenteb (%),Etnia,Afroecuatoriano,56.8
+jul-23,Personas que tienen teléfono inteligenteb (%),Etnia,Montubio,43.1
+jul-23,Personas que tienen teléfono inteligenteb (%),Etnia,Mestizo,60.5
+jul-23,Analfabetismo digitalc (%),Nacional,Total,7.6
+jul-23,Analfabetismo digitalc (%),Area,Urbana,2.8
+jul-23,Analfabetismo digitalc (%),Area,Rural,19.4
+jul-23,Analfabetismo digitalc (%),Sexo,Hombre,6.5
+jul-23,Analfabetismo digitalc (%),Sexo,Mujer,8.6
+jul-23,Analfabetismo digitalc (%),Quintil,Quintil 1,23.3
+jul-23,Analfabetismo digitalc (%),Quintil,Quintil 2,9.0
+jul-23,Analfabetismo digitalc (%),Quintil,Quintil 3,5.1
+jul-23,Analfabetismo digitalc (%),Quintil,Quintil 4,2.3
+jul-23,Analfabetismo digitalc (%),Quintil,Quintil 5,0.5
+jul-23,Analfabetismo digitalc (%),Educacion,Ninguno,24.8
+jul-23,Analfabetismo digitalc (%),Educacion,Educacion Basica,16.7
+jul-23,Analfabetismo digitalc (%),Educacion,Educacion Media / Bachillerato,4.0
+jul-23,Analfabetismo digitalc (%),Educacion,Superior,0.3
+jul-23,Analfabetismo digitalc (%),Etnia,Indigena,32.2
+jul-23,Analfabetismo digitalc (%),Etnia,Afroecuatoriano,9.7
+jul-23,Analfabetismo digitalc (%),Etnia,Montubio,9.2
+jul-23,Analfabetismo digitalc (%),Etnia,Mestizo,4.1
+jul-24,Hogares con Equipamiento tecnologico* (%),Nacional,Total,33.2
+jul-24,Hogares con Equipamiento tecnologico* (%),Area,Urbana,39.8
+jul-24,Hogares con Equipamiento tecnologico* (%),Area,Rural,17.6
+jul-24,Hogares con Equipamiento tecnologico* (%),Sexo,Hombre,35.0
+jul-24,Hogares con Equipamiento tecnologico* (%),Sexo,Mujer,29.5
+jul-24,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 1,13.3
+jul-24,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 2,22.5
+jul-24,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 3,31.2
+jul-24,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 4,41.5
+jul-24,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 5,58.3
+jul-24,Hogares con Equipamiento tecnologico* (%),Educacion,Ninguno,4.6
+jul-24,Hogares con Equipamiento tecnologico* (%),Educacion,Educacion Basica,20.8
+jul-24,Hogares con Equipamiento tecnologico* (%),Educacion,Educacion Media / Bachillerato,38.8
+jul-24,Hogares con Equipamiento tecnologico* (%),Educacion,Superior,73.3
+jul-24,Hogares con Equipamiento tecnologico* (%),Etnia,Indigena,17.1
+jul-24,Hogares con Equipamiento tecnologico* (%),Etnia,Afroecuatoriano,20.2
+jul-24,Hogares con Equipamiento tecnologico* (%),Etnia,Montubio,13.1
+jul-24,Hogares con Equipamiento tecnologico* (%),Etnia,Mestizo,36.6
+jul-24,Hogares con acceso a Internet (%),Nacional,Total,66.0
+jul-24,Hogares con acceso a Internet (%),Area,Urbana,73.6
+jul-24,Hogares con acceso a Internet (%),Area,Rural,48.1
+jul-24,Hogares con acceso a Internet (%),Sexo,Hombre,67.0
+jul-24,Hogares con acceso a Internet (%),Sexo,Mujer,64.0
+jul-24,Hogares con acceso a Internet (%),Quintil,Quintil 1,41.8
+jul-24,Hogares con acceso a Internet (%),Quintil,Quintil 2,61.3
+jul-24,Hogares con acceso a Internet (%),Quintil,Quintil 3,68.1
+jul-24,Hogares con acceso a Internet (%),Quintil,Quintil 4,77.8
+jul-24,Hogares con acceso a Internet (%),Quintil,Quintil 5,82.2
+jul-24,Hogares con acceso a Internet (%),Educacion,Ninguno,27.6
+jul-24,Hogares con acceso a Internet (%),Educacion,Educacion Basica,59.9
+jul-24,Hogares con acceso a Internet (%),Educacion,Educacion Media / Bachillerato,71.5
+jul-24,Hogares con acceso a Internet (%),Educacion,Superior,90.2
+jul-24,Hogares con acceso a Internet (%),Etnia,Indigena,27.8
+jul-24,Hogares con acceso a Internet (%),Etnia,Afroecuatoriano,60.4
+jul-24,Hogares con acceso a Internet (%),Etnia,Montubio,58.5
+jul-24,Hogares con acceso a Internet (%),Etnia,Mestizo,71.4
+jul-24,Personas que utilizan internet (%),Nacional,Total,77.2
+jul-24,Personas que utilizan internet (%),Area,Urbana,85.1
+jul-24,Personas que utilizan internet (%),Area,Rural,59.8
+jul-24,Personas que utilizan internet (%),Sexo,Hombre,76.2
+jul-24,Personas que utilizan internet (%),Sexo,Mujer,78.2
+jul-24,Personas que utilizan internet (%),Quintil,Quintil 1,58.4
+jul-24,Personas que utilizan internet (%),Quintil,Quintil 2,74.7
+jul-24,Personas que utilizan internet (%),Quintil,Quintil 3,81.0
+jul-24,Personas que utilizan internet (%),Quintil,Quintil 4,81.8
+jul-24,Personas que utilizan internet (%),Quintil,Quintil 5,88.8
+jul-24,Personas que utilizan internet (%),Educacion,Ninguno,12.2
+jul-24,Personas que utilizan internet (%),Educacion,Educacion Basica,70.5
+jul-24,Personas que utilizan internet (%),Educacion,Educacion Media / Bachillerato,90.2
+jul-24,Personas que utilizan internet (%),Educacion,Superior,93.6
+jul-24,Personas que utilizan internet (%),Etnia,Indigena,49.7
+jul-24,Personas que utilizan internet (%),Etnia,Afroecuatoriano,82.5
+jul-24,Personas que utilizan internet (%),Etnia,Montubio,68.0
+jul-24,Personas que utilizan internet (%),Etnia,Mestizo,81.8
+jul-24,Personas que tienen teléfono celular activadoa (%),Nacional,Total,61.3
+jul-24,Personas que tienen teléfono celular activadoa (%),Area,Urbana,67.7
+jul-24,Personas que tienen teléfono celular activadoa (%),Area,Rural,47.4
+jul-24,Personas que tienen teléfono celular activadoa (%),Sexo,Hombre,61.1
+jul-24,Personas que tienen teléfono celular activadoa (%),Sexo,Mujer,61.6
+jul-24,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 1,34.2
+jul-24,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 2,53.0
+jul-24,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 3,63.2
+jul-24,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 4,71.3
+jul-24,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 5,82.5
+jul-24,Personas que tienen teléfono celular activadoa (%),Educacion,Ninguno,19.5
+jul-24,Personas que tienen teléfono celular activadoa (%),Educacion,Educacion Basica,43.9
+jul-24,Personas que tienen teléfono celular activadoa (%),Educacion,Educacion Media / Bachillerato,83.3
+jul-24,Personas que tienen teléfono celular activadoa (%),Educacion,Superior,92.9
+jul-24,Personas que tienen teléfono celular activadoa (%),Etnia,Indigena,31.1
+jul-24,Personas que tienen teléfono celular activadoa (%),Etnia,Afroecuatoriano,54.1
+jul-24,Personas que tienen teléfono celular activadoa (%),Etnia,Montubio,62.6
+jul-24,Personas que tienen teléfono celular activadoa (%),Etnia,Mestizo,66.8
+jul-24,Personas que tienen teléfono inteligenteb (%),Nacional,Total,57.7
+jul-24,Personas que tienen teléfono inteligenteb (%),Area,Urbana,64.9
+jul-24,Personas que tienen teléfono inteligenteb (%),Area,Rural,42.0
+jul-24,Personas que tienen teléfono inteligenteb (%),Sexo,Hombre,56.7
+jul-24,Personas que tienen teléfono inteligenteb (%),Sexo,Mujer,58.6
+jul-24,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 1,30.8
+jul-24,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 2,48.1
+jul-24,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 3,59.9
+jul-24,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 4,67.2
+jul-24,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 5,79.9
+jul-24,Personas que tienen teléfono inteligenteb (%),Educacion,Ninguno,9.9
+jul-24,Personas que tienen teléfono inteligenteb (%),Educacion,Educacion Basica,38.8
+jul-24,Personas que tienen teléfono inteligenteb (%),Educacion,Educacion Media / Bachillerato,81.8
+jul-24,Personas que tienen teléfono inteligenteb (%),Educacion,Superior,92.2
+jul-24,Personas que tienen teléfono inteligenteb (%),Etnia,Indigena,27.6
+jul-24,Personas que tienen teléfono inteligenteb (%),Etnia,Afroecuatoriano,51.9
+jul-24,Personas que tienen teléfono inteligenteb (%),Etnia,Montubio,56.9
+jul-24,Personas que tienen teléfono inteligenteb (%),Etnia,Mestizo,63.1
+jul-24,Analfabetismo digitalc (%),Nacional,Total,5.4
+jul-24,Analfabetismo digitalc (%),Area,Urbana,1.9
+jul-24,Analfabetismo digitalc (%),Area,Rural,14.1
+jul-24,Analfabetismo digitalc (%),Sexo,Hombre,5.0
+jul-24,Analfabetismo digitalc (%),Sexo,Mujer,5.9
+jul-24,Analfabetismo digitalc (%),Quintil,Quintil 1,17.6
+jul-24,Analfabetismo digitalc (%),Quintil,Quintil 2,5.7
+jul-24,Analfabetismo digitalc (%),Quintil,Quintil 3,3.6
+jul-24,Analfabetismo digitalc (%),Quintil,Quintil 4,1.8
+jul-24,Analfabetismo digitalc (%),Quintil,Quintil 5,0.6
+jul-24,Analfabetismo digitalc (%),Educacion,Ninguno,35.0
+jul-24,Analfabetismo digitalc (%),Educacion,Educacion Basica,12.0
+jul-24,Analfabetismo digitalc (%),Educacion,Educacion Media / Bachillerato,2.8
+jul-24,Analfabetismo digitalc (%),Educacion,Superior,0.1
+jul-24,Analfabetismo digitalc (%),Etnia,Indigena,23.0
+jul-24,Analfabetismo digitalc (%),Etnia,Afroecuatoriano,6.7
+jul-24,Analfabetismo digitalc (%),Etnia,Montubio,5.7
+jul-24,Analfabetismo digitalc (%),Etnia,Mestizo,2.6
+jul-25,Hogares con Equipamiento tecnologico* (%),Nacional,Total,32.7
+jul-25,Hogares con Equipamiento tecnologico* (%),Area,Urbana,39.6
+jul-25,Hogares con Equipamiento tecnologico* (%),Area,Rural,16.2
+jul-25,Hogares con Equipamiento tecnologico* (%),Sexo,Hombre,34.5
+jul-25,Hogares con Equipamiento tecnologico* (%),Sexo,Mujer,29.4
+jul-25,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 1,11.6
+jul-25,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 2,22.2
+jul-25,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 3,31.9
+jul-25,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 4,40.3
+jul-25,Hogares con Equipamiento tecnologico* (%),Quintil,Quintil 5,57.8
+jul-25,Hogares con Equipamiento tecnologico* (%),Educacion,Ninguno,1.4
+jul-25,Hogares con Equipamiento tecnologico* (%),Educacion,Educacion Basica,20.2
+jul-25,Hogares con Equipamiento tecnologico* (%),Educacion,Educacion Media / Bachillerato,37.2
+jul-25,Hogares con Equipamiento tecnologico* (%),Educacion,Superior,73.7
+jul-25,Hogares con Equipamiento tecnologico* (%),Etnia,Indigena,18.0
+jul-25,Hogares con Equipamiento tecnologico* (%),Etnia,Afroecuatoriano,20.5
+jul-25,Hogares con Equipamiento tecnologico* (%),Etnia,Montubio,17.3
+jul-25,Hogares con Equipamiento tecnologico* (%),Etnia,Mestizo,35.9
+jul-25,Hogares con acceso a Internet (%),Nacional,Total,71.3
+jul-25,Hogares con acceso a Internet (%),Area,Urbana,76.6
+jul-25,Hogares con acceso a Internet (%),Area,Rural,58.7
+jul-25,Hogares con acceso a Internet (%),Sexo,Hombre,73.2
+jul-25,Hogares con acceso a Internet (%),Sexo,Mujer,67.8
+jul-25,Hogares con acceso a Internet (%),Quintil,Quintil 1,50.8
+jul-25,Hogares con acceso a Internet (%),Quintil,Quintil 2,70.5
+jul-25,Hogares con acceso a Internet (%),Quintil,Quintil 3,74.7
+jul-25,Hogares con acceso a Internet (%),Quintil,Quintil 4,77.1
+jul-25,Hogares con acceso a Internet (%),Quintil,Quintil 5,84.3
+jul-25,Hogares con acceso a Internet (%),Educacion,Ninguno,38.0
+jul-25,Hogares con acceso a Internet (%),Educacion,Educacion Basica,65.9
+jul-25,Hogares con acceso a Internet (%),Educacion,Educacion Media / Bachillerato,77.7
+jul-25,Hogares con acceso a Internet (%),Educacion,Superior,88.5
+jul-25,Hogares con acceso a Internet (%),Etnia,Indigena,46.1
+jul-25,Hogares con acceso a Internet (%),Etnia,Afroecuatoriano,64.2
+jul-25,Hogares con acceso a Internet (%),Etnia,Montubio,62.6
+jul-25,Hogares con acceso a Internet (%),Etnia,Mestizo,75.0
+jul-25,Personas que utilizan internet (%),Nacional,Total,80.1
+jul-25,Personas que utilizan internet (%),Area,Urbana,85.3
+jul-25,Personas que utilizan internet (%),Area,Rural,68.5
+jul-25,Personas que utilizan internet (%),Sexo,Hombre,78.0
+jul-25,Personas que utilizan internet (%),Sexo,Mujer,82.1
+jul-25,Personas que utilizan internet (%),Quintil,Quintil 1,65.5
+jul-25,Personas que utilizan internet (%),Quintil,Quintil 2,83.3
+jul-25,Personas que utilizan internet (%),Quintil,Quintil 3,81.2
+jul-25,Personas que utilizan internet (%),Quintil,Quintil 4,83.3
+jul-25,Personas que utilizan internet (%),Quintil,Quintil 5,86.5
+jul-25,Personas que utilizan internet (%),Educacion,Ninguno,29.7
+jul-25,Personas que utilizan internet (%),Educacion,Educacion Basica,76.2
+jul-25,Personas que utilizan internet (%),Educacion,Educacion Media / Bachillerato,88.9
+jul-25,Personas que utilizan internet (%),Educacion,Superior,91.0
+jul-25,Personas que utilizan internet (%),Etnia,Indigena,57.3
+jul-25,Personas que utilizan internet (%),Etnia,Afroecuatoriano,82.4
+jul-25,Personas que utilizan internet (%),Etnia,Montubio,73.8
+jul-25,Personas que utilizan internet (%),Etnia,Mestizo,83.6
+jul-25,Personas que tienen teléfono celular activadoa (%),Nacional,Total,61.9
+jul-25,Personas que tienen teléfono celular activadoa (%),Area,Urbana,66.3
+jul-25,Personas que tienen teléfono celular activadoa (%),Area,Rural,52.3
+jul-25,Personas que tienen teléfono celular activadoa (%),Sexo,Hombre,61.0
+jul-25,Personas que tienen teléfono celular activadoa (%),Sexo,Mujer,62.9
+jul-25,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 1,38.7
+jul-25,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 2,58.0
+jul-25,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 3,61.9
+jul-25,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 4,69.6
+jul-25,Personas que tienen teléfono celular activadoa (%),Quintil,Quintil 5,79.3
+jul-25,Personas que tienen teléfono celular activadoa (%),Educacion,Ninguno,34.4
+jul-25,Personas que tienen teléfono celular activadoa (%),Educacion,Educacion Basica,44.5
+jul-25,Personas que tienen teléfono celular activadoa (%),Educacion,Educacion Media / Bachillerato,82.8
+jul-25,Personas que tienen teléfono celular activadoa (%),Educacion,Superior,90.8
+jul-25,Personas que tienen teléfono celular activadoa (%),Etnia,Indigena,40.0
+jul-25,Personas que tienen teléfono celular activadoa (%),Etnia,Afroecuatoriano,59.0
+jul-25,Personas que tienen teléfono celular activadoa (%),Etnia,Montubio,67.8
+jul-25,Personas que tienen teléfono celular activadoa (%),Etnia,Mestizo,64.9
+jul-25,Personas que tienen teléfono inteligenteb (%),Nacional,Total,59.3
+jul-25,Personas que tienen teléfono inteligenteb (%),Area,Urbana,64.3
+jul-25,Personas que tienen teléfono inteligenteb (%),Area,Rural,48.3
+jul-25,Personas que tienen teléfono inteligenteb (%),Sexo,Hombre,57.7
+jul-25,Personas que tienen teléfono inteligenteb (%),Sexo,Mujer,60.9
+jul-25,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 1,36.2
+jul-25,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 2,55.5
+jul-25,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 3,58.8
+jul-25,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 4,66.5
+jul-25,Personas que tienen teléfono inteligenteb (%),Quintil,Quintil 5,77.5
+jul-25,Personas que tienen teléfono inteligenteb (%),Educacion,Ninguno,24.4
+jul-25,Personas que tienen teléfono inteligenteb (%),Educacion,Educacion Basica,41.1
+jul-25,Personas que tienen teléfono inteligenteb (%),Educacion,Educacion Media / Bachillerato,81.8
+jul-25,Personas que tienen teléfono inteligenteb (%),Educacion,Superior,90.3
+jul-25,Personas que tienen teléfono inteligenteb (%),Etnia,Indigena,37.9
+jul-25,Personas que tienen teléfono inteligenteb (%),Etnia,Afroecuatoriano,57.3
+jul-25,Personas que tienen teléfono inteligenteb (%),Etnia,Montubio,61.3
+jul-25,Personas que tienen teléfono inteligenteb (%),Etnia,Mestizo,62.4
+jul-25,Analfabetismo digitalc (%),Nacional,Total,2.1
+jul-25,Analfabetismo digitalc (%),Area,Urbana,0.8
+jul-25,Analfabetismo digitalc (%),Area,Rural,5.6
+jul-25,Analfabetismo digitalc (%),Sexo,Hombre,1.7
+jul-25,Analfabetismo digitalc (%),Sexo,Mujer,2.5
+jul-25,Analfabetismo digitalc (%),Quintil,Quintil 1,7.4
+jul-25,Analfabetismo digitalc (%),Quintil,Quintil 2,1.4
+jul-25,Analfabetismo digitalc (%),Quintil,Quintil 3,1.7
+jul-25,Analfabetismo digitalc (%),Quintil,Quintil 4,1.2
+jul-25,Analfabetismo digitalc (%),Quintil,Quintil 5,0.3
+jul-25,Analfabetismo digitalc (%),Educacion,Ninguno,11.1
+jul-25,Analfabetismo digitalc (%),Educacion,Educacion Basica,6.0
+jul-25,Analfabetismo digitalc (%),Educacion,Educacion Media / Bachillerato,0.5
+jul-25,Analfabetismo digitalc (%),Educacion,Superior,0.0
+jul-25,Analfabetismo digitalc (%),Etnia,Indigena,10.0
+jul-25,Analfabetismo digitalc (%),Etnia,Afroecuatoriano,2.9
+jul-25,Analfabetismo digitalc (%),Etnia,Montubio,3.7
+jul-25,Analfabetismo digitalc (%),Etnia,Mestizo,1.0

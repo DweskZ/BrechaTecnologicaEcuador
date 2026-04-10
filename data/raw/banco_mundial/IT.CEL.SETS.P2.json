@@ -1,0 +1,418 @@
+[
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2025",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2024",
+    "value": 101.598265014024,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2023",
+    "value": 101.031752745524,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2022",
+    "value": 98.1309025742238,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2021",
+    "value": 94.950621672761,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2020",
+    "value": 88.2554920433727,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2019",
+    "value": 91.4249181128443,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2018",
+    "value": 92.5117717203865,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2017",
+    "value": 87.421387212843,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2016",
+    "value": 84.1088342242983,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2015",
+    "value": 79.5746462378333,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2014",
+    "value": 103.558519410265,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2013",
+    "value": 105.181656022524,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2012",
+    "value": 105.680291422005,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2011",
+    "value": 100.042332662827,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2010",
+    "value": 98.0369371404011,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2009",
+    "value": 89.3147112152108,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2008",
+    "value": 80.1668409123935,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2007",
+    "value": 69.3707479349418,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2006",
+    "value": 60.2369096240834,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2005",
+    "value": 45.1123679534901,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2004",
+    "value": 26.0434408838874,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2003",
+    "value": 17.9337879345567,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2002",
+    "value": 11.8800801189058,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2001",
+    "value": 6.6545527212228,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  },
+  {
+    "indicator": {
+      "id": "IT.CEL.SETS.P2",
+      "value": "Mobile cellular subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2000",
+    "value": 3.80018261189865,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+  }
+]

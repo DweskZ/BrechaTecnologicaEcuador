@@ -1,0 +1,79 @@
+{
+  "fecha_ejecucion": "2026-04-09 19:23:22",
+  "fuente": "INEC - ecuadorencifras.gob.ec",
+  "licencia": "Creative Commons Atribución 4.0 Internacional",
+  "resultados": [
+    {
+      "nombre": "tabulados_tic_2025",
+      "descripcion": "Tabulados TIC julio 2025",
+      "estado": "FALLIDO",
+      "urls_intentadas": [
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2025/202507_Tabulados_TIC.xlsx",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2025/Tabulados_TIC_2025.xlsx",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2025/202507_Tabulados_TIC_CSV.zip"
+      ],
+      "fecha_intento": "2026-04-09 19:23:22"
+    },
+    {
+      "nombre": "bases_tic_2025_csv",
+      "descripcion": "Bases de datos TIC 2025 en CSV",
+      "estado": "FALLIDO",
+      "urls_intentadas": [
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2025/202507_Bases_de_Datos_CSV.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2025/202507_Base_de_Datos_CSV.zip",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2025/Bases_TIC_CSV.zip"
+      ],
+      "fecha_intento": "2026-04-09 19:23:22"
+    },
+    {
+      "nombre": "tabulados_tic_2024",
+      "descripcion": "Tabulados TIC julio 2024",
+      "estado": "FALLIDO",
+      "urls_intentadas": [
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2024/202407_Tabulados_TIC.xlsx",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2024/Tabulados_TIC_2024.xlsx"
+      ],
+      "fecha_intento": "2026-04-09 19:23:22"
+    },
+    {
+      "nombre": "tabulados_tic_2023",
+      "descripcion": "Tabulados TIC julio 2023",
+      "estado": "FALLIDO",
+      "urls_intentadas": [
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2023/202307_Tabulados_TIC.xlsx",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2023/Tabulados_TIC_2023.xlsx"
+      ],
+      "fecha_intento": "2026-04-09 19:23:22"
+    },
+    {
+      "nombre": "tabulados_tic_2022",
+      "descripcion": "Tabulados TIC julio 2022",
+      "estado": "FALLIDO",
+      "urls_intentadas": [
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2022/202207_Tabulados_TIC.xlsx",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/TIC/2022/Tabulados_TIC_2022.xlsx"
+      ],
+      "fecha_intento": "2026-04-09 19:23:22"
+    },
+    {
+      "nombre": "enemdu_pobreza_dic2025",
+      "descripcion": "Tabulados pobreza diciembre 2025",
+      "estado": "FALLIDO",
+      "urls_intentadas": [
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/POBREZA/2025/Diciembre/202512_Tabulados_pobreza.xlsx",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/POBREZA/2025/Diciembre-2025/202512_Tabulados_pobreza.xlsx"
+      ],
+      "fecha_intento": "2026-04-09 19:23:22"
+    },
+    {
+      "nombre": "enemdu_empleo_dic2025",
+      "descripcion": "Tabulados empleo diciembre 2025",
+      "estado": "FALLIDO",
+      "urls_intentadas": [
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2025/Diciembre/202512_Tabulados_empleo.xlsx",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2025/Diciembre/202512_Marco_Oficial.xlsx"
+      ],
+      "fecha_intento": "2026-04-09 19:23:22"
+    }
+  ]
+}

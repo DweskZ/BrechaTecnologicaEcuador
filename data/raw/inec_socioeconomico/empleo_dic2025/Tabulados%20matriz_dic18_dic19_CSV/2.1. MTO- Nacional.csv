@@ -1,0 +1,57 @@
+;;;;;;;;;;
+;;;;;;Índice;;;;
+;;;;;;;;;;
+;;;;;;;;;;
+Matriz de Transición de Categoría de Ocupación dic18-dic19 - Nacional;;;;;;;;;;
+;;;;;;;;;;
+1. Población en edad de trabajar (PET)¹;;;;;;;;;;
+Categoría de Ocupación;;dic-19;;;;;;;;
+;;Empleado/Obrero de Gobierno/Estado;Empleado/Obrero privado;Patrono/Cuentra propia;Empleado/Obrero tercerizado, Jornalero, Peón;Empleado no remunerado;Empleado(a) doméstico(a);Población Económicamente Inactiva;Desempleados;Total
+dic-18;Empleado/Obrero de Gobierno/Estado; 506.936 ; 33.125 ; 19.928 ; 1.838 ; 5.013 ; 464 ; 24.535 ; 11.992 ; 603.832 
+;Empleado/Obrero privado; 37.583 ; 1.474.748 ; 230.931 ; 88.309 ; 39.021 ; 14.249 ; 122.822 ; 48.505 ; 2.056.167 
+;Patrono/Cuentra propia; 16.172 ; 191.058 ; 2.070.346 ; 148.512 ; 157.917 ; 32.583 ; 393.238 ; 37.139 ; 3.046.966 
+;Empleado/Obrero tercerizado, Jornalero, Peón; 1.845 ; 68.989 ; 178.717 ; 451.064 ; 39.386 ; 1.656 ; 65.966 ; 21.126 ; 828.748 
+;Empleado no remunerado; 3.096 ; 45.948 ; 127.948 ; 34.517 ; 527.142 ; 8.440 ; 183.290 ; 9.966 ; 940.347 
+;Empleado(a) doméstico(a); -   ; 20.080 ; 19.062 ; 1.059 ; 3.423 ; 138.849 ; 40.089 ; 5.447 ; 228.010 
+;Población Económicamente Inactiva; 15.285 ; 155.163 ; 369.760 ; 61.355 ; 224.658 ; 31.032 ; 3.230.020 ; 122.434 ; 4.209.707 
+;Desempleados; 5.483 ; 53.942 ; 55.892 ; 23.618 ; 12.851 ; 8.447 ; 82.012 ; 53.310 ; 295.554 
+;Total; 586.399 ; 2.043.052 ; 3.072.587 ; 810.270 ; 1.009.411 ; 235.720 ; 4.141.973 ; 309.920 ; 12.209.331 
+;;;;;;;;;;
+2. Porcentaje de la población en edad de trabajar;;;;;;;;;;
+Categoría de Ocupación;;dic-19;;;;;;;;
+;;Empleado/Obrero de Gobierno/Estado;Empleado/Obrero privado;Patrono/Cuentra propia;Empleado/Obrero tercerizado, Jornalero, Peón;Empleado no remunerado;Empleado(a) doméstico(a);Población Económicamente Inactiva;Desempleados;Total
+dic-18;Empleado/Obrero de Gobierno/Estado; 4,15 ; 0,27 ; 0,16 ; 0,02 ; 0,04 ; 0,00 ; 0,20 ; 0,10 ; 4,95 
+;Empleado/Obrero privado; 0,31 ; 12,08 ; 1,89 ; 0,72 ; 0,32 ; 0,12 ; 1,01 ; 0,40 ; 16,84 
+;Patrono/Cuentra propia; 0,13 ; 1,56 ; 16,96 ; 1,22 ; 1,29 ; 0,27 ; 3,22 ; 0,30 ; 24,96 
+;Empleado/Obrero tercerizado, Jornalero, Peón; 0,02 ; 0,57 ; 1,46 ; 3,69 ; 0,32 ; 0,01 ; 0,54 ; 0,17 ; 6,79 
+;Empleado no remunerado; 0,03 ; 0,38 ; 1,05 ; 0,28 ; 4,32 ; 0,07 ; 1,50 ; 0,08 ; 7,70 
+;Empleado(a) doméstico(a); -   ; 0,16 ; 0,16 ; 0,01 ; 0,03 ; 1,14 ; 0,33 ; 0,04 ; 1,87 
+;Población Económicamente Inactiva; 0,13 ; 1,27 ; 3,03 ; 0,50 ; 1,84 ; 0,25 ; 26,46 ; 1,00 ; 34,48 
+;Desempleados; 0,04 ; 0,44 ; 0,46 ; 0,19 ; 0,11 ; 0,07 ; 0,67 ; 0,44 ; 2,42 
+;Total; 4,80 ; 16,73 ; 25,17 ; 6,64 ; 8,27 ; 1,93 ; 33,92 ; 2,54 ; 100,00 
+;;;;;;;;;;
+3. Perfil Fila;;;;;;;;;;
+Categoría de Ocupación;;dic-19;;;;;;;;
+;;Empleado/Obrero de Gobierno/Estado;Empleado/Obrero privado;Patrono/Cuentra propia;Empleado/Obrero tercerizado, Jornalero, Peón;Empleado no remunerado;Empleado(a) doméstico(a);Población Económicamente Inactiva;Desempleados;Total
+dic-18;Empleado/Obrero de Gobierno/Estado; 83,95 ; 5,49 ; 3,30 ; 0,30 ; 0,83 ; 0,08 ; 4,06 ; 1,99 ; 100,00 
+;Empleado/Obrero privado; 1,83 ; 71,72 ; 11,23 ; 4,29 ; 1,90 ; 0,69 ; 5,97 ; 2,36 ; 100,00 
+;Patrono/Cuentra propia; 0,53 ; 6,27 ; 67,95 ; 4,87 ; 5,18 ; 1,07 ; 12,91 ; 1,22 ; 100,00 
+;Empleado/Obrero tercerizado, Jornalero, Peón; 0,22 ; 8,32 ; 21,56 ; 54,43 ; 4,75 ; 0,20 ; 7,96 ; 2,55 ; 100,00 
+;Empleado no remunerado; 0,33 ; 4,89 ; 13,61 ; 3,67 ; 56,06 ; 0,90 ; 19,49 ; 1,06 ; 100,00 
+;Empleado(a) doméstico(a); -   ; 8,81 ; 8,36 ; 0,46 ; 1,50 ; 60,90 ; 17,58 ; 2,39 ; 100,00 
+;Población Económicamente Inactiva; 0,36 ; 3,69 ; 8,78 ; 1,46 ; 5,34 ; 0,74 ; 76,73 ; 2,91 ; 100,00 
+;Desempleados; 1,86 ; 18,25 ; 18,91 ; 7,99 ; 4,35 ; 2,86 ; 27,75 ; 18,04 ; 100,00 
+;Total; 4,80 ; 16,73 ; 25,17 ; 6,64 ; 8,27 ; 1,93 ; 33,92 ; 2,54 ; 100,00 
+;;;;;;;;;;
+4. Perfil Columna;;;;;;;;;;
+Categoría de Ocupación;;dic-19;;;;;;;;
+;;Empleado/Obrero de Gobierno/Estado;Empleado/Obrero privado;Patrono/Cuentra propia;Empleado/Obrero tercerizado, Jornalero, Peón;Empleado no remunerado;Empleado(a) doméstico(a);Población Económicamente Inactiva;Desempleados;Total
+dic-18;Empleado/Obrero de Gobierno/Estado; 86,45 ; 1,62 ; 0,65 ; 0,23 ; 0,50 ; 0,20 ; 0,59 ; 3,87 ; 4,95 
+;Empleado/Obrero privado; 6,41 ; 72,18 ; 7,52 ; 10,90 ; 3,87 ; 6,04 ; 2,97 ; 15,65 ; 16,84 
+;Patrono/Cuentra propia; 2,76 ; 9,35 ; 67,38 ; 18,33 ; 15,64 ; 13,82 ; 9,49 ; 11,98 ; 24,96 
+;Empleado/Obrero tercerizado, Jornalero, Peón; 0,31 ; 3,38 ; 5,82 ; 55,67 ; 3,90 ; 0,70 ; 1,59 ; 6,82 ; 6,79 
+;Empleado no remunerado; 0,53 ; 2,25 ; 4,16 ; 4,26 ; 52,22 ; 3,58 ; 4,43 ; 3,22 ; 7,70 
+;Empleado(a) doméstico(a); -   ; 0,98 ; 0,62 ; 0,13 ; 0,34 ; 58,90 ; 0,97 ; 1,76 ; 1,87 
+;Población Económicamente Inactiva; 2,61 ; 7,59 ; 12,03 ; 7,57 ; 22,26 ; 13,16 ; 77,98 ; 39,51 ; 34,48 
+;Desempleados; 0,93 ; 2,64 ; 1,82 ; 2,91 ; 1,27 ; 3,58 ; 1,98 ; 17,20 ; 2,42 
+;Total; 100,00 ; 100,00 ; 100,00 ; 100,00 ; 100,00 ; 100,00 ; 100,00 ; 100,00 ; 100,00 

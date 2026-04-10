@@ -1,0 +1,57 @@
+;;;;;;;;;
+;;;;;;;;Índice;
+;;;;;;;;;
+;;;;;;;;;
+Matriz de Transición Laboral dic18-dic19 - Urbano;;;;;;;;;
+;;;;;;;;;
+1. Población en edad de trabajar (PET)¹;;;;;;;;;
+Condición de actividad;;dic-19;;;;;;;
+;;Empleo adecuado;Subempleo ;Otro empleo no pleno;Empleo no remunerado;Empleo no clasificado;Desempleo ;Población económicamente inactiva;Total (PET)
+dic-18;Menores de 15 años; -   ; -   ; 594 ; 5.092 ; -   ; 1.214 ; 116.091 ; 122.992 
+;Empleo adecuado; 1.937.318 ; 185.745 ; 299.577 ; 28.914 ; 32.050 ; 54.721 ; 122.529 ; 2.660.853 
+;Subempleo ; 161.654 ; 290.775 ; 221.924 ; 20.254 ; 2.150 ; 31.727 ; 126.369 ; 854.852 
+;Otro empleo no pleno; 282.736 ; 191.706 ; 482.364 ; 36.730 ; 5.319 ; 24.186 ; 222.882 ; 1.245.922 
+;Empleo no remunerado; 33.757 ; 24.278 ; 26.702 ; 96.307 ; 1.702 ; 4.783 ; 67.660 ; 255.189 
+;Empleo no clasificado; 22.008 ; 1.485 ; 279 ; 3.685 ; 2.720 ; -   ; 1.485 ; 31.662 
+;Desempleo ; 40.673 ; 54.514 ; 36.652 ; 4.647 ; 130 ; 50.504 ; 71.002 ; 258.121 
+;Población económicamente inactiva; 101.477 ; 151.284 ; 221.287 ; 71.178 ; 1.707 ; 97.791 ; 2.510.800 ; 3.155.523 
+;Total (PET); 2.579.622 ; 899.788 ; 1.289.379 ; 266.806 ; 45.777 ; 264.926 ; 3.238.817 ; 8.585.115 
+;;;;;;;;;
+2. Porcentaje de la población en edad de trabajar;;;;;;;;;
+Condición de actividad;;dic-19;;;;;;;
+;;Empleo adecuado;Subempleo ;Otro empleo no pleno;Empleo no remunerado;Empleo no clasificado;Desempleo ;Población económicamente inactiva;Total (PET)
+dic-18;Menores de 15 años; -   ; -   ; 0,01 ; 0,06 ; -   ; 0,01 ; 1,35 ; 1,43 
+;Empleo adecuado; 22,57 ; 2,16 ; 3,49 ; 0,34 ; 0,37 ; 0,64 ; 1,43 ; 30,99 
+;Subempleo ; 1,88 ; 3,39 ; 2,58 ; 0,24 ; 0,03 ; 0,37 ; 1,47 ; 9,96 
+;Otro empleo no pleno; 3,29 ; 2,23 ; 5,62 ; 0,43 ; 0,06 ; 0,28 ; 2,60 ; 14,51 
+;Empleo no remunerado; 0,39 ; 0,28 ; 0,31 ; 1,12 ; 0,02 ; 0,06 ; 0,79 ; 2,97 
+;Empleo no clasificado; 0,26 ; 0,02 ; 0,00 ; 0,04 ; 0,03 ; -   ; 0,02 ; 0,37 
+;Desempleo ; 0,47 ; 0,63 ; 0,43 ; 0,05 ; 0,00 ; 0,59 ; 0,83 ; 3,01 
+;Población económicamente inactiva; 1,18 ; 1,76 ; 2,58 ; 0,83 ; 0,02 ; 1,14 ; 29,25 ; 36,76 
+;Total (PET); 30,05 ; 10,48 ; 15,02 ; 3,11 ; 0,53 ; 3,09 ; 37,73 ; 100,00 
+;;;;;;;;;
+3. Perfil Fila;;;;;;;;;
+Condición de actividad;;dic-19;;;;;;;
+;;Empleo adecuado;Subempleo ;Otro empleo no pleno;Empleo no remunerado;Empleo no clasificado;Desempleo ;Población económicamente inactiva;Total (PET)
+dic-18;Menores de 15 años; -   ; -   ; 0,48 ; 4,14 ; -   ; 0,99 ; 94,39 ; 100,00 
+;Empleo adecuado; 72,81 ; 6,98 ; 11,26 ; 1,09 ; 1,20 ; 2,06 ; 4,60 ; 100,00 
+;Subempleo ; 18,91 ; 34,01 ; 25,96 ; 2,37 ; 0,25 ; 3,71 ; 14,78 ; 100,00 
+;Otro empleo no pleno; 22,69 ; 15,39 ; 38,72 ; 2,95 ; 0,43 ; 1,94 ; 17,89 ; 100,00 
+;Empleo no remunerado; 13,23 ; 9,51 ; 10,46 ; 37,74 ; 0,67 ; 1,87 ; 26,51 ; 100,00 
+;Empleo no clasificado; 69,51 ; 4,69 ; 0,88 ; 11,64 ; 8,59 ; -   ; 4,69 ; 100,00 
+;Desempleo ; 15,76 ; 21,12 ; 14,20 ; 1,80 ; 0,05 ; 19,57 ; 27,51 ; 100,00 
+;Población económicamente inactiva; 3,22 ; 4,79 ; 7,01 ; 2,26 ; 0,05 ; 3,10 ; 79,57 ; 100,00 
+;Total (PET); 30,05 ; 10,48 ; 15,02 ; 3,11 ; 0,53 ; 3,09 ; 37,73 ; 100,00 
+;;;;;;;;;
+4. Perfil Columna;;;;;;;;;
+Condición de actividad;;dic-19;;;;;;;
+;;Empleo adecuado;Subempleo ;Otro empleo no pleno;Empleo no remunerado;Empleo no clasificado;Desempleo ;Población económicamente inactiva;Total (PET)
+dic-18;Menores de 15 años; -   ; -   ; 0,05 ; 1,91 ; -   ; 0,46 ; 3,58 ; 1,43 
+;Empleo adecuado; 75,10 ; 20,64 ; 23,23 ; 10,84 ; 70,01 ; 20,66 ; 3,78 ; 30,99 
+;Subempleo ; 6,27 ; 32,32 ; 17,21 ; 7,59 ; 4,70 ; 11,98 ; 3,90 ; 9,96 
+;Otro empleo no pleno; 10,96 ; 21,31 ; 37,41 ; 13,77 ; 11,62 ; 9,13 ; 6,88 ; 14,51 
+;Empleo no remunerado; 1,31 ; 2,70 ; 2,07 ; 36,10 ; 3,72 ; 1,81 ; 2,09 ; 2,97 
+;Empleo no clasificado; 0,85 ; 0,17 ; 0,02 ; 1,38 ; 5,94 ; -   ; 0,05 ; 0,37 
+;Desempleo ; 1,58 ; 6,06 ; 2,84 ; 1,74 ; 0,28 ; 19,06 ; 2,19 ; 3,01 
+;Población económicamente inactiva; 3,93 ; 16,81 ; 17,16 ; 26,68 ; 3,73 ; 36,91 ; 77,52 ; 36,76 
+;Total (PET); 100,00 ; 100,00 ; 100,00 ; 100,00 ; 100,00 ; 100,00 ; 100,00 ; 100,00 
