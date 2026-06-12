@@ -22,6 +22,8 @@ El sistema sigue el patrón de **Clean Architecture** propuesto por Robert C. Ma
 backend/
 │
 ├── main.py                          # Punto de entrada. Ensambla las capas.
+├── conftest.py                      # Fixtures de pytest (repo/service/forecast
+│                                    # compartidos, cargados con datos reales).
 │
 ├── domain/                          # CAPA 1: Dominio (la más interna)
 │   ├── __init__.py
@@ -30,18 +32,29 @@ backend/
 │
 ├── use_cases/                       # CAPA 2: Casos de Uso (lógica de negocio)
 │   ├── __init__.py
-│   └── analysis_service.py          # Servicio de análisis: correlaciones,
-│                                    # brechas urbano/rural, brechas por quintil,
-│                                    # evolución pobreza vs internet, KPIs.
+│   ├── analysis_service.py          # Servicio de análisis: correlaciones,
+│   │                                # brechas (urbano/rural, quintil, etnia),
+│   │                                # tendencias históricas, matriz de
+│   │                                # correlaciones, perfil de la brecha
+│   │                                # digital, comparación regional y KPIs.
+│   └── forecast_service.py          # Servicio de predicción: proyecciones
+│                                    # (regresión lineal + Holt), backtesting,
+│                                    # cierre de la brecha urbano-rural y
+│                                    # regresión múltiple explicativa.
 │
 ├── infrastructure/                  # CAPA 3: Infraestructura (acceso a datos)
 │   ├── __init__.py
 │   └── data_repository.py           # Repositorio: carga CSVs procesados en
 │                                    # memoria como DataFrames de Pandas.
 │
-└── presentation/                    # CAPA 4: Presentación (la más externa)
-    ├── __init__.py
-    └── api.py                       # Endpoints REST con FastAPI.
+├── presentation/                    # CAPA 4: Presentación (la más externa)
+│   ├── __init__.py
+│   └── api.py                       # Endpoints REST con FastAPI.
+│
+└── tests/                            # Tests de las capas de casos de uso y API
+    ├── test_analysis_service.py
+    ├── test_forecast_service.py
+    └── test_api.py
 ```
 
 ---
@@ -67,24 +80,37 @@ Estas entidades están definidas con Pydantic, lo que proporciona validación au
 
 ### 3.2 Capa de Casos de Uso (`use_cases/`)
 
-Contiene la **lógica de negocio** del sistema. Es donde se realizan los análisis estadísticos que constituyen el núcleo funcional del proyecto:
+Contiene la **lógica de negocio** del sistema, organizada en dos servicios que responden a las tres dimensiones temporales del análisis (pasado, presente y futuro).
+
+#### `AnalysisService` — análisis del pasado y el presente
 
 - **Correlación de Pearson y Spearman** entre indicadores del Banco Mundial (ej: PIB per cápita vs. uso de internet). Incluye interpretación automática de la fuerza y significancia.
 - **Brecha urbano-rural:** Calcula la diferencia en puntos porcentuales entre áreas urbana y rural para cada indicador TIC a lo largo del tiempo.
 - **Brecha por quintil de ingreso:** Compara el quintil más rico (Q5) con el más pobre (Q1), calculando la brecha absoluta y el ratio.
 - **Brecha por etnia:** Compara los indicadores TIC entre grupos étnicos.
-- **Evolución pobreza vs. internet:** Cruza la serie temporal de pobreza con la de acceso a internet para visualizar si la reducción de pobreza coincide con el aumento de conectividad.
-- **Evolución empleo vs. internet:** Mismo análisis con empleo adecuado.
+- **Evolución pobreza vs. internet** y **evolución empleo vs. internet:** Cruzan series temporales para visualizar si la reducción de pobreza o el aumento del empleo adecuado coinciden con el aumento de conectividad.
+- **Análisis de tendencias (pasado):** Para cada serie TIC, del Banco Mundial, de pobreza y de brecha urbano-rural, calcula la tasa de crecimiento anual compuesta (CAGR), la pendiente de una regresión lineal sobre el tiempo, su R² y el año de mayor cambio interanual. Para las brechas, además clasifica la tendencia como "se está cerrando", "se está ampliando" o "estable".
+- **Matriz de correlaciones (presente):** Calcula la correlación de Pearson entre todos los pares de indicadores del Banco Mundial, para identificar de un vistazo qué factores socioeconómicos se relacionan más con el acceso tecnológico.
+- **Perfil de la brecha digital (presente):** Combina, para cada indicador TIC, las desagregaciones por área, sexo, quintil, nivel educativo y etnia en un solo perfil, identificando la dimensión con la mayor disparidad ("brecha más crítica") y el grupo más excluido.
+- **Comparación regional (presente):** Compara a Ecuador con Colombia, Perú, Bolivia, Chile y el promedio de América Latina y el Caribe en indicadores TIC y económicos del Banco Mundial, calculando el ranking y la posición de Ecuador en cada indicador.
 - **KPIs del dashboard:** Extrae los valores más recientes de cada indicador clave.
 
 **Dependencias:** Solo depende de la capa de infraestructura (repositorio de datos) y de SciPy para los cálculos estadísticos.
+
+#### `ForecastService` — proyecciones del futuro
+
+- **Proyección de series (`proyectar`):** Para cualquiera de las 19 series del catálogo (TIC, Banco Mundial, pobreza), genera una proyección a futuro con dos métodos —regresión lineal OLS con intervalos de predicción al 80%/95%, y suavizado exponencial doble de Holt—, valida ambos con backtesting (MAE/MAPE sobre los últimos 2 años) y construye tres escenarios (tendencial, optimista, pesimista).
+- **Cierre de la brecha urbano-rural (`cierre_brecha`):** Ajusta una regresión lineal sobre la serie histórica de la brecha (urbana − rural) de cada indicador TIC y estima en qué año se cerraría si la tendencia continúa, además de proyectarla al año 2030.
+- **Modelo explicativo (`regresion_multiple`):** Regresión lineal múltiple (OLS) que explica el uso de internet (Banco Mundial) en función del PIB per cápita, la pobreza internacional y el gasto público en educación, cuantificando el impacto de cada factor.
+
+**Dependencias:** Solo depende de la capa de infraestructura y de SciPy/statsmodels para los cálculos estadísticos. El detalle metodológico (justificación de los métodos, supuestos y limitaciones) está documentado en [METODOLOGIA_PREDICCION.md](METODOLOGIA_PREDICCION.md).
 
 ### 3.3 Capa de Infraestructura (`infrastructure/`)
 
 Implementa el **acceso a datos** mediante el patrón Repository. La clase `DataRepository`:
 
 1. Recibe una ruta al directorio de datos procesados.
-2. Carga los 6 archivos CSV en DataFrames de Pandas al iniciar el servidor.
+2. Carga los 7 archivos CSV en DataFrames de Pandas al iniciar el servidor (incluye `banco_mundial_regional.csv`, con los mismos 4 indicadores TIC/económicos para Ecuador, Colombia, Perú, Bolivia, Chile y el promedio de América Latina y el Caribe, usado para la comparación regional).
 3. Los mantiene en memoria para consultas rápidas.
 4. Expone un resumen del estado de los datos.
 
@@ -105,11 +131,12 @@ No contiene lógica de negocio ni acceso directo a datos. Los endpoints están o
 | Grupo | Endpoints | Descripción |
 |-------|-----------|-------------|
 | Estado | `/api/status`, `/api/kpis` | Estado del sistema y KPIs del dashboard |
-| Banco Mundial | `/api/banco-mundial`, `/api/banco-mundial/indicadores` | Indicadores macroeconómicos |
+| Banco Mundial | `/api/banco-mundial`, `/api/banco-mundial/indicadores`, `/api/banco-mundial/comparacion-regional` | Indicadores macroeconómicos y comparación con la región |
 | TIC | `/api/tic/series`, `/api/tic/porcentajes`, `/api/tic/indicadores` | Datos de acceso tecnológico |
 | Empleo | `/api/empleo`, `/api/empleo/indicadores` | Indicadores del mercado laboral |
 | Pobreza | `/api/pobreza` | Indicadores de pobreza |
-| Análisis | `/api/analisis/correlacion`, `/api/analisis/brecha-urbano-rural`, `/api/analisis/brecha-quintil`, `/api/analisis/brecha-etnia`, `/api/analisis/pobreza-vs-internet`, `/api/analisis/empleo-vs-internet` | Análisis estadísticos |
+| Análisis | `/api/analisis/correlacion`, `/api/analisis/brecha-urbano-rural`, `/api/analisis/brecha-quintil`, `/api/analisis/brecha-etnia`, `/api/analisis/pobreza-vs-internet`, `/api/analisis/empleo-vs-internet`, `/api/analisis/tendencias`, `/api/analisis/matriz-correlaciones`, `/api/analisis/perfil-brecha`, `/api/analisis/regresion-multiple` | Análisis estadísticos del pasado y el presente |
+| Predicción | `/api/prediccion/catalogo`, `/api/prediccion/{serie_id}`, `/api/prediccion/cierre-brecha` | Proyecciones del futuro (regresión lineal, Holt, escenarios y cierre de brecha) |
 
 **Dependencias:** FastAPI para la definición de endpoints.
 
@@ -120,12 +147,14 @@ Es el **composition root** del sistema: el único lugar donde se instancian las 
 ```
 DataRepository (infraestructura)
        ↓
-AnalysisService (casos de uso)
-       ↓
-API Router (presentación)
-       ↓
-FastAPI App
+AnalysisService ──┐
+                   ├─→ API Router (create_router) (presentación)
+ForecastService ──┘
+                   ↓
+              FastAPI App
 ```
+
+Ambos servicios de casos de uso se construyen sobre la misma instancia de `DataRepository` y se inyectan juntos en `create_router(service, forecast)`.
 
 ---
 
@@ -163,21 +192,53 @@ Cliente (Frontend)
 
 | Componente | Tecnología | Versión | Justificación |
 |-----------|-----------|---------|---------------|
-| Lenguaje backend | Python | 3.12 | Estándar en ciencia de datos. Ecosistema maduro para análisis estadístico. |
+| Lenguaje backend | Python | 3.12+ | Estándar en ciencia de datos. Ecosistema maduro para análisis estadístico. |
 | Framework API | FastAPI | 0.135+ | Framework moderno con documentación automática (OpenAPI/Swagger), validación de tipos, y alto rendimiento. |
 | Análisis de datos | Pandas | 3.0+ | Biblioteca estándar para manipulación tabular. Permite cargar, filtrar y transformar datos eficientemente. |
 | Estadística | SciPy | 1.17+ | Implementaciones robustas de Pearson, Spearman y otras pruebas estadísticas. |
+| Series de tiempo | statsmodels | 0.14+ | Suavizado exponencial de Holt y regresión lineal múltiple (OLS) para el módulo de proyecciones. |
 | Validación | Pydantic | 2.12+ | Validación de tipos y serialización JSON integrada con FastAPI. |
 | Servidor ASGI | Uvicorn | 0.44+ | Servidor ASGI de alto rendimiento para aplicaciones Python asíncronas. |
-| Frontend | React + Vite | (por implementar) | Biblioteca de UI más popular, con ecosistema rico de componentes de visualización. |
+| Testing | pytest + httpx | 8.0+ / 0.27+ | Tests de los servicios de casos de uso y de los endpoints (vía `TestClient` de FastAPI). |
+| Frontend | React + Vite | React 19 / Vite 7 | Biblioteca de UI más popular, con ecosistema rico de componentes de visualización. |
+| Visualización | Recharts | 3.8+ | Gráficos de líneas, áreas (bandas de confianza) y barras integrados con React. |
+| Routing / iconos | react-router-dom + lucide-react | 7.x / 1.8+ | Enrutamiento del dashboard (5 páginas) e iconografía consistente. |
 
 ---
 
-## 6. Decisiones arquitectónicas
+## 6. Frontend
+
+El frontend (`frontend/`) es un dashboard React + Vite con 5 páginas, enrutadas con `react-router-dom` y compartiendo un layout común (`Layout.jsx`) con navegación lateral:
+
+| Ruta | Página | Consume |
+|------|--------|---------|
+| `/` | Dashboard | `/api/kpis`, `/api/tic/series`, `/api/analisis/brecha-quintil`, `/api/analisis/brecha-urbano-rural`, `/api/banco-mundial/comparacion-regional` |
+| `/brechas` | Análisis de Brechas Digitales | `/api/analisis/brecha-quintil`, `/api/analisis/brecha-etnia` |
+| `/correlaciones` | Explorador de Correlaciones | `/api/analisis/correlacion` |
+| `/tendencias` | Tendencias Temporales | `/api/analisis/pobreza-vs-internet`, `/api/analisis/empleo-vs-internet`, `/api/pobreza` |
+| `/proyecciones` | Proyecciones al Futuro | `/api/prediccion/catalogo`, `/api/prediccion/{serie_id}`, `/api/prediccion/cierre-brecha`, `/api/analisis/regresion-multiple` |
+
+Cada página obtiene sus datos mediante el hook `useApi(fetcher, deps)` (`frontend/src/services/useApi.js`), que expone `{data, loading, error}` y reconsulta cuando cambian las dependencias. Todas las llamadas HTTP están centralizadas en `frontend/src/services/api.js`, que actúa como única capa de acceso a la API (equivalente, en el frontend, al patrón Repository del backend). Los componentes visuales reutilizables (`Card`, `KpiCard`, `Loading`, `ErrorMsg`) están en `frontend/src/components/ui.jsx`, y los gráficos se construyen con Recharts (líneas, áreas para bandas de confianza y barras).
+
+---
+
+## 7. Testing
+
+El backend cuenta con una suite de pytest (`backend/tests/`) organizada en tres archivos:
+
+- `test_analysis_service.py`: prueba cada método público de `AnalysisService` (correlaciones, brechas, tendencias, matriz de correlaciones, perfil de la brecha digital, comparación regional) contra los datos reales de `data/processed/`.
+- `test_forecast_service.py`: prueba `ForecastService` (catálogo, proyecciones, límites de horizonte, cierre de brecha, regresión múltiple) y sus helpers estadísticos de forma unitaria (métricas de error, regresión lineal sobre una serie perfecta).
+- `test_api.py`: prueba los endpoints de la API de extremo a extremo usando `TestClient` de FastAPI.
+
+Las fixtures compartidas (`repo`, `service`, `forecast`) se definen en `backend/conftest.py` con alcance de sesión: los CSV de `data/processed/` se cargan una sola vez y se reutilizan en todos los tests, replicando el mismo ensamblado de dependencias que `main.py`.
+
+---
+
+## 8. Decisiones arquitectónicas
 
 ### ¿Por qué no se usa base de datos?
 
-Los datos procesados del sistema suman 8,050 registros en 6 archivos CSV (total ~425 KB). Este volumen es suficientemente pequeño para mantenerse en memoria RAM sin impacto de rendimiento. Una base de datos relacional agregaría complejidad de infraestructura (instalación, configuración, migraciones) sin beneficio real para este caso.
+Los datos procesados del sistema suman cerca de 8,600 registros en 7 archivos CSV. Este volumen es suficientemente pequeño para mantenerse en memoria RAM sin impacto de rendimiento. Una base de datos relacional agregaría complejidad de infraestructura (instalación, configuración, migraciones) sin beneficio real para este caso.
 
 Si el sistema escalara a millones de registros o requiriera escritura concurrente, la migración a PostgreSQL solo requeriría crear una nueva implementación del repositorio en la capa de infraestructura, sin modificar las capas de dominio ni de casos de uso.
 
@@ -191,7 +252,7 @@ Pandas proporciona operaciones vectorizadas optimizadas para filtrado, agrupamie
 
 ---
 
-## 7. Referencia
+## 9. Referencia
 
 > Martin, R. C. (2012). *The Clean Architecture*. The Clean Code Blog. https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
 

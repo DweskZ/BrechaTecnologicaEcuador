@@ -13,11 +13,12 @@ from fastapi import APIRouter, Query
 from typing import Optional
 
 from use_cases.analysis_service import AnalysisService
+from use_cases.forecast_service import ForecastService
 
 router = APIRouter(prefix="/api")
 
 
-def create_router(service: AnalysisService) -> APIRouter:
+def create_router(service: AnalysisService, forecast: ForecastService) -> APIRouter:
 
     # ── Estado ──────────────────────────────────────────────────
 
@@ -45,6 +46,10 @@ def create_router(service: AnalysisService) -> APIRouter:
         if anio_max:
             df = df[df["anio"] <= anio_max]
         return df.to_dict(orient="records")
+
+    @router.get("/banco-mundial/comparacion-regional")
+    def get_comparacion_regional():
+        return service.comparacion_regional()
 
     @router.get("/banco-mundial/indicadores")
     def list_banco_mundial_indicators():
@@ -155,5 +160,35 @@ def create_router(service: AnalysisService) -> APIRouter:
     @router.get("/analisis/empleo-vs-internet")
     def get_empleo_vs_internet():
         return service.evolucion_empleo_vs_internet()
+
+    @router.get("/analisis/tendencias")
+    def get_tendencias():
+        return service.analizar_tendencias()
+
+    @router.get("/analisis/matriz-correlaciones")
+    def get_matriz_correlaciones():
+        return service.matriz_correlaciones()
+
+    @router.get("/analisis/perfil-brecha")
+    def get_perfil_brecha():
+        return service.perfil_brecha_digital()
+
+    @router.get("/analisis/regresion-multiple")
+    def get_regresion_multiple():
+        return forecast.regresion_multiple()
+
+    # ── Predicción ──────────────────────────────────────────────
+
+    @router.get("/prediccion/catalogo")
+    def get_prediccion_catalogo():
+        return forecast.catalogo()
+
+    @router.get("/prediccion/cierre-brecha")
+    def get_prediccion_cierre_brecha(indicador: str = Query("internet")):
+        return forecast.cierre_brecha(indicador)
+
+    @router.get("/prediccion/{serie_id}")
+    def get_prediccion(serie_id: str, horizonte: int = Query(5, ge=1, le=15)):
+        return forecast.proyectar(serie_id, horizonte)
 
     return router

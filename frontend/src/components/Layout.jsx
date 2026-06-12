@@ -1,11 +1,12 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { BarChart3, GitCompare, TrendingUp, Home } from "lucide-react";
+import { BarChart3, GitCompare, TrendingUp, Home, Rocket } from "lucide-react";
 
 const links = [
   { to: "/", icon: Home, label: "Dashboard" },
   { to: "/brechas", icon: BarChart3, label: "Brechas" },
   { to: "/correlaciones", icon: GitCompare, label: "Correlaciones" },
   { to: "/tendencias", icon: TrendingUp, label: "Tendencias" },
+  { to: "/proyecciones", icon: Rocket, label: "Proyecciones" },
 ];
 
 export default function Layout() {

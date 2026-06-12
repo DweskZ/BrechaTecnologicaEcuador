@@ -4,6 +4,7 @@ import Dashboard from "./pages/Dashboard";
 import Brechas from "./pages/Brechas";
 import Correlaciones from "./pages/Correlaciones";
 import Tendencias from "./pages/Tendencias";
+import Proyecciones from "./pages/Proyecciones";
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
           <Route path="/brechas" element={<Brechas />} />
           <Route path="/correlaciones" element={<Correlaciones />} />
           <Route path="/tendencias" element={<Tendencias />} />
+          <Route path="/proyecciones" element={<Proyecciones />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -1,0 +1,594 @@
+pais_codigo,pais,anio,indicador_codigo,indicador_nombre,categoria,valor
+BOL,Bolivia,2024,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,79.70469666
+BOL,Bolivia,2023,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,77.30039978
+BOL,Bolivia,2022,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,72.62270355
+BOL,Bolivia,2021,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,65.9773785
+BOL,Bolivia,2020,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,59.94010155
+BOL,Bolivia,2019,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,47.4748191121692
+BOL,Bolivia,2018,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,44.2861422024283
+BOL,Bolivia,2017,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,43.83229828
+BOL,Bolivia,2016,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,39.69749832
+BOL,Bolivia,2015,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,37.4868176324391
+BOL,Bolivia,2014,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,34.6016202324676
+BOL,Bolivia,2013,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,36.99
+BOL,Bolivia,2012,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,35.34
+BOL,Bolivia,2011,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,30
+BOL,Bolivia,2010,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,22.39999962
+BOL,Bolivia,2009,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,16.79999924
+BOL,Bolivia,2008,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,12.5
+BOL,Bolivia,2007,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,10.49919987
+BOL,Bolivia,2006,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,6.20067125473576
+BOL,Bolivia,2005,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,5.22758395663196
+BOL,Bolivia,2004,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,4.43992460120042
+BOL,Bolivia,2003,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,3.50859640072336
+BOL,Bolivia,2002,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,3.11719294696997
+BOL,Bolivia,2001,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,2.1204625341365
+BOL,Bolivia,2000,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,1.4427635847914
+CHL,Chile,2024,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,95.590243
+CHL,Chile,2023,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,94.45742345
+CHL,Chile,2022,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,92.31819916
+CHL,Chile,2021,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,90.23280334
+CHL,Chile,2020,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,87.45929718
+CHL,Chile,2019,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,85.01760101
+CHL,Chile,2018,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,84.90000153
+CHL,Chile,2017,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,82.3274869338464
+CHL,Chile,2016,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,83.5585860244169
+CHL,Chile,2015,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,76.6295919508796
+CHL,Chile,2014,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,61.11000061
+CHL,Chile,2013,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,58
+CHL,Chile,2012,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,55.04999924
+CHL,Chile,2011,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,52.2496072877744
+CHL,Chile,2010,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,45
+CHL,Chile,2009,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,41.56
+CHL,Chile,2008,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,37.29999924
+CHL,Chile,2007,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,35.90000153
+CHL,Chile,2006,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,34.4977511736017
+CHL,Chile,2005,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,31.1753006
+CHL,Chile,2004,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,28.1779101232438
+CHL,Chile,2003,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,25.4737788864723
+CHL,Chile,2002,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,22.1
+CHL,Chile,2001,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,19.1
+CHL,Chile,2000,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,16.6
+COL,Colombia,2024,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,79.34543299
+COL,Colombia,2023,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,77.33686322
+COL,Colombia,2022,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,72.79637855
+COL,Colombia,2021,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,73.02837449
+COL,Colombia,2020,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,69.79533474
+COL,Colombia,2019,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,65.0069007159493
+COL,Colombia,2018,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,64.1263768204459
+COL,Colombia,2017,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,62.2598803162841
+COL,Colombia,2016,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,58.1364935728703
+COL,Colombia,2015,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,55.9049725142924
+COL,Colombia,2014,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,52.568136539247
+COL,Colombia,2013,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,51.7
+COL,Colombia,2012,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,48.98
+COL,Colombia,2011,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,40.3509157546318
+COL,Colombia,2010,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,36.5
+COL,Colombia,2009,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,30
+COL,Colombia,2008,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,25.6
+COL,Colombia,2007,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,21.79999924
+COL,Colombia,2006,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,15.3416745365682
+COL,Colombia,2005,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,11.0072638904585
+COL,Colombia,2004,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,9.1186903029666
+COL,Colombia,2003,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,7.38892371052557
+COL,Colombia,2002,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,4.6
+COL,Colombia,2001,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,2.85419997133433
+COL,Colombia,2000,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,2.207532992624
+ECU,Ecuador,2024,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,77.17273115
+ECU,Ecuador,2023,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,72.6943146
+ECU,Ecuador,2022,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,69.71811356
+ECU,Ecuador,2021,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,69.1147995
+ECU,Ecuador,2020,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,70.7
+ECU,Ecuador,2019,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,59.2
+ECU,Ecuador,2018,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,57.5
+ECU,Ecuador,2017,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,55.79999924
+ECU,Ecuador,2016,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,54.0629247288864
+ECU,Ecuador,2015,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,48.9404337892669
+ECU,Ecuador,2014,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,45.5903906666095
+ECU,Ecuador,2013,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,40.279121941
+ECU,Ecuador,2012,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,35.1351464545516
+ECU,Ecuador,2011,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,31.3668083587433
+ECU,Ecuador,2010,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,29.03
+ECU,Ecuador,2009,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,24.6
+ECU,Ecuador,2008,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,18.8
+ECU,Ecuador,2007,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,10.80000019
+ECU,Ecuador,2006,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,7.199999809
+ECU,Ecuador,2005,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,5.994299889
+ECU,Ecuador,2004,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,4.83444263759525
+ECU,Ecuador,2003,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,4.46022834472698
+ECU,Ecuador,2002,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,4.26079691519764
+ECU,Ecuador,2001,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,2.67044367376705
+ECU,Ecuador,2000,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,1.46218853556457
+LAC,América Latina y el Caribe,2025,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,83.6
+LAC,América Latina y el Caribe,2024,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,81.4
+LAC,América Latina y el Caribe,2023,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,79.7
+LAC,América Latina y el Caribe,2022,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,76.6
+LAC,América Latina y el Caribe,2021,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,75.3
+LAC,América Latina y el Caribe,2020,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,73.3
+LAC,América Latina y el Caribe,2019,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,67.9
+LAC,América Latina y el Caribe,2018,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,62.6
+LAC,América Latina y el Caribe,2017,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,59.2
+LAC,América Latina y el Caribe,2016,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,56.4
+LAC,América Latina y el Caribe,2015,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,53.3
+LAC,América Latina y el Caribe,2014,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,47.7
+LAC,América Latina y el Caribe,2013,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,45.1
+LAC,América Latina y el Caribe,2012,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,42.1
+LAC,América Latina y el Caribe,2011,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,38.7
+LAC,América Latina y el Caribe,2010,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,34
+LAC,América Latina y el Caribe,2009,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,30.3
+LAC,América Latina y el Caribe,2008,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,25.9
+LAC,América Latina y el Caribe,2007,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,23.3
+LAC,América Latina y el Caribe,2006,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,20.4
+LAC,América Latina y el Caribe,2005,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,16.2
+PER,Perú,2024,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,81.95705992
+PER,Perú,2023,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,79.48484477
+PER,Perú,2022,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,74.67495213
+PER,Perú,2021,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,71.10782643
+PER,Perú,2020,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,65.25179796
+PER,Perú,2019,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,59.9505036049006
+PER,Perú,2018,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,55.0543342443197
+PER,Perú,2017,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,50.4504121848143
+PER,Perú,2016,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,45.4617406869459
+PER,Perú,2015,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,40.8526009090468
+PER,Perú,2014,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,40.2446560091704
+PER,Perú,2013,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,39.2
+PER,Perú,2012,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,38.2
+PER,Perú,2011,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,36.01
+PER,Perú,2010,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,34.77
+PER,Perú,2009,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,31.4
+PER,Perú,2008,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,30.57
+PER,Perú,2007,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,25.20000076
+PER,Perú,2006,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,20.70000076
+PER,Perú,2005,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,17.10000038
+PER,Perú,2004,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,14.1
+PER,Perú,2003,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,11.6
+PER,Perú,2002,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,8.96694917040028
+PER,Perú,2001,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,7.57876295717419
+PER,Perú,2000,IT.NET.USER.ZS,Individuos usando Internet (% de la población),TIC,3.07643061137675
+BOL,Bolivia,2024,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,98.0287940811943
+BOL,Bolivia,2022,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,101.57150434614
+BOL,Bolivia,2021,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,100.809064985893
+BOL,Bolivia,2020,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,99.898817726261
+BOL,Bolivia,2019,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,100.14945954148
+BOL,Bolivia,2018,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,99.4565867202022
+BOL,Bolivia,2017,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,96.6383703523099
+BOL,Bolivia,2016,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,90.3953302409119
+BOL,Bolivia,2015,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,92.2660116634989
+BOL,Bolivia,2014,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,96.3263792565653
+BOL,Bolivia,2013,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,97.5951190945133
+BOL,Bolivia,2012,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,90.2755917829226
+BOL,Bolivia,2011,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,80.7163040735906
+BOL,Bolivia,2010,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,70.5072652714085
+BOL,Bolivia,2009,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,64.5388630004667
+BOL,Bolivia,2008,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,51.1488440905351
+BOL,Bolivia,2007,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,33.5992508744616
+BOL,Bolivia,2006,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,30.2062270674877
+BOL,Bolivia,2005,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,25.8675957086363
+BOL,Bolivia,2004,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,19.5646767642078
+BOL,Bolivia,2003,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,14.1297800170153
+BOL,Bolivia,2002,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,11.4976649807789
+BOL,Bolivia,2001,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,8.91055094087152
+BOL,Bolivia,2000,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,6.76967151836916
+CHL,Chile,2024,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,132.660408764665
+CHL,Chile,2023,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,135.871118507277
+CHL,Chile,2022,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,135.114280974065
+CHL,Chile,2021,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,136.571581265001
+CHL,Chile,2020,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,129.413740104604
+CHL,Chile,2019,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,130.492770400522
+CHL,Chile,2018,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,133.270134198082
+CHL,Chile,2017,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,124.000811902967
+CHL,Chile,2016,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,127.565123343064
+CHL,Chile,2015,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,128.583971575207
+CHL,Chile,2014,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,132.559670334991
+CHL,Chile,2013,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,133.778091102587
+CHL,Chile,2012,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,136.656261082535
+CHL,Chile,2011,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,128.604683221629
+CHL,Chile,2010,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,115.54453101319
+CHL,Chile,2009,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,96.7106593278871
+CHL,Chile,2008,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,87.8710347676476
+CHL,Chile,2007,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,83.706530292478
+CHL,Chile,2006,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,75.4173719554466
+CHL,Chile,2005,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,64.650532290548
+CHL,Chile,2004,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,57.2138183202879
+CHL,Chile,2003,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,45.3565896058797
+CHL,Chile,2002,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,39.3765893078697
+CHL,Chile,2001,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,32.5225204603793
+CHL,Chile,2000,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,21.940177255205
+COL,Colombia,2024,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,174.094289675393
+COL,Colombia,2023,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,166.980107777443
+COL,Colombia,2022,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,156.195161137443
+COL,Colombia,2021,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,146.627837254516
+COL,Colombia,2020,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,133.661019178018
+COL,Colombia,2019,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,132.810761644655
+COL,Colombia,2018,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,131.595473810882
+COL,Colombia,2017,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,129.272014227481
+COL,Colombia,2016,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,123.709953422515
+COL,Colombia,2015,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,122.051401385652
+COL,Colombia,2014,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,118.822639860142
+COL,Colombia,2013,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,108.978088379372
+COL,Colombia,2012,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,107.329081558437
+COL,Colombia,2011,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,102.07868984477
+COL,Colombia,2010,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,99.3307638628387
+COL,Colombia,2009,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,95.2296035956824
+COL,Colombia,2008,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,94.5289757435806
+COL,Colombia,2007,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,78.5031210785872
+COL,Colombia,2006,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,69.7164658550249
+COL,Colombia,2005,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,51.8645230811088
+COL,Colombia,2004,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,25.0355900853115
+COL,Colombia,2003,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,15.1113691091837
+COL,Colombia,2002,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,11.3989596445651
+COL,Colombia,2001,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,8.22292038567728
+COL,Colombia,2000,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,5.7733558721281
+ECU,Ecuador,2024,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,101.598265014024
+ECU,Ecuador,2023,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,101.031752745524
+ECU,Ecuador,2022,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,98.1309025742238
+ECU,Ecuador,2021,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,94.950621672761
+ECU,Ecuador,2020,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,88.2554920433727
+ECU,Ecuador,2019,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,91.4249181128443
+ECU,Ecuador,2018,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,92.5117717203865
+ECU,Ecuador,2017,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,87.421387212843
+ECU,Ecuador,2016,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,84.1088342242983
+ECU,Ecuador,2015,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,79.5746462378333
+ECU,Ecuador,2014,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,103.558519410265
+ECU,Ecuador,2013,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,105.181656022524
+ECU,Ecuador,2012,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,105.680291422005
+ECU,Ecuador,2011,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,100.042332662827
+ECU,Ecuador,2010,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,98.0369371404011
+ECU,Ecuador,2009,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,89.3147112152108
+ECU,Ecuador,2008,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,80.1668409123935
+ECU,Ecuador,2007,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,69.3707479349418
+ECU,Ecuador,2006,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,60.2369096240834
+ECU,Ecuador,2005,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,45.1123679534901
+ECU,Ecuador,2004,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,26.0434408838874
+ECU,Ecuador,2003,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,17.9337879345567
+ECU,Ecuador,2002,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,11.8800801189058
+ECU,Ecuador,2001,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,6.6545527212228
+ECU,Ecuador,2000,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,3.80018261189865
+LAC,América Latina y el Caribe,2025,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,117.7
+LAC,América Latina y el Caribe,2024,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,115.3
+LAC,América Latina y el Caribe,2023,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,113
+LAC,América Latina y el Caribe,2022,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,110.4
+LAC,América Latina y el Caribe,2021,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,109.3
+LAC,América Latina y el Caribe,2020,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,103.2
+LAC,América Latina y el Caribe,2019,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,102.935203569244
+LAC,América Latina y el Caribe,2018,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,105.416355456367
+LAC,América Latina y el Caribe,2017,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,106.979795909807
+LAC,América Latina y el Caribe,2016,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,110.176580106195
+LAC,América Latina y el Caribe,2015,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,111.560790966133
+LAC,América Latina y el Caribe,2014,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,115.408389845873
+LAC,América Latina y el Caribe,2013,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,115.906380620695
+LAC,América Latina y el Caribe,2012,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,109.554456601308
+LAC,América Latina y el Caribe,2011,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,104.920564364021
+LAC,América Latina y el Caribe,2010,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,95.8477361945935
+LAC,América Latina y el Caribe,2009,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,86.5155792910076
+LAC,América Latina y el Caribe,2008,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,78.2100193459782
+LAC,América Latina y el Caribe,2007,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,65.0535400505168
+LAC,América Latina y el Caribe,2006,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,52.5047297718977
+LAC,América Latina y el Caribe,2005,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,42.1283908796484
+LAC,América Latina y el Caribe,2004,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,30.7473070404272
+LAC,América Latina y el Caribe,2003,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,22.1723704451345
+LAC,América Latina y el Caribe,2002,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,17.73023972549
+LAC,América Latina y el Caribe,2001,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,14.7265570059036
+LAC,América Latina y el Caribe,2000,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,11.1965128244591
+PER,Perú,2024,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,124.623544414599
+PER,Perú,2023,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,121.975084691173
+PER,Perú,2022,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,124.119322949561
+PER,Perú,2021,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,129.993736857913
+PER,Perú,2020,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,119.854099046125
+PER,Perú,2019,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,122.790350843591
+PER,Perú,2018,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,132.156626658621
+PER,Perú,2017,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,124.232520236388
+PER,Perú,2016,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,119.654538672257
+PER,Perú,2015,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,112.404818501786
+PER,Perú,2014,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,105.858105967274
+PER,Perú,2013,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,99.9174254916985
+PER,Perú,2012,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,99.4508054485687
+PER,Perú,2011,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,110.774364366799
+PER,Perú,2010,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,100.100151210105
+PER,Perú,2009,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,85.4778092987493
+PER,Perú,2008,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,72.9545042955996
+PER,Perú,2007,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,54.0373967003052
+PER,Perú,2006,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,32.1982838102898
+PER,Perú,2005,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,19.8687599595462
+PER,Perú,2004,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,14.6938463366794
+PER,Perú,2003,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,10.6246952102736
+PER,Perú,2002,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,8.45398950030337
+PER,Perú,2001,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,6.65051190633231
+PER,Perú,2000,IT.CEL.SETS.P2,Suscripciones a telefonía móvil (por cada 100 personas),TIC,4.78923658781448
+BOL,Bolivia,2024,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,12.0711429622144
+BOL,Bolivia,2023,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,11.1529423948186
+BOL,Bolivia,2022,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,10.9975247479663
+BOL,Bolivia,2021,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,9.44574009663778
+BOL,Bolivia,2020,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,7.88671647526861
+BOL,Bolivia,2019,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,6.39917144373428
+BOL,Bolivia,2018,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,4.38026486466196
+BOL,Bolivia,2017,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,3.34957984808085
+BOL,Bolivia,2016,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,2.57234781333128
+BOL,Bolivia,2015,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,1.64281294868996
+BOL,Bolivia,2014,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,1.59263327264509
+BOL,Bolivia,2013,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,1.44251291444936
+BOL,Bolivia,2012,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,1.10983398611253
+BOL,Bolivia,2011,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.710624258800113
+BOL,Bolivia,2010,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.942297673080219
+BOL,Bolivia,2009,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.959777961367874
+BOL,Bolivia,2008,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.805148140395486
+BOL,Bolivia,2007,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.350786086252679
+BOL,Bolivia,2006,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.184725630085167
+BOL,Bolivia,2005,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.138589263215335
+BOL,Bolivia,2004,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.0947710561393837
+BOL,Bolivia,2003,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.063420508910913
+BOL,Bolivia,2002,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.0374142379714068
+CHL,Chile,2024,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,23.731405742065
+CHL,Chile,2023,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,22.9954165646133
+CHL,Chile,2022,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,22.7901897178525
+CHL,Chile,2021,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,22.0140443723879
+CHL,Chile,2020,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,19.4305872645094
+CHL,Chile,2019,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,17.8649532986793
+CHL,Chile,2018,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,17.2066645597348
+CHL,Chile,2017,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,16.5009633130641
+CHL,Chile,2016,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,15.9005028734256
+CHL,Chile,2015,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,15.0681266925704
+CHL,Chile,2014,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,13.9369112350151
+CHL,Chile,2013,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,12.9765829219485
+CHL,Chile,2012,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,12.3655190651996
+CHL,Chile,2011,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,11.5909712274496
+CHL,Chile,2010,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,10.4144501306757
+CHL,Chile,2009,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,9.72781991672884
+CHL,Chile,2008,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,8.47543807264427
+CHL,Chile,2007,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,7.81155668439604
+CHL,Chile,2006,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,6.12777303799489
+CHL,Chile,2005,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,4.33404869770695
+CHL,Chile,2004,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,2.95838310994246
+CHL,Chile,2003,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,2.1980620979345
+CHL,Chile,2002,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,1.18839003211328
+CHL,Chile,2001,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.425424906858004
+CHL,Chile,2000,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.0495367699252466
+COL,Colombia,2024,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,17.2244156778185
+COL,Colombia,2023,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,17.0369815251774
+COL,Colombia,2022,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,17.007465545983
+COL,Colombia,2021,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,16.4767904492313
+COL,Colombia,2020,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,15.3363074463544
+COL,Colombia,2019,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,13.9253307862459
+COL,Colombia,2018,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,13.622877883522
+COL,Colombia,2017,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,13.1537299039926
+COL,Colombia,2016,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,12.4647515240681
+COL,Colombia,2015,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,11.7644668057911
+COL,Colombia,2014,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,10.7989878070274
+COL,Colombia,2013,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,9.83199406546913
+COL,Colombia,2012,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,8.61552491359116
+COL,Colombia,2011,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,7.39763710755465
+COL,Colombia,2010,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,5.90261556302645
+COL,Colombia,2009,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,4.77684298362237
+COL,Colombia,2008,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,4.0496715541246
+COL,Colombia,2007,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,2.79190368516299
+COL,Colombia,2006,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,1.47121352083728
+COL,Colombia,2005,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.756446091724468
+COL,Colombia,2004,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.305978087228825
+COL,Colombia,2003,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.157401189019467
+COL,Colombia,2002,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.0865177355406168
+COL,Colombia,2001,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.0348281466424634
+COL,Colombia,2000,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.0226963800962161
+ECU,Ecuador,2024,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,17.246394056997
+ECU,Ecuador,2023,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,16.0678902316524
+ECU,Ecuador,2022,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,15.1128846850944
+ECU,Ecuador,2021,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,14.0284374555704
+ECU,Ecuador,2020,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,13.5146940353863
+ECU,Ecuador,2019,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,12.0672172196331
+ECU,Ecuador,2018,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,11.4584100093686
+ECU,Ecuador,2017,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,10.6125181754918
+ECU,Ecuador,2016,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,9.75202935279733
+ECU,Ecuador,2015,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,9.14528109625927
+ECU,Ecuador,2014,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,8.22960271464069
+ECU,Ecuador,2013,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,6.69604876989672
+ECU,Ecuador,2012,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,5.41801624099982
+ECU,Ecuador,2011,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,4.29931645929556
+ECU,Ecuador,2010,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,1.46796098216486
+ECU,Ecuador,2009,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,1.62709934214014
+ECU,Ecuador,2008,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,1.07029734476407
+ECU,Ecuador,2007,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.69789646329103
+ECU,Ecuador,2006,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.326562347034825
+ECU,Ecuador,2005,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.193454316549646
+ECU,Ecuador,2004,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.0853865479151904
+ECU,Ecuador,2003,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.051718828450381
+ECU,Ecuador,2002,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.0494654172874898
+ECU,Ecuador,2001,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.0203164187335505
+LAC,América Latina y el Caribe,2025,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,20.54
+LAC,América Latina y el Caribe,2024,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,19.4
+LAC,América Latina y el Caribe,2023,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,18.35
+LAC,América Latina y el Caribe,2022,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,17.6
+LAC,América Latina y el Caribe,2021,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,16.58
+LAC,América Latina y el Caribe,2020,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,14.97
+LAC,América Latina y el Caribe,2019,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,13.3669628457872
+LAC,América Latina y el Caribe,2018,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,13.111119019351
+LAC,América Latina y el Caribe,2017,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,11.9671034388232
+LAC,América Latina y el Caribe,2016,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,11.2215083403221
+LAC,América Latina y el Caribe,2015,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,10.5996563579803
+LAC,América Latina y el Caribe,2014,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,9.83473929764769
+LAC,América Latina y el Caribe,2013,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,9.13024651736421
+LAC,América Latina y el Caribe,2012,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,8.4323392198366
+LAC,América Latina y el Caribe,2011,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,7.98530991783796
+LAC,América Latina y el Caribe,2010,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,6.57837053853375
+LAC,América Latina y el Caribe,2009,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,5.79445884874666
+LAC,América Latina y el Caribe,2008,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,4.83178453468216
+LAC,América Latina y el Caribe,2007,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,3.47870661156035
+LAC,América Latina y el Caribe,2006,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,2.29274091175473
+LAC,América Latina y el Caribe,2005,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,1.49330998846854
+LAC,América Latina y el Caribe,2004,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,1.16263680663059
+LAC,América Latina y el Caribe,2003,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.4228599342448
+LAC,América Latina y el Caribe,2002,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.28501661828252
+LAC,América Latina y el Caribe,2001,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.13041261112201
+LAC,América Latina y el Caribe,2000,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.0359726903915318
+PER,Perú,2024,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,11.6788671222106
+PER,Perú,2023,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,10.4364266723222
+PER,Perú,2022,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,9.45023631953673
+PER,Perú,2021,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,9.05771410333768
+PER,Perú,2020,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,8.41186520281526
+PER,Perú,2019,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,7.38778580236377
+PER,Perú,2018,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,8.09510839441633
+PER,Perú,2017,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,7.37507987722252
+PER,Perú,2016,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,6.87075765715407
+PER,Perú,2015,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,6.56472932864047
+PER,Perú,2014,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,5.86753622497354
+PER,Perú,2013,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,5.40886840560537
+PER,Perú,2012,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,4.88245729342236
+PER,Perú,2011,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,4.13514688702456
+PER,Perú,2010,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,3.20601798410432
+PER,Perú,2009,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,2.86420186642741
+PER,Perú,2008,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,2.52641792600247
+PER,Perú,2007,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,1.99861209148784
+PER,Perú,2006,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,1.71194250233835
+PER,Perú,2005,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,1.25482986835428
+PER,Perú,2004,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.817206833645756
+PER,Perú,2003,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.340487061687446
+PER,Perú,2002,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.13705915633843
+PER,Perú,2000,IT.NET.BBND.P2,Suscripciones a banda ancha fija (por cada 100 personas),TIC,0.00405288587468138
+BOL,Bolivia,2024,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4421.16609889999
+BOL,Bolivia,2023,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4274.70820547613
+BOL,Bolivia,2022,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4219.46113742445
+BOL,Bolivia,2021,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4010.76053686204
+BOL,Bolivia,2020,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,3580.96761778303
+BOL,Bolivia,2019,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4203.15492855788
+BOL,Bolivia,2018,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4206.8552936661
+BOL,Bolivia,2017,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4048.40119739839
+BOL,Bolivia,2016,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,3035.87347732132
+BOL,Bolivia,2015,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2996.01289811344
+BOL,Bolivia,2014,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,3041.43503162408
+BOL,Bolivia,2013,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2870.02377000756
+BOL,Bolivia,2012,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2575.59857098084
+BOL,Bolivia,2011,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2315.52121930607
+BOL,Bolivia,2010,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,1929.78373077158
+BOL,Bolivia,2009,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,1731.18172112209
+BOL,Bolivia,2008,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,1692.67248455876
+BOL,Bolivia,2007,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,1354.54905949929
+BOL,Bolivia,2006,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,1202.71150446327
+BOL,Bolivia,2005,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,1020.12326200737
+BOL,Bolivia,2004,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,953.191893246277
+BOL,Bolivia,2003,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,893.013760211149
+BOL,Bolivia,2002,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,888.221328974352
+BOL,Bolivia,2001,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,930.168227214313
+BOL,Bolivia,2000,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,975.777060358751
+CHL,Chile,2024,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,16709.8893972307
+CHL,Chile,2023,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,17067.0364799154
+CHL,Chile,2022,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,15405.6165774073
+CHL,Chile,2021,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,16206.8325493421
+CHL,Chile,2020,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,13114.815470545
+CHL,Chile,2019,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,14495.716721687
+CHL,Chile,2018,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,15659.4808675628
+CHL,Chile,2017,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,14879.9086227187
+CHL,Chile,2016,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,13649.8520452803
+CHL,Chile,2015,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,13433.9202987032
+CHL,Chile,2014,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,14529.6767206336
+CHL,Chile,2013,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,15683.5486369155
+CHL,Chile,2012,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,15241.9069981119
+CHL,Chile,2011,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,14487.3927832032
+CHL,Chile,2010,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,12632.8704724192
+CHL,Chile,2009,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,10098.8017167286
+CHL,Chile,2008,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,10683.2188772511
+CHL,Chile,2007,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,10346.4138184533
+CHL,Chile,2006,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,9318.65655296121
+CHL,Chile,2005,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,7480.32330998636
+CHL,Chile,2004,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6120.59152055344
+CHL,Chile,2003,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4773.40177520754
+CHL,Chile,2002,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4430.84741157984
+CHL,Chile,2001,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4563.5952986689
+CHL,Chile,2000,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,5052.99245766325
+COL,Colombia,2024,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,7919.20886825345
+COL,Colombia,2023,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,7000.83660501046
+COL,Colombia,2022,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6680.44506854481
+COL,Colombia,2021,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6222.62164397614
+COL,Colombia,2020,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,5339.68711357943
+COL,Colombia,2019,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6472.54544924705
+COL,Colombia,2018,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6816.96818309544
+COL,Colombia,2017,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6479.53231292429
+COL,Colombia,2016,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,5959.84250367574
+COL,Colombia,2015,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6248.51490534512
+COL,Colombia,2014,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,8187.20824890084
+COL,Colombia,2013,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,8279.10255642981
+COL,Colombia,2012,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,8108.59838244229
+COL,Colombia,2011,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,7400.9940695669
+COL,Colombia,2010,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6398.2958447102
+COL,Colombia,2009,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,5250.97292433518
+COL,Colombia,2008,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,5541.83629665898
+COL,Colombia,2007,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4769.926147194
+COL,Colombia,2006,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,3789.85361217027
+COL,Colombia,2005,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,3456.06610874512
+COL,Colombia,2004,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2818.57195413044
+COL,Colombia,2003,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2311.94218760291
+COL,Colombia,2002,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2428.92969771584
+COL,Colombia,2001,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2472.99084035833
+COL,Colombia,2000,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2555.00751039968
+ECU,Ecuador,2024,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6874.705739766
+ECU,Ecuador,2023,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6737.84748379638
+ECU,Ecuador,2022,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6515.58528418336
+ECU,Ecuador,2021,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6061.32350181711
+ECU,Ecuador,2020,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,5463.64515348598
+ECU,Ecuador,2019,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6205.05765246766
+ECU,Ecuador,2018,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6303.91886658338
+ECU,Ecuador,2017,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6233.32244797718
+ECU,Ecuador,2016,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,5917.63771271481
+ECU,Ecuador,2015,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,5976.1596805651
+ECU,Ecuador,2014,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6405.79979300441
+ECU,Ecuador,2013,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6109.29031510341
+ECU,Ecuador,2012,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,5634.08393191094
+ECU,Ecuador,2011,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,5153.6916424375
+ECU,Ecuador,2010,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4520.30959039763
+ECU,Ecuador,2009,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4053.36331139298
+ECU,Ecuador,2008,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4194.75750661981
+ECU,Ecuador,2007,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,3478.92488770671
+ECU,Ecuador,2006,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,3243.67010359339
+ECU,Ecuador,2005,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2909.02606014388
+ECU,Ecuador,2004,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2586.20914663347
+ECU,Ecuador,2003,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2315.62215223014
+ECU,Ecuador,2002,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2059.1585535974
+ECU,Ecuador,2001,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,1791.30359685037
+ECU,Ecuador,2000,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,1382.23421759909
+LAC,América Latina y el Caribe,2024,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,10382.3911125152
+LAC,América Latina y el Caribe,2023,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,10196.271088969
+LAC,América Latina y el Caribe,2022,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,9111.34927084769
+LAC,América Latina y el Caribe,2021,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,7970.6164425206
+LAC,América Latina y el Caribe,2020,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6904.27677369596
+LAC,América Latina y el Caribe,2019,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,8282.78290882792
+LAC,América Latina y el Caribe,2018,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,8484.48335233409
+LAC,América Latina y el Caribe,2017,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,8827.8501051856
+LAC,América Latina y el Caribe,2016,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,7977.19727122285
+LAC,América Latina y el Caribe,2015,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,8308.73911709951
+LAC,América Latina y el Caribe,2014,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,9905.72193520855
+LAC,América Latina y el Caribe,2013,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,9971.16927211711
+LAC,América Latina y el Caribe,2012,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,9823.2489447351
+LAC,América Latina y el Caribe,2011,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,9979.9897262503
+LAC,América Latina y el Caribe,2010,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,8637.63171485475
+LAC,América Latina y el Caribe,2009,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6981.206567743
+LAC,América Latina y el Caribe,2008,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,7623.43840731336
+LAC,América Latina y el Caribe,2007,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6672.17705130307
+LAC,América Latina y el Caribe,2006,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,5717.84447760414
+LAC,América Latina y el Caribe,2005,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4960.44969790137
+LAC,América Latina y el Caribe,2004,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4149.53705480589
+LAC,América Latina y el Caribe,2003,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,3686.28727046314
+LAC,América Latina y el Caribe,2002,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,3658.15950641339
+LAC,América Latina y el Caribe,2001,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4122.79587535484
+LAC,América Latina y el Caribe,2000,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4290.89542947118
+PER,Perú,2024,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,8452.37167056621
+PER,Perú,2023,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,7887.54185920108
+PER,Perú,2022,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,7350.63034300417
+PER,Perú,2021,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6826.20255614477
+PER,Perú,2020,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6133.32552410183
+PER,Perú,2019,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,7037.00803692604
+PER,Perú,2018,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6978.49121548627
+PER,Perú,2017,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6736.16693725487
+PER,Perú,2016,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6217.03599995447
+PER,Perú,2015,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6231.71150338894
+PER,Perú,2014,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6667.13410360861
+PER,Perú,2013,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6746.80025696601
+PER,Perú,2012,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,6519.37852981527
+PER,Perú,2011,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,5861.35793645245
+PER,Perú,2010,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,5072.11494019615
+PER,Perú,2009,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4181.18755462253
+PER,Perú,2008,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,4197.58444634142
+PER,Perú,2007,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,3581.0893081917
+PER,Perú,2006,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,3129.55996496982
+PER,Perú,2005,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2706.66947297608
+PER,Perú,2004,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2397.25147277714
+PER,Perú,2003,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2129.44114197634
+PER,Perú,2002,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,2007.37019626753
+PER,Perú,2001,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,1929.57273038846
+PER,Perú,2000,NY.GDP.PCAP.CD,PIB per cápita (USD corrientes),Económico,1945.41338451698

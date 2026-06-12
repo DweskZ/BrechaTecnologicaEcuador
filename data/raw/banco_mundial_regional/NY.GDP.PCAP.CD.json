@@ -1,0 +1,2498 @@
+[
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2025",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2024",
+    "value": 4421.16609889999,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2023",
+    "value": 4274.70820547613,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2022",
+    "value": 4219.46113742445,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2021",
+    "value": 4010.76053686204,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2020",
+    "value": 3580.96761778303,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2019",
+    "value": 4203.15492855788,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2018",
+    "value": 4206.8552936661,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2017",
+    "value": 4048.40119739839,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2016",
+    "value": 3035.87347732132,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2015",
+    "value": 2996.01289811344,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2014",
+    "value": 3041.43503162408,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2013",
+    "value": 2870.02377000756,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2012",
+    "value": 2575.59857098084,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2011",
+    "value": 2315.52121930607,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2010",
+    "value": 1929.78373077158,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2009",
+    "value": 1731.18172112209,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2008",
+    "value": 1692.67248455876,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2007",
+    "value": 1354.54905949929,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2006",
+    "value": 1202.71150446327,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2005",
+    "value": 1020.12326200737,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2004",
+    "value": 953.191893246277,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2003",
+    "value": 893.013760211149,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2002",
+    "value": 888.221328974352,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2001",
+    "value": 930.168227214313,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2000",
+    "value": 975.777060358751,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2025",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2024",
+    "value": 16709.8893972307,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2023",
+    "value": 17067.0364799154,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2022",
+    "value": 15405.6165774073,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2021",
+    "value": 16206.8325493421,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2020",
+    "value": 13114.815470545,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2019",
+    "value": 14495.716721687,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2018",
+    "value": 15659.4808675628,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2017",
+    "value": 14879.9086227187,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2016",
+    "value": 13649.8520452803,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2015",
+    "value": 13433.9202987032,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2014",
+    "value": 14529.6767206336,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2013",
+    "value": 15683.5486369155,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2012",
+    "value": 15241.9069981119,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2011",
+    "value": 14487.3927832032,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2010",
+    "value": 12632.8704724192,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2009",
+    "value": 10098.8017167286,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2008",
+    "value": 10683.2188772511,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2007",
+    "value": 10346.4138184533,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2006",
+    "value": 9318.65655296121,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2005",
+    "value": 7480.32330998636,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2004",
+    "value": 6120.59152055344,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2003",
+    "value": 4773.40177520754,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2002",
+    "value": 4430.84741157984,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2001",
+    "value": 4563.5952986689,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2000",
+    "value": 5052.99245766325,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2025",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2024",
+    "value": 7919.20886825345,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2023",
+    "value": 7000.83660501046,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2022",
+    "value": 6680.44506854481,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2021",
+    "value": 6222.62164397614,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2020",
+    "value": 5339.68711357943,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2019",
+    "value": 6472.54544924705,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2018",
+    "value": 6816.96818309544,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2017",
+    "value": 6479.53231292429,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2016",
+    "value": 5959.84250367574,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2015",
+    "value": 6248.51490534512,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2014",
+    "value": 8187.20824890084,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2013",
+    "value": 8279.10255642981,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2012",
+    "value": 8108.59838244229,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2011",
+    "value": 7400.9940695669,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2010",
+    "value": 6398.2958447102,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2009",
+    "value": 5250.97292433518,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2008",
+    "value": 5541.83629665898,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2007",
+    "value": 4769.926147194,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2006",
+    "value": 3789.85361217027,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2005",
+    "value": 3456.06610874512,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2004",
+    "value": 2818.57195413044,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2003",
+    "value": 2311.94218760291,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2002",
+    "value": 2428.92969771584,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2001",
+    "value": 2472.99084035833,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2000",
+    "value": 2555.00751039968,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2025",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2024",
+    "value": 6874.705739766,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2023",
+    "value": 6737.84748379638,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2022",
+    "value": 6515.58528418336,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2021",
+    "value": 6061.32350181711,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2020",
+    "value": 5463.64515348598,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2019",
+    "value": 6205.05765246766,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2018",
+    "value": 6303.91886658338,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2017",
+    "value": 6233.32244797718,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2016",
+    "value": 5917.63771271481,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2015",
+    "value": 5976.1596805651,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2014",
+    "value": 6405.79979300441,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2013",
+    "value": 6109.29031510341,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2012",
+    "value": 5634.08393191094,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2011",
+    "value": 5153.6916424375,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2010",
+    "value": 4520.30959039763,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2009",
+    "value": 4053.36331139298,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2008",
+    "value": 4194.75750661981,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2007",
+    "value": 3478.92488770671,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2006",
+    "value": 3243.67010359339,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2005",
+    "value": 2909.02606014388,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2004",
+    "value": 2586.20914663347,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2003",
+    "value": 2315.62215223014,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2002",
+    "value": 2059.1585535974,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2001",
+    "value": 1791.30359685037,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2000",
+    "value": 1382.23421759909,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2025",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2024",
+    "value": 10382.3911125152,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2023",
+    "value": 10196.271088969,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2022",
+    "value": 9111.34927084769,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2021",
+    "value": 7970.6164425206,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2020",
+    "value": 6904.27677369596,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2019",
+    "value": 8282.78290882792,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2018",
+    "value": 8484.48335233409,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2017",
+    "value": 8827.8501051856,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2016",
+    "value": 7977.19727122285,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2015",
+    "value": 8308.73911709951,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2014",
+    "value": 9905.72193520855,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2013",
+    "value": 9971.16927211711,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2012",
+    "value": 9823.2489447351,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2011",
+    "value": 9979.9897262503,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2010",
+    "value": 8637.63171485475,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2009",
+    "value": 6981.206567743,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2008",
+    "value": 7623.43840731336,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2007",
+    "value": 6672.17705130307,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2006",
+    "value": 5717.84447760414,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2005",
+    "value": 4960.44969790137,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2004",
+    "value": 4149.53705480589,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2003",
+    "value": 3686.28727046314,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2002",
+    "value": 3658.15950641339,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2001",
+    "value": 4122.79587535484,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2000",
+    "value": 4290.89542947118,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2025",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2024",
+    "value": 8452.37167056621,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2023",
+    "value": 7887.54185920108,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2022",
+    "value": 7350.63034300417,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2021",
+    "value": 6826.20255614477,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2020",
+    "value": 6133.32552410183,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2019",
+    "value": 7037.00803692604,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2018",
+    "value": 6978.49121548627,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2017",
+    "value": 6736.16693725487,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2016",
+    "value": 6217.03599995447,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2015",
+    "value": 6231.71150338894,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2014",
+    "value": 6667.13410360861,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2013",
+    "value": 6746.80025696601,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2012",
+    "value": 6519.37852981527,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2011",
+    "value": 5861.35793645245,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2010",
+    "value": 5072.11494019615,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2009",
+    "value": 4181.18755462253,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2008",
+    "value": 4197.58444634142,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2007",
+    "value": 3581.0893081917,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2006",
+    "value": 3129.55996496982,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2005",
+    "value": 2706.66947297608,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2004",
+    "value": 2397.25147277714,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2003",
+    "value": 2129.44114197634,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2002",
+    "value": 2007.37019626753,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2001",
+    "value": 1929.57273038846,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2000",
+    "value": 1945.41338451698,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  }
+]

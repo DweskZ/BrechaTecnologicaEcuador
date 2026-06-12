@@ -25,6 +25,7 @@ class DataRepository:
 
         self.banco_mundial = pd.DataFrame()
         self.banco_mundial_pivot = pd.DataFrame()
+        self.banco_mundial_regional = pd.DataFrame()
         self.tic_series = pd.DataFrame()
         self.tic_porcentajes = pd.DataFrame()
         self.empleo = pd.DataFrame()
@@ -36,6 +37,7 @@ class DataRepository:
 
         self.banco_mundial = pd.read_csv(self._data_dir / "banco_mundial_indicadores.csv")
         self.banco_mundial_pivot = pd.read_csv(self._data_dir / "banco_mundial_pivot.csv")
+        self.banco_mundial_regional = pd.read_csv(self._data_dir / "banco_mundial_regional.csv")
         self.tic_series = pd.read_csv(self._data_dir / "inec_tic_series.csv")
         self.tic_porcentajes = pd.read_csv(self._data_dir / "inec_tic_porcentajes_2025.csv")
         self.empleo = pd.read_csv(self._data_dir / "inec_empleo_tasas.csv")
@@ -72,6 +74,7 @@ class DataRepository:
 
         return {
             "banco_mundial": {"registros": len(self.banco_mundial), "rango": _range(self.banco_mundial)},
+            "banco_mundial_regional": {"registros": len(self.banco_mundial_regional), "rango": _range(self.banco_mundial_regional)},
             "tic_series": {"registros": len(self.tic_series), "rango": _range(self.tic_series)},
             "tic_porcentajes": {"registros": len(self.tic_porcentajes)},
             "empleo": {"registros": len(self.empleo), "rango": _range(self.empleo)},

@@ -3,16 +3,19 @@ import { api } from "../services/api";
 import { KpiCard, Card, Loading, ErrorMsg } from "../components/ui";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
-  BarChart, Bar,
+  BarChart, Bar, Cell,
 } from "recharts";
 
 const COLORS = ["#7c83ff", "#ff6b8a", "#36d399", "#f7b955", "#5bbcff", "#c084fc"];
+
+const PAISES_NOMBRE = { ECU: "Ecuador", COL: "Colombia", PER: "Perú", BOL: "Bolivia", CHL: "Chile", LAC: "Am. Latina y Caribe" };
 
 export default function Dashboard() {
   const kpis = useApi(() => api.kpis());
   const series = useApi(() => api.ticSeries({ area: "Total" }));
   const brecha = useApi(() => api.brechaUrbanoRural());
   const quintil = useApi(() => api.brechaQuintil());
+  const regional = useApi(() => api.comparacionRegional());
 
   if (kpis.loading) return <Loading />;
   if (kpis.error) return <ErrorMsg message={kpis.error} />;
@@ -87,7 +90,7 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      <Card title="Brecha Urbano vs Rural (evolución histórica)">
+      <Card title="Brecha Urbano vs Rural (evolución histórica)" style={{ marginBottom: 20 }}>
         {brecha.loading ? <Loading /> : (
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={brechaChart}>
@@ -103,8 +106,63 @@ export default function Dashboard() {
           </ResponsiveContainer>
         )}
       </Card>
+
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+        <Card title={`Ecuador vs la región: uso de Internet (${regional.data?.ranking_actual?.[0]?.anio ?? ""})`}>
+          {regional.loading ? <Loading /> : regional.error || regional.data?.error ? (
+            <ErrorMsg message={regional.error || regional.data.error} />
+          ) : (
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={buildRankingChart(regional.data)} layout="vertical">
+                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                <XAxis type="number" fontSize={12} domain={[0, 100]} unit="%" />
+                <YAxis type="category" dataKey="pais" fontSize={12} width={110} />
+                <Tooltip formatter={(v) => `${v}%`} />
+                <Bar dataKey="valor" radius={[0, 4, 4, 0]}>
+                  {buildRankingChart(regional.data).map((entry, i) => (
+                    <Cell key={i} fill={entry.pais_codigo === "ECU" ? "#7c83ff" : "#d8dae8"} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          )}
+        </Card>
+
+        <Card title="Evolución del uso de Internet: Ecuador vs región">
+          {regional.loading ? <Loading /> : regional.error || regional.data?.error ? (
+            <ErrorMsg message={regional.error || regional.data.error} />
+          ) : (
+            <ResponsiveContainer width="100%" height={300}>
+              <LineChart data={regional.data.evolucion_uso_internet}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                <XAxis dataKey="anio" fontSize={12} />
+                <YAxis fontSize={12} unit="%" />
+                <Tooltip formatter={(v) => `${v}%`} />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                {Object.keys(PAISES_NOMBRE).map((codigo, i) => (
+                  <Line key={codigo} type="monotone" dataKey={codigo} name={PAISES_NOMBRE[codigo]}
+                    stroke={codigo === "ECU" ? "#7c83ff" : COLORS[(i + 1) % COLORS.length]}
+                    strokeWidth={codigo === "ECU" ? 3 : 1.5}
+                    dot={false} connectNulls />
+                ))}
+              </LineChart>
+            </ResponsiveContainer>
+          )}
+        </Card>
+      </div>
     </div>
   );
+}
+
+function buildRankingChart(data) {
+  if (!data?.ranking_actual?.length) return [];
+  const internet = data.ranking_actual.find((r) => r.indicador_codigo === "IT.NET.USER.ZS");
+  if (!internet) return [];
+  return internet.paises.map((p) => ({
+    pais: PAISES_NOMBRE[p.pais_codigo] || p.pais,
+    pais_codigo: p.pais_codigo,
+    valor: p.valor,
+  }));
 }
 
 function buildSeriesChart(data) {

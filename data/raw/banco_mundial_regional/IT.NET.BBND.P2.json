@@ -1,0 +1,2498 @@
+[
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2025",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2024",
+    "value": 12.0711429622144,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2023",
+    "value": 11.1529423948186,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2022",
+    "value": 10.9975247479663,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2021",
+    "value": 9.44574009663778,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2020",
+    "value": 7.88671647526861,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2019",
+    "value": 6.39917144373428,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2018",
+    "value": 4.38026486466196,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2017",
+    "value": 3.34957984808085,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2016",
+    "value": 2.57234781333128,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2015",
+    "value": 1.64281294868996,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2014",
+    "value": 1.59263327264509,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2013",
+    "value": 1.44251291444936,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2012",
+    "value": 1.10983398611253,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2011",
+    "value": 0.710624258800113,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2010",
+    "value": 0.942297673080219,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2009",
+    "value": 0.959777961367874,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2008",
+    "value": 0.805148140395486,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2007",
+    "value": 0.350786086252679,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2006",
+    "value": 0.184725630085167,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2005",
+    "value": 0.138589263215335,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2004",
+    "value": 0.0947710561393837,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2003",
+    "value": 0.063420508910913,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2002",
+    "value": 0.0374142379714068,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2001",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "BO",
+      "value": "Bolivia"
+    },
+    "countryiso3code": "BOL",
+    "date": "2000",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2025",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2024",
+    "value": 23.731405742065,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2023",
+    "value": 22.9954165646133,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2022",
+    "value": 22.7901897178525,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2021",
+    "value": 22.0140443723879,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2020",
+    "value": 19.4305872645094,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2019",
+    "value": 17.8649532986793,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2018",
+    "value": 17.2066645597348,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2017",
+    "value": 16.5009633130641,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2016",
+    "value": 15.9005028734256,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2015",
+    "value": 15.0681266925704,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2014",
+    "value": 13.9369112350151,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2013",
+    "value": 12.9765829219485,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2012",
+    "value": 12.3655190651996,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2011",
+    "value": 11.5909712274496,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2010",
+    "value": 10.4144501306757,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2009",
+    "value": 9.72781991672884,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2008",
+    "value": 8.47543807264427,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2007",
+    "value": 7.81155668439604,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2006",
+    "value": 6.12777303799489,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2005",
+    "value": 4.33404869770695,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2004",
+    "value": 2.95838310994246,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2003",
+    "value": 2.1980620979345,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2002",
+    "value": 1.18839003211328,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2001",
+    "value": 0.425424906858004,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CL",
+      "value": "Chile"
+    },
+    "countryiso3code": "CHL",
+    "date": "2000",
+    "value": 0.0495367699252466,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2025",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2024",
+    "value": 17.2244156778185,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2023",
+    "value": 17.0369815251774,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2022",
+    "value": 17.007465545983,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2021",
+    "value": 16.4767904492313,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2020",
+    "value": 15.3363074463544,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2019",
+    "value": 13.9253307862459,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2018",
+    "value": 13.622877883522,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2017",
+    "value": 13.1537299039926,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2016",
+    "value": 12.4647515240681,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2015",
+    "value": 11.7644668057911,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2014",
+    "value": 10.7989878070274,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2013",
+    "value": 9.83199406546913,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2012",
+    "value": 8.61552491359116,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2011",
+    "value": 7.39763710755465,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2010",
+    "value": 5.90261556302645,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2009",
+    "value": 4.77684298362237,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2008",
+    "value": 4.0496715541246,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2007",
+    "value": 2.79190368516299,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2006",
+    "value": 1.47121352083728,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2005",
+    "value": 0.756446091724468,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2004",
+    "value": 0.305978087228825,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2003",
+    "value": 0.157401189019467,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2002",
+    "value": 0.0865177355406168,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2001",
+    "value": 0.0348281466424634,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "CO",
+      "value": "Colombia"
+    },
+    "countryiso3code": "COL",
+    "date": "2000",
+    "value": 0.0226963800962161,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2025",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2024",
+    "value": 17.246394056997,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2023",
+    "value": 16.0678902316524,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2022",
+    "value": 15.1128846850944,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2021",
+    "value": 14.0284374555704,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2020",
+    "value": 13.5146940353863,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2019",
+    "value": 12.0672172196331,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2018",
+    "value": 11.4584100093686,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2017",
+    "value": 10.6125181754918,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2016",
+    "value": 9.75202935279733,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2015",
+    "value": 9.14528109625927,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2014",
+    "value": 8.22960271464069,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2013",
+    "value": 6.69604876989672,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2012",
+    "value": 5.41801624099982,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2011",
+    "value": 4.29931645929556,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2010",
+    "value": 1.46796098216486,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2009",
+    "value": 1.62709934214014,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2008",
+    "value": 1.07029734476407,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2007",
+    "value": 0.69789646329103,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2006",
+    "value": 0.326562347034825,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2005",
+    "value": 0.193454316549646,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2004",
+    "value": 0.0853865479151904,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2003",
+    "value": 0.051718828450381,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2002",
+    "value": 0.0494654172874898,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2001",
+    "value": 0.0203164187335505,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "EC",
+      "value": "Ecuador"
+    },
+    "countryiso3code": "ECU",
+    "date": "2000",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2025",
+    "value": 20.54,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2024",
+    "value": 19.4,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2023",
+    "value": 18.35,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2022",
+    "value": 17.6,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2021",
+    "value": 16.58,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2020",
+    "value": 14.97,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2019",
+    "value": 13.3669628457872,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2018",
+    "value": 13.111119019351,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2017",
+    "value": 11.9671034388232,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2016",
+    "value": 11.2215083403221,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2015",
+    "value": 10.5996563579803,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2014",
+    "value": 9.83473929764769,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2013",
+    "value": 9.13024651736421,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2012",
+    "value": 8.4323392198366,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2011",
+    "value": 7.98530991783796,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2010",
+    "value": 6.57837053853375,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2009",
+    "value": 5.79445884874666,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2008",
+    "value": 4.83178453468216,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2007",
+    "value": 3.47870661156035,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2006",
+    "value": 2.29274091175473,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2005",
+    "value": 1.49330998846854,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2004",
+    "value": 1.16263680663059,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2003",
+    "value": 0.4228599342448,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2002",
+    "value": 0.28501661828252,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2001",
+    "value": 0.13041261112201,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "XJ",
+      "value": "Latin America & Caribbean (excluding high income)"
+    },
+    "countryiso3code": "LAC",
+    "date": "2000",
+    "value": 0.0359726903915318,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2025",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2024",
+    "value": 11.6788671222106,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2023",
+    "value": 10.4364266723222,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2022",
+    "value": 9.45023631953673,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2021",
+    "value": 9.05771410333768,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2020",
+    "value": 8.41186520281526,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2019",
+    "value": 7.38778580236377,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2018",
+    "value": 8.09510839441633,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2017",
+    "value": 7.37507987722252,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2016",
+    "value": 6.87075765715407,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2015",
+    "value": 6.56472932864047,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2014",
+    "value": 5.86753622497354,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2013",
+    "value": 5.40886840560537,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2012",
+    "value": 4.88245729342236,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2011",
+    "value": 4.13514688702456,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2010",
+    "value": 3.20601798410432,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2009",
+    "value": 2.86420186642741,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2008",
+    "value": 2.52641792600247,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2007",
+    "value": 1.99861209148784,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2006",
+    "value": 1.71194250233835,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2005",
+    "value": 1.25482986835428,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2004",
+    "value": 0.817206833645756,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2003",
+    "value": 0.340487061687446,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2002",
+    "value": 0.13705915633843,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2001",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  },
+  {
+    "indicator": {
+      "id": "IT.NET.BBND.P2",
+      "value": "Fixed broadband subscriptions (per 100 people)"
+    },
+    "country": {
+      "id": "PE",
+      "value": "Peru"
+    },
+    "countryiso3code": "PER",
+    "date": "2000",
+    "value": 0.00405288587468138,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 2
+  }
+]

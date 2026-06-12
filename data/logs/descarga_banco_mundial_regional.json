@@ -1,0 +1,62 @@
+{
+  "fecha_ejecucion": "2026-06-12 16:05:27",
+  "api_base_url": "https://api.worldbank.org/v2/country/ECU;COL;PER;BOL;CHL;LAC/indicator",
+  "paises": {
+    "ECU": "Ecuador",
+    "COL": "Colombia",
+    "PER": "Perú",
+    "BOL": "Bolivia",
+    "CHL": "Chile",
+    "LAC": "América Latina y el Caribe"
+  },
+  "rango_anios": "2000:2025",
+  "licencia": "Creative Commons Atribución 4.0 Internacional",
+  "csv_procesado": "data\\processed\\banco_mundial_regional.csv",
+  "csv_md5": "e052864a5085fd67a0184d133a84dd14",
+  "indicadores": [
+    {
+      "codigo": "IT.NET.USER.ZS",
+      "nombre": "Individuos usando Internet (% de la población)",
+      "categoria": "TIC",
+      "registros_totales": 156,
+      "registros_con_valor": 146,
+      "url_consulta": "https://api.worldbank.org/v2/country/ECU;COL;PER;BOL;CHL;LAC/indicator/IT.NET.USER.ZS?format=json&per_page=1000&date=2000%3A2025",
+      "json_path": "data\\raw\\banco_mundial_regional\\IT.NET.USER.ZS.json",
+      "json_md5": "5a4f3195574e4a611d631628d84c7724",
+      "fecha_descarga": "2026-06-12 16:05:27"
+    },
+    {
+      "codigo": "IT.CEL.SETS.P2",
+      "nombre": "Suscripciones a telefonía móvil (por cada 100 personas)",
+      "categoria": "TIC",
+      "registros_totales": 156,
+      "registros_con_valor": 150,
+      "url_consulta": "https://api.worldbank.org/v2/country/ECU;COL;PER;BOL;CHL;LAC/indicator/IT.CEL.SETS.P2?format=json&per_page=1000&date=2000%3A2025",
+      "json_path": "data\\raw\\banco_mundial_regional\\IT.CEL.SETS.P2.json",
+      "json_md5": "6d2547577883be632b913fea7571dae4",
+      "fecha_descarga": "2026-06-12 16:05:27"
+    },
+    {
+      "codigo": "IT.NET.BBND.P2",
+      "nombre": "Suscripciones a banda ancha fija (por cada 100 personas)",
+      "categoria": "TIC",
+      "registros_totales": 156,
+      "registros_con_valor": 147,
+      "url_consulta": "https://api.worldbank.org/v2/country/ECU;COL;PER;BOL;CHL;LAC/indicator/IT.NET.BBND.P2?format=json&per_page=1000&date=2000%3A2025",
+      "json_path": "data\\raw\\banco_mundial_regional\\IT.NET.BBND.P2.json",
+      "json_md5": "ddb1e296cd121157a78ff0ec9653d9c0",
+      "fecha_descarga": "2026-06-12 16:05:27"
+    },
+    {
+      "codigo": "NY.GDP.PCAP.CD",
+      "nombre": "PIB per cápita (USD corrientes)",
+      "categoria": "Económico",
+      "registros_totales": 156,
+      "registros_con_valor": 150,
+      "url_consulta": "https://api.worldbank.org/v2/country/ECU;COL;PER;BOL;CHL;LAC/indicator/NY.GDP.PCAP.CD?format=json&per_page=1000&date=2000%3A2025",
+      "json_path": "data\\raw\\banco_mundial_regional\\NY.GDP.PCAP.CD.json",
+      "json_md5": "16ebbf62906a0b7327f9e38a0d90574d",
+      "fecha_descarga": "2026-06-12 16:05:27"
+    }
+  ]
+}

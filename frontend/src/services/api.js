@@ -15,6 +15,7 @@ export const api = {
     return fetchJson(`/banco-mundial${q ? "?" + q : ""}`);
   },
   bancoMundialIndicadores: () => fetchJson("/banco-mundial/indicadores"),
+  comparacionRegional: () => fetchJson("/banco-mundial/comparacion-regional"),
 
   ticSeries: (params = {}) => {
     const q = new URLSearchParams(params).toString();
@@ -44,4 +45,15 @@ export const api = {
   brechaEtnia: () => fetchJson("/analisis/brecha-etnia"),
   pobrezaVsInternet: () => fetchJson("/analisis/pobreza-vs-internet"),
   empleoVsInternet: () => fetchJson("/analisis/empleo-vs-internet"),
+
+  tendencias: () => fetchJson("/analisis/tendencias"),
+  matrizCorrelaciones: () => fetchJson("/analisis/matriz-correlaciones"),
+  perfilBrecha: () => fetchJson("/analisis/perfil-brecha"),
+  regresionMultiple: () => fetchJson("/analisis/regresion-multiple"),
+
+  prediccionCatalogo: () => fetchJson("/prediccion/catalogo"),
+  prediccion: (serieId, horizonte = 5) =>
+    fetchJson(`/prediccion/${serieId}?horizonte=${horizonte}`),
+  cierreBrecha: (indicador = "internet") =>
+    fetchJson(`/prediccion/cierre-brecha?indicador=${indicador}`),
 };

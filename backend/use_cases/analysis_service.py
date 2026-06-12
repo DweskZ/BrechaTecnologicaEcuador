@@ -7,6 +7,8 @@ las entidades del dominio y del repositorio de datos, nunca de
 frameworks web ni de detalles de presentación.
 """
 
+import re
+
 import pandas as pd
 import numpy as np
 from scipy import stats
@@ -187,6 +189,270 @@ class AnalysisService:
 
         merged = pd.merge(empleo, internet, on="anio", how="inner")
         return merged.sort_values("anio").to_dict(orient="records")
+
+    # ── Análisis de tendencias (Pasado) ─────────────────────────────
+
+    def analizar_tendencias(self) -> dict:
+        """
+        Cuantifica la evolución histórica de los indicadores: tasa de
+        crecimiento (CAGR), pendiente de la tendencia lineal, R² y el
+        año de mayor cambio interanual. Incluye también la evolución
+        de la brecha urbano-rural (¿se cierra o se amplía?).
+        """
+        return {
+            "tic": self._tendencias_tic(),
+            "banco_mundial": self._tendencias_banco_mundial(),
+            "pobreza": self._tendencias_pobreza(),
+            "brechas_urbano_rural": self._tendencias_brechas(),
+        }
+
+    def _tendencias_tic(self) -> list[dict]:
+        df = self._repo.tic_series
+        resultados = []
+        for ind in df["indicador"].unique():
+            sub = df[(df["indicador"] == ind) & (df["area"] == "Total")].sort_values("anio")
+            if len(sub) < 3:
+                continue
+            resultados.append(self._calcular_tendencia(sub["anio"].values, sub["valor"].values, ind))
+        return resultados
+
+    def _tendencias_banco_mundial(self) -> list[dict]:
+        df = self._repo.banco_mundial_pivot
+        nombres = self._nombres_indicadores_bm()
+        resultados = []
+        for codigo in df.columns:
+            if codigo == "anio":
+                continue
+            sub = df[["anio", codigo]].dropna().sort_values("anio")
+            if len(sub) < 3:
+                continue
+            nombre = nombres.get(codigo, codigo)
+            tendencia = self._calcular_tendencia(sub["anio"].values, sub[codigo].values, nombre)
+            tendencia["codigo"] = codigo
+            resultados.append(tendencia)
+        return resultados
+
+    def _tendencias_pobreza(self) -> list[dict]:
+        df = self._repo.pobreza
+        resultados = []
+        for tipo in df["tipo"].unique():
+            for area in df["area"].unique():
+                sub = df[(df["tipo"] == tipo) & (df["area"] == area) & (df["mes"] == "dic")].sort_values("anio")
+                if len(sub) < 3:
+                    continue
+                resultados.append(self._calcular_tendencia(sub["anio"].values, sub["valor"].values, f"{tipo} - {area}"))
+        return resultados
+
+    def _tendencias_brechas(self) -> list[dict]:
+        brechas = self.brecha_urbano_rural()
+        if not brechas:
+            return []
+        df = pd.DataFrame(brechas)
+        resultados = []
+        for ind in df["indicador"].unique():
+            sub = df[df["indicador"] == ind].sort_values("anio")
+            if len(sub) < 3:
+                continue
+            tendencia = self._calcular_tendencia(sub["anio"].values, sub["brecha"].values, ind)
+            if tendencia["pendiente_anual"] < 0:
+                tendencia["evolucion_brecha"] = "se está cerrando"
+            elif tendencia["pendiente_anual"] > 0:
+                tendencia["evolucion_brecha"] = "se está ampliando"
+            else:
+                tendencia["evolucion_brecha"] = "estable"
+            resultados.append(tendencia)
+        return resultados
+
+    def _nombres_indicadores_bm(self) -> dict:
+        df = self._repo.banco_mundial[["indicador_codigo", "indicador_nombre"]].drop_duplicates()
+        return dict(zip(df["indicador_codigo"], df["indicador_nombre"]))
+
+    @staticmethod
+    def _calcular_tendencia(anios, valores, nombre: str) -> dict:
+        anios = np.asarray(anios, dtype=float)
+        valores = np.asarray(valores, dtype=float)
+
+        primero, ultimo = float(valores[0]), float(valores[-1])
+        anio_ini, anio_fin = int(anios[0]), int(anios[-1])
+        n_periodos = anio_fin - anio_ini
+
+        cagr = None
+        if primero > 0 and n_periodos > 0:
+            cagr = ((ultimo / primero) ** (1 / n_periodos) - 1) * 100
+
+        slope, intercept, r, p, _ = stats.linregress(anios, valores)
+
+        diffs = np.diff(valores)
+        anio_mayor_cambio = None
+        mayor_cambio_anual = None
+        if len(diffs) > 0:
+            idx = int(np.argmax(np.abs(diffs)))
+            anio_mayor_cambio = int(anios[idx + 1])
+            mayor_cambio_anual = round(float(diffs[idx]), 3)
+
+        return {
+            "indicador": nombre,
+            "periodo": f"{anio_ini}-{anio_fin}",
+            "n_observaciones": len(anios),
+            "valor_inicial": round(primero, 3),
+            "valor_final": round(ultimo, 3),
+            "cambio_absoluto": round(ultimo - primero, 3),
+            "cagr_pct": round(float(cagr), 3) if cagr is not None else None,
+            "pendiente_anual": round(float(slope), 4),
+            "r2": round(float(r ** 2), 4),
+            "p_value": round(float(p), 6),
+            "anio_mayor_cambio": anio_mayor_cambio,
+            "mayor_cambio_anual": mayor_cambio_anual,
+        }
+
+    # ── Matriz de correlaciones (Presente) ──────────────────────────
+
+    def matriz_correlaciones(self) -> dict:
+        """
+        Calcula la correlación de Pearson entre todos los pares de
+        indicadores del Banco Mundial, para visualizar de un vistazo
+        qué factores socioeconómicos se relacionan más con el acceso
+        tecnológico.
+        """
+        df = self._repo.banco_mundial_pivot
+        cols = [c for c in df.columns if c != "anio"]
+        nombres = self._nombres_indicadores_bm()
+
+        matriz = []
+        for x in cols:
+            fila = {"codigo": x, "indicador": nombres.get(x, x)}
+            for y in cols:
+                if x == y:
+                    fila[y] = 1.0
+                    continue
+                valid = df[[x, y]].dropna()
+                if len(valid) < 3:
+                    fila[y] = None
+                    continue
+                r, _ = stats.pearsonr(valid[x], valid[y])
+                fila[y] = round(float(r), 4)
+            matriz.append(fila)
+
+        return {
+            "indicadores": [{"codigo": c, "nombre": nombres.get(c, c)} for c in cols],
+            "matriz": matriz,
+        }
+
+    # ── Perfil de la brecha digital (Presente) ──────────────────────
+
+    def perfil_brecha_digital(self) -> dict:
+        """
+        Combina, para cada indicador TIC, las desagregaciones por área,
+        sexo, quintil de ingreso, nivel educativo y etnia en un solo
+        perfil. Identifica la dimensión con la mayor disparidad interna
+        (la "brecha más crítica") por indicador.
+        """
+        df = self._repo.tic_porcentajes
+        perfiles = []
+
+        for ind in df["indicador"].unique():
+            sub = df[df["indicador"] == ind]
+            nacional = sub[sub["categoria_tipo"] == "Nacional"]["valor"]
+            valor_nacional = round(float(nacional.iloc[0]), 2) if len(nacional) else None
+
+            dimensiones = {}
+            for tipo in ["Area", "Sexo", "Quintil", "Educacion", "Etnia"]:
+                grupo = sub[sub["categoria_tipo"] == tipo]
+                if grupo.empty:
+                    continue
+                valores = {row["categoria_valor"]: round(float(row["valor"]), 2) for _, row in grupo.iterrows()}
+                vmax_key = max(valores, key=valores.get)
+                vmin_key = min(valores, key=valores.get)
+                dimensiones[tipo] = {
+                    "valores": valores,
+                    "brecha": round(valores[vmax_key] - valores[vmin_key], 2),
+                    "grupo_mayor": vmax_key,
+                    "grupo_menor": vmin_key,
+                }
+
+            if not dimensiones:
+                continue
+
+            dim_critica, info_critica = max(dimensiones.items(), key=lambda kv: kv[1]["brecha"])
+            nombre_limpio = re.sub(r"[a-c](?=\s*\(%\))", "", ind).strip()
+
+            perfiles.append({
+                "indicador": nombre_limpio,
+                "valor_nacional": valor_nacional,
+                "dimensiones": dimensiones,
+                "dimension_mas_critica": dim_critica,
+                "brecha_mas_critica_pp": info_critica["brecha"],
+                "grupo_mas_excluido": info_critica["grupo_menor"],
+            })
+
+        return {"perfiles": perfiles}
+
+    # ── Comparación regional (Presente) ─────────────────────────────
+
+    def comparacion_regional(self) -> dict:
+        """
+        Compara a Ecuador con países vecinos (Colombia, Perú, Bolivia,
+        Chile) y el promedio de América Latina y el Caribe en indicadores
+        TIC y económicos del Banco Mundial. Responde a la pregunta
+        "¿dónde está Ecuador respecto a la región?".
+        """
+        df = self._repo.banco_mundial_regional
+        if df.empty:
+            return {"error": "Datos de comparación regional no disponibles"}
+
+        indicadores = (
+            df[["indicador_codigo", "indicador_nombre", "categoria"]]
+            .drop_duplicates()
+            .to_dict(orient="records")
+        )
+
+        ranking_actual = []
+        for ind in indicadores:
+            codigo = ind["indicador_codigo"]
+            sub = df[df["indicador_codigo"] == codigo]
+            ecu = sub[sub["pais_codigo"] == "ECU"]
+            if ecu.empty:
+                continue
+            anio = int(ecu["anio"].max())
+            anio_sub = sub[sub["anio"] == anio].sort_values("valor", ascending=False)
+
+            paises = [
+                {"pais_codigo": r["pais_codigo"], "pais": r["pais"], "valor": round(float(r["valor"]), 2)}
+                for _, r in anio_sub.iterrows()
+            ]
+            posicion_ecuador = next(
+                (i + 1 for i, p in enumerate(paises) if p["pais_codigo"] == "ECU"), None
+            )
+
+            ranking_actual.append({
+                "indicador_codigo": codigo,
+                "indicador_nombre": ind["indicador_nombre"],
+                "categoria": ind["categoria"],
+                "anio": anio,
+                "paises": paises,
+                "posicion_ecuador": posicion_ecuador,
+                "total_paises": len(paises),
+            })
+
+        return {
+            "paises_comparados": sorted(df["pais"].unique().tolist()),
+            "ranking_actual": ranking_actual,
+            "evolucion_uso_internet": self._evolucion_regional("IT.NET.USER.ZS"),
+        }
+
+    def _evolucion_regional(self, codigo: str) -> list[dict]:
+        df = self._repo.banco_mundial_regional
+        sub = df[df["indicador_codigo"] == codigo]
+        if sub.empty:
+            return []
+        pivot = sub.pivot(index="anio", columns="pais_codigo", values="valor").sort_index()
+        registros = []
+        for anio, row in pivot.iterrows():
+            registro = {"anio": int(anio)}
+            for col, val in row.items():
+                registro[col] = round(float(val), 2) if pd.notna(val) else None
+            registros.append(registro)
+        return registros
 
     # ── Helpers ─────────────────────────────────────────────────────
 

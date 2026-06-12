@@ -92,6 +92,21 @@ Se eligió esta fuente por las siguientes razones:
 - Datos pivoteados: `data/processed/banco_mundial_pivot.csv` (26 años × 9 indicadores)
 - Log de descarga: `data/logs/descarga_banco_mundial.json`
 
+### 4.5 Extensión: comparación regional
+
+Para contextualizar la posición de Ecuador frente a la región (capítulo de
+diagnóstico del presente), se descargaron 4 indicadores clave (uso de
+Internet, suscripciones móviles, banda ancha fija y PIB per cápita) para
+Colombia (COL), Perú (PER), Bolivia (BOL), Chile (CHL) y el agregado
+América Latina y el Caribe (LAC), mismo rango 2000-2025 y misma fuente
+(World Bank WDI API).
+
+- Método de obtención: script `download_banco_mundial_regional.py` (misma
+  API REST v2, consulta multi-país `ECU;COL;PER;BOL;CHL;LAC`).
+- Datos procesados: `data/processed/banco_mundial_regional.csv` (593
+  registros, formato largo: país × indicador × año).
+- Log de descarga: `data/logs/descarga_banco_mundial_regional.json`
+
 ---
 
 ## 5. Fuente 2: INEC - ENEMDU Módulo TIC
@@ -307,6 +322,7 @@ Esto permite verificar la integridad de los datos y reproducir exactamente el mi
 |---------|-----------|-----------|----------------|-------|-------------|
 | `banco_mundial_indicadores.csv` | 207 | 5 | 2000-2025 | 0 | 9 indicadores macroeconómicos para Ecuador |
 | `banco_mundial_pivot.csv` | 26 | 10 | 2000-2025 | 27 | Tabla ancha (un indicador por columna) |
+| `banco_mundial_regional.csv` | 593 | 7 | 2000-2025 | 0 | 4 indicadores para Ecuador, Colombia, Perú, Bolivia, Chile y LAC |
 | `inec_tic_series.csv` | 198 | 5 | 2014-2025 | 0 | Series históricas de 6 indicadores TIC (Nacional/Urbano/Rural) |
 | `inec_tic_porcentajes_2025.csv` | 432 | 5 | jul-2025 | 0 | 6 indicadores TIC desagregados por 18 categorías |
 | `inec_empleo_tasas.csv` | 6,999 | 6 | 2007-2025 | 0 | 14 indicadores laborales mensuales |

@@ -14,12 +14,14 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from infrastructure.data_repository import DataRepository
 from use_cases.analysis_service import AnalysisService
+from use_cases.forecast_service import ForecastService
 from presentation.api import create_router
 
 DATA_DIR = Path(__file__).parent.parent / "data" / "processed"
 
 repo = DataRepository(data_dir=DATA_DIR)
 service = AnalysisService(repo=repo)
+forecast_service = ForecastService(repo=repo)
 
 app = FastAPI(
     title="Sistema de Analítica - Brecha Digital Ecuador",
@@ -39,7 +41,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(create_router(service))
+app.include_router(create_router(service, forecast_service))
 
 
 @app.on_event("startup")

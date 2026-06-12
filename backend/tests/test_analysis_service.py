@@ -1,0 +1,186 @@
+import pytest
+
+from use_cases.analysis_service import AnalysisService
+
+
+# ── KPIs ──────────────────────────────────────────────────────────────
+
+
+def test_calcular_kpis_incluye_indicadores_clave(service):
+    kpis = service.calcular_kpis()
+
+    assert "pobreza" in kpis
+    assert "desempleo" in kpis
+    assert kpis["pobreza"]["valor"] > 0
+    assert kpis["desempleo"]["valor"] >= 0
+
+
+# ── Correlaciones ─────────────────────────────────────────────────────
+
+
+def test_correlacion_indicadores_pib_vs_internet(service):
+    resultado = service.correlacion_indicadores("NY.GDP.PCAP.CD", "IT.NET.USER.ZS")
+
+    assert "error" not in resultado
+    assert resultado["n_observaciones"] >= 3
+    assert -1.0 <= resultado["pearson"]["r"] <= 1.0
+    assert -1.0 <= resultado["spearman"]["rho"] <= 1.0
+    assert "interpretacion" in resultado
+
+
+def test_correlacion_indicadores_codigo_invalido(service):
+    resultado = service.correlacion_indicadores("CODIGO.INEXISTENTE", "IT.NET.USER.ZS")
+
+    assert "error" in resultado
+
+
+# ── Brechas digitales ────────────────────────────────────────────────
+
+
+def test_brecha_urbano_rural_estructura(service):
+    resultados = service.brecha_urbano_rural("internet")
+
+    assert len(resultados) > 0
+    for r in resultados:
+        assert set(r.keys()) >= {"indicador", "anio", "urbana", "rural", "brecha"}
+        assert r["brecha"] == pytest.approx(r["urbana"] - r["rural"], abs=1e-6)
+
+
+def test_brecha_por_quintil(service):
+    resultados = service.brecha_por_quintil()
+
+    assert len(resultados) > 0
+    for r in resultados:
+        assert r["brecha_absoluta"] == pytest.approx(r["quintil_5"] - r["quintil_1"], abs=1e-6)
+
+
+def test_brecha_por_etnia(service):
+    resultados = service.brecha_por_etnia()
+
+    assert len(resultados) > 0
+    assert all("indicador" in r for r in resultados)
+
+
+# ── Comparaciones temporales ────────────────────────────────────────
+
+
+def test_evolucion_pobreza_vs_internet(service):
+    resultados = service.evolucion_pobreza_vs_internet()
+
+    assert len(resultados) > 0
+    for r in resultados:
+        assert set(r.keys()) == {"anio", "pobreza", "internet"}
+
+
+def test_evolucion_empleo_vs_internet(service):
+    resultados = service.evolucion_empleo_vs_internet()
+
+    assert len(resultados) > 0
+    for r in resultados:
+        assert set(r.keys()) == {"anio", "empleo_adecuado", "internet"}
+
+
+# ── Tendencias (Pasado) ──────────────────────────────────────────────
+
+
+def test_calcular_tendencia_serie_perfecta():
+    tendencia = AnalysisService._calcular_tendencia([2020, 2021, 2022, 2023], [10, 20, 30, 40], "Serie de prueba")
+
+    assert tendencia["valor_inicial"] == 10
+    assert tendencia["valor_final"] == 40
+    assert tendencia["cambio_absoluto"] == 30
+    assert tendencia["pendiente_anual"] == pytest.approx(10.0)
+    assert tendencia["r2"] == pytest.approx(1.0)
+    assert tendencia["cagr_pct"] == pytest.approx(((40 / 10) ** (1 / 3) - 1) * 100, abs=1e-3)
+    assert tendencia["anio_mayor_cambio"] in (2021, 2022, 2023)
+
+
+def test_analizar_tendencias_estructura(service):
+    resultado = service.analizar_tendencias()
+
+    assert set(resultado.keys()) == {"tic", "banco_mundial", "pobreza", "brechas_urbano_rural"}
+    assert len(resultado["tic"]) > 0
+    assert len(resultado["banco_mundial"]) > 0
+    for t in resultado["tic"]:
+        assert "cagr_pct" in t
+        assert "pendiente_anual" in t
+        assert "r2" in t
+
+    for b in resultado["brechas_urbano_rural"]:
+        assert b["evolucion_brecha"] in {"se está cerrando", "se está ampliando", "estable"}
+
+
+# ── Matriz de correlaciones (Presente) ──────────────────────────────
+
+
+def test_matriz_correlaciones_diagonal_y_simetria(service):
+    resultado = service.matriz_correlaciones()
+
+    codigos = [i["codigo"] for i in resultado["indicadores"]]
+    assert len(codigos) > 1
+
+    matriz_por_codigo = {fila["codigo"]: fila for fila in resultado["matriz"]}
+    for codigo in codigos:
+        assert matriz_por_codigo[codigo][codigo] == 1.0
+
+    # La matriz de correlación de Pearson es simétrica: r(x,y) == r(y,x)
+    x, y = codigos[0], codigos[1]
+    valor_xy = matriz_por_codigo[x][y]
+    valor_yx = matriz_por_codigo[y][x]
+    if valor_xy is not None and valor_yx is not None:
+        assert valor_xy == pytest.approx(valor_yx)
+
+
+# ── Perfil de la brecha digital (Presente) ───────────────────────────
+
+
+def test_perfil_brecha_digital_estructura(service):
+    resultado = service.perfil_brecha_digital()
+
+    assert len(resultado["perfiles"]) > 0
+    for perfil in resultado["perfiles"]:
+        assert "indicador" in perfil
+        assert "dimensiones" in perfil
+        assert perfil["dimension_mas_critica"] in perfil["dimensiones"]
+        assert perfil["brecha_mas_critica_pp"] >= 0
+
+
+# ── Comparación regional (Presente) ──────────────────────────────────
+
+
+def test_comparacion_regional_incluye_ecuador(service):
+    resultado = service.comparacion_regional()
+
+    assert "error" not in resultado
+    assert "Ecuador" in resultado["paises_comparados"]
+    assert len(resultado["ranking_actual"]) > 0
+
+    for ranking in resultado["ranking_actual"]:
+        assert 1 <= ranking["posicion_ecuador"] <= ranking["total_paises"]
+        assert any(p["pais_codigo"] == "ECU" for p in ranking["paises"])
+
+    assert len(resultado["evolucion_uso_internet"]) > 0
+    for fila in resultado["evolucion_uso_internet"]:
+        assert "anio" in fila and "ECU" in fila
+
+
+# ── Interpretación de correlaciones ──────────────────────────────────
+
+
+@pytest.mark.parametrize(
+    "r, p, esperado",
+    [
+        (0.1, 0.5, "no se encontró"),
+        (0.9, 0.001, "muy fuerte"),
+        (-0.7, 0.01, "fuerte"),
+        (0.5, 0.01, "moderada"),
+        (0.2, 0.01, "débil"),
+    ],
+)
+def test_interpretar_correlacion(r, p, esperado):
+    texto = AnalysisService._interpretar_correlacion(r, p).lower()
+    assert esperado in texto
+    if p <= 0.05 and r < 0:
+        assert "negativa" in texto
+    if p <= 0.05 and r > 0:
+        assert "positiva" in texto

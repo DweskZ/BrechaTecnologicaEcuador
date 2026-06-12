@@ -1,0 +1,77 @@
+import pytest
+from fastapi.testclient import TestClient
+
+from main import app
+
+
+@pytest.fixture(scope="module")
+def client():
+    with TestClient(app) as c:
+        yield c
+
+
+def test_status(client):
+    resp = client.get("/api/status")
+    assert resp.status_code == 200
+    assert resp.json()["status"] == "ok"
+
+
+def test_kpis(client):
+    resp = client.get("/api/kpis")
+    assert resp.status_code == 200
+    assert isinstance(resp.json(), dict)
+
+
+def test_tendencias(client):
+    resp = client.get("/api/analisis/tendencias")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert "tic" in data
+    assert "brechas_urbano_rural" in data
+
+
+def test_matriz_correlaciones(client):
+    resp = client.get("/api/analisis/matriz-correlaciones")
+    assert resp.status_code == 200
+    assert "matriz" in resp.json()
+
+
+def test_perfil_brecha(client):
+    resp = client.get("/api/analisis/perfil-brecha")
+    assert resp.status_code == 200
+    assert "perfiles" in resp.json()
+
+
+def test_regresion_multiple(client):
+    resp = client.get("/api/analisis/regresion-multiple")
+    assert resp.status_code == 200
+    assert "r2" in resp.json()
+
+
+def test_comparacion_regional(client):
+    resp = client.get("/api/banco-mundial/comparacion-regional")
+    assert resp.status_code == 200
+    assert "ranking_actual" in resp.json()
+
+
+def test_prediccion_catalogo(client):
+    resp = client.get("/api/prediccion/catalogo")
+    assert resp.status_code == 200
+    assert len(resp.json()) == 19
+
+
+def test_prediccion_serie_valida(client):
+    resp = client.get("/api/prediccion/hogares_internet?horizonte=5")
+    assert resp.status_code == 200
+    assert resp.json()["horizonte"] == 5
+
+
+def test_prediccion_horizonte_fuera_de_rango(client):
+    resp = client.get("/api/prediccion/hogares_internet?horizonte=20")
+    assert resp.status_code == 422
+
+
+def test_prediccion_cierre_brecha(client):
+    resp = client.get("/api/prediccion/cierre-brecha?indicador=internet")
+    assert resp.status_code == 200
+    assert "resultados" in resp.json()

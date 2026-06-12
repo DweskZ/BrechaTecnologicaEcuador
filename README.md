@@ -1,0 +1,120 @@
+# Brecha Tecnológica Ecuador
+
+Sistema de analítica de datos socioeconómicos y su impacto en el acceso a
+recursos tecnológicos en el Ecuador. Integra datos del INEC (ENEMDU) y del
+Banco Mundial para analizar la brecha digital desde tres perspectivas:
+**pasado** (tendencias históricas), **presente** (correlaciones, brechas y
+comparación regional) y **futuro** (proyecciones y modelos explicativos).
+
+Trabajo de tesis: *"Analítica de datos sobre factores socioeconómicos y su
+impacto en el acceso a recursos tecnológicos en el Ecuador"*.
+
+## Estructura del proyecto
+
+```
+BrechaTecnologicaEcuador/
+├── backend/          # API REST en FastAPI (Clean Architecture)
+├── frontend/         # Dashboard interactivo en React + Vite
+├── data/             # Datos crudos, procesados, scripts y metadatos
+└── PLAN.md           # Plan de fases del proyecto
+```
+
+Ver [data/metadata/ARQUITECTURA.md](data/metadata/ARQUITECTURA.md) para el
+detalle de la arquitectura del backend y
+[data/metadata/FUENTES.md](data/metadata/FUENTES.md) para el origen y
+procesamiento de cada dataset.
+
+## Requisitos previos
+
+- Python 3.12 o superior
+- Node.js 18 o superior (con npm)
+
+## Backend (API)
+
+1. Crear y activar un entorno virtual desde la raíz del proyecto:
+
+   ```bash
+   python -m venv .venv
+
+   # Windows
+   .venv\Scripts\activate
+
+   # Linux / macOS
+   source .venv/bin/activate
+   ```
+
+2. Instalar dependencias:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Levantar el servidor de desarrollo:
+
+   ```bash
+   cd backend
+   uvicorn main:app --reload
+   ```
+
+   La API queda disponible en `http://127.0.0.1:8000`, con documentación
+   interactiva (Swagger UI) en `http://127.0.0.1:8000/docs`.
+
+### Ejecutar los tests
+
+```bash
+cd backend
+pytest -v
+```
+
+Los tests cargan los datasets reales desde `data/processed/` (vía
+fixtures definidas en `backend/conftest.py`) y cubren los servicios de
+análisis (`AnalysisService`), de predicción (`ForecastService`) y los
+endpoints de la API.
+
+## Frontend (Dashboard)
+
+1. Instalar dependencias:
+
+   ```bash
+   cd frontend
+   npm install
+   ```
+
+2. Levantar el servidor de desarrollo (requiere el backend corriendo en
+   `http://127.0.0.1:8000`):
+
+   ```bash
+   npm run dev
+   ```
+
+   La aplicación queda disponible en `http://127.0.0.1:5173`.
+
+3. Generar el build de producción:
+
+   ```bash
+   npm run build
+   ```
+
+## Páginas del dashboard
+
+| Ruta | Página | Descripción |
+|------|--------|-------------|
+| `/` | Dashboard | KPIs principales, evolución TIC, brechas por quintil, brecha urbano-rural y comparación regional. |
+| `/brechas` | Análisis de Brechas Digitales | Acceso tecnológico desagregado por quintil de ingreso y por etnia. |
+| `/correlaciones` | Explorador de Correlaciones | Correlación de Pearson/Spearman entre pares de indicadores del Banco Mundial. |
+| `/tendencias` | Tendencias Temporales | Cruce de series temporales: pobreza vs. internet, empleo adecuado vs. internet, pobreza por área. |
+| `/proyecciones` | Proyecciones al Futuro | Proyecciones de series TIC/Banco Mundial con regresión lineal y Holt, cierre de la brecha urbano-rural y modelo explicativo de regresión múltiple. |
+
+## Datos
+
+Los datasets procesados (`data/processed/*.csv`) se cargan en memoria al
+iniciar el backend. Los scripts de descarga y limpieza están en
+`data/scripts/`, y la documentación de cada fuente, su licencia y proceso
+de recolección/limpieza está en `data/metadata/`:
+
+- [FUENTES.md](data/metadata/FUENTES.md) — origen y descripción de cada dataset.
+- [PROCESO_RECOLECCION.md](data/metadata/PROCESO_RECOLECCION.md) — cómo se descargaron los datos.
+- [PROCESO_LIMPIEZA.md](data/metadata/PROCESO_LIMPIEZA.md) — transformaciones aplicadas.
+- [diccionario_variables.md](data/metadata/diccionario_variables.md) — diccionario de variables.
+- [ARQUITECTURA.md](data/metadata/ARQUITECTURA.md) — arquitectura del backend.
+- [METODOLOGIA_PREDICCION.md](data/metadata/METODOLOGIA_PREDICCION.md) — metodología del módulo de proyecciones.
