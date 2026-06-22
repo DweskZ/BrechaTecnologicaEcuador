@@ -190,6 +190,142 @@ class AnalysisService:
         merged = pd.merge(empleo, internet, on="anio", how="inner")
         return merged.sort_values("anio").to_dict(orient="records")
 
+    # ── Comparativo de fuentes (Banco Mundial vs INEC) ──────────────
+
+    def comparacion_fuentes(self) -> dict:
+        """
+        Confronta las dos fuentes del proyecto (Banco Mundial e INEC) sobre
+        los conceptos que ambas miden con metodologías distintas: uso de
+        internet, pobreza y desempleo. Devuelve metadatos de cada fuente y
+        las tres series año a año superpuestas (BM vs INEC) para evidenciar
+        convergencias y divergencias.
+        """
+        return {
+            "metadatos": self._metadatos_fuentes(),
+            "comparaciones": [
+                {
+                    "clave": "internet",
+                    "titulo": "Uso de Internet",
+                    "unidad": "%",
+                    "descripcion": "Banco Mundial (ITU, % población, últimos 3 meses) "
+                                   "vs INEC (personas 5+ años, últimos 12 meses)",
+                    "serie": self._serie_comparada(
+                        bm_codigo="IT.NET.USER.ZS",
+                        inec_serie=self._serie_inec_internet(),
+                    ),
+                },
+                {
+                    "clave": "pobreza",
+                    "titulo": "Pobreza",
+                    "unidad": "%",
+                    "descripcion": "Banco Mundial (SI.POV.DDAY, $2.15/día PPA) "
+                                   "vs INEC (pobreza por ingresos, línea nacional)",
+                    "serie": self._serie_comparada(
+                        bm_codigo="SI.POV.DDAY",
+                        inec_serie=self._serie_inec_pobreza(),
+                    ),
+                },
+                {
+                    "clave": "desempleo",
+                    "titulo": "Desempleo",
+                    "unidad": "%",
+                    "descripcion": "Banco Mundial (SL.UEM.TOTL.ZS, estimación modelada OIT) "
+                                   "vs INEC (ENEMDU, diciembre)",
+                    "serie": self._serie_comparada(
+                        bm_codigo="SL.UEM.TOTL.ZS",
+                        inec_serie=self._serie_inec_desempleo(),
+                    ),
+                },
+            ],
+        }
+
+    def _metadatos_fuentes(self) -> list[dict]:
+        bm = self._repo.banco_mundial
+        registros_inec = (
+            len(self._repo.tic_series) + len(self._repo.empleo) +
+            len(self._repo.pobreza) + len(self._repo.tic_porcentajes)
+        )
+        ind_inec = set()
+        for df in (self._repo.tic_series, self._repo.empleo,
+                   self._repo.pobreza, self._repo.tic_porcentajes):
+            if "indicador" in df.columns:
+                ind_inec.update(df["indicador"].unique())
+
+        return [
+            {
+                "fuente": "Banco Mundial (WDI)",
+                "cobertura": self._rango_anios([bm]),
+                "registros": len(bm),
+                "indicadores": int(bm["indicador_codigo"].nunique()),
+                "granularidad": "País · anual",
+                "metodologia": "ITU / OIT / Banco Mundial — estimaciones a nivel país",
+            },
+            {
+                "fuente": "INEC (ENEMDU / Multipropósito)",
+                "cobertura": self._rango_anios(
+                    [self._repo.tic_series, self._repo.empleo, self._repo.pobreza]
+                ),
+                "registros": registros_inec,
+                "indicadores": len(ind_inec),
+                "granularidad": "Nacional · área · sexo · quintil · educación · etnia",
+                "metodologia": "Encuesta de hogares (levantamiento nacional)",
+            },
+        ]
+
+    def _serie_comparada(self, bm_codigo: str, inec_serie: dict) -> list[dict]:
+        """Une la serie anual del Banco Mundial con la del INEC (outer join)."""
+        bm = self._serie_bm(bm_codigo)
+        anios = sorted(set(bm) | set(inec_serie))
+        return [
+            {
+                "anio": anio,
+                "banco_mundial": bm.get(anio),
+                "inec": inec_serie.get(anio),
+            }
+            for anio in anios
+        ]
+
+    def _serie_bm(self, codigo: str) -> dict:
+        df = self._repo.banco_mundial_pivot
+        if codigo not in df.columns:
+            return {}
+        sub = df[["anio", codigo]].dropna()
+        return {int(r["anio"]): round(float(r[codigo]), 2) for _, r in sub.iterrows()}
+
+    def _serie_inec_internet(self) -> dict:
+        df = self._repo.tic_series
+        sub = df[
+            (df["indicador"].str.contains("personas que utilizan internet", case=False, na=False)) &
+            (df["area"] == "Total")
+        ][["anio", "valor"]]
+        return {int(r["anio"]): round(float(r["valor"]), 2) for _, r in sub.iterrows()}
+
+    def _serie_inec_pobreza(self) -> dict:
+        df = self._repo.pobreza
+        sub = df[
+            (df["tipo"] == "Pobreza") &
+            (df["area"] == "Nacional") &
+            (df["mes"] == "dic")
+        ][["anio", "valor"]]
+        return {int(r["anio"]): round(float(r["valor"]), 2) for _, r in sub.iterrows()}
+
+    def _serie_inec_desempleo(self) -> dict:
+        df = self._repo.empleo
+        sub = df[
+            (df["indicador"] == "Desempleo (%)") &
+            (df["desagregacion"] == "Total") &
+            (df["mes"] == 12)
+        ][["anio", "valor"]]
+        return {int(r["anio"]): round(float(r["valor"]), 2) for _, r in sub.iterrows()}
+
+    @staticmethod
+    def _rango_anios(dfs: list) -> str:
+        anios = pd.concat([df["anio"] for df in dfs if "anio" in df.columns], ignore_index=True)
+        anios = anios.dropna()
+        if anios.empty:
+            return "N/A"
+        return f"{int(anios.min())}-{int(anios.max())}"
+
     # ── Análisis de tendencias (Pasado) ─────────────────────────────
 
     def analizar_tendencias(self) -> dict:

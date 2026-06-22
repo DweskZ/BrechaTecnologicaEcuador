@@ -30,6 +30,9 @@ class DataRepository:
         self.tic_porcentajes = pd.DataFrame()
         self.empleo = pd.DataFrame()
         self.pobreza = pd.DataFrame()
+        self.micro_inventario = pd.DataFrame()
+        self.micro_tic = pd.DataFrame()
+        self.micro_empleo = pd.DataFrame()
 
     def load(self):
         if self._loaded:
@@ -42,13 +45,17 @@ class DataRepository:
         self.tic_porcentajes = pd.read_csv(self._data_dir / "inec_tic_porcentajes_2025.csv")
         self.empleo = pd.read_csv(self._data_dir / "inec_empleo_tasas.csv")
         self.pobreza = pd.read_csv(self._data_dir / "inec_pobreza.csv")
+        self.micro_inventario = pd.read_csv(self._data_dir / "inventario_microdatos.csv")
+        self.micro_tic = pd.read_csv(self._data_dir / "inec_tic_micro_agregados.csv")
+        self.micro_empleo = pd.read_csv(self._data_dir / "inec_empleo_micro_agregados.csv")
 
         self._normalizar_indicadores_tic()
 
         self._loaded = True
         total = sum(len(df) for df in [
             self.banco_mundial, self.tic_series, self.tic_porcentajes,
-            self.empleo, self.pobreza
+            self.empleo, self.pobreza, self.micro_inventario,
+            self.micro_tic, self.micro_empleo
         ])
         print(f"[DataRepository] {total:,} registros cargados desde {self._data_dir}")
 
@@ -79,4 +86,7 @@ class DataRepository:
             "tic_porcentajes": {"registros": len(self.tic_porcentajes)},
             "empleo": {"registros": len(self.empleo), "rango": _range(self.empleo)},
             "pobreza": {"registros": len(self.pobreza), "rango": _range(self.pobreza)},
+            "micro_inventario": {"registros": len(self.micro_inventario), "rango": _range(self.micro_inventario)},
+            "micro_tic": {"registros": len(self.micro_tic), "rango": _range(self.micro_tic)},
+            "micro_empleo": {"registros": len(self.micro_empleo), "rango": _range(self.micro_empleo)},
         }

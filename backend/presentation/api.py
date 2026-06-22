@@ -11,11 +11,65 @@ No contiene lógica de negocio ni acceso directo a datos.
 
 from fastapi import APIRouter, Query
 from typing import Optional
+import pandas as pd
 
 from use_cases.analysis_service import AnalysisService
 from use_cases.forecast_service import ForecastService
 
 router = APIRouter(prefix="/api")
+
+
+def clean_records(df):
+    cleaned = df.replace([float("inf"), float("-inf")], pd.NA).astype(object)
+    cleaned = cleaned.where(pd.notna(cleaned), None)
+    return cleaned.to_dict(orient="records")
+
+
+def unique_values(df, column, cast=None):
+    if column not in df.columns:
+        return []
+    values = df[column].dropna().unique().tolist()
+    if cast:
+        values = [cast(value) for value in values]
+    return sorted(values)
+
+
+def filter_microdata(
+    df,
+    fuente_tipo: Optional[str] = None,
+    anio: Optional[int] = None,
+    periodo: Optional[str] = None,
+    variable: Optional[str] = None,
+    indicador: Optional[str] = None,
+    dimension: Optional[str] = None,
+    area: Optional[str] = None,
+    provincia_codigo: Optional[str] = None,
+    sexo: Optional[str] = None,
+    edad_grupo: Optional[str] = None,
+    limit: int = 500,
+):
+    data = df.copy()
+    if fuente_tipo and "tipo_microdato" in data.columns:
+        data = data[data["tipo_microdato"] == fuente_tipo]
+    if anio is not None and "anio" in data.columns:
+        data = data[data["anio"] == anio]
+    if periodo and "periodo" in data.columns:
+        data = data[data["periodo"].astype(str) == str(periodo)]
+    if variable and "variable" in data.columns:
+        data = data[data["variable"].astype(str).str.contains(variable, case=False, na=False)]
+    if indicador and "indicador" in data.columns:
+        data = data[data["indicador"].astype(str).str.contains(indicador, case=False, na=False)]
+    if dimension and "dimension" in data.columns:
+        data = data[data["dimension"] == dimension]
+    if area and "area" in data.columns:
+        data = data[data["area"] == area]
+    if provincia_codigo and "provincia_codigo" in data.columns:
+        data = data[data["provincia_codigo"].astype(str).str.zfill(2) == str(provincia_codigo).zfill(2)]
+    if sexo and "sexo" in data.columns:
+        data = data[data["sexo"] == sexo]
+    if edad_grupo and "edad_grupo" in data.columns:
+        data = data[data["edad_grupo"] == edad_grupo]
+    return data.head(limit)
 
 
 def create_router(service: AnalysisService, forecast: ForecastService) -> APIRouter:
@@ -50,6 +104,10 @@ def create_router(service: AnalysisService, forecast: ForecastService) -> APIRou
     @router.get("/banco-mundial/comparacion-regional")
     def get_comparacion_regional():
         return service.comparacion_regional()
+
+    @router.get("/comparativo/fuentes")
+    def get_comparativo_fuentes():
+        return service.comparacion_fuentes()
 
     @router.get("/banco-mundial/indicadores")
     def list_banco_mundial_indicators():
@@ -131,6 +189,119 @@ def create_router(service: AnalysisService, forecast: ForecastService) -> APIRou
         if area:
             df = df[df["area"] == area]
         return df.to_dict(orient="records")
+
+    # Microdatos
+
+    @router.get("/microdatos/resumen")
+    def get_microdatos_resumen():
+        repo = service._repo
+        return {
+            "inventario": {
+                "registros": int(len(repo.micro_inventario)),
+                "tipos": unique_values(repo.micro_inventario, "tipo"),
+                "anios": unique_values(repo.micro_inventario, "anio", int),
+            },
+            "tic": {
+                "registros": int(len(repo.micro_tic)),
+                "anios": unique_values(repo.micro_tic, "anio", int),
+                "variables": int(repo.micro_tic["variable"].nunique()) if "variable" in repo.micro_tic.columns else 0,
+                "dimensiones": unique_values(repo.micro_tic, "dimension"),
+            },
+            "empleo": {
+                "registros": int(len(repo.micro_empleo)),
+                "anios": unique_values(repo.micro_empleo, "anio", int),
+                "variables": int(repo.micro_empleo["variable"].nunique()) if "variable" in repo.micro_empleo.columns else 0,
+                "dimensiones": unique_values(repo.micro_empleo, "dimension"),
+            },
+        }
+
+    @router.get("/microdatos/inventario")
+    def get_microdatos_inventario(
+        tipo: Optional[str] = Query(None),
+        anio: Optional[int] = Query(None),
+        limit: int = Query(200, ge=1, le=1000),
+    ):
+        df = service._repo.micro_inventario.copy()
+        if tipo:
+            df = df[df["tipo"] == tipo]
+        if anio is not None:
+            df = df[df["anio"] == anio]
+        return clean_records(df.head(limit))
+
+    @router.get("/microdatos/catalogo")
+    def get_microdatos_catalogo():
+        def catalog(df):
+            return {
+                "variables": unique_values(df, "variable"),
+                "indicadores": unique_values(df, "indicador"),
+                "dimensiones": unique_values(df, "dimension"),
+                "anios": unique_values(df, "anio", int),
+                "periodos": unique_values(df, "periodo", str),
+            }
+        return {
+            "tic": catalog(service._repo.micro_tic),
+            "empleo": catalog(service._repo.micro_empleo),
+        }
+
+    @router.get("/microdatos/tic")
+    def get_microdatos_tic(
+        fuente_tipo: Optional[str] = Query(None, description="tic_persona o tic_hogar"),
+        anio: Optional[int] = Query(None),
+        periodo: Optional[str] = Query(None),
+        variable: Optional[str] = Query(None),
+        indicador: Optional[str] = Query(None),
+        dimension: Optional[str] = Query(None),
+        area: Optional[str] = Query(None),
+        provincia_codigo: Optional[str] = Query(None),
+        sexo: Optional[str] = Query(None),
+        edad_grupo: Optional[str] = Query(None),
+        limit: int = Query(500, ge=1, le=5000),
+    ):
+        df = filter_microdata(
+            service._repo.micro_tic,
+            fuente_tipo=fuente_tipo,
+            anio=anio,
+            periodo=periodo,
+            variable=variable,
+            indicador=indicador,
+            dimension=dimension,
+            area=area,
+            provincia_codigo=provincia_codigo,
+            sexo=sexo,
+            edad_grupo=edad_grupo,
+            limit=limit,
+        )
+        return clean_records(df)
+
+    @router.get("/microdatos/empleo")
+    def get_microdatos_empleo(
+        fuente_tipo: Optional[str] = Query(None, description="empleo_persona"),
+        anio: Optional[int] = Query(None),
+        periodo: Optional[str] = Query(None),
+        variable: Optional[str] = Query(None),
+        indicador: Optional[str] = Query(None),
+        dimension: Optional[str] = Query(None),
+        area: Optional[str] = Query(None),
+        provincia_codigo: Optional[str] = Query(None),
+        sexo: Optional[str] = Query(None),
+        edad_grupo: Optional[str] = Query(None),
+        limit: int = Query(500, ge=1, le=5000),
+    ):
+        df = filter_microdata(
+            service._repo.micro_empleo,
+            fuente_tipo=fuente_tipo,
+            anio=anio,
+            periodo=periodo,
+            variable=variable,
+            indicador=indicador,
+            dimension=dimension,
+            area=area,
+            provincia_codigo=provincia_codigo,
+            sexo=sexo,
+            edad_grupo=edad_grupo,
+            limit=limit,
+        )
+        return clean_records(df)
 
     # ── Análisis ────────────────────────────────────────────────
 

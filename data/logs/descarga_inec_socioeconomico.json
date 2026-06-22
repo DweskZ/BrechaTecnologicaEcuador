@@ -1,13 +1,29 @@
 {
-  "fecha_ejecucion": "2026-04-09 19:32:15",
-  "fuente": "INEC - Indicadores socioeconómicos (pobreza, empleo) - ENEMDU",
-  "licencia": "Creative Commons Atribución 4.0 Internacional",
+  "fecha_ejecucion": "2026-06-22 14:05:07",
+  "fuente": "INEC - Indicadores socioeconomicos (pobreza, empleo) - ENEMDU",
+  "pagina_empleo_vigente": "https://www.ecuadorencifras.gob.ec/estadisticas-laborales-enemdu/",
+  "empleo_vigente_detectado": {
+    "categoria": "empleo_202605",
+    "periodo_detectado": "202605",
+    "anio": 2026,
+    "carpeta_inec": "Mayo_2026",
+    "pagina": "https://www.ecuadorencifras.gob.ec/estadisticas-laborales-enemdu/",
+    "links": [
+      "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2026/Mayo_2026/202605_Diccionario_de_variables_ENEMDU.zip",
+      "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2026/Mayo_2026/202605_Guia_de_usuario_BDD_ENEMDU.pdf",
+      "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2026/Mayo_2026/202605_MercadoLaboral.pdf",
+      "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2026/Mayo_2026/202605_Tabulados_Mercado_Laboral_EXCEL.XLSX",
+      "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2026/Mayo_2026/2_BDD_DATOS_ABIERTOS_ENEMDU_2026_05_CSV.zip"
+    ]
+  },
+  "licencia": "Creative Commons Atribucion 4.0 Internacional",
   "archivos": [
     {
       "archivo": "data\\raw\\inec_socioeconomico\\pobreza\\tabulados_pobreza_diciembre_2025.zip",
       "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/POBREZA/2025/Diciembre/tabulados_pobreza_diciembre_2025.zip",
       "tamano_bytes": 272575,
       "md5": "a84dd2273d9f7e0202dabbb836f0c4c9",
+      "estado": "OK",
       "nombre": "tabulados_pobreza_dic2025",
       "categoria": "pobreza"
     },
@@ -16,6 +32,7 @@
       "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/POBREZA/2025/Diciembre/Bases_de_Datos_ENEMDU_diciembre_2025.zip",
       "tamano_bytes": 6566480,
       "md5": "7d94b9e869fbb7136c83000374aa2f79",
+      "estado": "OK",
       "nombre": "bases_enemdu_pobreza_dic2025",
       "categoria": "pobreza"
     },
@@ -24,6 +41,7 @@
       "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2025/Diciembre_2025/202512_Tabulados_Mercado_Laboral_EXCEL.xlsx",
       "tamano_bytes": 1152622,
       "md5": "a0853183eb1f912881c413da266b5dae",
+      "estado": "OK",
       "nombre": "tabulados_empleo_excel",
       "categoria": "empleo_dic2025"
     },
@@ -32,6 +50,7 @@
       "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2025/Diciembre_2025/202512_Tabulados_Mercado_Laboral_CSV.zip",
       "tamano_bytes": 90024,
       "md5": "d89e2f1dd6c85ccc5c172ca8ace16265",
+      "estado": "OK",
       "nombre": "tabulados_empleo_csv",
       "categoria": "empleo_dic2025"
     },
@@ -40,6 +59,7 @@
       "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2025/Diciembre_2025/2_BDD_DATOS_ABIERTOS_ENEMDU_2025_12_CSV.zip",
       "tamano_bytes": 1407409,
       "md5": "de97a9a8b7eb422e3d1dd78aad930796",
+      "estado": "OK",
       "nombre": "bases_enemdu_csv",
       "categoria": "empleo_dic2025"
     },
@@ -48,40 +68,58 @@
       "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2025/Diciembre_2025/202512_Diccionario_de_variables_ENEMDU.zip",
       "tamano_bytes": 29961,
       "md5": "6cabccb5afc0f2409348c666d4936b41",
+      "estado": "OK",
       "nombre": "diccionario_variables",
       "categoria": "empleo_dic2025"
     },
     {
-      "archivo": "data\\raw\\inec_socioeconomico\\empleo_feb2026\\202602_Tabulados_Mercado_Laboral_EXCEL.xlsx",
-      "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2026/Febrero_2026/202602_Tabulados_Mercado_Laboral_EXCEL.xlsx",
-      "tamano_bytes": 1163021,
-      "md5": "20ee6dc05c054625ca0015e3ede25b50",
-      "nombre": "tabulados_empleo_excel",
-      "categoria": "empleo_feb2026"
+      "archivo": "data\\raw\\inec_socioeconomico\\empleo_202605\\202605_Diccionario_de_variables_ENEMDU.zip",
+      "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2026/Mayo_2026/202605_Diccionario_de_variables_ENEMDU.zip",
+      "tamano_bytes": 35116,
+      "md5": "d999c5044b235b9809a7e7a6474d6707",
+      "estado": "OK",
+      "nombre": "empleo_actual",
+      "categoria": "empleo_202605"
     },
     {
-      "archivo": "data\\raw\\inec_socioeconomico\\empleo_feb2026\\202602_Tabulados_Mercado_Laboral_CSV.zip",
-      "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2026/Febrero_2026/202602_Tabulados_Mercado_Laboral_CSV.zip",
-      "tamano_bytes": 91659,
-      "md5": "ada314a974cf62447da42183b8661eb7",
-      "nombre": "tabulados_empleo_csv",
-      "categoria": "empleo_feb2026"
+      "archivo": "data\\raw\\inec_socioeconomico\\empleo_202605\\202605_Guia_de_usuario_BDD_ENEMDU.pdf",
+      "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2026/Mayo_2026/202605_Guia_de_usuario_BDD_ENEMDU.pdf",
+      "tamano_bytes": 4273038,
+      "md5": "067441253fcd9b22e09965853e0944be",
+      "estado": "OK",
+      "nombre": "empleo_actual",
+      "categoria": "empleo_202605"
     },
     {
-      "archivo": "data\\raw\\inec_socioeconomico\\empleo_feb2026\\2_BDD_DATOS_ABIERTOS_ENEMDU_2026_02_CSV.zip",
-      "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2026/Febrero_2026/2_BDD_DATOS_ABIERTOS_ENEMDU_2026_02_CSV.zip",
-      "tamano_bytes": 1380438,
-      "md5": "b8c7577619d5deb4e18b1a1e930c1312",
-      "nombre": "bases_enemdu_csv",
-      "categoria": "empleo_feb2026"
+      "archivo": "data\\raw\\inec_socioeconomico\\empleo_202605\\202605_MercadoLaboral.pdf",
+      "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2026/Mayo_2026/202605_MercadoLaboral.pdf",
+      "tamano_bytes": 1848979,
+      "md5": "89365d7ee18d8a2479f382930b7a4b92",
+      "estado": "OK",
+      "nombre": "empleo_actual",
+      "categoria": "empleo_202605"
     },
     {
-      "archivo": "data\\raw\\inec_socioeconomico\\empleo_feb2026\\202602_Diccionario_de_variables_ENEMDU.zip",
-      "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2026/Febrero_2026/202602_Diccionario_de_variables_ENEMDU.zip",
-      "tamano_bytes": 29828,
-      "md5": "dc10ad3c521c87c8702afb4a2bf4a138",
-      "nombre": "diccionario_variables",
-      "categoria": "empleo_feb2026"
+      "archivo": "data\\raw\\inec_socioeconomico\\empleo_202605\\202605_Tabulados_Mercado_Laboral_EXCEL.XLSX",
+      "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2026/Mayo_2026/202605_Tabulados_Mercado_Laboral_EXCEL.XLSX",
+      "tamano_bytes": 1176686,
+      "md5": "7219c3521a35db4919863abb6ca46e48",
+      "estado": "OK",
+      "nombre": "empleo_actual",
+      "categoria": "empleo_202605"
+    },
+    {
+      "archivo": "data\\raw\\inec_socioeconomico\\empleo_202605\\2_BDD_DATOS_ABIERTOS_ENEMDU_2026_05_CSV.zip",
+      "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2026/Mayo_2026/2_BDD_DATOS_ABIERTOS_ENEMDU_2026_05_CSV.zip",
+      "tamano_bytes": 1374171,
+      "md5": "e3f7c6b7ee273bcc53958dba543f4dd1",
+      "estado": "OK",
+      "nombre": "empleo_actual",
+      "categoria": "empleo_202605"
     }
-  ]
+  ],
+  "resumen": {
+    "descargados": 11,
+    "fallidos": 0
+  }
 }

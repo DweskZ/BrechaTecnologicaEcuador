@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { Card, Loading, ErrorMsg } from "../components/ui";
+import { Card, Loading, ErrorMsg, PageHeader } from "../components/ui";
 import {
   ComposedChart, Area, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
@@ -21,19 +21,16 @@ export default function Proyecciones() {
 
   return (
     <div>
-      <h1 style={{ fontSize: 22, fontWeight: 700, margin: "0 0 4px", color: "#1a1a2e" }}>
-        Proyecciones al Futuro
-      </h1>
-      <p style={{ fontSize: 13, color: "#888", margin: "0 0 20px" }}>
-        Estimaciones del comportamiento futuro de los indicadores tecnológicos y socioeconómicos,
-        validadas mediante backtesting (regresión lineal con intervalos de confianza vs. suavizado de Holt)
-      </p>
+      <PageHeader
+        title="Proyecciones al Futuro"
+        subtitle="Estimaciones del comportamiento futuro de los indicadores tecnológicos y socioeconómicos, validadas mediante backtesting (regresión lineal con intervalos de confianza vs. suavizado de Holt)"
+      />
 
       <div style={{ display: "flex", gap: 12, marginBottom: 20, flexWrap: "wrap", alignItems: "flex-end" }}>
         <label style={{ fontSize: 13 }}>
           Indicador:{" "}
           <select value={serieId} onChange={(e) => setSerieId(e.target.value)}
-            style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #ddd", fontSize: 13, minWidth: 280 }}>
+            style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #cbd2e0", fontSize: 13, minWidth: 280 }}>
             {Object.entries(grupos).map(([fuente, items]) => (
               <optgroup key={fuente} label={fuente}>
                 {items.map((it) => <option key={it.id} value={it.id}>{it.nombre}</option>)}
@@ -44,7 +41,7 @@ export default function Proyecciones() {
         <label style={{ fontSize: 13 }}>
           Horizonte:{" "}
           <select value={horizonte} onChange={(e) => setHorizonte(Number(e.target.value))}
-            style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #ddd", fontSize: 13 }}>
+            style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #cbd2e0", fontSize: 13 }}>
             {HORIZONTES.map((h) => <option key={h} value={h}>{h} años</option>)}
           </select>
         </label>
@@ -55,21 +52,21 @@ export default function Proyecciones() {
       ) : (
         <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 20, marginBottom: 20 }}>
           <Card title={`Proyección: ${pred.data.nombre} (al ${pred.data.historico[pred.data.historico.length - 1].anio + horizonte})`}>
-            <p style={{ fontSize: 12, color: "#888", margin: "0 0 12px" }}>
+            <p style={{ fontSize: 12, color: "#5a6473", margin: "0 0 12px" }}>
               Línea sólida: datos históricos · línea punteada: proyección tendencial ·
               banda sombreada: intervalo de confianza 80%
             </p>
             <ResponsiveContainer width="100%" height={360}>
               <ComposedChart data={buildChartData(pred.data)}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
                 <XAxis dataKey="anio" fontSize={12} />
                 <YAxis fontSize={12} />
                 <Tooltip />
-                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Area dataKey="pesimista" stackId="banda" stroke="none" fill="transparent" name="IC 80% inferior" legendType="none" />
-                <Area dataKey="rango" stackId="banda" stroke="none" fill="#7c83ff" fillOpacity={0.15} name="Intervalo de confianza 80%" />
+                <Area dataKey="rango" stackId="banda" stroke="none" fill="#6b73ff" fillOpacity={0.15} name="Intervalo de confianza 80%" />
                 <Line dataKey="historico" stroke="#1a1a2e" strokeWidth={2.5} dot={{ r: 3 }} name="Histórico" connectNulls />
-                <Line dataKey="tendencial" stroke="#7c83ff" strokeWidth={2.5} strokeDasharray="6 4" dot={{ r: 3 }} name="Proyección (tendencial)" connectNulls />
+                <Line dataKey="tendencial" stroke="#6b73ff" strokeWidth={2.5} strokeDasharray="6 4" dot={{ r: 3 }} name="Proyección (tendencial)" connectNulls />
               </ComposedChart>
             </ResponsiveContainer>
           </Card>
@@ -105,15 +102,15 @@ function MetodologiaPanel({ data }) {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-      <div style={{ padding: 12, background: "#f0f0ff", borderRadius: 8, borderLeft: "4px solid #7c83ff" }}>
-        <p style={{ fontSize: 12, margin: 0, color: "#333" }}>
-          <strong>Método recomendado:</strong> {recomendado === "holt" ? "Suavizado exponencial de Holt" : "Regresión lineal"}
+      <div style={{ padding: "12px 14px", background: "#eef0ff", borderRadius: 8, border: "1px solid #d9ddff" }}>
+        <p style={{ fontSize: 13, margin: 0, color: "#1f2937", lineHeight: 1.5 }}>
+          <strong style={{ color: "#5b62e8" }}>Método recomendado:</strong> {recomendado === "holt" ? "Suavizado exponencial de Holt" : "Regresión lineal"}
           {" "}(menor error en backtesting)
         </p>
       </div>
 
       <div>
-        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "#555" }}>Regresión lineal</p>
+        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "#374151" }}>Regresión lineal</p>
         <Stat label="Pendiente anual" value={`${reg.pendiente_anual} pp/año`} />
         <Stat label="R²" value={reg.r2} />
         <Stat label="p-value" value={reg.p_value} />
@@ -123,8 +120,8 @@ function MetodologiaPanel({ data }) {
       </div>
 
       <div>
-        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "#555" }}>Holt (suavizado exponencial)</p>
-        {holt.error ? <p style={{ fontSize: 11, color: "#c33" }}>{holt.error}</p> : (
+        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "#374151" }}>Holt (suavizado exponencial)</p>
+        {holt.error ? <p style={{ fontSize: 12, color: "#c33" }}>{holt.error}</p> : (
           <>
             <Stat label="α (nivel)" value={holt.alpha} />
             <Stat label="β (tendencia)" value={holt.beta} />
@@ -135,7 +132,7 @@ function MetodologiaPanel({ data }) {
         )}
       </div>
 
-      <p style={{ fontSize: 11, color: "#aaa", margin: 0 }}>
+      <p style={{ fontSize: 12, color: "#6b7280", margin: 0 }}>
         Backtesting: se entrena con todos los datos excepto los últimos 2 años
         y se compara la predicción contra el valor real (MAE = error absoluto medio,
         MAPE = error porcentual absoluto medio).
@@ -147,7 +144,7 @@ function MetodologiaPanel({ data }) {
 function Stat({ label, value }) {
   return (
     <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", borderBottom: "1px solid #f5f5f5" }}>
-      <span style={{ fontSize: 12, color: "#888" }}>{label}</span>
+      <span style={{ fontSize: 12, color: "#5a6473" }}>{label}</span>
       <span style={{ fontSize: 12, fontWeight: 600, color: "#333" }}>{String(value)}</span>
     </div>
   );
@@ -170,7 +167,7 @@ function CierreBrechaPanel({ data }) {
             <MiniStat label="Brecha proyectada 2030" value={`${r.brecha_proyectada_2030_pp} pp`} />
           </div>
           {!r.significativo && (
-            <p style={{ fontSize: 11, color: "#aaa", margin: "8px 0 0" }}>
+            <p style={{ fontSize: 12, color: "#6b7280", margin: "8px 0 0" }}>
               ⚠ La tendencia no es estadísticamente significativa (p = {r.p_value}, R² = {r.r2}),
               por lo que esta proyección debe interpretarse con cautela.
             </p>
@@ -184,7 +181,7 @@ function CierreBrechaPanel({ data }) {
 function MiniStat({ label, value }) {
   return (
     <div>
-      <div style={{ fontSize: 10, color: "#aaa", textTransform: "uppercase", letterSpacing: 0.5 }}>{label}</div>
+      <div style={{ fontSize: 12, color: "#6b7280", textTransform: "uppercase", letterSpacing: 0.5 }}>{label}</div>
       <div style={{ fontSize: 14, fontWeight: 700, color: "#1a1a2e" }}>{value}</div>
     </div>
   );
@@ -194,14 +191,14 @@ function RegresionPanel({ data }) {
   if (data?.error) return <ErrorMsg message={data.error} />;
   return (
     <div>
-      <p style={{ fontSize: 12, color: "#666", margin: "0 0 12px" }}>
+      <p style={{ fontSize: 12, color: "#475569", margin: "0 0 12px" }}>
         Variable dependiente: <strong>{data.variable_dependiente}</strong> ·
         N = {data.n_observaciones} ({data.anios.min}-{data.anios.max}) ·
         R² = {data.r2} (ajustado {data.r2_ajustado})
       </p>
       <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
         <thead>
-          <tr style={{ textAlign: "left", color: "#888", borderBottom: "1px solid #eee" }}>
+          <tr style={{ textAlign: "left", color: "#5a6473", borderBottom: "1px solid #eee" }}>
             <th style={{ padding: "6px 4px" }}>Variable</th>
             <th style={{ padding: "6px 4px", textAlign: "right" }}>Coeficiente</th>
             <th style={{ padding: "6px 4px", textAlign: "right" }}>p-value</th>
@@ -212,14 +209,14 @@ function RegresionPanel({ data }) {
             <tr key={c.codigo} style={{ borderBottom: "1px solid #f5f5f5" }}>
               <td style={{ padding: "6px 4px" }}>{c.variable}</td>
               <td style={{ padding: "6px 4px", textAlign: "right", fontWeight: 600 }}>{c.coeficiente}</td>
-              <td style={{ padding: "6px 4px", textAlign: "right", color: c.significativo ? "#36d399" : "#ccc" }}>
+              <td style={{ padding: "6px 4px", textAlign: "right", fontWeight: 600, color: c.significativo ? "#059669" : "#9aa0ad" }}>
                 {c.p_value} {c.significativo ? "*" : ""}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p style={{ fontSize: 11, color: "#888", margin: "12px 0 0", lineHeight: 1.5 }}>
+      <p style={{ fontSize: 12, color: "#5a6473", margin: "12px 0 0", lineHeight: 1.5 }}>
         {data.interpretacion}
       </p>
     </div>

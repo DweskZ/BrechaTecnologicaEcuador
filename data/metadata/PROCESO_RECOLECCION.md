@@ -107,3 +107,16 @@ Cada proceso de descarga generó un archivo de log en `data/logs/`:
 | `descarga_inec_socioeconomico.json` | Fecha, URL, categoría, archivo descargado, tamaño, hash MD5 |
 
 Estos logs permiten que cualquier investigador reproduzca exactamente el mismo proceso de recolección y verifique la integridad de los datos.
+---
+
+## 7. Actualizacion de recoleccion y microdatos (22 de junio de 2026)
+
+Se amplio el proceso para que `data/scripts/download_inec_socio_v2.py` no dependa solo de URLs fijas. El script rastrea la pagina vigente de estadisticas laborales del INEC y descarga el paquete mas reciente detectado.
+
+**Resultado actualizado:**
+- Empleo vigente detectado: mayo 2026 (`202605`).
+- Nueva carpeta cruda: `data/raw/inec_socioeconomico/empleo_202605/`.
+- Archivos descargados para mayo 2026: tabulado Excel, base ENEMDU CSV, diccionario de variables, guia de usuario y boletin PDF.
+- Extraccion ZIP actualizada: 439 archivos extraidos, 0 errores, registrado en `data/logs/extraccion_zips.json`.
+
+Adicionalmente, se agrego una capa de microdatos con `data/scripts/build_microdata_aggregates.py`. Esta capa inventaria las bases de persona y hogar disponibles y genera agregados ponderados por area, provincia, sexo y grupos de edad cuando las variables existen. Los resultados quedan documentados en `data/logs/microdatos_cobertura.json`.

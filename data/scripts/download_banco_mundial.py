@@ -12,7 +12,7 @@ import requests
 import json
 import csv
 import hashlib
-import os
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -78,7 +78,7 @@ def md5_of_file(filepath: Path) -> str:
     return h.hexdigest()
 
 
-def download_indicator(code: str, meta: dict) -> dict | None:
+def download_indicator(code: str, meta: dict, attempts: int = 3) -> dict | None:
     url = f"{BASE_URL}/{code}"
     params = {
         "format": "json",
@@ -88,11 +88,20 @@ def download_indicator(code: str, meta: dict) -> dict | None:
 
     print(f"  Descargando {code} - {meta['nombre']}...")
 
-    try:
-        resp = requests.get(url, params=params, timeout=30)
-        resp.raise_for_status()
-    except requests.RequestException as e:
-        print(f"    ERROR: {e}")
+    last_error = None
+    resp = None
+    for attempt in range(1, attempts + 1):
+        try:
+            resp = requests.get(url, params=params, timeout=60)
+            resp.raise_for_status()
+            break
+        except requests.RequestException as e:
+            last_error = e
+            print(f"    Intento {attempt}/{attempts} fallido: {e}")
+            if attempt < attempts:
+                time.sleep(2 * attempt)
+    else:
+        print(f"    ERROR: {last_error}")
         return None
 
     data = resp.json()
@@ -136,6 +145,7 @@ def download_indicator(code: str, meta: dict) -> dict | None:
         "csv_path": str(csv_path),
         "json_md5": md5_of_file(json_path),
         "csv_md5": md5_of_file(csv_path),
+        "estado": "OK",
     }
 
 

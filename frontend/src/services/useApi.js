@@ -8,11 +8,14 @@ export function useApi(fetcher, deps = []) {
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
+    setError(null);
     fetcher()
       .then((d) => { if (!cancelled) setData(d); })
       .catch((e) => { if (!cancelled) setError(e.message); })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
+    // Callers pass explicit deps so inline fetchers do not refetch on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 
   return { data, loading, error };

@@ -75,3 +75,28 @@ def test_prediccion_cierre_brecha(client):
     resp = client.get("/api/prediccion/cierre-brecha?indicador=internet")
     assert resp.status_code == 200
     assert "resultados" in resp.json()
+
+
+def test_microdatos_resumen(client):
+    resp = client.get("/api/microdatos/resumen")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["inventario"]["registros"] > 0
+    assert data["tic"]["registros"] > 0
+    assert data["empleo"]["registros"] > 0
+
+
+def test_microdatos_tic_filtrado(client):
+    resp = client.get("/api/microdatos/tic?dimension=area&anio=2025&limit=20")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert len(data) > 0
+    assert all(row["dimension"] == "area" for row in data)
+
+
+def test_microdatos_empleo_filtrado(client):
+    resp = client.get("/api/microdatos/empleo?dimension=sexo&variable=desempleo&limit=20")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert len(data) > 0
+    assert all(row["dimension"] == "sexo" for row in data)

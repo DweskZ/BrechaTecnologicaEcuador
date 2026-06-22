@@ -1,0 +1,361 @@
+{
+  "fecha_ejecucion": "2026-06-22 14:12:39",
+  "total_extraidos": 439,
+  "errores": [],
+  "resultados": [
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_202605\\202605_Diccionario_de_variables_ENEMDU.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_202605\\202605_Diccionario_de_variables_ENEMDU",
+      "archivos_extraidos": 6
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_202605\\2_BDD_DATOS_ABIERTOS_ENEMDU_2026_05_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_202605\\2_BDD_DATOS_ABIERTOS_ENEMDU_2026_05_CSV",
+      "archivos_extraidos": 9
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\1_BDD_ENEMDU_2023_12_SPSS.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\1_BDD_ENEMDU_2023_12_SPSS",
+      "archivos_extraidos": 5
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\202101_Fichas%20metodologicas_ENEMDU.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\202101_Fichas%20metodologicas_ENEMDU",
+      "archivos_extraidos": 21
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\202102_Sintaxis%20indicadores_ENEMDU.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\202102_Sintaxis%20indicadores_ENEMDU",
+      "archivos_extraidos": 5
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\202312_Diccionario_de_variables_ENEMDU.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\202312_Diccionario_de_variables_ENEMDU",
+      "archivos_extraidos": 8
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\202312_Tabulados_Mercado_Laboral_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\202312_Tabulados_Mercado_Laboral_CSV",
+      "archivos_extraidos": 10
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\2_BDD_DATOS_ABIERTOS_ENEMDU_2023_12_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\2_BDD_DATOS_ABIERTOS_ENEMDU_2023_12_CSV",
+      "archivos_extraidos": 12
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\Base_Match_dic18_dic19_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\Base_Match_dic18_dic19_CSV",
+      "archivos_extraidos": 3
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\Base_Match_dic18_dic19_SPSS.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\Base_Match_dic18_dic19_SPSS",
+      "archivos_extraidos": 1
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\Tabulados%20matriz_dic18_dic19_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2023\\Tabulados%20matriz_dic18_dic19_CSV",
+      "archivos_extraidos": 12
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\1_BDD_ENEMDU_2024_12_SPSS.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\1_BDD_ENEMDU_2024_12_SPSS",
+      "archivos_extraidos": 4
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\202101_Fichas%20metodologicas_ENEMDU.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\202101_Fichas%20metodologicas_ENEMDU",
+      "archivos_extraidos": 21
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\202102_Sintaxis%20indicadores_ENEMDU.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\202102_Sintaxis%20indicadores_ENEMDU",
+      "archivos_extraidos": 5
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\202412_Diccionario_de_variables_ENEMDU.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\202412_Diccionario_de_variables_ENEMDU",
+      "archivos_extraidos": 6
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\202412_Tabulados_Mercado_Laboral_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\202412_Tabulados_Mercado_Laboral_CSV",
+      "archivos_extraidos": 10
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\2_BDD_DATOS_ABIERTOS_ENEMDU_2024_12_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\2_BDD_DATOS_ABIERTOS_ENEMDU_2024_12_CSV",
+      "archivos_extraidos": 9
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\Base_Match_dic18_dic19_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\Base_Match_dic18_dic19_CSV",
+      "archivos_extraidos": 3
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\Base_Match_dic18_dic19_SPSS.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\Base_Match_dic18_dic19_SPSS",
+      "archivos_extraidos": 1
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\Tabulados%20matriz_dic18_dic19_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2024\\Tabulados%20matriz_dic18_dic19_CSV",
+      "archivos_extraidos": 12
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\1_BDD_ENEMDU_2025_12_SPSS.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\1_BDD_ENEMDU_2025_12_SPSS",
+      "archivos_extraidos": 4
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\202101_Fichas%20metodologicas_ENEMDU.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\202101_Fichas%20metodologicas_ENEMDU",
+      "archivos_extraidos": 21
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\202102_Sintaxis%20indicadores_ENEMDU.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\202102_Sintaxis%20indicadores_ENEMDU",
+      "archivos_extraidos": 5
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\202512_Diccionario_de_variables_ENEMDU.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\202512_Diccionario_de_variables_ENEMDU",
+      "archivos_extraidos": 6
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\202512_Tabulados_Mercado_Laboral_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\202512_Tabulados_Mercado_Laboral_CSV",
+      "archivos_extraidos": 10
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\2_BDD_DATOS_ABIERTOS_ENEMDU_2025_12_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\2_BDD_DATOS_ABIERTOS_ENEMDU_2025_12_CSV",
+      "archivos_extraidos": 9
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\Base_Match_dic18_dic19_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\Base_Match_dic18_dic19_CSV",
+      "archivos_extraidos": 3
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\Base_Match_dic18_dic19_SPSS.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\Base_Match_dic18_dic19_SPSS",
+      "archivos_extraidos": 1
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\Tabulados%20matriz_dic18_dic19_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_dic2025\\Tabulados%20matriz_dic18_dic19_CSV",
+      "archivos_extraidos": 12
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_feb2026\\202602_Diccionario_de_variables_ENEMDU.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_feb2026\\202602_Diccionario_de_variables_ENEMDU",
+      "archivos_extraidos": 6
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_feb2026\\202602_Tabulados_Mercado_Laboral_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_feb2026\\202602_Tabulados_Mercado_Laboral_CSV",
+      "archivos_extraidos": 10
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\empleo_feb2026\\2_BDD_DATOS_ABIERTOS_ENEMDU_2026_02_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\empleo_feb2026\\2_BDD_DATOS_ABIERTOS_ENEMDU_2026_02_CSV",
+      "archivos_extraidos": 9
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\enemdu_trim1_2025\\1_BDD_ENEMDU_2025_I_TRIMESTRE_SPSS.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\enemdu_trim1_2025\\1_BDD_ENEMDU_2025_I_TRIMESTRE_SPSS",
+      "archivos_extraidos": 3
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\enemdu_trim1_2025\\202101_Fichas%20metodologicas_ENEMDU.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\enemdu_trim1_2025\\202101_Fichas%20metodologicas_ENEMDU",
+      "archivos_extraidos": 21
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\enemdu_trim1_2025\\2021_III_trimestre_Sintaxis%20indicadores_ENEMDU.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\enemdu_trim1_2025\\2021_III_trimestre_Sintaxis%20indicadores_ENEMDU",
+      "archivos_extraidos": 4
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\enemdu_trim1_2025\\2025_I_trimestre_Diccionario_de_variables_ENEMDU.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\enemdu_trim1_2025\\2025_I_trimestre_Diccionario_de_variables_ENEMDU",
+      "archivos_extraidos": 4
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\enemdu_trim1_2025\\2025_I_trimestre_Tabulados_Mercado_Laboral_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\enemdu_trim1_2025\\2025_I_trimestre_Tabulados_Mercado_Laboral_CSV",
+      "archivos_extraidos": 10
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\enemdu_trim1_2025\\2_BDD_DATOS_ABIERTOS_ENEMDU_2025_I_TRIMESTRE_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\enemdu_trim1_2025\\2_BDD_DATOS_ABIERTOS_ENEMDU_2025_I_TRIMESTRE_CSV",
+      "archivos_extraidos": 6
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\pobreza\\Bases_de_Datos_ENEMDU_diciembre_2025\\1_BDD_ENEMDU_2025_12_SPSS.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\pobreza\\Bases_de_Datos_ENEMDU_diciembre_2025\\1_BDD_ENEMDU_2025_12_SPSS",
+      "archivos_extraidos": 4
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\pobreza\\Bases_de_Datos_ENEMDU_diciembre_2025\\2_BDD_DATOS_ABIERTOS_ENEMDU_2025_12_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\pobreza\\Bases_de_Datos_ENEMDU_diciembre_2025\\2_BDD_DATOS_ABIERTOS_ENEMDU_2025_12_CSV",
+      "archivos_extraidos": 9
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\pobreza\\Bases_de_Datos_ENEMDU_diciembre_2025.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\pobreza\\Bases_de_Datos_ENEMDU_diciembre_2025",
+      "archivos_extraidos": 2
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\pobreza\\tabulados_pobreza_diciembre_2025\\202512_Tabulados_Pobreza_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\pobreza\\tabulados_pobreza_diciembre_2025\\202512_Tabulados_Pobreza_CSV",
+      "archivos_extraidos": 13
+    },
+    {
+      "zip": "data\\raw\\inec_socioeconomico\\pobreza\\tabulados_pobreza_diciembre_2025.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_socioeconomico\\pobreza\\tabulados_pobreza_diciembre_2025",
+      "archivos_extraidos": 2
+    },
+    {
+      "zip": "data\\raw\\inec_tic\\2017\\122017_Tabulado%20TICS%20CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_tic\\2017\\122017_Tabulado%20TICS%20CSV",
+      "archivos_extraidos": 12
+    },
+    {
+      "zip": "data\\raw\\inec_tic\\2018\\201812_Tabulados%20_TIC_Multiproposito_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_tic\\2018\\201812_Tabulados%20_TIC_Multiproposito_CSV",
+      "archivos_extraidos": 14
+    },
+    {
+      "zip": "data\\raw\\inec_tic\\2018\\Bases_datos_multiproposito_TIC_spss_stata_csv\\BDD_MULTI_TIC_2018_12_SPSS_.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_tic\\2018\\Bases_datos_multiproposito_TIC_spss_stata_csv\\BDD_MULTI_TIC_2018_12_SPSS_",
+      "archivos_extraidos": 3
+    },
+    {
+      "zip": "data\\raw\\inec_tic\\2018\\Bases_datos_multiproposito_TIC_spss_stata_csv\\BDD_MULTI_TIC_2018_12_STATA 14.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_tic\\2018\\Bases_datos_multiproposito_TIC_spss_stata_csv\\BDD_MULTI_TIC_2018_12_STATA 14",
+      "archivos_extraidos": 3
+    },
+    {
+      "zip": "data\\raw\\inec_tic\\2018\\Bases_datos_multiproposito_TIC_spss_stata_csv\\BDD_MULTI_TIC_2018_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_tic\\2018\\Bases_datos_multiproposito_TIC_spss_stata_csv\\BDD_MULTI_TIC_2018_CSV",
+      "archivos_extraidos": 3
+    },
+    {
+      "zip": "data\\raw\\inec_tic\\2018\\Bases_datos_multiproposito_TIC_spss_stata_csv.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_tic\\2018\\Bases_datos_multiproposito_TIC_spss_stata_csv",
+      "archivos_extraidos": 3
+    },
+    {
+      "zip": "data\\raw\\inec_tic\\2019\\201912_Tabulado_TIC_Multiproposito_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_tic\\2019\\201912_Tabulado_TIC_Multiproposito_CSV",
+      "archivos_extraidos": 15
+    },
+    {
+      "zip": "data\\raw\\inec_tic\\2019\\BDD_DATOS_ABIERTOS_MULTI%20_TIC_2019_12_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_tic\\2019\\BDD_DATOS_ABIERTOS_MULTI%20_TIC_2019_12_CSV",
+      "archivos_extraidos": 4
+    },
+    {
+      "zip": "data\\raw\\inec_tic\\2020\\202012_Tabulado_TIC_Multiproposito_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_tic\\2020\\202012_Tabulado_TIC_Multiproposito_CSV",
+      "archivos_extraidos": 15
+    },
+    {
+      "zip": "data\\raw\\inec_tic\\2020\\BDD_DATOS_ABIERTOS_MULTI_2020_12_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_tic\\2020\\BDD_DATOS_ABIERTOS_MULTI_2020_12_CSV",
+      "archivos_extraidos": 4
+    },
+    {
+      "zip": "data\\raw\\inec_tic\\2022\\2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2022_07_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_tic\\2022\\2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2022_07_CSV",
+      "archivos_extraidos": 4
+    },
+    {
+      "zip": "data\\raw\\inec_tic\\2023\\2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2023_07_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_tic\\2023\\2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2023_07_CSV",
+      "archivos_extraidos": 4
+    },
+    {
+      "zip": "data\\raw\\inec_tic\\2024\\202407_ Tabulados_Tecnologia_de_la_Informacion_y_Comunicacion-TICs_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_tic\\2024\\202407_ Tabulados_Tecnologia_de_la_Informacion_y_Comunicacion-TICs_CSV",
+      "archivos_extraidos": 5
+    },
+    {
+      "zip": "data\\raw\\inec_tic\\2024\\2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2024_07_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_tic\\2024\\2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2024_07_CSV",
+      "archivos_extraidos": 4
+    },
+    {
+      "zip": "data\\raw\\inec_tic\\2025\\202507_Tabulados_TICs_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_tic\\2025\\202507_Tabulados_TICs_CSV",
+      "archivos_extraidos": 5
+    },
+    {
+      "zip": "data\\raw\\inec_tic\\2025\\2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2025_07_CSV.zip",
+      "estado": "OK",
+      "destino": "data\\raw\\inec_tic\\2025\\2_BDD_DATOS_ABIERTOS_ENEMDU_TICS_2025_07_CSV",
+      "archivos_extraidos": 4
+    }
+  ]
+}
