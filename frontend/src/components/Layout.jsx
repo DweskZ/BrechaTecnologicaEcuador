@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { BarChart3, GitCompare, TrendingUp, Home, Rocket } from "lucide-react";
+import { BarChart3, Database, GitCompare, TrendingUp, Home, Rocket, Scale } from "lucide-react";
 
 const links = [
   { to: "/", icon: Home, label: "Dashboard" },
@@ -7,6 +7,8 @@ const links = [
   { to: "/correlaciones", icon: GitCompare, label: "Correlaciones" },
   { to: "/tendencias", icon: TrendingUp, label: "Tendencias" },
   { to: "/proyecciones", icon: Rocket, label: "Proyecciones" },
+  { to: "/comparativo", icon: Scale, label: "Comparativo" },
+  { to: "/microdatos", icon: Database, label: "Microdatos" },
 ];
 
 export default function Layout() {
@@ -16,11 +18,11 @@ export default function Layout() {
         width: 240, background: "#1a1a2e", color: "#fff", padding: "24px 0",
         display: "flex", flexDirection: "column", flexShrink: 0,
       }}>
-        <div style={{ padding: "0 20px 24px", borderBottom: "1px solid #333" }}>
-          <h2 style={{ fontSize: 16, margin: 0, fontWeight: 700, color: "#7c83ff" }}>
+        <div style={{ padding: "0 20px 24px", borderBottom: "1px solid #2c2c44" }}>
+          <h2 style={{ fontSize: 17, margin: 0, fontWeight: 700, color: "#aab0ff", letterSpacing: "-0.01em" }}>
             Analítica Ecuador
           </h2>
-          <p style={{ fontSize: 11, margin: "4px 0 0", color: "#888" }}>
+          <p style={{ fontSize: 12, margin: "5px 0 0", color: "#a8adc4" }}>
             Brecha Digital · ULEAM
           </p>
         </div>
@@ -32,10 +34,11 @@ export default function Layout() {
               end={to === "/"}
               style={({ isActive }) => ({
                 display: "flex", alignItems: "center", gap: 10,
-                padding: "10px 20px", textDecoration: "none", fontSize: 14,
-                color: isActive ? "#fff" : "#999",
-                background: isActive ? "#7c83ff22" : "transparent",
-                borderLeft: isActive ? "3px solid #7c83ff" : "3px solid transparent",
+                padding: "11px 20px", textDecoration: "none", fontSize: 14.5,
+                fontWeight: isActive ? 600 : 500,
+                color: isActive ? "#fff" : "#c4c8da",
+                background: isActive ? "#7c83ff2e" : "transparent",
+                borderLeft: isActive ? "3px solid #8b92ff" : "3px solid transparent",
                 transition: "all 0.15s",
               })}
             >

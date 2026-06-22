@@ -353,3 +353,25 @@ Esto permite verificar la integridad de los datos y reproducir exactamente el mi
 > Comisión Económica para América Latina y el Caribe [CEPAL]. (2024). *Estado de la banda ancha en América Latina y el Caribe 2024*. Naciones Unidas. https://www.cepal.org/es/publicaciones
 
 > World Bank. (2024). *Ecuador Digital Economy Diagnostic*. World Bank Group. https://documents.worldbank.org
+---
+
+## 11. Actualizacion de cobertura y microdatos (22 de junio de 2026)
+
+El proceso fue ampliado para aprovechar microdatos del INEC ademas de tabulados oficiales.
+
+### 11.1 Empleo INEC actualizado
+
+El script `data/scripts/download_inec_socio_v2.py` rastrea la pagina vigente `https://www.ecuadorencifras.gob.ec/estadisticas-laborales-enemdu/` y detecto como publicacion mas reciente el periodo mayo 2026 (`202605`). La base cruda quedo en `data/raw/inec_socioeconomico/empleo_202605/`.
+
+La salida procesada `data/processed/inec_empleo_tasas.csv` contiene 7,349 registros y cubre el periodo 2007-2026.
+
+### 11.2 Capa de microdatos
+
+La nueva capa generada por `data/scripts/build_microdata_aggregates.py` usa factores de expansion (`fexp` o variantes detectadas) y produce:
+
+- `data/processed/inventario_microdatos.csv`: 26 archivos inventariados.
+- `data/processed/inec_tic_micro_agregados.csv`: 12,630 agregados TIC desde microdatos, 2018-2025.
+- `data/processed/inec_empleo_micro_agregados.csv`: 12,767 agregados laborales desde microdatos, 2023-2026.
+- `data/logs/microdatos_cobertura.json`: variables usadas, archivos procesados y cobertura.
+
+Esta capa permite analisis por area, provincia, sexo y grupos de edad cuando las columnas estan disponibles. Los tabulados oficiales siguen siendo la fuente canonica para cifras nacionales de publicacion.

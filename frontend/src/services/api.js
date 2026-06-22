@@ -16,6 +16,7 @@ export const api = {
   },
   bancoMundialIndicadores: () => fetchJson("/banco-mundial/indicadores"),
   comparacionRegional: () => fetchJson("/banco-mundial/comparacion-regional"),
+  comparacionFuentes: () => fetchJson("/comparativo/fuentes"),
 
   ticSeries: (params = {}) => {
     const q = new URLSearchParams(params).toString();
@@ -30,6 +31,21 @@ export const api = {
   empleo: (params = {}) => {
     const q = new URLSearchParams(params).toString();
     return fetchJson(`/empleo${q ? "?" + q : ""}`);
+  },
+
+  microdatosResumen: () => fetchJson("/microdatos/resumen"),
+  microdatosCatalogo: () => fetchJson("/microdatos/catalogo"),
+  microdatosInventario: (params = {}) => {
+    const q = new URLSearchParams(params).toString();
+    return fetchJson(`/microdatos/inventario${q ? "?" + q : ""}`);
+  },
+  microdatosTic: (params = {}) => {
+    const q = new URLSearchParams(params).toString();
+    return fetchJson(`/microdatos/tic${q ? "?" + q : ""}`);
+  },
+  microdatosEmpleo: (params = {}) => {
+    const q = new URLSearchParams(params).toString();
+    return fetchJson(`/microdatos/empleo${q ? "?" + q : ""}`);
   },
 
   pobreza: (params = {}) => {

@@ -1,27 +1,373 @@
 {
-  "fecha_ejecucion": "2026-04-09 19:39:36",
+  "fecha_ejecucion": "2026-06-22 14:06:59",
   "resultados": {
     "banco_mundial": {
-      "filas": 207,
-      "estado": "OK"
+      "estado": "OK",
+      "archivos": [
+        {
+          "archivo": "data\\processed\\banco_mundial_indicadores.csv",
+          "filas": 207,
+          "columnas": 5,
+          "md5": "842731470430221e7998b5d4d1419c6a"
+        },
+        {
+          "archivo": "data\\processed\\banco_mundial_pivot.csv",
+          "filas": 26,
+          "columnas": 10,
+          "md5": "36d6775711dcd86d5049ab3c60bac0e4"
+        }
+      ],
+      "indicadores": {
+        "IT.NET.USER.ZS": {
+          "estado": "OK",
+          "archivo": "data\\raw\\banco_mundial\\IT.NET.USER.ZS.csv",
+          "registros_totales": 26,
+          "registros_con_valor": 25,
+          "registros_nulos": 1
+        },
+        "IT.CEL.SETS.P2": {
+          "estado": "OK",
+          "archivo": "data\\raw\\banco_mundial\\IT.CEL.SETS.P2.csv",
+          "registros_totales": 26,
+          "registros_con_valor": 25,
+          "registros_nulos": 1
+        },
+        "IT.NET.BBND.P2": {
+          "estado": "OK",
+          "archivo": "data\\raw\\banco_mundial\\IT.NET.BBND.P2.csv",
+          "registros_totales": 26,
+          "registros_con_valor": 24,
+          "registros_nulos": 2
+        },
+        "NY.GDP.PCAP.CD": {
+          "estado": "OK",
+          "archivo": "data\\raw\\banco_mundial\\NY.GDP.PCAP.CD.csv",
+          "registros_totales": 26,
+          "registros_con_valor": 25,
+          "registros_nulos": 1
+        },
+        "SI.POV.DDAY": {
+          "estado": "OK",
+          "archivo": "data\\raw\\banco_mundial\\SI.POV.DDAY.csv",
+          "registros_totales": 26,
+          "registros_con_valor": 24,
+          "registros_nulos": 2
+        },
+        "SE.ADT.LITR.ZS": {
+          "estado": "OK",
+          "archivo": "data\\raw\\banco_mundial\\SE.ADT.LITR.ZS.csv",
+          "registros_totales": 26,
+          "registros_con_valor": 16,
+          "registros_nulos": 10
+        },
+        "SE.XPD.TOTL.GD.ZS": {
+          "estado": "OK",
+          "archivo": "data\\raw\\banco_mundial\\SE.XPD.TOTL.GD.ZS.csv",
+          "registros_totales": 26,
+          "registros_con_valor": 17,
+          "registros_nulos": 9
+        },
+        "SL.UEM.TOTL.ZS": {
+          "estado": "OK",
+          "archivo": "data\\raw\\banco_mundial\\SL.UEM.TOTL.ZS.csv",
+          "registros_totales": 26,
+          "registros_con_valor": 26,
+          "registros_nulos": 0
+        },
+        "SP.URB.TOTL.IN.ZS": {
+          "estado": "OK",
+          "archivo": "data\\raw\\banco_mundial\\SP.URB.TOTL.IN.ZS.csv",
+          "registros_totales": 26,
+          "registros_con_valor": 25,
+          "registros_nulos": 1
+        }
+      }
     },
     "inec_tic_series": {
-      "filas": 198,
-      "estado": "OK"
+      "estado": "OK",
+      "archivo_fuente": "data\\raw\\inec_tic\\2025\\202507_Tabulados_TICs_CSV\\3. Series.csv",
+      "salida": {
+        "archivo": "data\\processed\\inec_tic_series.csv",
+        "filas": 198,
+        "columnas": 5,
+        "md5": "3a295d8d9a2cbd6eccc3d9126e6b6261"
+      }
     },
     "inec_tic_porcentajes": {
-      "filas": 432,
-      "estado": "OK"
+      "estado": "OK",
+      "archivo_fuente": "data\\raw\\inec_tic\\2025\\202507_Tabulados_TICs_CSV\\2. Porcentaje.csv",
+      "salida": {
+        "archivo": "data\\processed\\inec_tic_porcentajes_2025.csv",
+        "filas": 432,
+        "columnas": 5,
+        "md5": "8c4ac81e1af3f0023a042910b9e2d5b2"
+      }
     },
     "inec_empleo": {
-      "filas": 6999,
-      "estado": "OK"
+      "estado": "OK",
+      "archivo_fuente": "data\\raw\\inec_socioeconomico\\empleo_202605\\202605_Tabulados_Mercado_Laboral_EXCEL.XLSX",
+      "tipo_fuente": "excel",
+      "salida": {
+        "archivo": "data\\processed\\inec_empleo_tasas.csv",
+        "filas": 7349,
+        "columnas": 6,
+        "md5": "cdf43afdb3322732759dbb3e8615936c"
+      }
+    },
+    "inec_pobreza": {
+      "estado": "OK",
+      "archivo_fuente": "data\\raw\\inec_socioeconomico\\pobreza\\tabulados_pobreza_diciembre_2025\\202512_Tabulados_Pobreza_EXCEL.XLSX",
+      "hojas": {
+        "1.1.1.pobre_nacional": {
+          "estado": "OK",
+          "filas": 35
+        },
+        "1.1.2.pobre_urbana": {
+          "estado": "OK",
+          "filas": 37
+        },
+        "1.1.3.pobre_rural": {
+          "estado": "OK",
+          "filas": 35
+        },
+        "1.2.1.extpob_nacional": {
+          "estado": "OK",
+          "filas": 35
+        },
+        "1.2.2.extpob_urbana": {
+          "estado": "OK",
+          "filas": 37
+        },
+        "1.2.3.extpob_rural": {
+          "estado": "OK",
+          "filas": 35
+        }
+      },
+      "salida": {
+        "archivo": "data\\processed\\inec_pobreza.csv",
+        "filas": 214,
+        "columnas": 6,
+        "md5": "eabf7d6e045e5857ee27ee3247c0fd10"
+      }
+    }
+  },
+  "calidad": {
+    "banco_mundial": {
+      "estado": "OK",
+      "filas": 207,
+      "columnas": [
+        "anio",
+        "indicador_codigo",
+        "indicador_nombre",
+        "categoria",
+        "valor"
+      ],
+      "nulos_totales": 0,
+      "rango_anios": [
+        2000,
+        2025
+      ],
+      "anios": [
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "indicadores": [
+        "IT.CEL.SETS.P2",
+        "IT.NET.BBND.P2",
+        "IT.NET.USER.ZS",
+        "NY.GDP.PCAP.CD",
+        "SE.ADT.LITR.ZS",
+        "SE.XPD.TOTL.GD.ZS",
+        "SI.POV.DDAY",
+        "SL.UEM.TOTL.ZS",
+        "SP.URB.TOTL.IN.ZS"
+      ]
+    },
+    "inec_tic_series": {
+      "estado": "OK",
+      "filas": 198,
+      "columnas": [
+        "indicador",
+        "anio",
+        "area",
+        "valor",
+        "fuente"
+      ],
+      "nulos_totales": 0,
+      "rango_anios": [
+        2014,
+        2025
+      ],
+      "anios": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "indicadores": [
+        "Analfabetismo digital (%)",
+        "Equipamiento tecnologico del hogar*  (%)",
+        "Hogares con acceso a internet (%)",
+        "Personas que tienen teléfono celular activado (%)",
+        "Personas que tienen teléfono inteligente (%)",
+        "Personas que utilizan interneta  (%)"
+      ]
+    },
+    "inec_tic_porcentajes": {
+      "estado": "OK",
+      "filas": 432,
+      "columnas": [
+        "periodo",
+        "indicador",
+        "categoria_tipo",
+        "categoria_valor",
+        "valor"
+      ],
+      "nulos_totales": 0,
+      "indicadores": [
+        "Analfabetismo digitalc (%)",
+        "Hogares con Equipamiento tecnologico* (%)",
+        "Hogares con acceso a Internet (%)",
+        "Personas que tienen teléfono celular activadoa (%)",
+        "Personas que tienen teléfono inteligenteb (%)",
+        "Personas que utilizan internet (%)"
+      ]
+    },
+    "inec_empleo": {
+      "estado": "OK",
+      "filas": 7349,
+      "columnas": [
+        "anio",
+        "mes",
+        "periodo",
+        "indicador",
+        "desagregacion",
+        "valor"
+      ],
+      "nulos_totales": 0,
+      "rango_anios": [
+        2007,
+        2026
+      ],
+      "anios": [
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "indicadores": [
+        "Desempleo (%)",
+        "Desempleo Abierto (%)",
+        "Desempleo Oculto (%)",
+        "Empleo Adecuado/Pleno (%)",
+        "Empleo Bruto (%)",
+        "Empleo Global (%)",
+        "Empleo no Clasificado (%)",
+        "Empleo no Remunerado (%)",
+        "Otro Empleo no pleno(%)",
+        "Participación Bruta (%)",
+        "Participación Global (%)",
+        "Subempleo (%)",
+        "Subempleo por  insuficiencia de ingresos (%)",
+        "Subempleo por insuficiencia de tiempo de trabajo (%)"
+      ]
+    },
+    "inec_pobreza": {
+      "estado": "OK",
+      "filas": 214,
+      "columnas": [
+        "anio",
+        "mes",
+        "tipo",
+        "area",
+        "indicador",
+        "valor"
+      ],
+      "nulos_totales": 0,
+      "rango_anios": [
+        2007,
+        2025
+      ],
+      "anios": [
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "indicadores": [
+        "Incidencia"
+      ]
     }
   },
   "archivos_generados": [
     "data\\processed\\banco_mundial_indicadores.csv",
     "data\\processed\\banco_mundial_pivot.csv",
+    "data\\processed\\banco_mundial_regional.csv",
     "data\\processed\\inec_empleo_tasas.csv",
+    "data\\processed\\inec_pobreza.csv",
+    "data\\processed\\inec_tic_porcentajes.csv",
     "data\\processed\\inec_tic_porcentajes_2025.csv",
     "data\\processed\\inec_tic_series.csv"
   ]

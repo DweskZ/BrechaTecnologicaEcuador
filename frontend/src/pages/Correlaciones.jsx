@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { Card, Loading, ErrorMsg } from "../components/ui";
+import { Card, Loading, ErrorMsg, PageHeader } from "../components/ui";
 import {
   ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   ZAxis,
@@ -35,20 +35,18 @@ export default function Correlaciones() {
 
   return (
     <div>
-      <h1 style={{ fontSize: 22, fontWeight: 700, margin: "0 0 4px", color: "#1a1a2e" }}>
-        Explorador de Correlaciones
-      </h1>
-      <p style={{ fontSize: 13, color: "#888", margin: "0 0 20px" }}>
-        Relación estadística entre factores socioeconómicos e indicadores tecnológicos (2000-2025)
-      </p>
+      <PageHeader
+        title="Explorador de Correlaciones"
+        subtitle="Relación estadística entre factores socioeconómicos e indicadores tecnológicos (2000-2025)"
+      />
 
       <div style={{ display: "flex", gap: 8, marginBottom: 20, flexWrap: "wrap" }}>
         {DEFAULT_PAIRS.map((p) => (
           <button key={p.label} onClick={() => { setVarX(p.x); setVarY(p.y); }} style={{
-            padding: "6px 14px", borderRadius: 6, border: "none", cursor: "pointer",
-            fontSize: 12, fontWeight: 500,
-            background: varX === p.x && varY === p.y ? "#7c83ff" : "#e8e8ee",
-            color: varX === p.x && varY === p.y ? "#fff" : "#555",
+            padding: "7px 14px", borderRadius: 6, border: "none", cursor: "pointer",
+            fontSize: 12.5, fontWeight: 600,
+            background: varX === p.x && varY === p.y ? "#5b62e8" : "#e7e9f2",
+            color: varX === p.x && varY === p.y ? "#fff" : "#374151",
           }}>
             {p.label}
           </button>
@@ -59,14 +57,14 @@ export default function Correlaciones() {
         <label style={{ fontSize: 13 }}>
           Variable X:{" "}
           <select value={varX} onChange={(e) => setVarX(e.target.value)}
-            style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #ddd", fontSize: 13 }}>
+            style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #cbd2e0", fontSize: 13 }}>
             {indicators.map((k) => <option key={k} value={k}>{INDICATOR_LABELS[k]}</option>)}
           </select>
         </label>
         <label style={{ fontSize: 13 }}>
           Variable Y:{" "}
           <select value={varY} onChange={(e) => setVarY(e.target.value)}
-            style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #ddd", fontSize: 13 }}>
+            style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #cbd2e0", fontSize: 13 }}>
             {indicators.map((k) => <option key={k} value={k}>{INDICATOR_LABELS[k]}</option>)}
           </select>
         </label>
@@ -77,23 +75,26 @@ export default function Correlaciones() {
           <Card title={`${INDICATOR_LABELS[varX]} vs ${INDICATOR_LABELS[varY]}`}>
             <ResponsiveContainer width="100%" height={400}>
               <ScatterChart>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                <XAxis dataKey={varX} name={INDICATOR_LABELS[varX]} fontSize={11}
-                  label={{ value: INDICATOR_LABELS[varX], position: "bottom", offset: -5, fontSize: 11 }} />
-                <YAxis dataKey={varY} name={INDICATOR_LABELS[varY]} fontSize={11}
-                  label={{ value: INDICATOR_LABELS[varY], angle: -90, position: "insideLeft", offset: 10, fontSize: 11 }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
+                <XAxis dataKey={varX} name={INDICATOR_LABELS[varX]} fontSize={12}
+                  label={{ value: INDICATOR_LABELS[varX], position: "bottom", offset: -5, fontSize: 12 }} />
+                <YAxis dataKey={varY} name={INDICATOR_LABELS[varY]} fontSize={12}
+                  label={{ value: INDICATOR_LABELS[varY], angle: -90, position: "insideLeft", offset: 10, fontSize: 12 }} />
                 <ZAxis dataKey="anio" range={[40, 200]} name="Año" />
                 <Tooltip cursor={{ strokeDasharray: "3 3" }}
                   formatter={(val, name) => [typeof val === "number" ? val.toFixed(2) : val, name]} />
-                <Scatter data={corr.data?.datos || []} fill="#7c83ff" fillOpacity={0.7} />
+                <Scatter data={corr.data?.datos || []} fill="#6b73ff" fillOpacity={0.7} />
               </ScatterChart>
             </ResponsiveContainer>
           </Card>
 
           <Card title="Resultado del Análisis">
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              <div style={{ padding: 16, background: "#f0f0ff", borderRadius: 10, borderLeft: "4px solid #7c83ff" }}>
-                <p style={{ fontSize: 14, fontWeight: 600, margin: "0 0 8px", color: "#333" }}>
+              <div style={{ padding: "14px 16px", background: "#eef0ff", borderRadius: 10, border: "1px solid #d9ddff" }}>
+                <p style={{ fontSize: 11, fontWeight: 700, margin: "0 0 6px", color: "#5b62e8", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                  Interpretación
+                </p>
+                <p style={{ fontSize: 14, fontWeight: 600, margin: 0, color: "#1f2937", lineHeight: 1.5 }}>
                   {corr.data?.interpretacion}
                 </p>
               </div>
@@ -106,7 +107,7 @@ export default function Correlaciones() {
                 desc="Mide la relación monotónica (no requiere linealidad)" />
 
               <div style={{ padding: 12, background: "#f8f8f8", borderRadius: 8 }}>
-                <p style={{ fontSize: 12, color: "#666", margin: 0 }}>
+                <p style={{ fontSize: 12, color: "#475569", margin: 0 }}>
                   <strong>N =</strong> {corr.data?.n_observaciones} observaciones
                 </p>
               </div>
@@ -122,11 +123,11 @@ function StatBox({ label, value, pValue, desc }) {
   const sig = pValue < 0.001 ? "***" : pValue < 0.01 ? "**" : pValue < 0.05 ? "*" : "ns";
   return (
     <div style={{ padding: 14, background: "#fafafa", borderRadius: 8 }}>
-      <div style={{ fontSize: 12, color: "#888" }}>{label}</div>
-      <div style={{ fontSize: 28, fontWeight: 700, color: "#1a1a2e" }}>
-        {value?.toFixed(4)} <span style={{ fontSize: 14, color: sig === "ns" ? "#ccc" : "#36d399" }}>{sig}</span>
+      <div style={{ fontSize: 12, color: "#5a6473" }}>{label}</div>
+      <div style={{ fontSize: 28, fontWeight: 700, color: "#16182b" }}>
+        {value?.toFixed(4)} <span style={{ fontSize: 15, fontWeight: 700, color: sig === "ns" ? "#9aa0ad" : "#059669" }}>{sig}</span>
       </div>
-      <div style={{ fontSize: 11, color: "#aaa" }}>p = {pValue?.toFixed(6)} · {desc}</div>
+      <div style={{ fontSize: 12, color: "#6b7280" }}>p = {pValue?.toFixed(6)} · {desc}</div>
     </div>
   );
 }

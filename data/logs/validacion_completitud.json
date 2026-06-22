@@ -1,0 +1,254 @@
+{
+  "fecha_ejecucion": "2026-06-22 15:12:55",
+  "banco_mundial": {
+    "estado": "OK",
+    "esperados": [
+      "IT.CEL.SETS.P2",
+      "IT.NET.BBND.P2",
+      "IT.NET.USER.ZS",
+      "NY.GDP.PCAP.CD",
+      "SE.ADT.LITR.ZS",
+      "SE.XPD.TOTL.GD.ZS",
+      "SI.POV.DDAY",
+      "SL.UEM.TOTL.ZS",
+      "SP.URB.TOTL.IN.ZS"
+    ],
+    "raw_disponibles": [
+      "IT.CEL.SETS.P2",
+      "IT.NET.BBND.P2",
+      "IT.NET.USER.ZS",
+      "NY.GDP.PCAP.CD",
+      "SE.ADT.LITR.ZS",
+      "SE.XPD.TOTL.GD.ZS",
+      "SI.POV.DDAY",
+      "SL.UEM.TOTL.ZS",
+      "SP.URB.TOTL.IN.ZS"
+    ],
+    "faltan_raw": [],
+    "faltan_procesados": [],
+    "procesado": {
+      "estado": "OK",
+      "archivo": "data\\processed\\banco_mundial_indicadores.csv",
+      "filas": 207,
+      "columnas": [
+        "anio",
+        "indicador_codigo",
+        "indicador_nombre",
+        "categoria",
+        "valor"
+      ],
+      "nulos_totales": 0,
+      "rango_anios": [
+        2000,
+        2025
+      ],
+      "anios_count": 26,
+      "indicadores": [
+        "IT.CEL.SETS.P2",
+        "IT.NET.BBND.P2",
+        "IT.NET.USER.ZS",
+        "NY.GDP.PCAP.CD",
+        "SE.ADT.LITR.ZS",
+        "SE.XPD.TOTL.GD.ZS",
+        "SI.POV.DDAY",
+        "SL.UEM.TOTL.ZS",
+        "SP.URB.TOTL.IN.ZS"
+      ],
+      "indicadores_count": 9
+    }
+  },
+  "inec_tic": {
+    "estado": "OK",
+    "anios_raw": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "faltan_2017_2025": [
+      2021
+    ],
+    "nota": "2021 puede no estar publicado/comparable para TIC.",
+    "series": {
+      "estado": "OK",
+      "archivo": "data\\processed\\inec_tic_series.csv",
+      "filas": 198,
+      "columnas": [
+        "indicador",
+        "anio",
+        "area",
+        "valor",
+        "fuente"
+      ],
+      "nulos_totales": 0,
+      "rango_anios": [
+        2014,
+        2025
+      ],
+      "anios_count": 11,
+      "indicadores_count": 6
+    },
+    "porcentajes": {
+      "estado": "OK",
+      "archivo": "data\\processed\\inec_tic_porcentajes_2025.csv",
+      "filas": 432,
+      "columnas": [
+        "periodo",
+        "indicador",
+        "categoria_tipo",
+        "categoria_valor",
+        "valor"
+      ],
+      "nulos_totales": 0,
+      "indicadores_count": 6
+    }
+  },
+  "inec_socioeconomico": {
+    "estado": "OK",
+    "empleo_dirs_raw": [
+      "empleo_202605",
+      "empleo_dic2023",
+      "empleo_dic2024",
+      "empleo_dic2025",
+      "empleo_feb2026"
+    ],
+    "periodo_raw_mas_reciente": "202605",
+    "periodo_procesado_mas_reciente": "202605",
+    "empleo": {
+      "estado": "OK",
+      "archivo": "data\\processed\\inec_empleo_tasas.csv",
+      "filas": 7349,
+      "columnas": [
+        "anio",
+        "mes",
+        "periodo",
+        "indicador",
+        "desagregacion",
+        "valor"
+      ],
+      "nulos_totales": 0,
+      "rango_anios": [
+        2007,
+        2026
+      ],
+      "anios_count": 20,
+      "indicadores_count": 14
+    },
+    "pobreza": {
+      "estado": "OK",
+      "archivo": "data\\processed\\inec_pobreza.csv",
+      "filas": 214,
+      "columnas": [
+        "anio",
+        "mes",
+        "tipo",
+        "area",
+        "indicador",
+        "valor"
+      ],
+      "nulos_totales": 0,
+      "rango_anios": [
+        2007,
+        2025
+      ],
+      "anios_count": 19,
+      "indicadores_count": 1
+    }
+  },
+  "microdatos": {
+    "estado": "OK",
+    "inventario": {
+      "estado": "OK",
+      "archivo": "data\\processed\\inventario_microdatos.csv",
+      "filas": 26,
+      "columnas": [
+        "archivo",
+        "tipo",
+        "estado",
+        "error",
+        "filas",
+        "columnas",
+        "periodo",
+        "anio",
+        "factor_col",
+        "area_col",
+        "city_col",
+        "sex_col",
+        "age_col",
+        "variables_utiles",
+        "variables_utiles_count"
+      ],
+      "nulos_totales": 59,
+      "rango_anios": [
+        2018,
+        2026
+      ],
+      "anios_count": 8
+    },
+    "tic_micro_agregados": {
+      "estado": "OK",
+      "archivo": "data\\processed\\inec_tic_micro_agregados.csv",
+      "filas": 12630,
+      "columnas": [
+        "fuente_archivo",
+        "tipo_microdato",
+        "periodo",
+        "anio",
+        "variable",
+        "indicador",
+        "metrica",
+        "dimension",
+        "categoria",
+        "valor",
+        "peso_total",
+        "n_muestra",
+        "area",
+        "provincia_codigo",
+        "sexo",
+        "edad_grupo"
+      ],
+      "nulos_totales": 35282,
+      "rango_anios": [
+        2018,
+        2025
+      ],
+      "anios_count": 7,
+      "indicadores_count": 97
+    },
+    "empleo_micro_agregados": {
+      "estado": "OK",
+      "archivo": "data\\processed\\inec_empleo_micro_agregados.csv",
+      "filas": 12767,
+      "columnas": [
+        "fuente_archivo",
+        "tipo_microdato",
+        "periodo",
+        "anio",
+        "variable",
+        "indicador",
+        "metrica",
+        "dimension",
+        "categoria",
+        "valor",
+        "peso_total",
+        "n_muestra",
+        "area",
+        "provincia_codigo",
+        "sexo",
+        "edad_grupo"
+      ],
+      "nulos_totales": 34721,
+      "rango_anios": [
+        2023,
+        2026
+      ],
+      "anios_count": 4,
+      "indicadores_count": 6
+    },
+    "valores_finitos": true
+  }
+}

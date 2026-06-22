@@ -1,12 +1,11 @@
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { KpiCard, Card, Loading, ErrorMsg } from "../components/ui";
+import { KpiCard, Card, Loading, ErrorMsg, PageHeader, SectionTitle } from "../components/ui";
+import { chart as COLORS } from "../theme";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
   BarChart, Bar, Cell,
 } from "recharts";
-
-const COLORS = ["#7c83ff", "#ff6b8a", "#36d399", "#f7b955", "#5bbcff", "#c084fc"];
 
 const PAISES_NOMBRE = { ECU: "Ecuador", COL: "Colombia", PER: "Perú", BOL: "Bolivia", CHL: "Chile", LAC: "Am. Latina y Caribe" };
 
@@ -40,30 +39,29 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h1 style={{ fontSize: 22, fontWeight: 700, margin: "0 0 4px", color: "#1a1a2e" }}>
-        Brecha Digital en el Ecuador
-      </h1>
-      <p style={{ fontSize: 13, color: "#888", margin: "0 0 24px" }}>
-        Factores socioeconómicos y acceso a recursos tecnológicos · Datos INEC y Banco Mundial
-      </p>
+      <PageHeader
+        title="Brecha Digital en el Ecuador"
+        subtitle="Factores socioeconómicos y acceso a recursos tecnológicos · Datos INEC y Banco Mundial"
+      />
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginBottom: 24 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginBottom: 28 }}>
         {kpiCards.map((k, i) => (
           <KpiCard key={i} title={k.title} value={k.value ?? "N/D"} unit={k.unit} color={k.color}
             subtitle={`Año ${kpiData?.[Object.keys(kpiData)[0]]?.anio || 2025}`} />
         ))}
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 20 }}>
-        <Card title="Evolución de Indicadores TIC (Nacional)">
+      <SectionTitle hint="Cómo evolucionan los indicadores en el país">Panorama nacional</SectionTitle>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 28 }}>
+        <Card title="Evolución de indicadores TIC (nacional)">
           {series.loading ? <Loading /> : (
             <ResponsiveContainer width="100%" height={320}>
               <LineChart data={seriesChart}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
                 <XAxis dataKey="anio" fontSize={12} />
                 <YAxis fontSize={12} domain={[0, 100]} />
                 <Tooltip />
-                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
                 {Object.keys(seriesChart[0] || {}).filter(k => k !== "anio").map((k, i) => (
                   <Line key={k} type="monotone" dataKey={k} stroke={COLORS[i % COLORS.length]}
                     strokeWidth={2} dot={{ r: 3 }} name={k} />
@@ -73,40 +71,42 @@ export default function Dashboard() {
           )}
         </Card>
 
-        <Card title="Brecha Digital: Quintil 1 (más pobre) vs Quintil 5 (más rico)">
-          {quintil.loading ? <Loading /> : (
+        <Card title="Brecha urbano vs rural (evolución histórica)">
+          {brecha.loading ? <Loading /> : (
             <ResponsiveContainer width="100%" height={320}>
-              <BarChart data={formatQuintil(quintil.data)} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                <XAxis type="number" fontSize={12} domain={[0, 100]} />
-                <YAxis type="category" dataKey="name" fontSize={10} width={140} />
+              <LineChart data={brechaChart}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
+                <XAxis dataKey="anio" fontSize={12} />
+                <YAxis fontSize={12} />
                 <Tooltip />
-                <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar dataKey="Quintil 1" fill="#ff6b8a" radius={[0, 4, 4, 0]} />
-                <Bar dataKey="Quintil 5" fill="#7c83ff" radius={[0, 4, 4, 0]} />
-              </BarChart>
+                <Legend wrapperStyle={{ fontSize: 12 }} />
+                <Line type="monotone" dataKey="Urbana" stroke={COLORS[0]} strokeWidth={2} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="Rural" stroke={COLORS[1]} strokeWidth={2} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="Brecha" stroke={COLORS[3]} strokeWidth={2} strokeDasharray="5 5" dot={{ r: 3 }} />
+              </LineChart>
             </ResponsiveContainer>
           )}
         </Card>
       </div>
 
-      <Card title="Brecha Urbano vs Rural (evolución histórica)" style={{ marginBottom: 20 }}>
-        {brecha.loading ? <Loading /> : (
-          <ResponsiveContainer width="100%" height={300}>
-            <LineChart data={brechaChart}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-              <XAxis dataKey="anio" fontSize={12} />
-              <YAxis fontSize={12} />
+      <SectionTitle hint="Quién queda atrás dentro del país">Desigualdad interna</SectionTitle>
+      <Card title="Acceso tecnológico: Quintil 1 (más pobre) vs Quintil 5 (más rico)" style={{ marginBottom: 28 }}>
+        {quintil.loading ? <Loading /> : (
+          <ResponsiveContainer width="100%" height={340}>
+            <BarChart data={formatQuintil(quintil.data)} layout="vertical">
+              <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
+              <XAxis type="number" fontSize={12} domain={[0, 100]} />
+              <YAxis type="category" dataKey="name" fontSize={12} width={180} />
               <Tooltip />
-              <Legend wrapperStyle={{ fontSize: 11 }} />
-              <Line type="monotone" dataKey="Urbana" stroke="#7c83ff" strokeWidth={2} dot={{ r: 3 }} />
-              <Line type="monotone" dataKey="Rural" stroke="#ff6b8a" strokeWidth={2} dot={{ r: 3 }} />
-              <Line type="monotone" dataKey="Brecha" stroke="#f7b955" strokeWidth={2} strokeDasharray="5 5" dot={{ r: 3 }} />
-            </LineChart>
+              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Bar dataKey="Quintil 1" fill={COLORS[1]} radius={[0, 4, 4, 0]} />
+              <Bar dataKey="Quintil 5" fill={COLORS[0]} radius={[0, 4, 4, 0]} />
+            </BarChart>
           </ResponsiveContainer>
         )}
       </Card>
 
+      <SectionTitle hint="Dónde está Ecuador frente a sus vecinos">Contexto regional</SectionTitle>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
         <Card title={`Ecuador vs la región: uso de Internet (${regional.data?.ranking_actual?.[0]?.anio ?? ""})`}>
           {regional.loading ? <Loading /> : regional.error || regional.data?.error ? (
@@ -114,13 +114,13 @@ export default function Dashboard() {
           ) : (
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={buildRankingChart(regional.data)} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
                 <XAxis type="number" fontSize={12} domain={[0, 100]} unit="%" />
                 <YAxis type="category" dataKey="pais" fontSize={12} width={110} />
                 <Tooltip formatter={(v) => `${v}%`} />
                 <Bar dataKey="valor" radius={[0, 4, 4, 0]}>
                   {buildRankingChart(regional.data).map((entry, i) => (
-                    <Cell key={i} fill={entry.pais_codigo === "ECU" ? "#7c83ff" : "#d8dae8"} />
+                    <Cell key={i} fill={entry.pais_codigo === "ECU" ? COLORS[0] : "#cdd2e3"} />
                   ))}
                 </Bar>
               </BarChart>
@@ -134,14 +134,14 @@ export default function Dashboard() {
           ) : (
             <ResponsiveContainer width="100%" height={300}>
               <LineChart data={regional.data.evolucion_uso_internet}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
                 <XAxis dataKey="anio" fontSize={12} />
                 <YAxis fontSize={12} unit="%" />
                 <Tooltip formatter={(v) => `${v}%`} />
-                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
                 {Object.keys(PAISES_NOMBRE).map((codigo, i) => (
                   <Line key={codigo} type="monotone" dataKey={codigo} name={PAISES_NOMBRE[codigo]}
-                    stroke={codigo === "ECU" ? "#7c83ff" : COLORS[(i + 1) % COLORS.length]}
+                    stroke={codigo === "ECU" ? COLORS[0] : COLORS[(i + 1) % COLORS.length]}
                     strokeWidth={codigo === "ECU" ? 3 : 1.5}
                     dot={false} connectNulls />
                 ))}

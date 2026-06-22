@@ -1,0 +1,210 @@
+{
+  "banco_mundial": {
+    "estado": "OK",
+    "filas": 207,
+    "columnas": [
+      "anio",
+      "indicador_codigo",
+      "indicador_nombre",
+      "categoria",
+      "valor"
+    ],
+    "nulos_totales": 0,
+    "rango_anios": [
+      2000,
+      2025
+    ],
+    "anios": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "indicadores": [
+      "IT.CEL.SETS.P2",
+      "IT.NET.BBND.P2",
+      "IT.NET.USER.ZS",
+      "NY.GDP.PCAP.CD",
+      "SE.ADT.LITR.ZS",
+      "SE.XPD.TOTL.GD.ZS",
+      "SI.POV.DDAY",
+      "SL.UEM.TOTL.ZS",
+      "SP.URB.TOTL.IN.ZS"
+    ]
+  },
+  "inec_tic_series": {
+    "estado": "OK",
+    "filas": 198,
+    "columnas": [
+      "indicador",
+      "anio",
+      "area",
+      "valor",
+      "fuente"
+    ],
+    "nulos_totales": 0,
+    "rango_anios": [
+      2014,
+      2025
+    ],
+    "anios": [
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "indicadores": [
+      "Analfabetismo digital (%)",
+      "Equipamiento tecnologico del hogar*  (%)",
+      "Hogares con acceso a internet (%)",
+      "Personas que tienen teléfono celular activado (%)",
+      "Personas que tienen teléfono inteligente (%)",
+      "Personas que utilizan interneta  (%)"
+    ]
+  },
+  "inec_tic_porcentajes": {
+    "estado": "OK",
+    "filas": 432,
+    "columnas": [
+      "periodo",
+      "indicador",
+      "categoria_tipo",
+      "categoria_valor",
+      "valor"
+    ],
+    "nulos_totales": 0,
+    "indicadores": [
+      "Analfabetismo digitalc (%)",
+      "Hogares con Equipamiento tecnologico* (%)",
+      "Hogares con acceso a Internet (%)",
+      "Personas que tienen teléfono celular activadoa (%)",
+      "Personas que tienen teléfono inteligenteb (%)",
+      "Personas que utilizan internet (%)"
+    ]
+  },
+  "inec_empleo": {
+    "estado": "OK",
+    "filas": 7349,
+    "columnas": [
+      "anio",
+      "mes",
+      "periodo",
+      "indicador",
+      "desagregacion",
+      "valor"
+    ],
+    "nulos_totales": 0,
+    "rango_anios": [
+      2007,
+      2026
+    ],
+    "anios": [
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "indicadores": [
+      "Desempleo (%)",
+      "Desempleo Abierto (%)",
+      "Desempleo Oculto (%)",
+      "Empleo Adecuado/Pleno (%)",
+      "Empleo Bruto (%)",
+      "Empleo Global (%)",
+      "Empleo no Clasificado (%)",
+      "Empleo no Remunerado (%)",
+      "Otro Empleo no pleno(%)",
+      "Participación Bruta (%)",
+      "Participación Global (%)",
+      "Subempleo (%)",
+      "Subempleo por  insuficiencia de ingresos (%)",
+      "Subempleo por insuficiencia de tiempo de trabajo (%)"
+    ]
+  },
+  "inec_pobreza": {
+    "estado": "OK",
+    "filas": 214,
+    "columnas": [
+      "anio",
+      "mes",
+      "tipo",
+      "area",
+      "indicador",
+      "valor"
+    ],
+    "nulos_totales": 0,
+    "rango_anios": [
+      2007,
+      2025
+    ],
+    "anios": [
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "indicadores": [
+      "Incidencia"
+    ]
+  }
+}

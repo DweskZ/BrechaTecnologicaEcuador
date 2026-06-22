@@ -125,3 +125,35 @@ Después de la limpieza, se verificó la calidad de los datos con `data/scripts/
 ## 6. Referencia metodológica
 
 > Wickham, H. (2014). Tidy Data. *Journal of Statistical Software*, 59(10), 1-23. https://doi.org/10.18637/jss.v059.i10
+---
+
+## 7. Actualizacion de limpieza y capa de microdatos (22 de junio de 2026)
+
+El pipeline fue ampliado para separar dos niveles de datos:
+
+1. **Tabulados oficiales canonicos:** continuan siendo la fuente principal para indicadores nacionales del dashboard.
+2. **Agregados desde microdatos:** nueva capa suplementaria para analisis por area, provincia, sexo y edad.
+
+### 7.1 Scripts nuevos o actualizados
+
+| Script | Funcion |
+|--------|---------|
+| `data/scripts/clean_all.py` | Regenera Banco Mundial, TIC, empleo y pobreza usando la publicacion mas reciente disponible cuando corresponde. |
+| `data/scripts/build_microdata_aggregates.py` | Lee microdatos INEC, detecta variables comunes, calcula agregados ponderados y genera inventario. |
+| `data/scripts/validate_data_completeness.py` | Valida fuentes oficiales y la nueva capa de microdatos. |
+| `data/scripts/extract_zips.py` | Extrae ZIPs con salida tolerante a caracteres especiales y genera log de extraccion. |
+
+### 7.2 Salidas actualizadas
+
+| Archivo | Registros | Rango temporal | Descripcion |
+|---------|-----------|----------------|-------------|
+| `banco_mundial_indicadores.csv` | 207 | 2000-2025 | 9 indicadores macro para Ecuador, sin nulos. |
+| `inec_empleo_tasas.csv` | 7,349 | 2007-2026 | 14 indicadores laborales hasta mayo 2026. |
+| `inec_pobreza.csv` | 214 | 2007-2025 | Pobreza y pobreza extrema por area. |
+| `inventario_microdatos.csv` | 26 | 2018-2026 | Inventario de bases persona/hogar usadas para microagregados. |
+| `inec_tic_micro_agregados.csv` | 12,630 | 2018-2025 | Agregados TIC ponderados desde microdatos. |
+| `inec_empleo_micro_agregados.csv` | 12,767 | 2023-2026 | Distribuciones laborales ponderadas desde microdatos. |
+
+### 7.3 Criterio metodologico
+
+Los agregados de microdatos no reemplazan automaticamente a los tabulados oficiales. Se publican como capa analitica adicional porque permiten cortes mas profundos, pero los tabulados siguen siendo la referencia para cifras nacionales ya publicadas por el INEC.
