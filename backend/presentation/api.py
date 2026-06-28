@@ -344,6 +344,10 @@ def create_router(service: AnalysisService, forecast: ForecastService) -> APIRou
     def get_perfil_brecha():
         return service.perfil_brecha_digital()
 
+    @router.get("/analisis/brecha-provincia")
+    def get_brecha_provincia(anio: Optional[int] = Query(None, description="Año (por defecto, el más reciente)")):
+        return service.brecha_provincia(anio)
+
     @router.get("/analisis/regresion-multiple")
     def get_regresion_multiple():
         return forecast.regresion_multiple()

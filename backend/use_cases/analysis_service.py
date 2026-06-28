@@ -523,6 +523,85 @@ class AnalysisService:
 
         return {"perfiles": perfiles}
 
+    # ── Brecha por provincia (Presente) ─────────────────────────────
+
+    def brecha_provincia(self, anio: int = None) -> dict:
+        """
+        Acceso a internet del hogar por provincia para un año dado (por
+        defecto, el más reciente). Devuelve el ranking de provincias con su
+        valor total y la desagregación urbano-rural, la brecha territorial
+        (provincia con mayor acceso vs. la de menor) y el valor nacional.
+
+        Los datos provienen de `inec_tic_provincias.csv`, re-agregado desde
+        los microdatos ENEMDU-TIC con factor de expansión (validado contra
+        las cifras oficiales nacionales del INEC).
+        """
+        df = self._repo.tic_provincias
+        if df.empty:
+            return {"error": "Datos provinciales no disponibles"}
+
+        anios = sorted(int(a) for a in df["anio"].unique())
+        anio = int(anio) if anio in anios else anios[-1]
+        indicador = df["indicador"].iloc[0]
+
+        sub = df[df["anio"] == anio]
+        pivot = sub.pivot_table(
+            index=["provincia_codigo", "provincia"],
+            columns="area",
+            values="valor",
+            aggfunc="first",
+        ).reset_index()
+
+        provincias = []
+        for _, row in pivot.iterrows():
+            total = row.get("Total")
+            urbana = row.get("Urbana")
+            rural = row.get("Rural")
+            if pd.isna(total):
+                continue
+            brecha_ur = None
+            if pd.notna(urbana) and pd.notna(rural):
+                brecha_ur = round(float(urbana - rural), 2)
+            provincias.append({
+                "provincia_codigo": row["provincia_codigo"],
+                "provincia": row["provincia"],
+                "total": round(float(total), 2),
+                "urbana": round(float(urbana), 2) if pd.notna(urbana) else None,
+                "rural": round(float(rural), 2) if pd.notna(rural) else None,
+                "brecha_urbano_rural": brecha_ur,
+            })
+
+        provincias.sort(key=lambda p: p["total"], reverse=True)
+
+        # Valor nacional ponderado por el peso de expansión de cada provincia.
+        totales = sub[sub["area"] == "Total"]
+        nacional = None
+        if not totales.empty and totales["peso_total"].sum() > 0:
+            nacional = round(
+                float((totales["valor"] * totales["peso_total"]).sum() / totales["peso_total"].sum()), 2
+            )
+
+        resumen = {}
+        if provincias:
+            mejor, peor = provincias[0], provincias[-1]
+            resumen = {
+                "provincia_mayor_acceso": mejor["provincia"],
+                "valor_mayor": mejor["total"],
+                "provincia_menor_acceso": peor["provincia"],
+                "valor_menor": peor["total"],
+                "brecha_territorial_pp": round(mejor["total"] - peor["total"], 2),
+            }
+
+        return {
+            "indicador": indicador,
+            "anio": anio,
+            "anios_disponibles": anios,
+            "nacional": nacional,
+            "n_provincias": len(provincias),
+            "provincias": provincias,
+            "resumen": resumen,
+        }
+
     # ── Comparación regional (Presente) ─────────────────────────────
 
     def comparacion_regional(self) -> dict:

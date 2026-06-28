@@ -1,6 +1,6 @@
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { KpiCard, Card, Loading, ErrorMsg, PageHeader, SectionTitle } from "../components/ui";
+import { KpiCard, Card, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote } from "../components/ui";
 import { chart as COLORS } from "../theme";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
@@ -21,17 +21,12 @@ export default function Dashboard() {
 
   const kpiData = kpis.data;
   const kpiCards = [
-    { title: "Hogares con Internet", value: kpiData?.hogares_con_acceso_a_internet?.valor, unit: "%", color: "#7c83ff" },
-    {
-      title: "Usan Internet",
-      value: kpiData?.personas_que_utilizan_internet?.valor ?? kpiData?.personas_que_utilizan_interneta?.valor,
-      unit: "%",
-      color: "#36d399",
-    },
-    { title: "Smartphone", value: kpiData?.["personas_que_tienen_teléfono_inteligente"]?.valor || kpiData?.[Object.keys(kpiData).find(k => k.includes("inteligente"))]?.valor, unit: "%", color: "#5bbcff" },
-    { title: "Analfabetismo Digital", value: kpiData?.analfabetismo_digital?.valor, unit: "%", color: "#ff6b8a" },
-    { title: "Pobreza", value: kpiData?.pobreza?.valor, unit: "%", color: "#f7b955" },
-    { title: "Desempleo", value: kpiData?.desempleo?.valor, unit: "%", color: "#c084fc" },
+    { title: "Hogares con Internet", kpi: findKpi(kpiData, "hogares", "internet"), unit: "%", color: COLORS[0] },
+    { title: "Usan Internet", kpi: findKpi(kpiData, "utilizan", "internet"), unit: "%", color: COLORS[2] },
+    { title: "Smartphone", kpi: findKpi(kpiData, "inteligente"), unit: "%", color: COLORS[4] },
+    { title: "Analfabetismo Digital", kpi: findKpi(kpiData, "analfabetismo"), unit: "%", color: COLORS[1] },
+    { title: "Pobreza", kpi: kpiData?.pobreza, unit: "%", color: COLORS[3] },
+    { title: "Desempleo", kpi: kpiData?.desempleo, unit: "%", color: COLORS[5] },
   ];
 
   const seriesChart = buildSeriesChart(series.data);
@@ -45,15 +40,18 @@ export default function Dashboard() {
       />
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginBottom: 28 }}>
-        {kpiCards.map((k, i) => (
-          <KpiCard key={i} title={k.title} value={k.value ?? "N/D"} unit={k.unit} color={k.color}
-            subtitle={`Año ${kpiData?.[Object.keys(kpiData)[0]]?.anio || 2025}`} />
+        {kpiCards.map((k) => (
+          <KpiCard key={k.title} title={k.title} value={k.kpi?.valor ?? "N/D"} unit={k.unit} color={k.color}
+            subtitle={k.kpi?.anio ? `Año ${k.kpi.anio}` : "Sin dato"} />
         ))}
       </div>
 
       <SectionTitle hint="Cómo evolucionan los indicadores en el país">Panorama nacional</SectionTitle>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 28 }}>
         <Card title="Evolución de indicadores TIC (nacional)">
+          <ChartNote>
+            Tendencia de los principales indicadores tecnológicos del país; las líneas que suben reflejan mayor adopción de TIC con el tiempo.
+          </ChartNote>
           {series.loading ? <Loading /> : (
             <ResponsiveContainer width="100%" height={320}>
               <LineChart data={seriesChart}>
@@ -72,6 +70,9 @@ export default function Dashboard() {
         </Card>
 
         <Card title="Brecha urbano vs rural (evolución histórica)">
+          <ChartNote>
+            Acceso a internet en hogares urbanos y rurales; la línea punteada (brecha) es su diferencia: cuanto más alta, mayor la desigualdad territorial.
+          </ChartNote>
           {brecha.loading ? <Loading /> : (
             <ResponsiveContainer width="100%" height={320}>
               <LineChart data={brechaChart}>
@@ -91,6 +92,9 @@ export default function Dashboard() {
 
       <SectionTitle hint="Quién queda atrás dentro del país">Desigualdad interna</SectionTitle>
       <Card title="Acceso tecnológico: Quintil 1 (más pobre) vs Quintil 5 (más rico)" style={{ marginBottom: 28 }}>
+        <ChartNote>
+          Compara el 20% de hogares más pobres (Q1) con el 20% más rico (Q5) en cada tecnología; a mayor separación entre barras, mayor la brecha por ingreso.
+        </ChartNote>
         {quintil.loading ? <Loading /> : (
           <ResponsiveContainer width="100%" height={340}>
             <BarChart data={formatQuintil(quintil.data)} layout="vertical">
@@ -109,6 +113,9 @@ export default function Dashboard() {
       <SectionTitle hint="Dónde está Ecuador frente a sus vecinos">Contexto regional</SectionTitle>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
         <Card title={`Ecuador vs la región: uso de Internet (${regional.data?.ranking_actual?.[0]?.anio ?? ""})`}>
+          <ChartNote>
+            Ranking del uso de internet frente a países vecinos; la barra resaltada es Ecuador, para ubicar su posición relativa en la región.
+          </ChartNote>
           {regional.loading ? <Loading /> : regional.error || regional.data?.error ? (
             <ErrorMsg message={regional.error || regional.data.error} />
           ) : (
@@ -129,6 +136,9 @@ export default function Dashboard() {
         </Card>
 
         <Card title="Evolución del uso de Internet: Ecuador vs región">
+          <ChartNote>
+            Trayectoria del uso de internet a lo largo del tiempo; la línea más gruesa es Ecuador, para comparar su ritmo de avance con el de la región.
+          </ChartNote>
           {regional.loading ? <Loading /> : regional.error || regional.data?.error ? (
             <ErrorMsg message={regional.error || regional.data.error} />
           ) : (
@@ -152,6 +162,17 @@ export default function Dashboard() {
       </div>
     </div>
   );
+}
+
+// Busca un KPI por palabras clave dentro de su clave o de su nombre de indicador,
+// para no depender de la forma exacta del identificador que genera el backend.
+function findKpi(kpiData, ...keywords) {
+  if (!kpiData) return undefined;
+  const entry = Object.entries(kpiData).find(([key, value]) => {
+    const haystack = `${key} ${value?.indicador ?? ""}`.toLowerCase();
+    return keywords.every((kw) => haystack.includes(kw.toLowerCase()));
+  });
+  return entry?.[1];
 }
 
 function buildRankingChart(data) {

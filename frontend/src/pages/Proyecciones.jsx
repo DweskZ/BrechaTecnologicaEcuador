@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { Card, Loading, ErrorMsg, PageHeader } from "../components/ui";
+import { Card, Loading, ErrorMsg, PageHeader, ChartNote } from "../components/ui";
+import { colors, chart as C } from "../theme";
 import {
   ComposedChart, Area, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
@@ -52,10 +53,10 @@ export default function Proyecciones() {
       ) : (
         <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 20, marginBottom: 20 }}>
           <Card title={`Proyección: ${pred.data.nombre} (al ${pred.data.historico[pred.data.historico.length - 1].anio + horizonte})`}>
-            <p style={{ fontSize: 12, color: "#5a6473", margin: "0 0 12px" }}>
+            <ChartNote>
               Línea sólida: datos históricos · línea punteada: proyección tendencial ·
               banda sombreada: intervalo de confianza 80%
-            </p>
+            </ChartNote>
             <ResponsiveContainer width="100%" height={360}>
               <ComposedChart data={buildChartData(pred.data)}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
@@ -64,9 +65,9 @@ export default function Proyecciones() {
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Area dataKey="pesimista" stackId="banda" stroke="none" fill="transparent" name="IC 80% inferior" legendType="none" />
-                <Area dataKey="rango" stackId="banda" stroke="none" fill="#6b73ff" fillOpacity={0.15} name="Intervalo de confianza 80%" />
-                <Line dataKey="historico" stroke="#1a1a2e" strokeWidth={2.5} dot={{ r: 3 }} name="Histórico" connectNulls />
-                <Line dataKey="tendencial" stroke="#6b73ff" strokeWidth={2.5} strokeDasharray="6 4" dot={{ r: 3 }} name="Proyección (tendencial)" connectNulls />
+                <Area dataKey="rango" stackId="banda" stroke="none" fill={C[0]} fillOpacity={0.15} name="Intervalo de confianza 80%" />
+                <Line dataKey="historico" stroke={colors.ink} strokeWidth={2.5} dot={{ r: 3 }} name="Histórico" connectNulls />
+                <Line dataKey="tendencial" stroke={C[0]} strokeWidth={2.5} strokeDasharray="6 4" dot={{ r: 3 }} name="Proyección (tendencial)" connectNulls />
               </ComposedChart>
             </ResponsiveContainer>
           </Card>

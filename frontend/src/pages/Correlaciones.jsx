@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { Card, Loading, ErrorMsg, PageHeader } from "../components/ui";
+import { Card, Loading, ErrorMsg, PageHeader, ChartNote } from "../components/ui";
+import { colors, chart as C } from "../theme";
 import {
   ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   ZAxis,
@@ -45,7 +46,7 @@ export default function Correlaciones() {
           <button key={p.label} onClick={() => { setVarX(p.x); setVarY(p.y); }} style={{
             padding: "7px 14px", borderRadius: 6, border: "none", cursor: "pointer",
             fontSize: 12.5, fontWeight: 600,
-            background: varX === p.x && varY === p.y ? "#5b62e8" : "#e7e9f2",
+            background: varX === p.x && varY === p.y ? colors.brand : "#e7e9f2",
             color: varX === p.x && varY === p.y ? "#fff" : "#374151",
           }}>
             {p.label}
@@ -73,6 +74,9 @@ export default function Correlaciones() {
       {corr.loading ? <Loading /> : corr.error ? <ErrorMsg message={corr.error} /> : (
         <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 20 }}>
           <Card title={`${INDICATOR_LABELS[varX]} vs ${INDICATOR_LABELS[varY]}`}>
+            <ChartNote>
+              Cada punto es un año (su tamaño indica cuál); si los puntos se alinean en diagonal, las dos variables se relacionan. Mira el panel derecho para la fuerza y significancia.
+            </ChartNote>
             <ResponsiveContainer width="100%" height={400}>
               <ScatterChart>
                 <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
@@ -83,7 +87,7 @@ export default function Correlaciones() {
                 <ZAxis dataKey="anio" range={[40, 200]} name="Año" />
                 <Tooltip cursor={{ strokeDasharray: "3 3" }}
                   formatter={(val, name) => [typeof val === "number" ? val.toFixed(2) : val, name]} />
-                <Scatter data={corr.data?.datos || []} fill="#6b73ff" fillOpacity={0.7} />
+                <Scatter data={corr.data?.datos || []} fill={C[0]} fillOpacity={0.7} />
               </ScatterChart>
             </ResponsiveContainer>
           </Card>

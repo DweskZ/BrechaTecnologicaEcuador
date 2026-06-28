@@ -4,24 +4,112 @@
 > teórico y los antecedentes (Cap. II): ¿coinciden, contradicen, amplían? Explica el
 > porqué. No introduce cifras nuevas: discute las ya presentadas.
 
+Este capítulo interpreta los resultados del Capítulo IV a la luz del marco teórico y los
+antecedentes del Capítulo II. La discusión se organiza por objetivo específico y culmina con
+las limitaciones del estudio. El argumento general que recorre el capítulo es que los
+hallazgos empíricos del caso ecuatoriano confirman, con matices, el modelo teórico según el
+cual la brecha digital es una expresión tecnológica de desigualdades socioeconómicas
+estructurales.
+
 ## 5.1 Discusión por objetivo
 
-- **Sobre la evolución histórica (OE1):** [PENDIENTE: contrastar la tendencia y el
-  comportamiento de la brecha con lo reportado por la literatura regional/internacional.]
-- **Sobre el diagnóstico actual (OE2):** [PENDIENTE: discutir el perfil del excluido
-  digital y la posición regional frente a antecedentes; ¿el patrón quintil/área/etnia
-  coincide con Hilbert (2011) y CEPAL (2024)?]
-- **Sobre la relación socioeconómica (OE3):** [PENDIENTE: interpretar el modelo de
-  regresión a la luz de la teoría de determinantes del acceso; matizar asociación vs causa.]
-- **Sobre las proyecciones (OE4):** [PENDIENTE: discutir la plausibilidad de los escenarios
-  y del cierre de la brecha frente a la evidencia y a las políticas vigentes.]
+### 5.1.1 Sobre la evolución histórica (OE1)
+
+Los resultados muestran un crecimiento sostenido y estadísticamente robusto del acceso a
+internet —de 32,4 % a 71,3 % de los hogares y de 45,6 % a 80,1 % de las personas entre 2014 y
+2025— acompañado de una reducción de la brecha urbano-rural que, sin embargo, no constituye una
+tendencia lineal significativa (§4.1). Este patrón es coherente con la advertencia central de
+Norris (2001) y van Dijk (2020): la expansión del acceso no se traduce automáticamente en la
+desaparición de las desigualdades. El hecho de que el acceso agregado crezca de forma
+estadísticamente fuerte (R² = 0,96) mientras la brecha territorial sigue una trayectoria
+irregular (R² = 0,15) ilustra empíricamente la tesis de que las brechas se desplazan y
+recomponen antes que cerrarse de manera mecánica. Asimismo, el salto de adopción observado en
+2020 coincide con lo señalado por Montalbán Román (2025) sobre el efecto catalizador de la
+pandemia de COVID-19, que aceleró la incorporación digital pero sobre una estructura de
+desigualdad preexistente.
+
+### 5.1.2 Sobre el diagnóstico actual (OE2)
+
+El diagnóstico de 2025 confirma que la brecha digital ecuatoriana reproduce las desigualdades
+socioeconómicas, en línea con el marco de Hilbert (2011) y la evidencia regional de la CEPAL
+(2018, 2024). Las brechas por quintil de ingreso (39,9 pp en acceso de hogares), por área
+(17,9 pp) y por etnia (28,9 pp entre población indígena y mestiza) coinciden, en sentido y
+magnitud, con los patrones que la CEPAL documenta para la región —donde las brechas por
+quintil llegaban a 20 pp y las urbano-rurales promediaban 27 pp—. El perfil del excluido
+digital identificado en §4.2.4 —rural, del quintil más pobre, indígena y con bajo nivel de
+instrucción— reproduce casi exactamente el hallazgo de Botello-Peñaloza (2015) para los
+hogares ecuatorianos de 2013, lo que sugiere que, pese al fuerte aumento del acceso en una
+década, la *estructura* de la exclusión se ha mantenido estable. La preeminencia del nivel
+educativo como eje de mayor desigualdad (hasta 61,3 pp en el uso individual) refuerza el papel
+del capital humano que Chinn y Fairlie (2007) sitúan entre los principales determinantes.
+
+La dimensión provincial (§4.2.5) amplía la literatura previa, que rara vez desciende a este
+nivel de desagregación para el Ecuador: la brecha territorial de 66,0 pp entre Azuay y Pastaza
+y, sobre todo, su ampliación entre 2022 y 2025, matizan el optimismo de la mejora nacional y
+muestran que el crecimiento agregado puede coexistir con el estancamiento de las provincias más
+rezagadas. Finalmente, la posición rezagada del Ecuador frente a la región (§4.2.6) es
+consistente con la brecha global descrita por Norris (2001) y con el diagnóstico del Banco
+Mundial (2024).
+
+### 5.1.3 Sobre la relación socioeconómica (OE3)
+
+El contraste de hipótesis (§4.3) respalda el modelo teórico de determinantes: la fuerte
+correlación del uso de internet con el PIB per cápita (*r* = 0,93) y con la pobreza
+(*r* = −0,71), y la significancia global del modelo de regresión (R² = 0,86), confirman que
+los factores socioeconómicos se asocian significativamente con el acceso tecnológico, en plena
+coincidencia con Chinn y Fairlie (2007) —para quienes el ingreso es el determinante
+principal— y con Botello-Peñaloza (2015). No obstante, dos resultados exigen una lectura
+cuidadosa. Primero, la pérdida de significancia de la pobreza en el modelo multivariado, pese
+a su fuerte correlación bivariada, se explica por la elevada multicolinealidad entre los
+predictores (por ejemplo, pobreza y urbanización con *r* = −0,96), un problema metodológico
+conocido en este tipo de modelos. Segundo, el signo negativo y significativo del gasto en
+educación contradice la expectativa teórica; antes que interpretarlo como un efecto sustantivo
+—lo que carecería de respaldo teórico—, se interpreta como un artefacto estadístico derivado
+de la multicolinealidad y de la serie corta, máxime cuando el análisis bivariado no halla
+asociación significativa. Reportar este resultado de forma transparente, en lugar de omitirlo,
+es coherente con la exigencia de honestidad metodológica y con la advertencia, recurrente en
+la literatura, de no confundir asociación con causalidad.
+
+### 5.1.4 Sobre las proyecciones (OE4)
+
+Las proyecciones (§4.4) sugieren que, de mantenerse las tendencias, el uso de internet
+superaría el 95 % y el acceso de los hogares rondaría el 91 % hacia 2030. Estos escenarios son
+plausibles a la luz de la trayectoria histórica y de la experiencia regional, pero deben
+leerse como extrapolaciones condicionales, no como pronósticos deterministas. El hallazgo más
+relevante para la política es que el horizonte de cierre de la brecha urbano-rural es lejano e
+incierto (estimación hacia 2081, no significativa): la brecha no se cerraría por la mera
+continuación de la tendencia. Este resultado dialoga directamente con van Dijk (2020) y la
+CEPAL (2018, 2024), que insisten en que cerrar la brecha requiere intervención deliberada
+—infraestructura, asequibilidad y habilidades— y no la sola difusión espontánea de la
+tecnología. En otras palabras, el componente prospectivo del estudio convierte una
+observación teórica en una implicación de política concreta.
 
 ## 5.2 Limitaciones del estudio
 
-- Series cortas (especialmente INEC TIC, 11 observaciones); R² y p-value sensibles a
-  valores atípicos.
-- Vacío 2021 y quiebre metodológico ENEMDU 2020–2021 (COVID-19).
-- Extrapolación que asume continuidad de la tendencia, sin choques externos.
-- Datos secundarios agregados: no permiten inferencia causal a nivel individual.
-- Diferencia conceptual entre pobreza nacional (INEC) e internacional (Banco Mundial).
-- Rezago de 1–2 años en los indicadores del Banco Mundial.
+Los hallazgos deben interpretarse considerando las siguientes limitaciones:
+
+- **Series cortas.** La serie TIC del INEC dispone de once observaciones anuales (2014–2025);
+  los coeficientes de tendencia y los modelos de proyección son sensibles a valores atípicos y
+  a la longitud de la serie, lo que amplía la incertidumbre, especialmente en el módulo
+  prospectivo.
+- **Vacío y quiebre metodológico 2020–2021.** No existe dato TIC para 2021 y el período
+  pandémico introduce un quiebre que obliga a interpretar con cautela las comparaciones que lo
+  atraviesan.
+- **Multicolinealidad en el modelo explicativo.** La alta correlación entre los factores
+  socioeconómicos limita la interpretación de los coeficientes individuales de la regresión
+  múltiple, como se discutió en §5.1.3.
+- **Naturaleza agregada y secundaria de los datos.** El análisis se basa en indicadores
+  agregados oficiales; no permite inferencia causal ni un modelado a nivel individual, y se
+  asume el diseño muestral del INEC.
+- **Estimaciones provinciales con submuestras pequeñas.** Las cifras por provincia, en especial
+  el corte rural, se basan en muestras reducidas y conllevan mayor margen de error.
+- **Diferencias conceptuales entre fuentes.** La pobreza por línea nacional del INEC no es
+  directamente comparable con la pobreza internacional del Banco Mundial ($2,15/día), y los
+  indicadores del Banco Mundial presentan un rezago de uno a dos años respecto a los del INEC;
+  por ello se usan como perspectivas complementarias y no como una serie única.
+- **Alcance limitado al primer nivel de la brecha.** El estudio mide acceso y uso (primer
+  nivel), pero no las habilidades ni los resultados del uso (segundo y tercer nivel; Hargittai,
+  2002; van Dijk, 2020), que requerirían instrumentos distintos.
+
+Estas limitaciones no invalidan los hallazgos, pero delimitan su alcance y fundamentan las
+líneas de investigación futura propuestas en las conclusiones.

@@ -78,3 +78,45 @@ Objetivo: el componente que hoy no existe y que diferencia la tesis.
 - **Presente** → Dashboard + Brechas + Correlaciones → capítulo de diagnóstico.
 - **Futuro** → página Proyecciones + regresión múltiple → capítulo de proyecciones y conclusiones.
 - **Impacto socioeconómico → tecnología** → correlaciones + regresión múltiple (PIB, pobreza, educación como variables explicativas del acceso TIC).
+
+---
+
+## Estado de implementación y complementos pendientes (actualización)
+
+> El sistema ya cubre las tres dimensiones del plan. **42 tests pasan** (`pytest`). El núcleo del software está terminado; lo que sigue son complementos opcionales, no bloqueantes para defender la tesis.
+
+### Ya implementado (no rehacer)
+
+| Fase | Estado | Evidencia |
+|---|---|---|
+| Fase 1 — Pasado | ✅ Hecho | `AnalysisService.analizar_tendencias` (CAGR, pendiente, R², año de mayor cambio, evolución de la brecha); `GET /api/analisis/tendencias`; página Tendencias |
+| Fase 2 — Presente | ✅ Hecho (salvo provincia) | Comparación regional, matriz de correlaciones, perfil de exclusión; endpoints `/banco-mundial/comparacion-regional`, `/analisis/matriz-correlaciones`, `/analisis/perfil-brecha` |
+| Fase 3 — Futuro | ✅ Hecho | `ForecastService` (Holt + OLS, backtesting MAE/MAPE, escenarios, cierre de brecha, regresión múltiple); endpoints `/prediccion/*`, `/analisis/regresion-multiple`; página Proyecciones |
+| Fase 4 — Calidad | ✅ Casi | Tests (42 ✓), README raíz, metadatos completos. Falta solo `METODOLOGIA_PREDICCION.md` revisado y capturas para anexos |
+| Extra (no planeado) | ✅ Bonus | Comparativo de fuentes BM vs INEC (`/comparativo/fuentes`, página Comparativo) y explorador de Microdatos |
+
+### Complementos que SÍ se pueden hacer (unir datos / construir más)
+
+Ordenados por valor para la tesis. Cada uno indica el dato que falta unir o exponer.
+
+1. **Dimensión provincial. ✅ IMPLEMENTADO.** Acceso a internet en el hogar por provincia (24 provincias, 2022–2025), re-agregado correctamente desde los microdatos ENEMDU-TIC con factor de expansión y **validado contra las cifras oficiales** (dif < 0,1 pp). Entregables:
+   - script `data/scripts/build_provincias_tic.py` + dataset `data/processed/inec_tic_provincias.csv` (con diccionario oficial de provincias);
+   - método `AnalysisService.brecha_provincia` y endpoint `GET /api/analisis/brecha-provincia`;
+   - página **Provincias** en el frontend (ranking coloreado por intensidad, KPIs y tabla urbano-rural);
+   - tests (servicio + API) y documentación en `diccionario_variables.md` §6.1.
+   *Nota:* se detectó y corrigió que el agregado previo (`inec_tic_micro_agregados.csv`) tenía la provincia mal codificada (perdía el cero inicial, mezclando provincias) y un valor que no correspondía al acceso del hogar.
+   *Valor:* responde la sub-pregunta espacial del Cap. I y alimenta el diagnóstico (OE2/§4.2).
+
+2. **Modelo y correlaciones con fuentes INEC unidas.** Hoy la regresión múltiple y la matriz de correlaciones usan **solo Banco Mundial** (`banco_mundial_pivot`). Ya existen uniones por año (`evolucion_pobreza_vs_internet`, `evolucion_empleo_vs_internet`), pero no un modelo que **una** TIC + pobreza + empleo del INEC en una sola regresión nacional.
+   *Valor:* fortalece OE3 con evidencia local (no solo macro internacional). *Cautela:* serie corta (≈9–11 años), reportar con n y límites.
+
+3. **Tabla maestra anual unificada.** Un único `dataset_maestro_anual.csv` (año × variables: internet, pobreza, empleo, PIB, gasto educación…) consolidando las fuentes que hoy se unen en memoria.
+   *Valor:* reproducibilidad y material directo para Anexo F; facilita correlaciones cruzadas.
+
+4. **Exportador de resultados para anexos.** Script o endpoint que vuelque a CSV/figuras las tablas de §4.1–§4.4 (tendencias, brechas, regresión, proyecciones) → Anexo F y figuras 1–3.
+
+5. **Cierre de calidad menor.** Migrar `@app.on_event("startup")` a *lifespan* (warning de FastAPI) y revisar `METODOLOGIA_PREDICCION.md`.
+
+### Veredicto
+
+Para **redactar y defender la tesis NO es indispensable** construir más: el sistema ya produce todas las cifras de los cuatro objetivos. El complemento con mayor retorno —si se quiere robustecer el diagnóstico— es el **#1 (provincial)**, porque el dato ya está recolectado y solo falta **unirlo, limpiarlo y exponerlo**.

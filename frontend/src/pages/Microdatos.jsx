@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { api } from "../services/api";
 import { useApi } from "../services/useApi";
-import { Card, ErrorMsg, KpiCard, Loading, PageHeader, SectionTitle } from "../components/ui";
+import { Card, ChartNote, ErrorMsg, KpiCard, Loading, PageHeader, SectionTitle } from "../components/ui";
 import { chart, colors, font } from "../theme";
 import {
   BarChart, Bar, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
@@ -58,7 +58,7 @@ export default function Microdatos() {
     <div>
       <PageHeader
         title="Microdatos INEC"
-        subtitle="Capa analitica ponderada desde bases persona y hogar, conectada al backend sin reemplazar los tabulados oficiales"
+        subtitle="Capa analítica ponderada desde bases persona y hogar, conectada al backend sin reemplazar los tabulados oficiales"
       />
 
       {resumen.loading ? <Loading /> : resumen.error ? <ErrorMsg message={resumen.error} /> : (
@@ -91,13 +91,13 @@ export default function Microdatos() {
             </div>
           </Control>
 
-          <Control label="Anio">
+          <Control label="Año">
             <select value={selectedYear} onChange={(event) => setAnio(event.target.value)} style={selectStyle}>
               {availableYears.map((year) => <option key={year} value={year}>{year}</option>)}
             </select>
           </Control>
 
-          <Control label="Dimension">
+          <Control label="Dimensión">
             <select value={dimension} onChange={(event) => setDimension(event.target.value)} style={selectStyle}>
               {dimensionOptions.map((item) => <option key={item} value={item}>{labelFor(item)}</option>)}
             </select>
@@ -116,6 +116,9 @@ export default function Microdatos() {
       ) : (
         <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.15fr) minmax(360px, 0.85fr)", gap: 20 }}>
           <Card title="Valores ponderados">
+            <ChartNote>
+              Valores ponderados con factor de expansión para la variable y dimensión seleccionadas, ordenados de mayor a menor; refleja el cálculo directo sobre los microdatos.
+            </ChartNote>
             <ResponsiveContainer width="100%" height={360}>
               <BarChart data={chartData} layout="vertical" margin={{ left: 20, right: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
@@ -133,7 +136,7 @@ export default function Microdatos() {
                 <thead>
                   <tr style={{ borderBottom: `2px solid ${colors.border}`, color: colors.faint, textAlign: "left" }}>
                     <th style={th}>Indicador</th>
-                    <th style={th}>Categoria</th>
+                    <th style={th}>Categoría</th>
                     <th style={th}>Corte</th>
                     <th style={th}>Valor</th>
                     <th style={th}>n</th>
@@ -164,7 +167,7 @@ export default function Microdatos() {
               <thead>
                 <tr style={{ borderBottom: `2px solid ${colors.border}`, color: colors.faint, textAlign: "left" }}>
                   <th style={th}>Tipo</th>
-                  <th style={th}>Periodo</th>
+                  <th style={th}>Período</th>
                   <th style={th}>Filas</th>
                   <th style={th}>Factor</th>
                   <th style={th}>Variables</th>
@@ -243,12 +246,12 @@ function rowLabel(row, dimension) {
 function labelFor(value) {
   const labels = {
     total: "Total",
-    area: "Area",
+    area: "Área",
     provincia: "Provincia",
     sexo: "Sexo",
     edad_grupo: "Edad",
-    area_sexo: "Area + sexo",
-    area_edad: "Area + edad",
+    area_sexo: "Área + sexo",
+    area_edad: "Área + edad",
   };
   return labels[value] || value;
 }

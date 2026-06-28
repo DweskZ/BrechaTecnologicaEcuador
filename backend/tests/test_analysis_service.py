@@ -145,6 +145,43 @@ def test_perfil_brecha_digital_estructura(service):
         assert perfil["brecha_mas_critica_pp"] >= 0
 
 
+# ── Brecha por provincia (Presente) ──────────────────────────────────
+
+
+def test_brecha_provincia_estructura(service):
+    resultado = service.brecha_provincia()
+
+    assert "error" not in resultado
+    assert resultado["anio"] in resultado["anios_disponibles"]
+    assert resultado["n_provincias"] == len(resultado["provincias"])
+    assert resultado["n_provincias"] >= 20  # 24 provincias del Ecuador
+    assert resultado["nacional"] is not None
+
+    # Ordenado de mayor a menor acceso.
+    totales = [p["total"] for p in resultado["provincias"]]
+    assert totales == sorted(totales, reverse=True)
+
+    for p in resultado["provincias"]:
+        assert 0 <= p["total"] <= 100
+        if p["brecha_urbano_rural"] is not None:
+            assert p["brecha_urbano_rural"] == pytest.approx(p["urbana"] - p["rural"], abs=1e-6)
+
+
+def test_brecha_provincia_resumen_territorial(service):
+    resultado = service.brecha_provincia()
+    resumen = resultado["resumen"]
+
+    assert resumen["valor_mayor"] >= resumen["valor_menor"]
+    assert resumen["brecha_territorial_pp"] == pytest.approx(
+        resumen["valor_mayor"] - resumen["valor_menor"], abs=1e-6
+    )
+
+
+def test_brecha_provincia_anio_invalido_usa_mas_reciente(service):
+    resultado = service.brecha_provincia(anio=1990)
+    assert resultado["anio"] == max(resultado["anios_disponibles"])
+
+
 # ── Comparación regional (Presente) ──────────────────────────────────
 
 

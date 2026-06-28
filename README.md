@@ -103,6 +103,7 @@ endpoints de la API.
 | `/brechas` | Análisis de Brechas Digitales | Acceso tecnológico desagregado por quintil de ingreso y por etnia. |
 | `/correlaciones` | Explorador de Correlaciones | Correlación de Pearson/Spearman entre pares de indicadores del Banco Mundial. |
 | `/tendencias` | Tendencias Temporales | Cruce de series temporales: pobreza vs. internet, empleo adecuado vs. internet, pobreza por área. |
+| `/provincias` | Brecha Digital por Provincia | Acceso a internet en el hogar por provincia (24 provincias, 2022–2025), con ranking, desagregación urbano-rural y brecha territorial. |
 | `/proyecciones` | Proyecciones al Futuro | Proyecciones de series TIC/Banco Mundial con regresión lineal y Holt, cierre de la brecha urbano-rural y modelo explicativo de regresión múltiple. |
 
 ## Datos
