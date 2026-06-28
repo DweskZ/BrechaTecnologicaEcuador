@@ -196,8 +196,36 @@ Todos los indicadores de empleo están disponibles para:
 | `data/processed/inec_tic_porcentajes_2025.csv` | 432 | periodo, indicador, categoria_tipo, categoria_valor, valor | CSV | UTF-8 | coma (,) |
 | `data/processed/inec_empleo_tasas.csv` | 6,999 | anio, mes, periodo, indicador, desagregacion, valor | CSV | UTF-8 | coma (,) |
 | `data/processed/inec_pobreza.csv` | 214 | anio, mes, tipo, area, indicador, valor | CSV | UTF-8 | coma (,) |
+| `data/processed/inec_tic_provincias.csv` | 144 | anio, provincia_codigo, provincia, area, indicador, valor, n_muestra, peso_total | CSV | UTF-8 | coma (,) |
 
 **Todos los archivos procesados** utilizan codificación UTF-8, coma como separador de campos, y punto como separador decimal. Los valores nulos fueron eliminados durante el proceso de limpieza.
+
+### 6.1 Acceso a internet en el hogar por provincia (`inec_tic_provincias.csv`)
+
+Dataset de desagregación territorial generado por el script
+`data/scripts/build_provincias_tic.py`. Re-agrega los microdatos
+**ENEMDU-TIC 2022–2025** aplicando el factor de expansión (`fexp`) para
+estimar el porcentaje de hogares con acceso a internet en cada una de las
+24 provincias del Ecuador, desagregado en Total / Urbana / Rural.
+
+| Aspecto | Detalle |
+|---|---|
+| Variable de origen | `vi20` del módulo de vivienda/hogar (1 = el hogar tiene acceso a internet) |
+| Identificación de provincia | Primeros 2 dígitos del código `ciudad` (6 dígitos: provincia + cantón + parroquia), rellenado a 6 dígitos para conservar el cero inicial de las provincias 01–09 |
+| Ponderación | Factor de expansión `fexp` (muestra probabilística de hogares) |
+| Años | 2022, 2023, 2024, 2025 (estructura ENEMDU-TIC homogénea) |
+
+**Validación:** la reconstrucción del valor nacional a partir de los
+microdatos coincide con las cifras oficiales del INEC (diferencia < 0,1 pp):
+60,4 % (2022), 62,2 % (2023), 66,0 % (2024) y 71,3 % (2025). El log de
+validación queda en `data/logs/provincias_tic_cobertura.json`.
+
+> **Nota:** el agregado genérico previo (`inec_tic_micro_agregados.csv`,
+> dimensión `provincia`) no debe usarse para cifras provinciales: derivaba la
+> provincia de los primeros 2 dígitos sin corregir el cero inicial (mezclando
+> provincias) y calculaba la proporción sobre una variable que no correspondía
+> al acceso a internet del hogar. `inec_tic_provincias.csv` lo reemplaza para
+> este indicador.
 
 ---
 

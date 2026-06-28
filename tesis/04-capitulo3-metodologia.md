@@ -29,8 +29,11 @@ La unidad de análisis son los indicadores agregados oficiales del Ecuador. La f
 primaria del nivel micro es la Encuesta Nacional de Empleo, Desempleo y Subempleo
 (ENEMDU) del INEC, muestra probabilística de hogares con factores de expansión (`fexp`).
 Al trabajar con tabulados oficiales y microdatos secundarios, no se aplica muestreo propio;
-se asume el diseño muestral del INEC. [INSERTAR DATO: tamaño muestral de la ENEMDU del año
-de referencia, según la guía de usuario de la BDD — ver PDF en `data/raw/.../Guía de usuario`.]
+se asume el diseño muestral del INEC. En particular, el módulo de Tecnologías de la
+Información y la Comunicación (TIC) de la ENEMDU correspondiente a julio de 2025 —fuente del
+corte transversal de diagnóstico y de la desagregación provincial— comprende 8.607 hogares
+encuestados, ponderados mediante el factor de expansión para producir estimaciones
+representativas a nivel nacional, urbano-rural y provincial.
 
 ## 3.5 Operacionalización de variables
 

@@ -1,35 +1,45 @@
 # Introducción
 
-> Extensión orientativa: 3–5 páginas. Es la puerta de entrada al documento, no el marco
-> teórico. Presenta el tema, su relevancia y contexto, y cierra anunciando la estructura
-> del documento. Engancha con el problema al final. Tercera persona / impersonal.
+La transformación digital ha situado a las tecnologías de la información y la comunicación
+(TIC) en el centro del desarrollo socioeconómico contemporáneo. El acceso a internet dejó de
+ser un servicio accesorio para convertirse en una condición de participación plena en la
+educación, el trabajo, los servicios financieros y la vida pública. En este escenario, la
+desigualdad en el acceso, el uso y la apropiación de las TIC —conocida como brecha digital—
+se ha consolidado como un determinante del desarrollo y un amplificador de las desigualdades
+socioeconómicas preexistentes (Hilbert, 2011; Norris, 2001). Lejos de cerrarse de manera
+automática con la expansión de la conectividad, la brecha digital tiende a reproducir, en el
+plano tecnológico, las divisiones de ingreso, educación y territorio (van Dijk, 2020).
 
-## Contenido a desarrollar
+En el Ecuador, el acceso a recursos tecnológicos ha crecido de forma sostenida pero desigual.
+Para 2025, el 71,3 % de los hogares disponía de acceso a internet y el 80,1 % de las personas
+lo utilizaba (INEC, 2025), cifras que representan máximos históricos. Sin embargo, ese promedio
+nacional convive con desigualdades pronunciadas: en el mismo año, el acceso de los hogares
+urbanos (76,6 %) superaba en casi 18 puntos porcentuales al de los hogares rurales (58,7 %), y
+persisten distancias considerables según el nivel de ingreso, la pertenencia étnica y la
+provincia de residencia. La brecha digital ecuatoriana es, por tanto, tan real como su avance.
 
-**Párrafo 1 — El tema y su relevancia global.**
-La transformación digital y el acceso a las tecnologías de la información y la comunicación
-(TIC) como condición para el desarrollo socioeconómico. La brecha digital como problema
-contemporáneo. [Anclar con 1–2 citas del marco teórico: Hilbert (2011); ITU (2023).]
+El estudio de esta desigualdad enfrenta, además, un obstáculo de información. Los datos
+necesarios para analizar la relación entre las condiciones socioeconómicas y el acceso
+tecnológico se encuentran dispersos en múltiples fuentes institucionales —principalmente el
+Instituto Nacional de Estadística y Censos (INEC) y el Banco Mundial—, en formatos
+heterogéneos que dificultan su integración y la correlación efectiva entre variables sociales y
+tecnológicas. Esta fragmentación impide responder, con evidencia integrada, en qué medida los
+factores socioeconómicos condicionan el acceso a las TIC en el país.
 
-**Párrafo 2 — El contexto ecuatoriano.**
-Situación del acceso tecnológico en el Ecuador y su desigual distribución (urbano/rural,
-ingreso, etnia). Dimensionar con cifras oficiales recientes.
-[INSERTAR DATO: % de hogares con internet y % de personas que usan internet en el último
-año disponible, según INEC (2025) — ver `data/processed/inec_tic_series.csv`.]
+El presente trabajo aborda ese vacío mediante un enfoque de analítica de datos aplicado a
+fuentes oficiales. Su objetivo general es analizar la influencia de los factores
+socioeconómicos en el acceso a recursos tecnológicos en el Ecuador, integrando datos del INEC
+y del Banco Mundial en un sistema reproducible que permite caracterizar la brecha digital en
+cuatro dimensiones: su evolución histórica (pasado), su estado actual y su desagregación social
+y territorial (presente), su relación estadística con los factores socioeconómicos (dimensión
+explicativa) y su proyección futura (dimensión prospectiva). De este modo, el estudio no solo
+describe la brecha, sino que la explica y la proyecta, ofreciendo además un instrumento
+analítico —una interfaz de programación de aplicaciones (API) y un tablero interactivo— para su
+exploración.
 
-**Párrafo 3 — El vacío que aborda el estudio.**
-La información socioeconómica y tecnológica está dispersa en múltiples fuentes (INEC,
-Banco Mundial) y en formatos poco integrables, lo que dificulta analizar la relación
-entre condiciones socioeconómicas y acceso tecnológico. El estudio integra estas fuentes
-mediante un sistema de analítica de datos.
-
-**Párrafo 4 — Qué hace este trabajo.**
-Síntesis del objetivo general y del enfoque (analítica de datos sobre fuentes oficiales,
-abordando pasado, presente y futuro de la brecha digital).
-
-**Párrafo 5 — Estructura del documento.**
-"El presente trabajo se organiza en cinco capítulos. El Capítulo I plantea el problema,
-los objetivos y la justificación; el Capítulo II desarrolla el marco teórico y los
-antecedentes; el Capítulo III describe la metodología; el Capítulo IV presenta los
-resultados; y el Capítulo V discute los hallazgos. Finalmente, se exponen las
-conclusiones y recomendaciones."
+El presente trabajo se organiza en cinco capítulos. El Capítulo I plantea el problema, los
+objetivos y la justificación; el Capítulo II desarrolla el marco teórico y los antecedentes; el
+Capítulo III describe la metodología; el Capítulo IV presenta los resultados; y el Capítulo V
+discute los hallazgos. Finalmente, se exponen las conclusiones y recomendaciones, las
+referencias y los anexos que documentan las fuentes, el procesamiento y la arquitectura del
+sistema desarrollado.

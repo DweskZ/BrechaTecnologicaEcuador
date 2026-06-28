@@ -1,0 +1,1376 @@
+﻿# Documento consolidado de tesis
+
+> **Título:** Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador  
+> **Autor:** Luis Emilio Figueroa Arteaga · **Institución:** ULEAM  
+> **Generado:** 2026-06-28 — consolidación automática de los capítulos en `tesis/`.  
+> Para editar, modifique el archivo de capítulo correspondiente y vuelva a generar este documento.
+
+---
+
+
+
+---
+
+<!-- origen: 00-portada-preliminares.md -->
+
+
+# Páginas preliminares
+
+## Portada
+
+<div align="center">
+
+**UNIVERSIDAD LAICA ELOY ALFARO DE MANABÍ**
+
+FACULTAD DE [INSERTAR: facultad]
+CARRERA DE [INSERTAR: carrera]
+
+---
+
+**ANALÍTICA DE DATOS SOBRE FACTORES SOCIOECONÓMICOS Y SU IMPACTO EN EL ACCESO A RECURSOS TECNOLÓGICOS EN EL ECUADOR**
+
+Trabajo de Integración Curricular — Proyecto Integrador
+previo a la obtención del título de [INSERTAR: título profesional]
+
+**Autor:** Luis Emilio Figueroa Arteaga
+**Tutor:** [INSERTAR: nombre del tutor]
+
+[INSERTAR: ciudad] — Ecuador
+2026
+
+</div>
+
+---
+
+## Certificación del tutor / declaración de autoría / cesión de derechos
+
+> [PENDIENTE: usar los formatos institucionales oficiales de la ULEAM. No se redactan
+> aquí porque son plantillas administrativas con firmas.]
+
+## Dedicatoria
+
+> [OPCIONAL: breve.]
+
+## Agradecimientos
+
+> [OPCIONAL: breve.]
+
+## Índice general
+
+> [Se genera automáticamente al compilar el documento final.]
+
+## Índice de tablas
+
+> El número de página se asigna al consolidar el documento final.
+
+- Tabla 1. Métricas de tendencia de los principales indicadores TIC y de contexto (§4.1).
+- Tabla 2. Acceso tecnológico por quintil de ingreso (§4.2.1).
+- Tabla 3. Acceso tecnológico por autoidentificación étnica (§4.2.3).
+- Tabla 4. Acceso a internet en el hogar por provincia: provincias extremas (§4.2.5).
+- Tabla 5. Correlación entre el uso de internet y factores socioeconómicos (§4.3.1).
+- Tabla 6. Coeficientes del modelo de regresión múltiple (§4.3.2).
+- Tabla 7. Proyección de los indicadores de acceso al año 2030 (§4.4.1).
+
+## Índice de figuras
+
+> El número de página se asigna al consolidar el documento final.
+
+- Figura 1. Evolución del acceso y uso de internet con la brecha urbano-rural (§4.1).
+- Figura 2. Brecha digital por provincia y comparación regional (§4.2).
+- Figura 3. Proyección del acceso a internet al 2030 con banda de escenarios (§4.4).
+
+---
+
+## Lista de abreviaturas y siglas
+
+| Sigla | Significado |
+|-------|-------------|
+| API | Interfaz de Programación de Aplicaciones (*Application Programming Interface*) |
+| BM | Banco Mundial |
+| CAGR | Tasa de Crecimiento Anual Compuesta (*Compound Annual Growth Rate*) |
+| CEPAL | Comisión Económica para América Latina y el Caribe |
+| ENEMDU | Encuesta Nacional de Empleo, Desempleo y Subempleo |
+| IC | Intervalo de Confianza |
+| INEC | Instituto Nacional de Estadística y Censos |
+| MAE | Error Absoluto Medio (*Mean Absolute Error*) |
+| MAPE | Error Porcentual Absoluto Medio (*Mean Absolute Percentage Error*) |
+| OE | Objetivo Específico |
+| OLS | Mínimos Cuadrados Ordinarios (*Ordinary Least Squares*) |
+| PIB | Producto Interno Bruto |
+| pp | Puntos porcentuales |
+| Q1 / Q5 | Primer / quinto quintil de ingreso (más pobre / más rico) |
+| R² | Coeficiente de determinación |
+| TIC | Tecnologías de la Información y la Comunicación |
+| WCAG | Pautas de Accesibilidad para el Contenido Web (*Web Content Accessibility Guidelines*) |
+
+---
+
+## Resumen
+
+La brecha digital constituye una manifestación tecnológica de las desigualdades
+socioeconómicas y un determinante del desarrollo. En el Ecuador, la información necesaria para
+analizar la relación entre las condiciones socioeconómicas y el acceso tecnológico se encuentra
+dispersa en fuentes oficiales heterogéneas, lo que dificulta su estudio integrado. El presente
+trabajo tuvo como objetivo analizar la influencia de los factores socioeconómicos en el acceso
+a recursos tecnológicos en el Ecuador mediante técnicas de analítica de datos aplicadas a
+fuentes del INEC y del Banco Mundial. Se adoptó un enfoque cuantitativo de alcance
+descriptivo, correlacional y prospectivo, con diseño no experimental longitudinal (2000–2025),
+integrando datos secundarios en un sistema reproducible y aplicando análisis de tendencias,
+correlación, regresión lineal múltiple y modelos de proyección validados por backtesting. Los
+resultados muestran que el acceso a internet de los hogares creció de 32,4 % (2014) a 71,3 %
+(2025) y el uso individual de 45,6 % a 80,1 %, aunque persisten desigualdades pronunciadas: una
+brecha urbano-rural de 17,9 puntos porcentuales, una brecha por quintil de ingreso de 39,9
+puntos y una brecha territorial de 66,0 puntos entre la provincia más y la menos conectada. El
+uso de internet se asocia de forma muy fuerte con el PIB per cápita (r = 0,93) y negativa con
+la pobreza (r = −0,71); el modelo de regresión múltiple resultó significativo (R² = 0,86;
+p < 0,001), por lo que se rechazó la hipótesis nula. Se concluye que los factores
+socioeconómicos —en especial el ingreso, la educación y el territorio— influyen
+significativamente en el acceso tecnológico, y que el cierre de la brecha urbano-rural requiere
+políticas focalizadas, pues no se produciría por la sola continuación de las tendencias
+actuales.
+
+**Palabras clave:** brecha digital, factores socioeconómicos, acceso a internet,
+analítica de datos, Ecuador.
+
+---
+
+## Abstract
+
+The digital divide is a technological manifestation of socioeconomic inequalities and a
+determinant of development. In Ecuador, the information required to analyze the relationship
+between socioeconomic conditions and technological access is scattered across heterogeneous
+official sources, which hinders its integrated study. This work aimed to analyze the influence
+of socioeconomic factors on access to technological resources in Ecuador through data analytics
+techniques applied to INEC and World Bank sources. A quantitative approach with a descriptive,
+correlational, and prospective scope was adopted, using a non-experimental longitudinal design
+(2000–2025), integrating secondary data into a reproducible system and applying trend analysis,
+correlation, multiple linear regression, and forecasting models validated through backtesting.
+The results show that household internet access grew from 32.4 % (2014) to 71.3 % (2025) and
+individual use from 45.6 % to 80.1 %, although pronounced inequalities persist: an urban-rural
+gap of 17.9 percentage points, an income-quintile gap of 39.9 points, and a territorial gap of
+66.0 points between the most and least connected provinces. Internet use is very strongly
+associated with GDP per capita (r = 0.93) and negatively with poverty (r = −0.71); the multiple
+regression model was significant (R² = 0.86; p < 0.001), so the null hypothesis was rejected.
+It is concluded that socioeconomic factors —especially income, education, and territory—
+significantly influence technological access, and that closing the urban-rural gap requires
+targeted policies, since it would not occur through the mere continuation of current trends.
+
+**Keywords:** digital divide, socioeconomic factors, internet access, data analytics, Ecuador.
+
+
+---
+
+<!-- origen: 01-introduccion.md -->
+
+
+# Introducción
+
+La transformación digital ha situado a las tecnologías de la información y la comunicación
+(TIC) en el centro del desarrollo socioeconómico contemporáneo. El acceso a internet dejó de
+ser un servicio accesorio para convertirse en una condición de participación plena en la
+educación, el trabajo, los servicios financieros y la vida pública. En este escenario, la
+desigualdad en el acceso, el uso y la apropiación de las TIC —conocida como brecha digital—
+se ha consolidado como un determinante del desarrollo y un amplificador de las desigualdades
+socioeconómicas preexistentes (Hilbert, 2011; Norris, 2001). Lejos de cerrarse de manera
+automática con la expansión de la conectividad, la brecha digital tiende a reproducir, en el
+plano tecnológico, las divisiones de ingreso, educación y territorio (van Dijk, 2020).
+
+En el Ecuador, el acceso a recursos tecnológicos ha crecido de forma sostenida pero desigual.
+Para 2025, el 71,3 % de los hogares disponía de acceso a internet y el 80,1 % de las personas
+lo utilizaba (INEC, 2025), cifras que representan máximos históricos. Sin embargo, ese promedio
+nacional convive con desigualdades pronunciadas: en el mismo año, el acceso de los hogares
+urbanos (76,6 %) superaba en casi 18 puntos porcentuales al de los hogares rurales (58,7 %), y
+persisten distancias considerables según el nivel de ingreso, la pertenencia étnica y la
+provincia de residencia. La brecha digital ecuatoriana es, por tanto, tan real como su avance.
+
+El estudio de esta desigualdad enfrenta, además, un obstáculo de información. Los datos
+necesarios para analizar la relación entre las condiciones socioeconómicas y el acceso
+tecnológico se encuentran dispersos en múltiples fuentes institucionales —principalmente el
+Instituto Nacional de Estadística y Censos (INEC) y el Banco Mundial—, en formatos
+heterogéneos que dificultan su integración y la correlación efectiva entre variables sociales y
+tecnológicas. Esta fragmentación impide responder, con evidencia integrada, en qué medida los
+factores socioeconómicos condicionan el acceso a las TIC en el país.
+
+El presente trabajo aborda ese vacío mediante un enfoque de analítica de datos aplicado a
+fuentes oficiales. Su objetivo general es analizar la influencia de los factores
+socioeconómicos en el acceso a recursos tecnológicos en el Ecuador, integrando datos del INEC
+y del Banco Mundial en un sistema reproducible que permite caracterizar la brecha digital en
+cuatro dimensiones: su evolución histórica (pasado), su estado actual y su desagregación social
+y territorial (presente), su relación estadística con los factores socioeconómicos (dimensión
+explicativa) y su proyección futura (dimensión prospectiva). De este modo, el estudio no solo
+describe la brecha, sino que la explica y la proyecta, ofreciendo además un instrumento
+analítico —una interfaz de programación de aplicaciones (API) y un tablero interactivo— para su
+exploración.
+
+El presente trabajo se organiza en cinco capítulos. El Capítulo I plantea el problema, los
+objetivos y la justificación; el Capítulo II desarrolla el marco teórico y los antecedentes; el
+Capítulo III describe la metodología; el Capítulo IV presenta los resultados; y el Capítulo V
+discute los hallazgos. Finalmente, se exponen las conclusiones y recomendaciones, las
+referencias y los anexos que documentan las fuentes, el procesamiento y la arquitectura del
+sistema desarrollado.
+
+
+---
+
+<!-- origen: 02-capitulo1-problema.md -->
+
+
+# Capítulo I — El problema
+
+> Extensión orientativa: 5–8 páginas.
+
+## 1.1 Planteamiento del problema
+
+> Describir el problema real, de lo general a lo específico, aterrizando en el contexto
+> ecuatoriano (lugar, población, período). Incluir cifras que dimensionen el problema.
+
+**De lo general:** La brecha digital —entendida como la desigualdad en el acceso, uso y
+apropiación de las TIC— se ha consolidado como un determinante del desarrollo y un
+amplificador de las desigualdades socioeconómicas preexistentes (Hilbert, 2011).
+
+**Al contexto nacional:** En el Ecuador, el acceso a recursos tecnológicos está
+distribuido de forma desigual entre áreas geográficas, niveles de ingreso y grupos
+étnicos. En 2025, mientras el 76,6 % de los hogares urbanos disponía de acceso a internet,
+en el área rural la cifra descendía al 58,7 %, una diferencia de 17,9 puntos porcentuales
+(INEC, 2025). Simultáneamente, persisten factores socioeconómicos como la pobreza por
+ingresos —cuya incidencia nacional fue del 21,4 % en diciembre de 2025 (INEC, 2025)— que
+limitarían la capacidad de los hogares para adquirir dispositivos y contratar servicios de
+conectividad.
+
+**El problema concreto de información:** Los datos necesarios para estudiar esta relación
+se encuentran dispersos en múltiples fuentes institucionales (INEC y Banco Mundial), en
+formatos heterogéneos que no facilitan su integración ni la correlación efectiva entre
+las variables sociales y la disponibilidad tecnológica. Esto dificulta responder, con
+evidencia integrada, en qué medida los factores socioeconómicos condicionan el acceso
+tecnológico en el país.
+
+## 1.2 Formulación del problema
+
+**Pregunta central:**
+¿De qué manera los factores socioeconómicos influyen en el acceso a recursos tecnológicos
+en el Ecuador durante el período de estudio?
+
+**Sub-preguntas (preguntas directrices):**
+- ¿Cómo ha evolucionado históricamente el acceso a recursos tecnológicos y la brecha
+  digital urbano-rural en el Ecuador?
+- ¿Cuál es el estado actual de la brecha digital según área, quintil de ingreso, sexo y
+  etnia, y cómo se posiciona el Ecuador frente a la región?
+- ¿Qué relación estadística existe entre los factores socioeconómicos (pobreza, empleo,
+  ingreso, educación) y el acceso a internet?
+- ¿Cómo evolucionarían los indicadores de acceso tecnológico y cuándo podría cerrarse la
+  brecha urbano-rural si las tendencias actuales continúan?
+
+## 1.3 Objetivos
+
+### Objetivo general
+
+Analizar la influencia de los factores socioeconómicos en el acceso a recursos
+tecnológicos en el Ecuador, mediante técnicas de analítica de datos aplicadas a fuentes
+oficiales del INEC y del Banco Mundial, con el fin de caracterizar la brecha digital en
+sus dimensiones histórica, actual y prospectiva.
+
+### Objetivos específicos
+
+1. **Caracterizar** la evolución histórica del acceso a recursos tecnológicos en el
+   Ecuador, identificando tendencias, ritmos de crecimiento y la trayectoria de la brecha
+   digital urbano-rural. *(Dimensión: pasado.)*
+2. **Diagnosticar** el estado actual de la brecha digital y su asociación con los factores
+   socioeconómicos, desagregando el acceso tecnológico por área, quintil de ingreso, sexo
+   y etnia, y contrastando la posición del Ecuador frente a la región. *(Dimensión: presente.)*
+3. **Determinar** la relación estadística entre los factores socioeconómicos (pobreza,
+   empleo, ingreso, educación) y el acceso a internet, mediante análisis de correlación y
+   un modelo de regresión múltiple. *(Dimensión: relación/explicativa.)*
+4. **Proyectar** la evolución futura de los principales indicadores de acceso tecnológico
+   y estimar el horizonte de cierre de la brecha urbano-rural bajo distintos escenarios.
+   *(Dimensión: futuro.)*
+
+> **Trazabilidad:** cada objetivo específico se responde uno a uno en el Capítulo IV
+> (OE1→§4.1, OE2→§4.2, OE3→§4.3, OE4→§4.4) y se cierra en una conclusión (C1–C4).
+
+## 1.4 Justificación
+
+- **Teórica:** Aporta evidencia local a la discusión sobre los determinantes
+  socioeconómicos de la brecha digital, contrastando el caso ecuatoriano con el marco
+  conceptual internacional.
+- **Práctica:** Integra en un único sistema reproducible datos hasta hoy dispersos, y
+  ofrece un instrumento analítico (API + dashboard) para explorar la brecha digital.
+- **Social:** Identifica qué grupos poblacionales están más excluidos digitalmente,
+  insumo para el diseño de políticas públicas de conectividad e inclusión digital.
+- **Metodológica:** Demuestra la aplicación de técnicas de analítica de datos (integración
+  de fuentes, correlación, regresión, modelos de proyección) sobre datos secundarios
+  oficiales, con un proceso documentado y reproducible.
+
+## 1.5 Hipótesis
+
+> Aplica por tratarse de un estudio cuantitativo de alcance correlacional-explicativo.
+
+- **Hipótesis de investigación (Hi):** Los factores socioeconómicos se asocian
+  significativamente con el acceso a recursos tecnológicos en el Ecuador; en particular,
+  mayores niveles de PIB per cápita y de gasto público en educación, y menores niveles de
+  pobreza, se asocian con un mayor acceso a internet.
+- **Hipótesis nula (H0):** No existe asociación estadísticamente significativa entre los
+  factores socioeconómicos y el acceso a recursos tecnológicos.
+
+> El contraste se realiza en §4.3 mediante la matriz de correlaciones y el modelo de
+> regresión múltiple OLS (significancia *p* < 0,05). Nota: la asociación estadística no
+> implica causalidad.
+
+## 1.6 Delimitación
+
+- **Temporal:** Banco Mundial 2000–2024/2025; INEC TIC 2014–2025 (sin dato 2021); INEC
+  empleo y pobreza 2007–2025/2026.
+- **Espacial:** Ecuador (nacional, con desagregación urbano/rural y por provincia donde
+  los microdatos lo permiten).
+- **De contenido:** acceso y uso de TIC y su relación con factores socioeconómicos
+  (pobreza, empleo, ingreso, educación) y de contexto (PIB, urbanización). Se excluyen
+  aspectos de calidad de servicio, ciberseguridad y consumo de contenidos.
+
+## 1.7 Variables
+
+- **Variables independientes (factores socioeconómicos):** pobreza por ingresos, pobreza
+  extrema, empleo adecuado, subempleo, desempleo, ingreso per cápita, PIB per cápita,
+  gasto público en educación, nivel de instrucción.
+- **Variables dependientes (acceso a recursos tecnológicos):** hogares con acceso a
+  internet, personas que usan internet, tenencia de celular y smartphone, analfabetismo
+  digital, equipamiento tecnológico del hogar, suscripciones móviles y de banda ancha.
+- **Variables de desagregación:** área (urbana/rural), quintil de ingreso, sexo, etnia,
+  provincia.
+
+> La operacionalización detallada (variable → dimensión → indicador → definición operativa)
+> está en `data/metadata/diccionario_variables.md` y se resume en el Capítulo III.
+
+
+---
+
+<!-- origen: 03-capitulo2-marco-teorico.md -->
+
+
+# Capítulo II — Marco teórico
+
+> Extensión orientativa: 12–20 páginas. Todo con citas APA 7 e hilo argumental propio.
+
+Este capítulo establece la base conceptual del estudio. Primero se revisan los antecedentes
+—internacionales, regionales y nacionales— que han abordado la relación entre los factores
+socioeconómicos y la brecha digital (§2.1); luego se desarrollan las bases teóricas que
+definen el fenómeno, sus determinantes y las técnicas analíticas empleadas (§2.2); y,
+finalmente, se sitúa el estudio en el marco conceptual y de política pública pertinente
+(§2.3). El propósito no es yuxtaponer citas, sino construir un argumento: la brecha digital
+es una manifestación tecnológica de desigualdades socioeconómicas estructurales y, por
+tanto, su análisis exige integrar datos sociales y tecnológicos a lo largo del tiempo.
+
+## 2.1 Antecedentes / Estado del arte
+
+### 2.1.1 Antecedentes internacionales
+
+El estudio sistemático de la brecha digital se consolidó a inicios de la década de 2000.
+Norris (2001), en un análisis comparativo de 179 países, distinguió tres dimensiones de la
+desigualdad asociada a internet: una *brecha global* entre sociedades industrializadas y en
+desarrollo, una *brecha social* entre ricos y pobres dentro de cada país, y una *brecha
+democrática* entre quienes usan o no los recursos en línea para participar en la vida
+pública. Esta tipología resultó decisiva porque trasladó el problema desde una lectura
+puramente tecnológica hacia una lectura socioeconómica y política, y porque anticipó que la
+mera expansión de la conectividad no eliminaría por sí sola las desigualdades.
+
+Esa intuición fue formalizada por van Dijk (2020), cuya *Teoría de los Recursos y la
+Apropiación* (Resources and Appropriation Theory) modela el acceso como un proceso secuencial
+de cuatro fases —motivación, acceso material o físico, habilidades digitales y uso—, en el
+que las desigualdades de recursos personales y posicionales se traducen en desigualdades de
+apropiación tecnológica. De aquí proviene la distinción, hoy estándar, entre niveles de
+brecha: el *primer nivel* (acceso material a dispositivos y conexión), el *segundo nivel*
+(habilidades y usos diferenciados) y un *tercer nivel* (resultados o beneficios derivados del
+uso). Hargittai (2002) aportó evidencia empírica temprana del segundo nivel al demostrar,
+mediante tareas de búsqueda asignadas a una muestra de usuarios, que entre quienes ya tienen
+acceso persisten diferencias sustanciales de habilidad asociadas a la edad y a la
+experiencia; es decir, igualar el acceso no iguala la capacidad de aprovecharlo.
+
+En el plano de los determinantes cuantitativos, el estudio de referencia es el de Chinn y
+Fairlie (2007), quienes analizaron un panel de 161 países (1999–2001) para identificar los
+factores que explican las disparidades en la penetración de computadoras e internet.
+Encontraron que la brecha digital global se explica *principalmente —aunque no
+exclusivamente— por las diferencias de ingreso per cápita*, seguidas por el capital humano
+(escolaridad y alfabetización), la infraestructura de telecomunicaciones y la calidad
+regulatoria. Su conclusión de política —que la inversión pública en capital humano e
+infraestructura puede mitigar la brecha— es directamente pertinente para el caso ecuatoriano
+y orienta la selección de variables explicativas de la presente investigación (PIB per
+cápita, pobreza, educación, urbanización). Hilbert (2011), por su parte, sistematizó las
+múltiples definiciones de brecha digital y subrayó la importancia de definir con precisión
+qué se mide antes de proponer políticas; este estudio retoma esa advertencia al operacionalizar
+cada indicador (§2.2.4). Finalmente, la Unión Internacional de Telecomunicaciones (ITU, 2023)
+provee el marco de medición y las cifras globales que permiten comparar la posición de cada
+país.
+
+### 2.1.2 Antecedentes regionales (América Latina y el Caribe)
+
+En América Latina, la Comisión Económica para América Latina y el Caribe (CEPAL) ha
+documentado de forma sostenida que la brecha digital es una expresión de las desigualdades
+socioeconómicas estructurales de la región. En su informe sobre el estado de la banda ancha,
+la CEPAL (2018) reportó que persisten diferencias marcadas en el acceso a internet según la
+ubicación geográfica y el nivel de ingreso: en el país con mayor brecha urbano-rural la
+diferencia de penetración alcanzaba 40 puntos porcentuales, con un promedio regional de
+27 puntos, mientras que las brechas entre el quintil más rico y el más pobre llegaban hasta
+20 puntos porcentuales en algunos países. Informes posteriores (CEPAL, 2024) ratifican que,
+pese al crecimiento del acceso, la región mantiene rezagos de calidad, asequibilidad y
+habilidades, y que el costo de la conexión representa una carga proporcionalmente mayor para
+los hogares de menores ingresos. Esta literatura regional es relevante porque ofrece un
+patrón de comparación —brechas por área e ingreso— frente al cual contrastar los hallazgos
+ecuatorianos (§4.2) y porque enmarca el rezago del Ecuador respecto a sus pares (§4.2.6).
+
+### 2.1.3 Antecedentes nacionales (Ecuador)
+
+En el Ecuador, la evidencia empírica sobre los determinantes del acceso a internet, aunque
+menos abundante, es convergente. Botello-Peñaloza (2015), utilizando los microdatos del INEC
+y un modelo logit sobre la probabilidad de que un hogar use internet, halló que el ingreso y
+el nivel educativo de los individuos ejercen las mayores influencias positivas sobre el uso
+de internet, junto con brechas significativas de género y una clara desventaja del área rural
+atribuible a la falta de infraestructura; su modelo explicó alrededor del 42 % de la
+varianza. Este antecedente es central para el presente estudio porque confirma, a nivel de
+microdato y para un año (2013), la dirección de las asociaciones que aquí se examinan a nivel
+agregado y longitudinal.
+
+Desde una perspectiva más reciente y cualitativa, Montalbán Román (2025), en un ensayo
+académico de la propia Universidad Laica Eloy Alfaro de Manabí, argumenta que la brecha
+digital perpetúa la desigualdad educativa y económica, afectando con mayor intensidad a las
+comunidades vulnerables, y señala la pandemia de COVID-19 como catalizador del problema y, a
+la vez, como impulso para reducirlo. En el plano de la política y el diagnóstico
+institucional, el Banco Mundial (2024) elaboró un diagnóstico de la economía digital del
+Ecuador que identifica las brechas de infraestructura y de habilidades como obstáculos para
+el desarrollo. En conjunto, estos antecedentes nacionales coinciden en el diagnóstico, pero
+mayoritariamente se basan en un solo año, en una sola fuente o en un abordaje cualitativo.
+
+**Síntesis del vacío.** La literatura revisada establece sólidamente *qué* factores se
+asocian con la brecha digital (ingreso, educación, área, etnia, infraestructura) y *que* la
+brecha es expresión de desigualdades estructurales. Sin embargo, para el caso ecuatoriano
+persisten tres vacíos: (1) los estudios suelen ser transversales —un año— y no integran la
+trayectoria histórica con la situación actual y su proyección; (2) la información
+socioeconómica y tecnológica permanece dispersa entre el INEC y el Banco Mundial, en formatos
+heterogéneos que dificultan su correlación; y (3) la desagregación territorial fina (por
+provincia, con factores de expansión) rara vez se explota. El presente estudio aborda estos
+vacíos integrando fuentes oficiales en un sistema reproducible y analizando la brecha digital
+en sus dimensiones histórica, actual, explicativa y prospectiva.
+
+## 2.2 Bases teóricas
+
+### 2.2.1 Brecha digital: definiciones y niveles
+
+La **brecha digital** se define, en esta investigación, como la desigualdad en el acceso, el
+uso y la apropiación de las tecnologías de la información y la comunicación (TIC) entre
+distintos grupos sociales y territorios (Hilbert, 2011; van Dijk, 2020). Lejos de ser un
+concepto binario —tener o no tener conexión—, es un fenómeno multidimensional. Siguiendo a
+van Dijk (2020), se distinguen tres niveles: el **primer nivel** o brecha de acceso material,
+referido a la disponibilidad de dispositivos y conexión a internet; el **segundo nivel** o
+brecha de uso y habilidades, que distingue entre quienes, teniendo acceso, poseen o no las
+competencias para aprovecharlo (Hargittai, 2002); y el **tercer nivel** o brecha de
+resultados, relativo a los beneficios sociales y económicos que efectivamente se obtienen del
+uso. La presente investigación se centra en el **primer nivel** (acceso de hogares y uso de
+personas), por ser el directamente medible con los datos oficiales disponibles, sin desconocer
+que el cierre del acceso no garantiza el cierre de las brechas de habilidades y resultados —una
+advertencia recurrente en Norris (2001) y van Dijk (2020) que se retoma en la discusión.
+
+### 2.2.2 Factores socioeconómicos determinantes del acceso a las TIC
+
+La literatura converge en un conjunto de determinantes socioeconómicos del acceso tecnológico,
+que en este estudio constituyen las variables independientes:
+
+- **Ingreso y nivel de desarrollo económico.** El ingreso per cápita es el determinante
+  individual de mayor peso en la explicación de la brecha digital entre países (Chinn &
+  Fairlie, 2007) y entre hogares (Botello-Peñaloza, 2015), pues condiciona la capacidad de
+  adquirir dispositivos y contratar servicios. Se aproxima mediante el PIB per cápita.
+- **Pobreza.** Como cara inversa del ingreso, mayores niveles de pobreza restringen el acceso;
+  la CEPAL (2018) documenta que la población sin conexión se concentra en los quintiles más
+  bajos.
+- **Educación y capital humano.** La escolaridad y la alfabetización se asocian positivamente
+  con el uso de internet, tanto por la capacidad de uso como por la valoración de su utilidad
+  (Chinn & Fairlie, 2007; Botello-Peñaloza, 2015).
+- **Empleo.** La inserción laboral condiciona el ingreso disponible y la necesidad funcional
+  de conectividad; su efecto es menos directo y se incluye como variable de contexto.
+- **Urbanización.** La concentración urbana abarata el despliegue de infraestructura y, por
+  tanto, se asocia con mayor acceso, lo que explica la persistente brecha urbano-rural
+  (Norris, 2001; CEPAL, 2018).
+
+La hipótesis de la presente investigación (§1.5) se deriva directamente de este marco: si el
+ingreso, la pobreza y la educación determinan el acceso a nivel internacional y de hogares,
+debería observarse una asociación análoga en la serie agregada del Ecuador.
+
+### 2.2.3 Analítica de datos aplicada a datos socioeconómicos
+
+El estudio adopta un enfoque de **analítica de datos**, entendido como el proceso de integrar,
+procesar y modelar datos para extraer conocimiento accionable. Se emplean cuatro familias de
+técnicas, cada una con respaldo metodológico:
+
+- **Análisis de tendencias** sobre series temporales: tasa de crecimiento anual compuesta
+  (CAGR) y regresión lineal sobre el tiempo (pendiente y coeficiente de determinación R²) para
+  caracterizar la evolución histórica (Hyndman & Athanasopoulos, 2021).
+- **Análisis de correlación** mediante los coeficientes de Pearson y Spearman, para medir la
+  fuerza y el sentido de la asociación entre variables sin asumir causalidad.
+- **Regresión lineal múltiple** por mínimos cuadrados ordinarios (OLS), para estimar el efecto
+  conjunto de varios factores sobre el acceso a internet y contrastar la hipótesis (Draper &
+  Smith, 1998).
+- **Modelos de proyección**: regresión lineal con intervalos de predicción y suavizado
+  exponencial de Holt, adecuados para series cortas con tendencia, validados por backtesting
+  (Holt, 2004; Hyndman & Athanasopoulos, 2021).
+
+Estas técnicas permiten abordar las cuatro dimensiones del estudio —pasado, presente,
+relación y futuro— de manera coherente con los objetivos específicos.
+
+### 2.2.4 Indicadores y su medición
+
+La validez de los resultados depende de la definición operativa precisa de cada indicador
+(Hilbert, 2011). Los principales son: **hogares con acceso a internet** (porcentaje de hogares
+con conexión, INEC ENEMDU-TIC); **personas que usan internet** (porcentaje de la población que
+usó internet en los últimos doce meses); **analfabetismo digital** (porcentaje de personas que
+no utilizan teléfono celular activado, computadora ni internet); **uso de internet a nivel
+país** (indicador IT.NET.USER.ZS del Banco Mundial, basado en datos de la ITU); **pobreza por
+ingresos** (incidencia según la línea nacional del INEC); y los factores de contexto del Banco
+Mundial (PIB per cápita, gasto público en educación, urbanización, suscripciones móviles y de
+banda ancha). La operacionalización completa —variable, dimensión, indicador, unidad y
+fuente— se detalla en el diccionario de variables (Anexo A) y se resume en el Capítulo III.
+
+## 2.3 Marco conceptual y de política pública
+
+El acceso a las TIC se inscribe, en el ordenamiento ecuatoriano, dentro del derecho a la
+comunicación y al acceso a la información reconocido en la Constitución de la República del
+Ecuador (2008), que asigna al Estado un rol en la garantía del acceso universal a las
+tecnologías de la información. En el plano sectorial, la rectoría corresponde al Ministerio de
+Telecomunicaciones y de la Sociedad de la Información (MINTEL), que ha impulsado políticas de
+ampliación de la conectividad. Este marco es pertinente porque convierte el cierre de la
+brecha digital en un objetivo de política pública —no solo en un fenómeno de mercado— y porque
+ofrece el horizonte normativo frente al cual se formulan las recomendaciones de este estudio
+(Capítulo de conclusiones).
+
+---
+
+> **Cierre de coherencia:** las bases teóricas de §2.2 definen las variables y técnicas que
+> operacionaliza el Capítulo III y que producen los resultados del Capítulo IV; los
+> antecedentes de §2.1 son el referente con el que se contrastan dichos resultados en la
+> discusión (Capítulo V).
+
+
+---
+
+<!-- origen: 04-capitulo3-metodologia.md -->
+
+
+# Capítulo III — Metodología
+
+> Extensión orientativa: 6–10 páginas. Describe el método **real** del estudio. Coherente
+> con el enfoque declarado. Fuentes de verdad: `data/metadata/FUENTES.md`,
+> `PROCESO_RECOLECCION.md`, `PROCESO_LIMPIEZA.md`, `METODOLOGIA_PREDICCION.md` y
+> `diccionario_variables.md`.
+
+## 3.1 Enfoque
+
+Cuantitativo. El estudio mide variables numéricas (indicadores socioeconómicos y
+tecnológicos) y analiza sus relaciones mediante técnicas estadísticas.
+
+## 3.2 Tipo y alcance
+
+Descriptivo (caracteriza la evolución y el estado de la brecha digital), correlacional
+(mide la asociación entre factores socioeconómicos y acceso TIC) y con un componente
+explicativo y prospectivo (modelo de regresión múltiple y proyecciones).
+
+## 3.3 Diseño
+
+No experimental (no se manipulan variables; se observan datos secundarios ya producidos)
+y longitudinal (series temporales: Banco Mundial 2000–2025; INEC TIC 2014–2025; INEC
+empleo/pobreza 2007–2025/2026), con un corte transversal para el diagnóstico del año más
+reciente (desagregaciones de 2025).
+
+## 3.4 Población y muestra
+
+La unidad de análisis son los indicadores agregados oficiales del Ecuador. La fuente
+primaria del nivel micro es la Encuesta Nacional de Empleo, Desempleo y Subempleo
+(ENEMDU) del INEC, muestra probabilística de hogares con factores de expansión (`fexp`).
+Al trabajar con tabulados oficiales y microdatos secundarios, no se aplica muestreo propio;
+se asume el diseño muestral del INEC. En particular, el módulo de Tecnologías de la
+Información y la Comunicación (TIC) de la ENEMDU correspondiente a julio de 2025 —fuente del
+corte transversal de diagnóstico y de la desagregación provincial— comprende 8.607 hogares
+encuestados, ponderados mediante el factor de expansión para producir estimaciones
+representativas a nivel nacional, urbano-rural y provincial.
+
+## 3.5 Operacionalización de variables
+
+> Resumen; el detalle completo está en `data/metadata/diccionario_variables.md`.
+
+| Variable | Tipo | Indicador | Unidad | Fuente |
+|---|---|---|---|---|
+| Acceso a internet (hogares) | Dependiente | Hogares con internet | % | INEC ENEMDU-TIC |
+| Uso de internet (personas) | Dependiente | Personas que usan internet | % | INEC ENEMDU-TIC |
+| Analfabetismo digital | Dependiente | % personas 15–49 sin celular/PC/internet | % | INEC ENEMDU-TIC |
+| Uso de internet (país) | Dependiente | IT.NET.USER.ZS | % población | Banco Mundial (ITU) |
+| Pobreza por ingresos | Independiente | Incidencia de pobreza | % | INEC ENEMDU |
+| PIB per cápita | Independiente | NY.GDP.PCAP.CD | USD corrientes | Banco Mundial |
+| Gasto en educación | Independiente | SE.XPD.TOTL.GD.ZS | % PIB | Banco Mundial (UNESCO) |
+| Empleo / desempleo | Independiente | tasas ENEMDU | % | INEC ENEMDU |
+
+## 3.6 Técnicas e instrumentos
+
+### 3.6.1 Recolección
+Datos secundarios obtenidos mediante scripts automatizados que consumen la API REST del
+Banco Mundial (WDI v2) y rastrean el portal del INEC. Cada descarga genera un log con
+fecha, URL y hash MD5 (`data/logs/`), garantizando reproducibilidad. Detalle en
+`PROCESO_RECOLECCION.md`.
+
+### 3.6.2 Procesamiento y limpieza
+Conversión de codificación (latin-1/cp1252 → UTF-8), normalización de separadores,
+eliminación de valores faltantes y consolidación en datasets analíticos
+(`data/processed/*.csv`). Detalle en `PROCESO_LIMPIEZA.md`.
+
+### 3.6.3 Análisis
+- **Descriptivo y de tendencias:** tasa de crecimiento anual compuesta (CAGR), variación
+  por período, regresión lineal sobre el tiempo (pendiente, R²).
+- **Correlacional:** coeficientes de Pearson y Spearman; matriz de correlaciones.
+- **Explicativo:** regresión múltiple OLS (uso de internet ~ PIB per cápita + pobreza +
+  gasto en educación), con prueba de significancia (*p* < 0,05).
+- **Prospectivo:** suavizado exponencial de Holt y regresión lineal con intervalos de
+  predicción, validados por backtesting (MAE, MAPE); escenarios optimista/tendencial/
+  pesimista. Detalle en `METODOLOGIA_PREDICCION.md`.
+
+### 3.6.4 Herramientas
+Python 3.12 (pandas, scipy, statsmodels), API REST en FastAPI bajo arquitectura limpia
+(Clean Architecture), y un dashboard interactivo en React. La arquitectura del sistema se
+documenta en `data/metadata/ARQUITECTURA.md`.
+
+## 3.7 Consideraciones metodológicas y éticas
+
+- Datos oficiales de acceso libre con licencia CC BY 4.0; se respeta la atribución.
+- Quiebre metodológico ENEMDU 2020–2021 (COVID-19): las comparaciones que involucren ese
+  período se interpretan con cautela; no hay dato TIC 2021.
+- La pobreza del INEC (línea nacional) no es comparable directamente con la del Banco
+  Mundial ($2,15/día PPA); se usan como perspectivas complementarias.
+- La asociación estadística no se interpreta como causalidad.
+
+
+---
+
+<!-- origen: 05-capitulo4-resultados.md -->
+
+
+# Capítulo IV — Resultados y análisis
+
+> Extensión orientativa: 12–20 páginas. **El corazón empírico. Solo datos reales.**
+> Organizado por objetivo específico. Patrón por hallazgo: (1) enunciar el dato, (2)
+> remitir a la tabla/figura, (3) interpretar respecto al objetivo y la teoría, (4) acotar.
+> Cada cifra se obtiene del endpoint o CSV indicado.
+
+El presente capítulo expone los resultados del análisis de los factores socioeconómicos y
+su relación con el acceso a recursos tecnológicos en el Ecuador. La presentación sigue el
+orden de los objetivos específicos: la evolución histórica del acceso (§4.1), el
+diagnóstico de la brecha digital actual y su desagregación territorial y social (§4.2), la
+relación estadística entre los factores socioeconómicos y el acceso a internet con el
+contraste de la hipótesis (§4.3) y la proyección de los indicadores con la estimación del
+horizonte de cierre de la brecha (§4.4). Todas las cifras provienen de los tabulados y
+microdatos del INEC (2025) y de los indicadores del Banco Mundial (2026), procesados por el
+sistema desarrollado para este estudio; los cálculos derivados (tasas de crecimiento,
+correlaciones, regresiones y proyecciones) son de elaboración propia.
+
+## 4.1 Evolución histórica del acceso tecnológico (OE1 — Pasado)
+
+**Fuente de datos:** `GET /api/analisis/tendencias`; `inec_tic_series.csv`,
+`banco_mundial_indicadores.csv`.
+
+### 4.1.1 Tendencia del acceso a internet
+
+El acceso a internet en el Ecuador registró un crecimiento sostenido durante el período
+2014–2025. La proporción de hogares con acceso a internet pasó de 32,4 % en 2014 a 71,3 %
+en 2025, un incremento de 38,9 puntos porcentuales (en adelante, pp) que equivale a una
+tasa de crecimiento anual compuesta (CAGR) de 7,4 % (ver Tabla 1). El ajuste de una
+regresión lineal sobre el tiempo arroja una pendiente de 3,80 pp por año con un coeficiente
+de determinación elevado (R² = 0,96; *p* < 0,001), lo que indica una tendencia creciente
+fuerte y estadísticamente significativa. De forma paralela, el porcentaje de personas que
+utilizan internet creció de 45,6 % a 80,1 % en el mismo período (CAGR = 5,3 %; pendiente =
+3,06 pp/año; R² = 0,96; *p* < 0,001).
+
+Este crecimiento es coherente con la serie del Banco Mundial, según la cual el porcentaje de
+individuos que usan internet en el Ecuador aumentó de 1,5 % en el año 2000 a 77,2 % en 2024
+(CAGR = 18,0 %), confirmando que la masificación del acceso es un fenómeno estructural de
+las últimas dos décadas y no un repunte coyuntural.
+
+### 4.1.2 Trayectoria de la brecha urbano-rural
+
+La brecha urbano-rural en el acceso a internet de los hogares —medida como la diferencia en
+puntos porcentuales entre el área urbana y la rural— se redujo de 25,8 pp en 2014 (40,4 %
+urbano frente a 14,6 % rural) a 17,9 pp en 2025 (76,6 % frente a 58,7 %). En el uso de
+internet por personas, la brecha pasó de 21,0 pp (2014) a 16,8 pp (2025). No obstante, esta
+reducción no siguió una trayectoria lineal: la brecha de acceso de los hogares se amplió
+hasta alcanzar 34,5 pp en 2019, se contrajo abruptamente durante 2020 (27,0 pp) en el
+contexto de la pandemia, y volvió a oscilar antes de caer a su mínimo histórico en 2025.
+Como consecuencia, el ajuste lineal de la serie de brecha tiene una pendiente negativa
+(−0,45 pp/año) pero un poder explicativo bajo y no significativo (R² = 0,15; *p* = 0,236).
+Este resultado debe leerse con cautela: aunque la brecha actual es la menor del período, su
+reducción no constituye una tendencia estadísticamente robusta, sino el resultado de un
+salto reciente cuya persistencia no puede asumirse (este punto se retoma en §4.4.2).
+
+### 4.1.3 Otros indicadores TIC y de contexto
+
+El resto de indicadores tecnológicos confirma la trayectoria expansiva, con ritmos
+desiguales (ver Tabla 1). La tenencia de teléfono inteligente fue el indicador más dinámico
+del lado de las personas: creció de 13,3 % en 2014 a 59,3 % en 2025 (CAGR = 14,6 %; R² =
+0,91), con su mayor salto anual en 2016. El analfabetismo digital —porcentaje de personas
+que no utilizan teléfono celular, computadora ni internet— se redujo de 14,4 % a 2,1 % en el
+período (CAGR = −16,1 %; R² = 0,86; *p* < 0,001), lo que evidencia una incorporación masiva
+de la población al uso básico de las TIC. En el plano de la infraestructura, las
+suscripciones a telefonía móvil pasaron de 3,8 a 101,6 por cada 100 habitantes entre 2000 y
+2024, y las suscripciones a banda ancha fija de 0,02 a 17,2 por cada 100 habitantes.
+
+Respecto al año de mayor cambio, el uso de internet por personas registró su mayor
+incremento anual en 2020 (+11,5 pp), coincidente con el confinamiento por la COVID-19 y el
+traslado forzado de actividades educativas y laborales al entorno digital. Este patrón —un
+salto de adopción asociado a la pandemia— se observa de manera transversal en varios
+indicadores y debe considerarse al interpretar las proyecciones (§4.4).
+
+> **Tabla 1.** *Métricas de tendencia de los principales indicadores TIC (2014–2025) y de
+> contexto (Banco Mundial, 2000–2024).*
+
+| Indicador | Inicio | Fin | Cambio (pp) | CAGR (%) | Pendiente (pp/año) | R² | *p* |
+|---|---|---|---|---|---|---|---|
+| Hogares con acceso a internet (%) | 32,4 (2014) | 71,3 (2025) | +38,9 | 7,4 | 3,80 | 0,96 | <0,001 |
+| Personas que usan internet (%) | 45,6 (2014) | 80,1 (2025) | +34,5 | 5,3 | 3,06 | 0,96 | <0,001 |
+| Personas con teléfono inteligente (%) | 13,3 (2014) | 59,3 (2025) | +46,0 | 14,6 | 3,92 | 0,91 | <0,001 |
+| Personas con celular activado (%) | 53,9 (2014) | 61,9 (2025) | +8,0 | 1,3 | 0,60 | 0,66 | 0,002 |
+| Analfabetismo digital (%) | 14,4 (2014) | 2,1 (2025) | −12,3 | −16,1 | −0,85 | 0,86 | <0,001 |
+| Suscripciones móviles (por 100 hab.) | 3,8 (2000) | 101,6 (2024) | +97,8 | 14,7 | 3,75 | 0,66 | <0,001 |
+| Banda ancha fija (por 100 hab.) | 0,02 (2001) | 17,2 (2024) | +17,2 | 34,1 | 0,84 | 0,95 | <0,001 |
+
+*Nota.* Elaboración propia a partir de INEC (2025) y Banco Mundial (2026). La pendiente y el
+R² provienen de una regresión lineal sobre el tiempo. La serie TIC del INEC no dispone de
+dato para 2021.
+
+> **Figura 1.** *Evolución del acceso y uso de internet en el Ecuador, 2014–2025, con la
+> brecha urbano-rural.* (Página *Tendencias* del sistema; ver Anexo G.) *Nota. Elaboración
+> propia a partir de INEC (2025).*
+
+## 4.2 Diagnóstico de la brecha digital actual (OE2 — Presente)
+
+**Fuente de datos:** `/api/analisis/brecha-quintil`, `/brecha-etnia`,
+`/brecha-urbano-rural`, `/perfil-brecha`, `/analisis/brecha-provincia`,
+`/banco-mundial/comparacion-regional`; `inec_tic_porcentajes_2025.csv`,
+`inec_tic_provincias.csv`.
+
+El diagnóstico se realiza sobre los datos más recientes (ENEMDU-TIC, julio de 2025). En 2025
+el 71,3 % de los hogares disponía de acceso a internet y el 80,1 % de las personas lo
+utilizaba, valores que, aun siendo máximos históricos, ocultan desigualdades pronunciadas
+según el nivel de ingreso, el área de residencia, la autoidentificación étnica, el nivel de
+instrucción y la provincia.
+
+### 4.2.1 Brecha por quintil de ingreso
+
+El acceso tecnológico aumenta de manera consistente con el nivel de ingreso del hogar. En el
+acceso a internet de los hogares, el quintil más pobre (Q1) registró 39,3 % frente al 79,2 %
+del quintil más rico (Q5), una brecha de 39,9 pp y una razón de 2,0 veces (ver Tabla 2). La
+desigualdad es aún mayor en el equipamiento tecnológico del hogar (Q1 = 21,4 %; Q5 = 64,4 %;
+razón de 3,0 veces) y en la tenencia de teléfono inteligente (razón de 2,5 veces). El
+analfabetismo digital muestra el patrón inverso: afecta al 23,0 % del Q1 frente al 0,8 % del
+Q5. Estos resultados respaldan la idea de que la capacidad económica del hogar es un
+determinante directo de la adquisición de dispositivos y de la contratación de servicios de
+conectividad.
+
+> **Tabla 2.** *Acceso tecnológico por quintil de ingreso (julio de 2025).*
+
+| Indicador | Q1 (más pobre) | Q5 (más rico) | Brecha (pp) | Razón Q5/Q1 |
+|---|---|---|---|---|
+| Hogares con equipamiento tecnológico (%) | 21,4 | 64,4 | 43,0 | 3,01 |
+| Hogares con acceso a internet (%) | 39,3 | 79,2 | 39,9 | 2,02 |
+| Personas que usan internet (%) | 49,6 | 82,4 | 32,8 | 1,66 |
+| Personas con teléfono inteligente (%) | 29,7 | 73,6 | 43,9 | 2,48 |
+
+*Nota.* Elaboración propia a partir de INEC (2025).
+
+### 4.2.2 Brecha por área geográfica
+
+En 2025 persiste una brecha territorial entre el área urbana y la rural: el acceso a
+internet de los hogares fue de 76,6 % en zonas urbanas frente a 58,7 % en zonas rurales
+(17,9 pp de diferencia), y el uso de internet por personas de 85,3 % frente a 68,5 %
+(16,8 pp). Si bien estas diferencias son las menores del período analizado (§4.1.2),
+mantienen a la población rural en clara desventaja, lo que es coherente con la menor
+densidad de infraestructura de conectividad fuera de los centros urbanos.
+
+### 4.2.3 Brecha por sexo y por etnia
+
+La desagregación por sexo muestra diferencias reducidas y de sentido variable: en el acceso
+a internet del hogar, los hogares con jefatura masculina registraron 73,2 % frente a 67,8 %
+en los de jefatura femenina (5,4 pp); en cambio, en el uso individual de internet las
+mujeres superan ligeramente a los hombres (82,1 % frente a 78,0 %). La brecha de género, por
+tanto, no es el eje principal de exclusión digital en el país.
+
+La desagregación por autoidentificación étnica revela una desigualdad mucho más marcada
+(ver Tabla 3). En el acceso a internet de los hogares, la población indígena registró el
+valor más bajo (46,1 %), seguida de la montubia (62,6 %) y la afroecuatoriana (64,2 %),
+frente al 75,0 % de la población mestiza: una brecha de 28,9 pp entre el grupo más y menos
+conectado. El mismo patrón se reproduce en el uso de internet por personas (indígena 57,3 %
+frente a mestizo 83,6 %) y, de forma especialmente aguda, en el analfabetismo digital, que
+afecta al 10,0 % de la población indígena frente al 1,0 % de la mestiza.
+
+> **Tabla 3.** *Acceso tecnológico por autoidentificación étnica (julio de 2025).*
+
+| Indicador | Indígena | Afroecuatoriano | Montubio | Mestizo |
+|---|---|---|---|---|
+| Hogares con acceso a internet (%) | 46,1 | 64,2 | 62,6 | 75,0 |
+| Personas que usan internet (%) | 57,3 | 82,4 | 73,8 | 83,6 |
+| Personas con teléfono inteligente (%) | 37,9 | 57,3 | 61,3 | 62,4 |
+| Analfabetismo digital (%) | 10,0 | 2,9 | 3,7 | 1,0 |
+
+*Nota.* Elaboración propia a partir de INEC (2025).
+
+### 4.2.4 Perfil del excluido digital
+
+La combinación de las desagregaciones anteriores permite caracterizar al grupo con mayor
+exclusión digital. El eje de desigualdad más pronunciado es el nivel de instrucción: en el
+acceso a internet de los hogares, la diferencia entre hogares cuyo jefe no tiene instrucción
+(38,0 %) y aquellos con educación superior (88,5 %) alcanza 50,5 pp; en el uso individual de
+internet la brecha educativa llega a 61,3 pp (29,7 % sin instrucción frente a 91,0 % con
+educación superior). De este modo, el perfil del excluido digital en el Ecuador corresponde
+a personas y hogares que **acumulan desventajas**: residentes en áreas rurales,
+pertenecientes al quintil de ingresos más bajo, de autoidentificación indígena y con bajo
+nivel de instrucción. La exclusión digital no es, por tanto, un fenómeno aislado, sino la
+expresión tecnológica de desigualdades socioeconómicas estructurales preexistentes.
+
+### 4.2.5 Dimensión provincial de la brecha
+
+El análisis territorial por provincia —construido a partir de la re-agregación de los
+microdatos ENEMDU-TIC con factor de expansión— revela una desigualdad espacial considerable
+que la lectura nacional o urbano-rural no captura. En 2025, el acceso a internet de los
+hogares osciló entre 86,3 % en Azuay (la provincia mejor conectada), seguida de Pichincha
+(84,7 %), y apenas 20,3 % en Pastaza (la de menor acceso), lo que arroja una **brecha
+territorial de 66,0 pp** entre la provincia más y la menos conectada (ver Tabla 4). Las
+provincias amazónicas concentran los valores más bajos (Pastaza 20,3 %; Napo 55,4 %; Morona
+Santiago 61,8 %; Orellana 62,8 %).
+
+A la desigualdad entre provincias se suma una marcada desigualdad **interna** urbano-rural en
+varias de ellas. Pastaza presenta la brecha intraprovincial más extrema (área urbana 71,9 %
+frente a rural 15,6 %; 56,3 pp), seguida de Chimborazo (39,2 pp) y Morona Santiago
+(37,6 pp). Esto indica que, en buena parte del país, el rezago se concentra en las zonas
+rurales de provincias amazónicas y de la sierra central.
+
+> **Tabla 4.** *Acceso a internet en el hogar por provincia (2025): provincias extremas.*
+
+| Provincia | Total (%) | Urbana (%) | Rural (%) | Brecha U-R (pp) |
+|---|---|---|---|---|
+| Azuay | 86,3 | 91,0 | 79,5 | 11,5 |
+| Pichincha | 84,7 | 85,7 | 76,5 | 9,2 |
+| Sucumbíos | 79,8 | 87,1 | 69,8 | 17,3 |
+| … | | | | |
+| Napo | 55,4 | 76,3 | 48,5 | 27,8 |
+| Morona Santiago | 61,8 | 90,5 | 52,8 | 37,6 |
+| Pastaza | 20,3 | 71,9 | 15,6 | 56,3 |
+| **Promedio nacional** | **71,3** | **76,6** | **58,7** | **17,9** |
+
+*Nota.* Elaboración propia a partir de la re-agregación de microdatos ENEMDU-TIC (INEC,
+2025). El ranking completo de las 24 provincias se presenta en el Anexo F. Las estimaciones
+provinciales se basan en submuestras de menor tamaño (del orden de 100 a 160 hogares por
+provincia, y menos en el corte rural), por lo que deben interpretarse con mayor margen de
+error que las cifras nacionales.
+
+Cabe acotar que, entre 2022 y 2025, mientras el promedio nacional subió de 60,4 % a 71,3 %,
+la brecha territorial entre la provincia extrema superior y la inferior aumentó (de 56,5 pp
+en 2022 a 66,0 pp en 2025), debido a que Pastaza no solo no avanzó sino que retrocedió
+(23,1 % en 2022 frente a 20,3 % en 2025). Este hallazgo matiza el optimismo de la mejora
+nacional: el crecimiento agregado puede coexistir con el estancamiento o retroceso de las
+provincias más rezagadas.
+
+### 4.2.6 Posición regional del Ecuador
+
+En la comparación regional con datos del Banco Mundial (2024), el Ecuador se ubica en una
+posición rezagada en uso de internet: con 77,2 % de individuos usuarios, ocupa el último
+lugar entre los seis referentes considerados, por detrás de Chile (95,6 %), Perú (82,0 %),
+el promedio de América Latina y el Caribe (81,4 %), Bolivia (79,7 %) y Colombia (79,4 %).
+La posición mejora en banda ancha fija, donde el país se ubica tercero (17,2 suscripciones
+por 100 habitantes), por encima de Colombia, Bolivia y Perú. Esta comparación sugiere que,
+pese al avance interno, el Ecuador no ha cerrado su distancia respecto a los países líderes
+de la región en el acceso individual a internet.
+
+> **Figura 2.** *Brecha digital por provincia y comparación regional (2024–2025).* (Páginas
+> *Provincias* y *Comparativo* del sistema; ver Anexo G.) *Nota. Elaboración propia a partir
+> de INEC (2025) y Banco Mundial (2026).*
+
+## 4.3 Relación entre factores socioeconómicos y acceso a internet (OE3 — Contraste de hipótesis)
+
+**Fuente de datos:** `/api/analisis/matriz-correlaciones`, `/analisis/correlacion`,
+`/analisis/regresion-multiple`.
+
+### 4.3.1 Análisis de correlación
+
+Se calcularon los coeficientes de correlación de Pearson y Spearman entre el uso de internet
+(porcentaje de la población, Banco Mundial) y los principales factores socioeconómicos de
+contexto, para el período 2000–2024 (ver Tabla 5). El uso de internet presenta una
+correlación positiva muy fuerte y significativa con el PIB per cápita (*r* = 0,93;
+*p* < 0,001) y con el grado de urbanización (*r* = 0,85; *p* < 0,001), y una correlación
+negativa fuerte y significativa con la pobreza extrema (*r* = −0,71; *p* < 0,001). En
+cambio, la relación con el gasto público en educación (*r* = 0,21; *p* = 0,42) y con el
+desempleo (*r* = −0,18; *p* = 0,39) no resultó estadísticamente significativa.
+
+> **Tabla 5.** *Correlación entre el uso de internet y factores socioeconómicos (2000–2024).*
+
+| Factor (variable X) | *r* (Pearson) | *p* | Interpretación |
+|---|---|---|---|
+| PIB per cápita | 0,93 | <0,001 | Positiva muy fuerte |
+| Población urbana (%) | 0,85 | <0,001 | Positiva muy fuerte |
+| Pobreza < $2,15/día (%) | −0,71 | <0,001 | Negativa fuerte |
+| Gasto en educación (% PIB) | 0,21 | 0,417 | No significativa |
+| Desempleo (%) | −0,18 | 0,389 | No significativa |
+
+*Nota.* Elaboración propia a partir de Banco Mundial (2026). La variable dependiente es el
+porcentaje de individuos que usan internet (IT.NET.USER.ZS).
+
+### 4.3.2 Modelo de regresión múltiple
+
+Para estimar el efecto conjunto de los factores socioeconómicos se ajustó un modelo de
+regresión lineal múltiple por mínimos cuadrados ordinarios (OLS), con el uso de internet como
+variable dependiente y el PIB per cápita, la pobreza extrema y el gasto público en educación
+como variables explicativas (n = 17 años, 2000–2024). El modelo es globalmente significativo
+y de alto poder explicativo: R² = 0,86 (R² ajustado = 0,83; *p* del modelo < 0,001), es
+decir, las tres variables en conjunto explican el 86 % de la variación histórica del uso de
+internet (ver Tabla 6).
+
+A nivel de coeficientes individuales, el PIB per cápita resultó positivo y significativo
+(+0,014 pp de uso de internet por cada dólar adicional de PIB per cápita; *p* = 0,012). El
+gasto en educación resultó significativo pero con signo negativo (*p* = 0,017), un resultado
+contraintuitivo respecto a la hipótesis. La pobreza, pese a su fuerte correlación bivariada,
+no resultó significativa dentro del modelo (*p* = 0,37).
+
+> **Tabla 6.** *Coeficientes del modelo de regresión múltiple (variable dependiente: uso de
+> internet, %).*
+
+| Variable | Coeficiente | *p* | Significativo (*p* < 0,05) |
+|---|---|---|---|
+| Intercepto | 44,704 | 0,419 | No |
+| PIB per cápita (USD) | 0,0136 | 0,012 | Sí |
+| Pobreza < $2,15/día (%) | −1,197 | 0,366 | No |
+| Gasto en educación (% PIB) | −14,866 | 0,017 | Sí |
+
+*Nota.* Elaboración propia a partir de Banco Mundial (2026). n = 17; R² = 0,86; R² ajustado
+= 0,83; *p* del modelo < 0,001.
+
+El signo negativo del gasto en educación y la pérdida de significancia de la pobreza dentro
+del modelo deben interpretarse con cautela y no como evidencia de una relación causal
+inversa. Estos resultados son consistentes con la presencia de multicolinealidad —los
+factores socioeconómicos están fuertemente correlacionados entre sí (por ejemplo, pobreza y
+urbanización presentan *r* = −0,96)— y con las limitaciones de una serie temporal corta
+(17 observaciones anuales). En el análisis bivariado, el gasto en educación no muestra
+asociación significativa con el uso de internet (§4.3.1), por lo que su coeficiente negativo
+en el modelo multivariado probablemente refleja un artefacto estadístico antes que un efecto
+sustantivo. Se reporta este hallazgo de manera transparente por exigencia de honestidad
+metodológica.
+
+### 4.3.3 Contraste de la hipótesis
+
+Sobre la base de los resultados anteriores se contrasta la hipótesis planteada en §1.5. La
+hipótesis nula (H0) sostiene que no existe asociación estadísticamente significativa entre
+los factores socioeconómicos y el acceso a recursos tecnológicos. Dado que el modelo de
+regresión múltiple es globalmente significativo (*p* < 0,001) y que las correlaciones con el
+PIB per cápita y con la pobreza son fuertes y significativas (*p* < 0,001), **se rechaza la
+hipótesis nula**: los factores socioeconómicos se asocian de manera significativa con el
+acceso a internet en el Ecuador.
+
+No obstante, el respaldo a la hipótesis de investigación (Hi) es parcial. Se confirma de
+forma robusta el componente referido al ingreso —mayores niveles de PIB per cápita se
+asocian con mayor acceso— y, en el análisis bivariado, el componente referido a la pobreza
+—menores niveles de pobreza se asocian con mayor acceso—. En cambio, no se confirma el
+componente referido al gasto público en educación, cuya relación no es significativa en
+términos bivariados y presenta un signo inesperado en el modelo multivariado. Conviene
+reiterar que, por tratarse de un diseño no experimental sobre datos secundarios, estas
+asociaciones no autorizan a inferir causalidad: describen una covariación histórica, no un
+mecanismo causal demostrado.
+
+## 4.4 Proyección y cierre de la brecha (OE4 — Futuro)
+
+**Fuente de datos:** `/api/prediccion/{serie}`, `/api/prediccion/cierre-brecha`.
+
+### 4.4.1 Proyección de los principales indicadores
+
+Se proyectaron los principales indicadores de acceso hacia el año 2030 mediante dos métodos
+—regresión lineal y suavizado exponencial de Holt—, seleccionando para cada serie el método
+con menor error en la validación por backtesting (entrenamiento sin los dos últimos años y
+evaluación mediante MAE y MAPE). Para el uso de internet por personas, el método recomendado
+fue la regresión lineal (MAPE = 0,3 %), que proyecta alcanzar el 95,4 % en 2030 en el
+escenario tendencial (intervalo de escenarios entre 90,5 % y 100 %). Para el acceso de los
+hogares, el método recomendado fue Holt (MAPE = 1,2 %), con una proyección tendencial de
+90,8 % en 2030 (entre 83,5 % y 94,5 %). La tenencia de teléfono inteligente se proyecta hacia
+el 82,3 % en 2030 (ver Tabla 7).
+
+> **Tabla 7.** *Proyección de los indicadores de acceso al año 2030 (escenarios).*
+
+| Indicador | 2025 (obs.) | 2030 pesimista | 2030 tendencial | 2030 optimista | Método | MAPE (%) |
+|---|---|---|---|---|---|---|
+| Personas que usan internet (%) | 80,1 | 90,5 | 95,4 | 100,0 | Regresión lineal | 0,3 |
+| Hogares con acceso a internet (%) | 71,3 | 83,5 | 90,8 | 94,5 | Holt | 1,2 |
+| Personas con teléfono inteligente (%) | 59,3 | 74,4 | 82,3 | 93,5 | Holt | 8,6 |
+
+*Nota.* Elaboración propia. Los escenarios optimista y pesimista corresponden a los límites
+del intervalo de predicción al 80 % de la regresión lineal; el escenario tendencial usa el
+método recomendado por backtesting. Los valores se acotan a un máximo de 100 %.
+
+El analfabetismo digital, por su parte, tiende a la práctica erradicación hacia finales de la
+década (proyección lineal cercana a 0 % en 2030). Esta proyección, sin embargo, presenta un
+error de validación elevado (MAPE > 100 %) debido a que la serie se aproxima a cero, donde el
+error porcentual se vuelve inestable; por ello se interpreta cualitativamente —como una
+tendencia hacia la reducción casi total— y no como una cifra puntual.
+
+### 4.4.2 Horizonte de cierre de la brecha urbano-rural
+
+Para estimar el horizonte de cierre de la brecha urbano-rural se ajustó una regresión lineal
+sobre la serie temporal de la brecha (área urbana menos rural) y se proyectó el año en que
+alcanzaría cero. En el acceso a internet de los hogares, la pendiente estimada es de
+−0,45 pp por año, lo que situaría el cierre teórico de la brecha hacia el año 2081. Sin
+embargo, este ajuste tiene un poder explicativo muy bajo y no significativo (R² = 0,15;
+*p* = 0,236), reflejo de la trayectoria irregular descrita en §4.1.2. De hecho, la
+proyección lineal de la brecha para 2030 (22,8 pp) es superior a la brecha observada en 2025
+(17,9 pp), precisamente porque el modelo se ajusta sobre toda la serie histórica —de
+brechas mayores— y no captura el descenso reciente.
+
+La conclusión prudente es que, al ritmo histórico promedio, **la brecha urbano-rural no se
+cerraría en el horizonte cercano** y su estimación de cierre es altamente incierta. El
+mínimo alcanzado en 2025 es alentador, pero no constituye evidencia suficiente de una
+convergencia sostenida; el cierre efectivo de la brecha territorial dependerá de
+intervenciones de política pública dirigidas específicamente a las zonas rurales y a las
+provincias más rezagadas identificadas en §4.2.5, antes que de la mera continuación de la
+tendencia.
+
+> **Figura 3.** *Proyección del acceso a internet al 2030 con banda de escenarios.* (Página
+> *Proyecciones* del sistema; ver Anexo G.) *Nota. Elaboración propia.*
+
+---
+
+> **Verificación de trazabilidad:** cada §4.x responde a su objetivo específico (OE1–OE4)
+> y alimenta su conclusión (C1–C4). Toda cifra que aparezca en el resumen, la discusión o
+> las conclusiones debe aparecer primero aquí, con su fuente.
+
+
+---
+
+<!-- origen: 06-capitulo5-discusion.md -->
+
+
+# Capítulo V — Discusión
+
+> Extensión orientativa: 4–8 páginas. Contrasta los resultados (Cap. IV) con el marco
+> teórico y los antecedentes (Cap. II): ¿coinciden, contradicen, amplían? Explica el
+> porqué. No introduce cifras nuevas: discute las ya presentadas.
+
+Este capítulo interpreta los resultados del Capítulo IV a la luz del marco teórico y los
+antecedentes del Capítulo II. La discusión se organiza por objetivo específico y culmina con
+las limitaciones del estudio. El argumento general que recorre el capítulo es que los
+hallazgos empíricos del caso ecuatoriano confirman, con matices, el modelo teórico según el
+cual la brecha digital es una expresión tecnológica de desigualdades socioeconómicas
+estructurales.
+
+## 5.1 Discusión por objetivo
+
+### 5.1.1 Sobre la evolución histórica (OE1)
+
+Los resultados muestran un crecimiento sostenido y estadísticamente robusto del acceso a
+internet —de 32,4 % a 71,3 % de los hogares y de 45,6 % a 80,1 % de las personas entre 2014 y
+2025— acompañado de una reducción de la brecha urbano-rural que, sin embargo, no constituye una
+tendencia lineal significativa (§4.1). Este patrón es coherente con la advertencia central de
+Norris (2001) y van Dijk (2020): la expansión del acceso no se traduce automáticamente en la
+desaparición de las desigualdades. El hecho de que el acceso agregado crezca de forma
+estadísticamente fuerte (R² = 0,96) mientras la brecha territorial sigue una trayectoria
+irregular (R² = 0,15) ilustra empíricamente la tesis de que las brechas se desplazan y
+recomponen antes que cerrarse de manera mecánica. Asimismo, el salto de adopción observado en
+2020 coincide con lo señalado por Montalbán Román (2025) sobre el efecto catalizador de la
+pandemia de COVID-19, que aceleró la incorporación digital pero sobre una estructura de
+desigualdad preexistente.
+
+### 5.1.2 Sobre el diagnóstico actual (OE2)
+
+El diagnóstico de 2025 confirma que la brecha digital ecuatoriana reproduce las desigualdades
+socioeconómicas, en línea con el marco de Hilbert (2011) y la evidencia regional de la CEPAL
+(2018, 2024). Las brechas por quintil de ingreso (39,9 pp en acceso de hogares), por área
+(17,9 pp) y por etnia (28,9 pp entre población indígena y mestiza) coinciden, en sentido y
+magnitud, con los patrones que la CEPAL documenta para la región —donde las brechas por
+quintil llegaban a 20 pp y las urbano-rurales promediaban 27 pp—. El perfil del excluido
+digital identificado en §4.2.4 —rural, del quintil más pobre, indígena y con bajo nivel de
+instrucción— reproduce casi exactamente el hallazgo de Botello-Peñaloza (2015) para los
+hogares ecuatorianos de 2013, lo que sugiere que, pese al fuerte aumento del acceso en una
+década, la *estructura* de la exclusión se ha mantenido estable. La preeminencia del nivel
+educativo como eje de mayor desigualdad (hasta 61,3 pp en el uso individual) refuerza el papel
+del capital humano que Chinn y Fairlie (2007) sitúan entre los principales determinantes.
+
+La dimensión provincial (§4.2.5) amplía la literatura previa, que rara vez desciende a este
+nivel de desagregación para el Ecuador: la brecha territorial de 66,0 pp entre Azuay y Pastaza
+y, sobre todo, su ampliación entre 2022 y 2025, matizan el optimismo de la mejora nacional y
+muestran que el crecimiento agregado puede coexistir con el estancamiento de las provincias más
+rezagadas. Finalmente, la posición rezagada del Ecuador frente a la región (§4.2.6) es
+consistente con la brecha global descrita por Norris (2001) y con el diagnóstico del Banco
+Mundial (2024).
+
+### 5.1.3 Sobre la relación socioeconómica (OE3)
+
+El contraste de hipótesis (§4.3) respalda el modelo teórico de determinantes: la fuerte
+correlación del uso de internet con el PIB per cápita (*r* = 0,93) y con la pobreza
+(*r* = −0,71), y la significancia global del modelo de regresión (R² = 0,86), confirman que
+los factores socioeconómicos se asocian significativamente con el acceso tecnológico, en plena
+coincidencia con Chinn y Fairlie (2007) —para quienes el ingreso es el determinante
+principal— y con Botello-Peñaloza (2015). No obstante, dos resultados exigen una lectura
+cuidadosa. Primero, la pérdida de significancia de la pobreza en el modelo multivariado, pese
+a su fuerte correlación bivariada, se explica por la elevada multicolinealidad entre los
+predictores (por ejemplo, pobreza y urbanización con *r* = −0,96), un problema metodológico
+conocido en este tipo de modelos. Segundo, el signo negativo y significativo del gasto en
+educación contradice la expectativa teórica; antes que interpretarlo como un efecto sustantivo
+—lo que carecería de respaldo teórico—, se interpreta como un artefacto estadístico derivado
+de la multicolinealidad y de la serie corta, máxime cuando el análisis bivariado no halla
+asociación significativa. Reportar este resultado de forma transparente, en lugar de omitirlo,
+es coherente con la exigencia de honestidad metodológica y con la advertencia, recurrente en
+la literatura, de no confundir asociación con causalidad.
+
+### 5.1.4 Sobre las proyecciones (OE4)
+
+Las proyecciones (§4.4) sugieren que, de mantenerse las tendencias, el uso de internet
+superaría el 95 % y el acceso de los hogares rondaría el 91 % hacia 2030. Estos escenarios son
+plausibles a la luz de la trayectoria histórica y de la experiencia regional, pero deben
+leerse como extrapolaciones condicionales, no como pronósticos deterministas. El hallazgo más
+relevante para la política es que el horizonte de cierre de la brecha urbano-rural es lejano e
+incierto (estimación hacia 2081, no significativa): la brecha no se cerraría por la mera
+continuación de la tendencia. Este resultado dialoga directamente con van Dijk (2020) y la
+CEPAL (2018, 2024), que insisten en que cerrar la brecha requiere intervención deliberada
+—infraestructura, asequibilidad y habilidades— y no la sola difusión espontánea de la
+tecnología. En otras palabras, el componente prospectivo del estudio convierte una
+observación teórica en una implicación de política concreta.
+
+## 5.2 Limitaciones del estudio
+
+Los hallazgos deben interpretarse considerando las siguientes limitaciones:
+
+- **Series cortas.** La serie TIC del INEC dispone de once observaciones anuales (2014–2025);
+  los coeficientes de tendencia y los modelos de proyección son sensibles a valores atípicos y
+  a la longitud de la serie, lo que amplía la incertidumbre, especialmente en el módulo
+  prospectivo.
+- **Vacío y quiebre metodológico 2020–2021.** No existe dato TIC para 2021 y el período
+  pandémico introduce un quiebre que obliga a interpretar con cautela las comparaciones que lo
+  atraviesan.
+- **Multicolinealidad en el modelo explicativo.** La alta correlación entre los factores
+  socioeconómicos limita la interpretación de los coeficientes individuales de la regresión
+  múltiple, como se discutió en §5.1.3.
+- **Naturaleza agregada y secundaria de los datos.** El análisis se basa en indicadores
+  agregados oficiales; no permite inferencia causal ni un modelado a nivel individual, y se
+  asume el diseño muestral del INEC.
+- **Estimaciones provinciales con submuestras pequeñas.** Las cifras por provincia, en especial
+  el corte rural, se basan en muestras reducidas y conllevan mayor margen de error.
+- **Diferencias conceptuales entre fuentes.** La pobreza por línea nacional del INEC no es
+  directamente comparable con la pobreza internacional del Banco Mundial ($2,15/día), y los
+  indicadores del Banco Mundial presentan un rezago de uno a dos años respecto a los del INEC;
+  por ello se usan como perspectivas complementarias y no como una serie única.
+- **Alcance limitado al primer nivel de la brecha.** El estudio mide acceso y uso (primer
+  nivel), pero no las habilidades ni los resultados del uso (segundo y tercer nivel; Hargittai,
+  2002; van Dijk, 2020), que requerirían instrumentos distintos.
+
+Estas limitaciones no invalidan los hallazgos, pero delimitan su alcance y fundamentan las
+líneas de investigación futura propuestas en las conclusiones.
+
+
+---
+
+<!-- origen: 07-conclusiones-recomendaciones.md -->
+
+
+# Conclusiones y recomendaciones
+
+> Extensión orientativa: 3–5 páginas. Las conclusiones sintetizan lo ya mostrado (no
+> introducen cifras nuevas) y responden la pregunta de investigación. Una conclusión por
+> objetivo específico + una general.
+
+## Conclusiones
+
+**C1 (responde a OE1 — evolución histórica).** El acceso a recursos tecnológicos en el
+Ecuador creció de manera sostenida y estadísticamente significativa durante 2014–2025: el
+acceso a internet de los hogares pasó de 32,4 % a 71,3 % y el uso de internet por personas de
+45,6 % a 80,1 %, con ritmos de crecimiento que sitúan a indicadores como la tenencia de
+teléfono inteligente y la reducción del analfabetismo digital entre los más dinámicos. La
+brecha urbano-rural alcanzó en 2025 su mínimo del período (17,9 pp en hogares; 16,8 pp en
+personas), pero su trayectoria fue irregular y su reducción no constituye una tendencia
+lineal estadísticamente robusta. Se concluye que el país ha avanzado decididamente en el
+primer nivel de la brecha digital, sin que ello implique todavía una convergencia territorial
+consolidada.
+
+**C2 (responde a OE2 — diagnóstico actual).** En 2025 la brecha digital ecuatoriana
+permanece fuertemente estructurada por condiciones socioeconómicas: el acceso aumenta con el
+quintil de ingreso (brecha de 39,9 pp entre Q1 y Q5), es menor en el área rural (17,9 pp) y
+en la población indígena (28,9 pp respecto a la mestiza), y su eje de mayor desigualdad es el
+nivel educativo (hasta 61,3 pp). El perfil del excluido digital corresponde a quienes acumulan
+desventajas —hogares rurales, del quintil más pobre, indígenas y con bajo nivel de
+instrucción— y se reproduce además territorialmente: la brecha entre la provincia más
+conectada (Azuay) y la menos conectada (Pastaza) alcanza 66,0 pp e incluso se amplió entre
+2022 y 2025. En el plano regional, el Ecuador se ubica rezagado frente a sus pares en uso de
+internet. Se concluye que el crecimiento agregado del acceso convive con desigualdades
+estructurales persistentes.
+
+**C3 (responde a OE3 — relación socioeconómica).** Se rechaza la hipótesis nula: los factores
+socioeconómicos se asocian de manera estadísticamente significativa con el acceso a internet.
+El uso de internet correlaciona de forma muy fuerte y positiva con el PIB per cápita
+(*r* = 0,93) y negativa con la pobreza (*r* = −0,71), y el modelo de regresión múltiple es
+globalmente significativo (R² = 0,86; *p* < 0,001), con el PIB per cápita como predictor
+significativo. El respaldo a la hipótesis de investigación es, no obstante, parcial: se
+confirma el papel del ingreso, mientras que el efecto de la pobreza pierde significancia en el
+modelo multivariado y el del gasto en educación no se confirma, atribuible a multicolinealidad
+y a la brevedad de la serie. Se concluye que los factores socioeconómicos —de manera destacada
+el ingreso— condicionan el acceso tecnológico, sin que ello autorice a inferir causalidad.
+
+**C4 (responde a OE4 — futuro).** De mantenerse las tendencias, los principales indicadores de
+acceso continuarían creciendo hacia 2030 (uso de internet por encima del 95 % y acceso de
+hogares en torno al 91 % en el escenario tendencial). Sin embargo, el horizonte de cierre de
+la brecha urbano-rural es lejano e incierto: la tendencia de reducción no es significativa y
+su extrapolación sitúa el cierre teórico muy lejos del horizonte de planificación. Se concluye
+que la brecha territorial no se cerraría por la sola continuación de la tendencia y que su
+cierre depende de intervenciones deliberadas de política pública.
+
+**Conclusión general (responde a la pregunta central).** Los factores socioeconómicos influyen
+de manera significativa en el acceso a recursos tecnológicos en el Ecuador: el ingreso, la
+pobreza, el nivel educativo, el área de residencia, la pertenencia étnica y la ubicación
+provincial estructuran de forma consistente quién accede y quién queda excluido. La brecha
+digital ecuatoriana es, por tanto, la expresión tecnológica de desigualdades socioeconómicas
+preexistentes. Aunque el acceso ha crecido de forma notable en la última década, las
+desigualdades de fondo persisten, por lo que el cierre de la brecha exige políticas focalizadas
+en los grupos y territorios más rezagados, antes que confiar en la difusión espontánea de la
+tecnología. El sistema de analítica desarrollado, al integrar fuentes oficiales hasta hoy
+dispersas y abordar las dimensiones histórica, actual, explicativa y prospectiva, constituye
+un instrumento reproducible para sustentar esas decisiones.
+
+## Recomendaciones
+
+**A la política pública (MINTEL y entidades de conectividad).** Focalizar la inversión en
+conectividad en los grupos y territorios identificados como más excluidos: las zonas rurales,
+los hogares del quintil de ingresos más bajo, la población indígena y, de forma prioritaria,
+las provincias amazónicas y de la sierra central con mayor rezago (en particular Pastaza, Napo
+y Morona Santiago). Dado que el nivel educativo es el principal eje de desigualdad, las
+políticas de conectividad deben acompañarse de programas de alfabetización y competencias
+digitales, abordando así no solo el primer nivel de la brecha, sino también el segundo.
+
+**A la academia.** Profundizar el análisis a nivel de microdato con factores de expansión para
+modelar la probabilidad de acceso a escala individual y provincial; incorporar las dimensiones
+de habilidades y de resultados del uso (segundo y tercer nivel de la brecha), no capturadas por
+los indicadores de acceso; y desarrollar diseños que permitan aproximarse a relaciones causales
+más allá de la asociación.
+
+**Técnicas / del sistema.** Mantener actualizado el pipeline de integración de datos a medida
+que el INEC y el Banco Mundial publiquen nuevas mediciones; ampliar y consolidar la
+desagregación provincial incorporada en este estudio; y robustecer los modelos de proyección
+conforme se acumulen más observaciones, reevaluando periódicamente el método recomendado por
+backtesting.
+
+## Líneas de investigación futura
+
+- Modelado causal de los determinantes del acceso (más allá de la correlación), aprovechando
+  microdatos longitudinales y técnicas de inferencia apropiadas.
+- Análisis territorial de mayor resolución (cantonal y parroquial) y de sus brechas internas.
+- Incorporación de la calidad del servicio (velocidad, asequibilidad) y de las habilidades y
+  usos digitales, para abordar el segundo y tercer nivel de la brecha.
+- Evaluación del impacto de las políticas públicas de conectividad sobre el cierre efectivo de
+  las brechas identificadas.
+
+
+---
+
+<!-- origen: 08-referencias.md -->
+
+
+# Referencias
+
+> APA 7, orden alfabético por apellido del primer autor, sangría francesa. **Solo lo
+> efectivamente citado en el texto**; y todo lo citado debe estar aquí. Lista acumulada y
+> deduplicada. A medida que se redacta cada capítulo, se agregan aquí las fuentes verificadas.
+
+## Fuentes de datos
+
+Banco Mundial. (2026). *World Development Indicators* [Conjunto de datos]. The World Bank Group. https://data.worldbank.org/indicator
+
+Instituto Nacional de Estadística y Censos. (2025). *Tecnologías de la Información y Comunicación – TIC. Resultados julio 2025* [Conjunto de datos]. INEC Ecuador. https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic
+
+Instituto Nacional de Estadística y Censos. (2026). *Encuesta Nacional de Empleo, Desempleo y Subempleo – ENEMDU. Estadísticas laborales febrero 2026* [Conjunto de datos]. INEC Ecuador. https://www.ecuadorencifras.gob.ec/estadisticas-laborales-enemdu/
+
+Instituto Nacional de Estadística y Censos. (2025). *Pobreza por ingresos – Resultados diciembre 2025* [Conjunto de datos]. INEC Ecuador. https://www.ecuadorencifras.gob.ec/pobreza-por-ingresos/
+
+## Fuentes conceptuales y metodológicas
+
+Botello-Peñaloza, H. A. (2015). Determinantes del acceso al internet: Evidencia de los hogares del Ecuador. *Entramado, 11*(2), 12–19. https://doi.org/10.18041/entramado.2015v11n2.22205
+
+Chinn, M. D., & Fairlie, R. W. (2007). The determinants of the global digital divide: A cross-country analysis of computer and internet penetration. *Oxford Economic Papers, 59*(1), 16–44. https://doi.org/10.1093/oep/gpl024
+
+Comisión Económica para América Latina y el Caribe. (2018). *Estado de la banda ancha en América Latina y el Caribe 2017* (LC/TS.2018/11). Naciones Unidas. https://www.cepal.org/es/publicaciones/43365-estado-la-banda-ancha-america-latina-caribe-2017
+
+Comisión Económica para América Latina y el Caribe. (2024). *Estado de la banda ancha en América Latina y el Caribe 2024*. Naciones Unidas. https://www.cepal.org/es/publicaciones
+
+Constitución de la República del Ecuador. (2008). Registro Oficial 449, 20 de octubre de 2008.
+
+Draper, N. R., & Smith, H. (1998). *Applied regression analysis* (3.ª ed.). Wiley.
+
+Hargittai, E. (2002). Second-level digital divide: Differences in people's online skills. *First Monday, 7*(4). https://doi.org/10.5210/fm.v7i4.942
+
+Hilbert, M. (2011). The end justifies the definition: The manifold outlooks on the digital divide and their practical usefulness for policy-making. *Telecommunications Policy, 35*(8), 715–736. https://doi.org/10.1016/j.telpol.2011.06.012
+
+Holt, C. C. (2004). Forecasting seasonals and trends by exponentially weighted moving averages. *International Journal of Forecasting, 20*(1), 5–10. https://doi.org/10.1016/j.ijforecast.2003.09.015
+
+Hyndman, R. J., & Athanasopoulos, G. (2021). *Forecasting: Principles and practice* (3.ª ed.). OTexts. https://otexts.com/fpp3/
+
+International Telecommunication Union. (2023). *Measuring digital development: Facts and figures 2023*. ITU. https://www.itu.int/en/ITU-D/Statistics/Pages/facts/default.aspx
+
+Montalbán Román, E. O. (2025). *La brecha digital y su impacto en la desigualdad social* [Ensayo académico, Universidad Laica Eloy Alfaro de Manabí]. Repositorio Digital ULEAM. https://repositorio.uleam.edu.ec/handle/123456789/8611
+
+Norris, P. (2001). *Digital divide: Civic engagement, information poverty, and the Internet worldwide*. Cambridge University Press. https://doi.org/10.1017/CBO9781139164887
+
+van Dijk, J. A. G. M. (2020). *The digital divide*. Polity Press.
+
+World Bank. (2024). *Ecuador digital economy diagnostic*. World Bank Group. https://documents.worldbank.org
+
+
+---
+
+<!-- origen: 09-anexos.md -->
+
+
+# Anexos
+
+> Instrumentos, tablas extensas, evidencias y código si el reglamento lo pide. Cada anexo
+> se referencia en el cuerpo del texto (p. ej. "ver Anexo A").
+
+- **Anexo A — Diccionario de variables.** Ver `data/metadata/diccionario_variables.md`.
+- **Anexo B — Proceso de recolección de datos y logs de reproducibilidad.** Ver
+  `data/metadata/PROCESO_RECOLECCION.md` y `data/logs/`.
+- **Anexo C — Proceso de limpieza y transformación.** Ver `data/metadata/PROCESO_LIMPIEZA.md`.
+- **Anexo D — Metodología del módulo de proyecciones.** Ver `data/metadata/METODOLOGIA_PREDICCION.md`.
+- **Anexo E — Arquitectura del sistema de analítica.** Ver `data/metadata/ARQUITECTURA.md`.
+- **Anexo F — Tablas extensas de resultados.** Ver la Tabla F1 a continuación. Fuente
+  reproducible: `data/processed/inec_tic_provincias.csv` y endpoint
+  `GET /api/analisis/brecha-provincia`.
+- **Anexo G — Capturas del dashboard.** Figuras de las páginas del sistema (Dashboard,
+  Brechas, Correlaciones, Tendencias, Proyecciones y Provincias), generadas desde la interfaz
+  en ejecución (`frontend`). Estas capturas sustentan las Figuras 1–3 del Capítulo IV.
+  [INSERTAR: imágenes exportadas del tablero en ejecución.]
+
+---
+
+## Anexo F — Acceso a internet en el hogar por provincia (2025)
+
+> **Tabla F1.** *Ranking completo de las 24 provincias por acceso a internet en el hogar,
+> con desagregación urbano-rural (julio de 2025).*
+
+| # | Provincia | Total (%) | Urbana (%) | Rural (%) | Brecha U-R (pp) |
+|---|---|---|---|---|---|
+| 1 | Azuay | 86,3 | 91,0 | 79,5 | 11,5 |
+| 2 | Pichincha | 84,7 | 85,7 | 76,5 | 9,2 |
+| 3 | Sucumbíos | 79,8 | 87,1 | 69,8 | 17,3 |
+| 4 | Manabí | 78,7 | 79,6 | 77,5 | 2,1 |
+| 5 | Zamora Chinchipe | 78,7 | 81,2 | 75,5 | 5,7 |
+| 6 | El Oro | 78,1 | 79,7 | 70,0 | 9,7 |
+| 7 | Cañar | 76,6 | 77,1 | 76,2 | 0,9 |
+| 8 | Tungurahua | 73,3 | 72,3 | 73,7 | −1,4 |
+| 9 | Carchi | 73,3 | 80,4 | 66,5 | 13,9 |
+| 10 | Loja | 71,0 | 78,8 | 53,5 | 25,2 |
+| 11 | Santo Domingo de los Tsáchilas | 70,2 | 70,2 | 69,6 | 0,6 |
+| 12 | Santa Elena | 69,6 | 70,8 | 57,0 | 13,8 |
+| 13 | Guayas | 68,2 | 71,1 | 52,9 | 18,1 |
+| 14 | Chimborazo | 67,3 | 86,6 | 47,4 | 39,2 |
+| 15 | Imbabura | 66,8 | 78,9 | 48,5 | 30,4 |
+| 16 | Galápagos | 66,1 | 72,9 | 60,3 | 12,6 |
+| 17 | Bolívar | 64,2 | 83,5 | 51,2 | 32,3 |
+| 18 | Cotopaxi | 63,7 | 79,3 | 54,9 | 24,4 |
+| 19 | Los Ríos | 63,4 | 66,6 | 57,2 | 9,3 |
+| 20 | Orellana | 62,8 | 73,5 | 44,2 | 29,4 |
+| 21 | Esmeraldas | 62,6 | 67,0 | 55,2 | 11,9 |
+| 22 | Morona Santiago | 61,8 | 90,5 | 52,8 | 37,6 |
+| 23 | Napo | 55,4 | 76,3 | 48,5 | 27,8 |
+| 24 | Pastaza | 20,3 | 71,9 | 15,6 | 56,3 |
+| — | **Nacional** | **71,3** | **76,6** | **58,7** | **17,9** |
+
+*Nota.* Elaboración propia a partir de la re-agregación de los microdatos ENEMDU-TIC de julio
+de 2025 (INEC, 2025), aplicando el factor de expansión (`fexp`). La muestra del módulo
+comprende 8.607 hogares. Las estimaciones del corte rural en provincias con submuestras
+reducidas conllevan mayor margen de error.

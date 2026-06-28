@@ -1,0 +1,39 @@
+{
+  "fecha_ejecucion": "2026-06-27 23:59:15",
+  "variable": "vi20",
+  "indicador": "Hogares con acceso a internet (%)",
+  "anios": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "filas": 288,
+  "validacion_nacional": [
+    {
+      "anio": 2022,
+      "nacional_calculado": 60.43,
+      "nacional_oficial": 60.4,
+      "diferencia": 0.03
+    },
+    {
+      "anio": 2023,
+      "nacional_calculado": 62.22,
+      "nacional_oficial": 62.2,
+      "diferencia": 0.02
+    },
+    {
+      "anio": 2024,
+      "nacional_calculado": 65.98,
+      "nacional_oficial": 66.0,
+      "diferencia": -0.02
+    },
+    {
+      "anio": 2025,
+      "nacional_calculado": 71.34,
+      "nacional_oficial": 71.3,
+      "diferencia": 0.04
+    }
+  ],
+  "salida": "data\\processed\\inec_tic_provincias.csv"
+}

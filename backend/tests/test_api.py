@@ -54,6 +54,21 @@ def test_comparacion_regional(client):
     assert "ranking_actual" in resp.json()
 
 
+def test_brecha_provincia(client):
+    resp = client.get("/api/analisis/brecha-provincia")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert "provincias" in data
+    assert data["n_provincias"] >= 20
+    assert data["nacional"] is not None
+
+
+def test_brecha_provincia_por_anio(client):
+    resp = client.get("/api/analisis/brecha-provincia?anio=2022")
+    assert resp.status_code == 200
+    assert resp.json()["anio"] == 2022
+
+
 def test_prediccion_catalogo(client):
     resp = client.get("/api/prediccion/catalogo")
     assert resp.status_code == 200

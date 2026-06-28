@@ -28,6 +28,7 @@ class DataRepository:
         self.banco_mundial_regional = pd.DataFrame()
         self.tic_series = pd.DataFrame()
         self.tic_porcentajes = pd.DataFrame()
+        self.tic_provincias = pd.DataFrame()
         self.empleo = pd.DataFrame()
         self.pobreza = pd.DataFrame()
         self.micro_inventario = pd.DataFrame()
@@ -43,6 +44,9 @@ class DataRepository:
         self.banco_mundial_regional = pd.read_csv(self._data_dir / "banco_mundial_regional.csv")
         self.tic_series = pd.read_csv(self._data_dir / "inec_tic_series.csv")
         self.tic_porcentajes = pd.read_csv(self._data_dir / "inec_tic_porcentajes_2025.csv")
+        self.tic_provincias = pd.read_csv(
+            self._data_dir / "inec_tic_provincias.csv", dtype={"provincia_codigo": str}
+        )
         self.empleo = pd.read_csv(self._data_dir / "inec_empleo_tasas.csv")
         self.pobreza = pd.read_csv(self._data_dir / "inec_pobreza.csv")
         self.micro_inventario = pd.read_csv(self._data_dir / "inventario_microdatos.csv")
@@ -54,7 +58,7 @@ class DataRepository:
         self._loaded = True
         total = sum(len(df) for df in [
             self.banco_mundial, self.tic_series, self.tic_porcentajes,
-            self.empleo, self.pobreza, self.micro_inventario,
+            self.tic_provincias, self.empleo, self.pobreza, self.micro_inventario,
             self.micro_tic, self.micro_empleo
         ])
         print(f"[DataRepository] {total:,} registros cargados desde {self._data_dir}")
@@ -84,6 +88,7 @@ class DataRepository:
             "banco_mundial_regional": {"registros": len(self.banco_mundial_regional), "rango": _range(self.banco_mundial_regional)},
             "tic_series": {"registros": len(self.tic_series), "rango": _range(self.tic_series)},
             "tic_porcentajes": {"registros": len(self.tic_porcentajes)},
+            "tic_provincias": {"registros": len(self.tic_provincias), "rango": _range(self.tic_provincias)},
             "empleo": {"registros": len(self.empleo), "rango": _range(self.empleo)},
             "pobreza": {"registros": len(self.pobreza), "rango": _range(self.pobreza)},
             "micro_inventario": {"registros": len(self.micro_inventario), "rango": _range(self.micro_inventario)},

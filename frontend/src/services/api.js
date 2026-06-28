@@ -65,6 +65,8 @@ export const api = {
   tendencias: () => fetchJson("/analisis/tendencias"),
   matrizCorrelaciones: () => fetchJson("/analisis/matriz-correlaciones"),
   perfilBrecha: () => fetchJson("/analisis/perfil-brecha"),
+  brechaProvincia: (anio) =>
+    fetchJson(`/analisis/brecha-provincia${anio ? "?anio=" + anio : ""}`),
   regresionMultiple: () => fetchJson("/analisis/regresion-multiple"),
 
   prediccionCatalogo: () => fetchJson("/prediccion/catalogo"),

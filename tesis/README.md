@@ -14,18 +14,40 @@
 
 | Archivo | Sección | Estado |
 |---|---|---|
-| `00-portada-preliminares.md` | Portada, resumen, abstract, índices | 🔴 Plantilla |
-| `01-introduccion.md` | Introducción | 🟡 Esqueleto |
-| `02-capitulo1-problema.md` | Cap. I — El problema (objetivos e hipótesis **definidos**) | 🟢 Base lista |
-| `03-capitulo2-marco-teorico.md` | Cap. II — Marco teórico / estado del arte | 🔴 Pendiente investigación |
-| `04-capitulo3-metodologia.md` | Cap. III — Metodología | 🟢 Base lista |
-| `05-capitulo4-resultados.md` | Cap. IV — Resultados | 🟡 Estructura + marcadores de datos |
-| `06-capitulo5-discusion.md` | Cap. V — Discusión | 🟡 Esqueleto |
-| `07-conclusiones-recomendaciones.md` | Conclusiones y recomendaciones | 🟡 Esqueleto |
-| `08-referencias.md` | Referencias (APA 7) | 🟡 Base acumulada |
-| `09-anexos.md` | Anexos | 🟡 Esqueleto |
+| `00-portada-preliminares.md` | Portada, resumen, abstract, índices | 🟢 Resumen/abstract/índices listos (faltan datos administrativos) |
+| `01-introduccion.md` | Introducción | 🟢 Redactada |
+| `02-capitulo1-problema.md` | Cap. I — El problema (objetivos e hipótesis **definidos**) | 🟢 Completo |
+| `03-capitulo2-marco-teorico.md` | Cap. II — Marco teórico / estado del arte | 🟢 Redactado con literatura verificada |
+| `04-capitulo3-metodologia.md` | Cap. III — Metodología | 🟢 Completo |
+| `05-capitulo4-resultados.md` | Cap. IV — Resultados | 🟢 Completo con datos reales |
+| `06-capitulo5-discusion.md` | Cap. V — Discusión | 🟢 Redactada |
+| `07-conclusiones-recomendaciones.md` | Conclusiones y recomendaciones | 🟢 Redactadas |
+| `08-referencias.md` | Referencias (APA 7) | 🟢 Acumulada y verificada |
+| `09-anexos.md` | Anexos | 🟢 Anexo F con datos; Anexo G pendiente de capturas |
+| **`TESIS-COMPLETA.md`** | **Documento consolidado** (todos los capítulos en orden) | 🟢 Generado — ver `consolidar.ps1` |
 
 Leyenda: 🟢 listo para refinar · 🟡 estructura puesta, falta contenido/datos · 🔴 por hacer.
+
+### Documento consolidado
+
+Para entregar o imprimir en un solo archivo, use **`TESIS-COMPLETA.md`**. Tras editar cualquier
+capítulo individual, regenérelo con:
+
+```powershell
+cd tesis
+.\consolidar.ps1
+```
+
+Para exportar a Word (si tiene [Pandoc](https://pandoc.org/) instalado):
+
+```powershell
+pandoc TESIS-COMPLETA.md -o TESIS-COMPLETA.docx
+```
+
+> **Estado general (jun-2026):** documento redactado de extremo a extremo con datos reales y
+> referencias verificadas. Pendientes externos (solo aportables por el estudiante / la
+> institución): datos administrativos de portada (facultad, carrera, título, tutor, ciudad),
+> formatos oficiales de certificación ULEAM y capturas del dashboard (Anexo G).
 
 ## Reglas de trabajo (no negociables)
 

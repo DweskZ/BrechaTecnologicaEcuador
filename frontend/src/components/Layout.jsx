@@ -1,11 +1,13 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { BarChart3, Database, GitCompare, TrendingUp, Home, Rocket, Scale } from "lucide-react";
+import { BarChart3, Database, GitCompare, TrendingUp, Home, Rocket, Scale, MapPin } from "lucide-react";
+import { chart } from "../theme";
 
 const links = [
   { to: "/", icon: Home, label: "Dashboard" },
   { to: "/brechas", icon: BarChart3, label: "Brechas" },
   { to: "/correlaciones", icon: GitCompare, label: "Correlaciones" },
   { to: "/tendencias", icon: TrendingUp, label: "Tendencias" },
+  { to: "/provincias", icon: MapPin, label: "Provincias" },
   { to: "/proyecciones", icon: Rocket, label: "Proyecciones" },
   { to: "/comparativo", icon: Scale, label: "Comparativo" },
   { to: "/microdatos", icon: Database, label: "Microdatos" },
@@ -37,8 +39,8 @@ export default function Layout() {
                 padding: "11px 20px", textDecoration: "none", fontSize: 14.5,
                 fontWeight: isActive ? 600 : 500,
                 color: isActive ? "#fff" : "#c4c8da",
-                background: isActive ? "#7c83ff2e" : "transparent",
-                borderLeft: isActive ? "3px solid #8b92ff" : "3px solid transparent",
+                background: isActive ? `${chart[0]}2e` : "transparent",
+                borderLeft: isActive ? `3px solid ${chart[0]}` : "3px solid transparent",
                 transition: "all 0.15s",
               })}
             >

@@ -1,0 +1,289 @@
+anio,provincia_codigo,provincia,area,indicador,valor,n_muestra,peso_total
+2022,01,Azuay,Rural,Hogares con acceso a internet (%),49.93,85,87622.1
+2022,02,Bolívar,Rural,Hogares con acceso a internet (%),39.62,84,42922.61
+2022,03,Cañar,Rural,Hogares con acceso a internet (%),63.21,84,28587.25
+2022,04,Carchi,Rural,Hogares con acceso a internet (%),33.7,84,23595.35
+2022,05,Cotopaxi,Rural,Hogares con acceso a internet (%),24.24,84,71211.1
+2022,06,Chimborazo,Rural,Hogares con acceso a internet (%),36.43,80,64357.82
+2022,07,El Oro,Rural,Hogares con acceso a internet (%),59.49,83,34579.07
+2022,08,Esmeraldas,Rural,Hogares con acceso a internet (%),17.58,221,80266.27
+2022,09,Guayas,Rural,Hogares con acceso a internet (%),51.26,83,137973.48
+2022,10,Imbabura,Rural,Hogares con acceso a internet (%),55.34,168,44708.65
+2022,11,Loja,Rural,Hogares con acceso a internet (%),49.35,140,69610.34
+2022,12,Los Ríos,Rural,Hogares con acceso a internet (%),37.34,85,72182.94
+2022,13,Manabí,Rural,Hogares con acceso a internet (%),24.7,83,129736.57
+2022,14,Morona Santiago,Rural,Hogares con acceso a internet (%),37.37,84,100487.02
+2022,15,Napo,Rural,Hogares con acceso a internet (%),24.35,81,50764.77
+2022,16,Pastaza,Rural,Hogares con acceso a internet (%),13.47,81,48993.19
+2022,17,Pichincha,Rural,Hogares con acceso a internet (%),68.69,165,76867.94
+2022,18,Tungurahua,Rural,Hogares con acceso a internet (%),37.99,84,93773.23
+2022,19,Zamora Chinchipe,Rural,Hogares con acceso a internet (%),57.89,84,19992.05
+2022,20,Galápagos,Rural,Hogares con acceso a internet (%),42.74,52,4568.03
+2022,21,Sucumbíos,Rural,Hogares con acceso a internet (%),26.32,108,49804.28
+2022,22,Orellana,Rural,Hogares con acceso a internet (%),14.22,81,87188.18
+2022,23,Santo Domingo de los Tsáchilas,Rural,Hogares con acceso a internet (%),45.82,84,36524.25
+2022,24,Santa Elena,Rural,Hogares con acceso a internet (%),52.8,56,10882.66
+2022,01,Azuay,Total,Hogares con acceso a internet (%),68.55,805,206456.08
+2022,02,Bolívar,Total,Hogares con acceso a internet (%),44.71,166,56820.27
+2022,03,Cañar,Total,Hogares con acceso a internet (%),68.98,167,54184.04
+2022,04,Carchi,Total,Hogares con acceso a internet (%),45.91,196,48905.42
+2022,05,Cotopaxi,Total,Hogares con acceso a internet (%),36.74,166,99577.27
+2022,06,Chimborazo,Total,Hogares con acceso a internet (%),53.32,161,129295.08
+2022,07,El Oro,Total,Hogares con acceso a internet (%),65.43,954,193889.13
+2022,08,Esmeraldas,Total,Hogares con acceso a internet (%),38.82,528,215267.92
+2022,09,Guayas,Total,Hogares con acceso a internet (%),69.07,1104,1330912.3
+2022,10,Imbabura,Total,Hogares con acceso a internet (%),66.74,418,125162.13
+2022,11,Loja,Total,Hogares con acceso a internet (%),62.64,304,125980.28
+2022,12,Los Ríos,Total,Hogares con acceso a internet (%),52.95,168,199052.45
+2022,13,Manabí,Total,Hogares con acceso a internet (%),46.73,192,380640.76
+2022,14,Morona Santiago,Total,Hogares con acceso a internet (%),49.18,111,141656.31
+2022,15,Napo,Total,Hogares con acceso a internet (%),29.43,135,59603.62
+2022,16,Pastaza,Total,Hogares con acceso a internet (%),23.08,162,61369.48
+2022,17,Pichincha,Total,Hogares con acceso a internet (%),79.57,1292,723360.21
+2022,18,Tungurahua,Total,Hogares con acceso a internet (%),51.82,750,153922.22
+2022,19,Zamora Chinchipe,Total,Hogares con acceso a internet (%),65.54,167,32078.95
+2022,20,Galápagos,Total,Hogares con acceso a internet (%),49.44,102,8546.04
+2022,21,Sucumbíos,Total,Hogares con acceso a internet (%),46.47,217,88187.63
+2022,22,Orellana,Total,Hogares con acceso a internet (%),25.32,162,117660.46
+2022,23,Santo Domingo de los Tsáchilas,Total,Hogares con acceso a internet (%),53.77,193,159894.17
+2022,24,Santa Elena,Total,Hogares con acceso a internet (%),61.51,317,144752.33
+2022,01,Azuay,Urbana,Hogares con acceso a internet (%),82.28,720,118833.98
+2022,02,Bolívar,Urbana,Hogares con acceso a internet (%),60.45,82,13897.66
+2022,03,Cañar,Urbana,Hogares con acceso a internet (%),75.43,83,25596.79
+2022,04,Carchi,Urbana,Hogares con acceso a internet (%),57.29,112,25310.07
+2022,05,Cotopaxi,Urbana,Hogares con acceso a internet (%),68.11,82,28366.17
+2022,06,Chimborazo,Urbana,Hogares con acceso a internet (%),70.06,81,64937.26
+2022,07,El Oro,Urbana,Hogares con acceso a internet (%),66.71,871,159310.07
+2022,08,Esmeraldas,Urbana,Hogares con acceso a internet (%),51.45,307,135001.65
+2022,09,Guayas,Urbana,Hogares con acceso a internet (%),71.13,1021,1192938.81
+2022,10,Imbabura,Urbana,Hogares con acceso a internet (%),73.07,250,80453.47
+2022,11,Loja,Urbana,Hogares con acceso a internet (%),79.05,164,56369.94
+2022,12,Los Ríos,Urbana,Hogares con acceso a internet (%),61.82,83,126869.51
+2022,13,Manabí,Urbana,Hogares con acceso a internet (%),58.13,109,250904.19
+2022,14,Morona Santiago,Urbana,Hogares con acceso a internet (%),78.02,27,41169.29
+2022,15,Napo,Urbana,Hogares con acceso a internet (%),58.6,54,8838.85
+2022,16,Pastaza,Urbana,Hogares con acceso a internet (%),61.15,81,12376.3
+2022,17,Pichincha,Urbana,Hogares con acceso a internet (%),80.87,1127,646492.27
+2022,18,Tungurahua,Urbana,Hogares con acceso a internet (%),73.37,666,60148.99
+2022,19,Zamora Chinchipe,Urbana,Hogares con acceso a internet (%),78.19,83,12086.9
+2022,20,Galápagos,Urbana,Hogares con acceso a internet (%),57.14,50,3978.0
+2022,21,Sucumbíos,Urbana,Hogares con acceso a internet (%),72.62,109,38383.35
+2022,22,Orellana,Urbana,Hogares con acceso a internet (%),57.09,81,30472.28
+2022,23,Santo Domingo de los Tsáchilas,Urbana,Hogares con acceso a internet (%),56.12,109,123369.91
+2022,24,Santa Elena,Urbana,Hogares con acceso a internet (%),62.22,261,133869.67
+2023,01,Azuay,Rural,Hogares con acceso a internet (%),62.04,82,106077.44
+2023,02,Bolívar,Rural,Hogares con acceso a internet (%),40.81,81,39011.03
+2023,03,Cañar,Rural,Hogares con acceso a internet (%),66.06,77,29269.53
+2023,04,Carchi,Rural,Hogares con acceso a internet (%),36.43,83,45325.08
+2023,05,Cotopaxi,Rural,Hogares con acceso a internet (%),41.29,83,75544.9
+2023,06,Chimborazo,Rural,Hogares con acceso a internet (%),48.29,79,76756.76
+2023,07,El Oro,Rural,Hogares con acceso a internet (%),54.0,80,34320.04
+2023,08,Esmeraldas,Rural,Hogares con acceso a internet (%),32.96,200,62923.39
+2023,09,Guayas,Rural,Hogares con acceso a internet (%),49.74,83,140248.5
+2023,10,Imbabura,Rural,Hogares con acceso a internet (%),50.52,164,41051.75
+2023,11,Loja,Rural,Hogares con acceso a internet (%),46.94,129,69259.92
+2023,12,Los Ríos,Rural,Hogares con acceso a internet (%),51.23,81,80957.15
+2023,13,Manabí,Rural,Hogares con acceso a internet (%),52.69,78,123750.67
+2023,14,Morona Santiago,Rural,Hogares con acceso a internet (%),15.18,76,130002.47
+2023,15,Napo,Rural,Hogares con acceso a internet (%),22.16,74,38877.95
+2023,16,Pastaza,Rural,Hogares con acceso a internet (%),28.02,71,39899.23
+2023,17,Pichincha,Rural,Hogares con acceso a internet (%),66.83,165,89924.67
+2023,18,Tungurahua,Rural,Hogares con acceso a internet (%),52.45,75,84662.23
+2023,19,Zamora Chinchipe,Rural,Hogares con acceso a internet (%),43.3,76,29945.3
+2023,20,Galápagos,Rural,Hogares con acceso a internet (%),58.29,48,4849.62
+2023,21,Sucumbíos,Rural,Hogares con acceso a internet (%),38.99,106,46910.86
+2023,22,Orellana,Rural,Hogares con acceso a internet (%),16.73,84,70170.68
+2023,23,Santo Domingo de los Tsáchilas,Rural,Hogares con acceso a internet (%),56.41,72,16974.52
+2023,24,Santa Elena,Rural,Hogares con acceso a internet (%),61.38,53,9765.06
+2023,01,Azuay,Total,Hogares con acceso a internet (%),71.26,784,201988.73
+2023,02,Bolívar,Total,Hogares con acceso a internet (%),47.88,156,51910.46
+2023,03,Cañar,Total,Hogares con acceso a internet (%),64.83,158,62343.66
+2023,04,Carchi,Total,Hogares con acceso a internet (%),52.43,193,92790.26
+2023,05,Cotopaxi,Total,Hogares con acceso a internet (%),49.58,164,116566.79
+2023,06,Chimborazo,Total,Hogares con acceso a internet (%),57.27,160,121826.85
+2023,07,El Oro,Total,Hogares con acceso a internet (%),72.49,938,227566.59
+2023,08,Esmeraldas,Total,Hogares con acceso a internet (%),48.47,491,181488.66
+2023,09,Guayas,Total,Hogares con acceso a internet (%),67.3,1071,1287405.64
+2023,10,Imbabura,Total,Hogares con acceso a internet (%),66.54,407,109131.17
+2023,11,Loja,Total,Hogares con acceso a internet (%),61.06,286,133452.16
+2023,12,Los Ríos,Total,Hogares con acceso a internet (%),52.21,158,221474.8
+2023,13,Manabí,Total,Hogares con acceso a internet (%),57.12,186,387932.34
+2023,14,Morona Santiago,Total,Hogares con acceso a internet (%),28.19,104,160727.14
+2023,15,Napo,Total,Hogares con acceso a internet (%),32.95,129,55395.27
+2023,16,Pastaza,Total,Hogares con acceso a internet (%),51.95,150,64754.74
+2023,17,Pichincha,Total,Hogares con acceso a internet (%),75.83,1260,768820.67
+2023,18,Tungurahua,Total,Hogares con acceso a internet (%),61.83,724,144428.39
+2023,19,Zamora Chinchipe,Total,Hogares con acceso a internet (%),47.7,155,43551.06
+2023,20,Galápagos,Total,Hogares con acceso a internet (%),59.73,92,9802.32
+2023,21,Sucumbíos,Total,Hogares con acceso a internet (%),47.97,213,79613.08
+2023,22,Orellana,Total,Hogares con acceso a internet (%),38.58,161,116317.29
+2023,23,Santo Domingo de los Tsáchilas,Total,Hogares con acceso a internet (%),60.26,179,152147.97
+2023,24,Santa Elena,Total,Hogares con acceso a internet (%),68.41,297,230770.52
+2023,01,Azuay,Urbana,Hogares con acceso a internet (%),81.47,702,95911.29
+2023,02,Bolívar,Urbana,Hogares con acceso a internet (%),69.25,75,12899.44
+2023,03,Cañar,Urbana,Hogares con acceso a internet (%),63.73,81,33074.14
+2023,04,Carchi,Urbana,Hogares con acceso a internet (%),67.7,110,47465.18
+2023,05,Cotopaxi,Urbana,Hogares con acceso a internet (%),64.84,81,41021.89
+2023,06,Chimborazo,Urbana,Hogares con acceso a internet (%),72.58,81,45070.08
+2023,07,El Oro,Urbana,Hogares con acceso a internet (%),75.77,858,193246.55
+2023,08,Esmeraldas,Urbana,Hogares con acceso a internet (%),56.7,291,118565.28
+2023,09,Guayas,Urbana,Hogares con acceso a internet (%),69.44,988,1147157.14
+2023,10,Imbabura,Urbana,Hogares con acceso a internet (%),76.19,243,68079.42
+2023,11,Loja,Urbana,Hogares con acceso a internet (%),76.29,157,64192.24
+2023,12,Los Ríos,Urbana,Hogares con acceso a internet (%),52.77,77,140517.65
+2023,13,Manabí,Urbana,Hogares con acceso a internet (%),59.2,108,264181.66
+2023,14,Morona Santiago,Urbana,Hogares con acceso a internet (%),83.24,28,30724.67
+2023,15,Napo,Urbana,Hogares con acceso a internet (%),58.34,55,16517.32
+2023,16,Pastaza,Urbana,Hogares con acceso a internet (%),90.36,79,24855.5
+2023,17,Pichincha,Urbana,Hogares con acceso a internet (%),77.02,1095,678896.01
+2023,18,Tungurahua,Urbana,Hogares con acceso a internet (%),75.11,649,59766.16
+2023,19,Zamora Chinchipe,Urbana,Hogares con acceso a internet (%),57.38,79,13605.76
+2023,20,Galápagos,Urbana,Hogares con acceso a internet (%),61.15,44,4952.7
+2023,21,Sucumbíos,Urbana,Hogares con acceso a internet (%),60.85,107,32702.22
+2023,22,Orellana,Urbana,Hogares con acceso a internet (%),71.8,77,46146.61
+2023,23,Santo Domingo de los Tsáchilas,Urbana,Hogares con acceso a internet (%),60.74,107,135173.45
+2023,24,Santa Elena,Urbana,Hogares con acceso a internet (%),68.73,244,221005.46
+2024,01,Azuay,Rural,Hogares con acceso a internet (%),68.98,82,101202.32
+2024,02,Bolívar,Rural,Hogares con acceso a internet (%),29.78,83,39975.96
+2024,03,Cañar,Rural,Hogares con acceso a internet (%),67.98,84,36358.78
+2024,04,Carchi,Rural,Hogares con acceso a internet (%),39.01,84,23841.59
+2024,05,Cotopaxi,Rural,Hogares con acceso a internet (%),58.76,84,77912.93
+2024,06,Chimborazo,Rural,Hogares con acceso a internet (%),48.14,83,84434.02
+2024,07,El Oro,Rural,Hogares con acceso a internet (%),57.58,84,41848.84
+2024,08,Esmeraldas,Rural,Hogares con acceso a internet (%),40.96,220,66299.4
+2024,09,Guayas,Rural,Hogares con acceso a internet (%),45.59,84,124173.13
+2024,10,Imbabura,Rural,Hogares con acceso a internet (%),53.54,167,46111.32
+2024,11,Loja,Rural,Hogares con acceso a internet (%),58.34,140,54603.23
+2024,12,Los Ríos,Rural,Hogares con acceso a internet (%),52.25,84,93143.36
+2024,13,Manabí,Rural,Hogares con acceso a internet (%),60.0,83,144630.69
+2024,14,Morona Santiago,Rural,Hogares con acceso a internet (%),23.0,82,81885.96
+2024,15,Napo,Rural,Hogares con acceso a internet (%),16.49,82,103706.81
+2024,16,Pastaza,Rural,Hogares con acceso a internet (%),6.55,77,104336.58
+2024,17,Pichincha,Rural,Hogares con acceso a internet (%),69.25,167,97649.72
+2024,18,Tungurahua,Rural,Hogares con acceso a internet (%),63.04,84,90465.66
+2024,19,Zamora Chinchipe,Rural,Hogares con acceso a internet (%),63.58,84,24917.71
+2024,20,Galápagos,Rural,Hogares con acceso a internet (%),78.17,52,5551.67
+2024,21,Sucumbíos,Rural,Hogares con acceso a internet (%),70.96,112,29990.06
+2024,22,Orellana,Rural,Hogares con acceso a internet (%),33.88,84,36072.9
+2024,23,Santo Domingo de los Tsáchilas,Rural,Hogares con acceso a internet (%),54.33,78,21871.82
+2024,24,Santa Elena,Rural,Hogares con acceso a internet (%),61.49,58,7558.33
+2024,01,Azuay,Total,Hogares con acceso a internet (%),77.71,807,203813.25
+2024,02,Bolívar,Total,Hogares con acceso a internet (%),41.98,163,56865.13
+2024,03,Cañar,Total,Hogares con acceso a internet (%),71.97,168,65103.24
+2024,04,Carchi,Total,Hogares con acceso a internet (%),64.63,196,77616.27
+2024,05,Cotopaxi,Total,Hogares con acceso a internet (%),63.55,164,117872.43
+2024,06,Chimborazo,Total,Hogares con acceso a internet (%),58.29,167,147485.92
+2024,07,El Oro,Total,Hogares con acceso a internet (%),71.38,945,224103.88
+2024,08,Esmeraldas,Total,Hogares con acceso a internet (%),54.03,525,194642.38
+2024,09,Guayas,Total,Hogares con acceso a internet (%),68.74,1087,1397261.94
+2024,10,Imbabura,Total,Hogares con acceso a internet (%),65.81,417,113841.52
+2024,11,Loja,Total,Hogares con acceso a internet (%),73.65,306,123656.85
+2024,12,Los Ríos,Total,Hogares con acceso a internet (%),63.2,168,320894.4
+2024,13,Manabí,Total,Hogares con acceso a internet (%),64.5,195,389527.77
+2024,14,Morona Santiago,Total,Hogares con acceso a internet (%),34.56,110,107425.75
+2024,15,Napo,Total,Hogares con acceso a internet (%),20.42,137,113680.67
+2024,16,Pastaza,Total,Hogares con acceso a internet (%),19.83,161,127307.97
+2024,17,Pichincha,Total,Hogares con acceso a internet (%),80.78,1304,787531.15
+2024,18,Tungurahua,Total,Hogares con acceso a internet (%),68.21,752,149704.19
+2024,19,Zamora Chinchipe,Total,Hogares con acceso a internet (%),68.79,167,47494.02
+2024,20,Galápagos,Total,Hogares con acceso a internet (%),79.03,104,10602.19
+2024,21,Sucumbíos,Total,Hogares con acceso a internet (%),76.56,221,56250.32
+2024,22,Orellana,Total,Hogares con acceso a internet (%),52.26,166,66194.78
+2024,23,Santo Domingo de los Tsáchilas,Total,Hogares con acceso a internet (%),63.94,184,126799.64
+2024,24,Santa Elena,Total,Hogares con acceso a internet (%),71.1,317,121077.04
+2024,01,Azuay,Urbana,Hogares con acceso a internet (%),86.32,725,102610.92
+2024,02,Bolívar,Urbana,Hogares con acceso a internet (%),70.86,80,16889.17
+2024,03,Cañar,Urbana,Hogares con acceso a internet (%),77.01,84,28744.46
+2024,04,Carchi,Urbana,Hogares con acceso a internet (%),75.99,112,53774.69
+2024,05,Cotopaxi,Urbana,Hogares con acceso a internet (%),72.88,80,39959.5
+2024,06,Chimborazo,Urbana,Hogares con acceso a internet (%),71.88,84,63051.89
+2024,07,El Oro,Urbana,Hogares con acceso a internet (%),74.55,861,182255.04
+2024,08,Esmeraldas,Urbana,Hogares con acceso a internet (%),60.79,305,128342.98
+2024,09,Guayas,Urbana,Hogares con acceso a internet (%),71.0,1003,1273088.81
+2024,10,Imbabura,Urbana,Hogares con acceso a internet (%),74.17,250,67730.2
+2024,11,Loja,Urbana,Hogares con acceso a internet (%),85.76,166,69053.62
+2024,12,Los Ríos,Urbana,Hogares con acceso a internet (%),67.68,84,227751.04
+2024,13,Manabí,Urbana,Hogares con acceso a internet (%),67.16,112,244897.08
+2024,14,Morona Santiago,Urbana,Hogares con acceso a internet (%),71.64,28,25539.79
+2024,15,Napo,Urbana,Hogares con acceso a internet (%),61.29,55,9973.86
+2024,16,Pastaza,Urbana,Hogares con acceso a internet (%),80.17,84,22971.39
+2024,17,Pichincha,Urbana,Hogares con acceso a internet (%),82.42,1137,689881.43
+2024,18,Tungurahua,Urbana,Hogares con acceso a internet (%),76.09,668,59238.53
+2024,19,Zamora Chinchipe,Urbana,Hogares con acceso a internet (%),74.54,83,22576.31
+2024,20,Galápagos,Urbana,Hogares con acceso a internet (%),79.97,52,5050.52
+2024,21,Sucumbíos,Urbana,Hogares con acceso a internet (%),82.95,109,26260.26
+2024,22,Orellana,Urbana,Hogares con acceso a internet (%),74.28,82,30121.88
+2024,23,Santo Domingo de los Tsáchilas,Urbana,Hogares con acceso a internet (%),65.95,106,104927.83
+2024,24,Santa Elena,Urbana,Hogares con acceso a internet (%),71.74,259,113518.71
+2025,01,Azuay,Rural,Hogares con acceso a internet (%),79.5,82,92023.68
+2025,02,Bolívar,Rural,Hogares con acceso a internet (%),51.17,74,22264.42
+2025,03,Cañar,Rural,Hogares con acceso a internet (%),76.19,77,36122.52
+2025,04,Carchi,Rural,Hogares con acceso a internet (%),66.5,77,28480.81
+2025,05,Cotopaxi,Rural,Hogares con acceso a internet (%),54.92,80,70193.63
+2025,06,Chimborazo,Rural,Hogares con acceso a internet (%),47.37,76,56357.27
+2025,07,El Oro,Rural,Hogares con acceso a internet (%),70.0,80,30486.91
+2025,08,Esmeraldas,Rural,Hogares con acceso a internet (%),55.19,212,89736.26
+2025,09,Guayas,Rural,Hogares con acceso a internet (%),52.92,80,229448.0
+2025,10,Imbabura,Rural,Hogares con acceso a internet (%),48.47,164,51198.27
+2025,11,Loja,Rural,Hogares con acceso a internet (%),53.52,129,42795.45
+2025,12,Los Ríos,Rural,Hogares con acceso a internet (%),57.23,77,97744.91
+2025,13,Manabí,Rural,Hogares con acceso a internet (%),77.5,77,181657.99
+2025,14,Morona Santiago,Rural,Hogares con acceso a internet (%),52.81,68,25480.52
+2025,15,Napo,Rural,Hogares con acceso a internet (%),48.46,78,36366.25
+2025,16,Pastaza,Rural,Hogares con acceso a internet (%),15.57,79,141412.97
+2025,17,Pichincha,Rural,Hogares con acceso a internet (%),76.46,167,93570.9
+2025,18,Tungurahua,Rural,Hogares con acceso a internet (%),73.74,79,113964.74
+2025,19,Zamora Chinchipe,Rural,Hogares con acceso a internet (%),75.48,80,21393.02
+2025,20,Galápagos,Rural,Hogares con acceso a internet (%),60.29,47,4059.96
+2025,21,Sucumbíos,Rural,Hogares con acceso a internet (%),69.82,108,23107.7
+2025,22,Orellana,Rural,Hogares con acceso a internet (%),44.16,81,30266.94
+2025,23,Santo Domingo de los Tsáchilas,Rural,Hogares con acceso a internet (%),69.62,71,16701.64
+2025,24,Santa Elena,Rural,Hogares con acceso a internet (%),56.97,58,8201.78
+2025,01,Azuay,Total,Hogares con acceso a internet (%),86.33,789,227465.42
+2025,02,Bolívar,Total,Hogares con acceso a internet (%),64.22,147,37375.16
+2025,03,Cañar,Total,Hogares con acceso a internet (%),76.6,160,69716.21
+2025,04,Carchi,Total,Hogares con acceso a internet (%),73.28,188,55758.09
+2025,05,Cotopaxi,Total,Hogares con acceso a internet (%),63.69,157,109651.67
+2025,06,Chimborazo,Total,Hogares con acceso a internet (%),67.28,158,114540.08
+2025,07,El Oro,Total,Hogares con acceso a internet (%),78.13,917,193164.1
+2025,08,Esmeraldas,Total,Hogares con acceso a internet (%),62.59,511,238765.88
+2025,09,Guayas,Total,Hogares con acceso a internet (%),68.24,1048,1478947.22
+2025,10,Imbabura,Total,Hogares con acceso a internet (%),66.79,400,128543.98
+2025,11,Loja,Total,Hogares con acceso a internet (%),70.98,292,138902.35
+2025,12,Los Ríos,Total,Hogares con acceso a internet (%),63.36,159,285351.74
+2025,13,Manabí,Total,Hogares con acceso a internet (%),78.74,184,460313.13
+2025,14,Morona Santiago,Total,Hogares con acceso a internet (%),61.8,94,33481.0
+2025,15,Napo,Total,Hogares con acceso a internet (%),55.4,131,48462.71
+2025,16,Pastaza,Total,Hogares con acceso a internet (%),20.29,158,154335.76
+2025,17,Pichincha,Total,Hogares con acceso a internet (%),84.68,1276,862848.22
+2025,18,Tungurahua,Total,Hogares con acceso a internet (%),73.29,715,167261.0
+2025,19,Zamora Chinchipe,Total,Hogares con acceso a internet (%),78.69,159,48647.24
+2025,20,Galápagos,Total,Hogares con acceso a internet (%),66.06,95,7513.02
+2025,21,Sucumbíos,Total,Hogares con acceso a internet (%),79.75,218,54272.17
+2025,22,Orellana,Total,Hogares con acceso a internet (%),62.77,162,82597.2
+2025,23,Santo Domingo de los Tsáchilas,Total,Hogares con acceso a internet (%),70.17,181,159629.85
+2025,24,Santa Elena,Total,Hogares con acceso a internet (%),69.62,308,99171.9
+2025,01,Azuay,Urbana,Hogares con acceso a internet (%),90.97,707,135441.75
+2025,02,Bolívar,Urbana,Hogares con acceso a internet (%),83.46,73,15110.73
+2025,03,Cañar,Urbana,Hogares con acceso a internet (%),77.05,83,33593.69
+2025,04,Carchi,Urbana,Hogares con acceso a internet (%),80.37,111,27277.28
+2025,05,Cotopaxi,Urbana,Hogares con acceso a internet (%),79.29,77,39458.04
+2025,06,Chimborazo,Urbana,Hogares con acceso a internet (%),86.56,82,58182.81
+2025,07,El Oro,Urbana,Hogares con acceso a internet (%),79.66,837,162677.19
+2025,08,Esmeraldas,Urbana,Hogares con acceso a internet (%),67.04,299,149029.63
+2025,09,Guayas,Urbana,Hogares con acceso a internet (%),71.05,968,1249499.22
+2025,10,Imbabura,Urbana,Hogares con acceso a internet (%),78.91,236,77345.71
+2025,11,Loja,Urbana,Hogares con acceso a internet (%),78.75,163,96106.91
+2025,12,Los Ríos,Urbana,Hogares con acceso a internet (%),66.55,82,187606.83
+2025,13,Manabí,Urbana,Hogares con acceso a internet (%),79.55,107,278655.14
+2025,14,Morona Santiago,Urbana,Hogares con acceso a internet (%),90.45,26,8000.48
+2025,15,Napo,Urbana,Hogares con acceso a internet (%),76.26,53,12096.45
+2025,16,Pastaza,Urbana,Hogares con acceso a internet (%),71.87,79,12922.79
+2025,17,Pichincha,Urbana,Hogares con acceso a internet (%),85.68,1109,769277.32
+2025,18,Tungurahua,Urbana,Hogares con acceso a internet (%),72.34,636,53296.26
+2025,19,Zamora Chinchipe,Urbana,Hogares con acceso a internet (%),81.21,79,27254.22
+2025,20,Galápagos,Urbana,Hogares con acceso a internet (%),72.85,48,3453.06
+2025,21,Sucumbíos,Urbana,Hogares con acceso a internet (%),87.11,110,31164.48
+2025,22,Orellana,Urbana,Hogares con acceso a internet (%),73.54,81,52330.27
+2025,23,Santo Domingo de los Tsáchilas,Urbana,Hogares con acceso a internet (%),70.23,110,142928.2
+2025,24,Santa Elena,Urbana,Hogares con acceso a internet (%),70.76,250,90970.12

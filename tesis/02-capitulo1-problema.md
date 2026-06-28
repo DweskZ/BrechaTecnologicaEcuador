@@ -13,11 +13,12 @@ amplificador de las desigualdades socioeconómicas preexistentes (Hilbert, 2011)
 
 **Al contexto nacional:** En el Ecuador, el acceso a recursos tecnológicos está
 distribuido de forma desigual entre áreas geográficas, niveles de ingreso y grupos
-étnicos. [INSERTAR DATO: contraste urbano vs. rural en acceso a internet, último año
-disponible, según INEC — `inec_tic_porcentajes_2025.csv`.] Simultáneamente, persisten
-factores socioeconómicos como la pobreza por ingresos —[INSERTAR DATO: incidencia de
-pobreza nacional, dic-2025, según INEC, ver `inec_pobreza.csv`]— que limitarían la
-capacidad de los hogares para adquirir dispositivos y contratar servicios de conectividad.
+étnicos. En 2025, mientras el 76,6 % de los hogares urbanos disponía de acceso a internet,
+en el área rural la cifra descendía al 58,7 %, una diferencia de 17,9 puntos porcentuales
+(INEC, 2025). Simultáneamente, persisten factores socioeconómicos como la pobreza por
+ingresos —cuya incidencia nacional fue del 21,4 % en diciembre de 2025 (INEC, 2025)— que
+limitarían la capacidad de los hogares para adquirir dispositivos y contratar servicios de
+conectividad.
 
 **El problema concreto de información:** Los datos necesarios para estudiar esta relación
 se encuentran dispersos en múltiples fuentes institucionales (INEC y Banco Mundial), en
@@ -99,8 +100,8 @@ sus dimensiones histórica, actual y prospectiva.
 
 ## 1.6 Delimitación
 
-- **Temporal:** Banco Mundial 2000–2025; INEC TIC 2014–2025 (sin dato 2021); INEC
-  empleo y pobreza 2007–2025/2026. [Ajustar al rango final efectivamente analizado.]
+- **Temporal:** Banco Mundial 2000–2024/2025; INEC TIC 2014–2025 (sin dato 2021); INEC
+  empleo y pobreza 2007–2025/2026.
 - **Espacial:** Ecuador (nacional, con desagregación urbano/rural y por provincia donde
   los microdatos lo permiten).
 - **De contenido:** acceso y uso de TIC y su relación con factores socioeconómicos

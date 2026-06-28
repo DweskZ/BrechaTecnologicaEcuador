@@ -51,6 +51,15 @@ export function KpiCard({ title, value, unit, subtitle, color = colors.brand }) 
   );
 }
 
+// Nota descriptiva bajo un gráfico — explica en una línea qué muestra y cómo leerlo.
+export function ChartNote({ children }) {
+  return (
+    <p style={{ fontSize: font.caption, color: colors.muted, margin: "0 0 12px", lineHeight: 1.5 }}>
+      {children}
+    </p>
+  );
+}
+
 export function Card({ title, children, style = {} }) {
   return (
     <div style={{
