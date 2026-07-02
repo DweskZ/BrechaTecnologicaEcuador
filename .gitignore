@@ -2,3 +2,6 @@
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Salidas regenerables de la tesis
+tesis/TESIS.docx
