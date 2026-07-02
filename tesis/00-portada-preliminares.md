@@ -6,20 +6,20 @@
 
 **UNIVERSIDAD LAICA ELOY ALFARO DE MANABÍ**
 
-FACULTAD DE [INSERTAR: facultad]
-CARRERA DE [INSERTAR: carrera]
+FACULTAD CIENCIAS DE LA VIDA Y TECNOLOGÍAS
+CARRERA DE INGENIERÍA EN SOFTWARE
 
 ---
 
 **ANALÍTICA DE DATOS SOBRE FACTORES SOCIOECONÓMICOS Y SU IMPACTO EN EL ACCESO A RECURSOS TECNOLÓGICOS EN EL ECUADOR**
 
 Trabajo de Integración Curricular — Proyecto Integrador
-previo a la obtención del título de [INSERTAR: título profesional]
+previo a la obtención del título de Ingeniero en Software
 
 **Autor:** Luis Emilio Figueroa Arteaga
 **Tutor:** [INSERTAR: nombre del tutor]
 
-[INSERTAR: ciudad] — Ecuador
+Manta — Ecuador
 2026
 
 </div>

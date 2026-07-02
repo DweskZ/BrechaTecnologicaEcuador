@@ -224,16 +224,24 @@ def figura3():
         ax.fill_between(anios_proj, valores_pes.clip(upper=100), valores_opt.clip(upper=100),
                           color=color, alpha=0.15, linewidth=0)
 
+        # Etiqueta directa del valor final (evita que el lector tenga que leer el eje).
+        ultimo_anio, ultimo_valor = anios_proj.iloc[-1], valores_tend.iloc[-1]
+        ax.annotate(f"{ultimo_valor:.1f}%", xy=(ultimo_anio, ultimo_valor),
+                     xytext=(4, 0), textcoords="offset points",
+                     fontsize=8, fontweight="bold", color=color, va="center")
+
     plot_series(personas, BLUE, "Personas que usan internet", "o")
     plot_series(hogares, ORANGE, "Hogares con acceso a internet", "s")
 
     ultimo_anio_obs = pd.DataFrame(personas["historico"])["anio"].max()
     ax.axvline(ultimo_anio_obs, color=MUTED, linewidth=1, linestyle=":")
-    ax.annotate("Proyección →", xy=(0.985, 0.95), xycoords="axes fraction",
+    ax.annotate("Proyección →", xy=(0.83, 0.95), xycoords="axes fraction",
                  fontsize=8, color=MUTED, ha="right", va="top")
 
+    ax.set_xlim(right=ultimo_anio_obs + 6.5)
     ax.set_ylim(0, 105)
     ax.yaxis.set_major_formatter(pct_formatter())
+    ax.xaxis.set_major_locator(mticker.MaxNLocator(integer=True))
     ax.set_xlabel("Año")
     ax.set_ylabel("%")
     ax.set_title(
