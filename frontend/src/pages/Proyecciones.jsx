@@ -5,6 +5,7 @@ import { Card, Loading, ErrorMsg, PageHeader, ChartNote } from "../components/ui
 import { colors, chart as C } from "../theme";
 import {
   ComposedChart, Area, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
+  ReferenceLine,
 } from "recharts";
 
 const HORIZONTES = [3, 5, 7, 10];
@@ -52,25 +53,35 @@ export default function Proyecciones() {
         <ErrorMsg message={pred.data.error} />
       ) : (
         <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 20, marginBottom: 20 }}>
-          <Card title={`Proyección: ${pred.data.nombre} (al ${pred.data.historico[pred.data.historico.length - 1].anio + horizonte})`}>
-            <ChartNote>
-              Línea sólida: datos históricos · línea punteada: proyección tendencial ·
-              banda sombreada: intervalo de confianza 80%
-            </ChartNote>
-            <ResponsiveContainer width="100%" height={360}>
-              <ComposedChart data={buildChartData(pred.data)}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
-                <XAxis dataKey="anio" fontSize={12} />
-                <YAxis fontSize={12} />
-                <Tooltip />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Area dataKey="pesimista" stackId="banda" stroke="none" fill="transparent" name="IC 80% inferior" legendType="none" />
-                <Area dataKey="rango" stackId="banda" stroke="none" fill={C[0]} fillOpacity={0.15} name="Intervalo de confianza 80%" />
-                <Line dataKey="historico" stroke={colors.ink} strokeWidth={2.5} dot={{ r: 3 }} name="Histórico" connectNulls />
-                <Line dataKey="tendencial" stroke={C[0]} strokeWidth={2.5} strokeDasharray="6 4" dot={{ r: 3 }} name="Proyección (tendencial)" connectNulls />
-              </ComposedChart>
-            </ResponsiveContainer>
-          </Card>
+          {(() => {
+            const ultimoAnio = pred.data.historico[pred.data.historico.length - 1].anio;
+            const chartData = buildChartData(pred.data);
+            const unidad = extractUnit(pred.data.nombre);
+            return (
+              <Card title={`Proyección: ${pred.data.nombre} (al ${ultimoAnio + horizonte})`}>
+                <ChartNote>
+                  Línea sólida: datos históricos · línea punteada: proyección tendencial ·
+                  banda sombreada: intervalo de confianza 80%
+                </ChartNote>
+                <ResponsiveContainer width="100%" height={360}>
+                  <ComposedChart data={chartData} margin={{ top: 8, right: 48, bottom: 0, left: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
+                    <XAxis dataKey="anio" fontSize={12} />
+                    <YAxis fontSize={12} />
+                    <Tooltip formatter={(value, name) => [`${value}${unidad}`, name]} />
+                    <Legend wrapperStyle={{ fontSize: 12 }} />
+                    <ReferenceLine x={ultimoAnio} stroke="#9aa0ad" strokeDasharray="3 3"
+                      label={{ value: "Proyección →", position: "insideTopRight", fontSize: 11, fill: "#9aa0ad" }} />
+                    <Area dataKey="pesimista" stackId="banda" stroke="none" fill="transparent" name="IC 80% inferior" legendType="none" />
+                    <Area dataKey="rango" stackId="banda" stroke="none" fill={C[0]} fillOpacity={0.15} name="Intervalo de confianza 80%" />
+                    <Line dataKey="historico" stroke={colors.ink} strokeWidth={2.5} dot={{ r: 3 }} name="Histórico" connectNulls />
+                    <Line dataKey="tendencial" stroke={C[0]} strokeWidth={2.5} strokeDasharray="6 4" dot={{ r: 3 }} name="Proyección (tendencial)"
+                      connectNulls label={lastPointLabel(chartData, "tendencial", C[0], unidad)} />
+                  </ComposedChart>
+                </ResponsiveContainer>
+              </Card>
+            );
+          })()}
 
           <Card title="Metodología y validación">
             <MetodologiaPanel data={pred.data} />
@@ -164,7 +175,7 @@ function CierreBrechaPanel({ data }) {
             <MiniStat label="Brecha actual" value={`${r.brecha_actual_pp} pp`} />
             <MiniStat label="Tendencia" value={r.tendencia} />
             <MiniStat label="Año de cierre estimado"
-              value={r.anio_estimado_cierre ? r.anio_estimado_cierre : "No se proyecta cierre"} />
+              value={formatAnioCierre(r.anio_estimado_cierre)} />
             <MiniStat label="Brecha proyectada 2030" value={`${r.brecha_proyectada_2030_pp} pp`} />
           </div>
           {!r.significativo && (
@@ -177,6 +188,18 @@ function CierreBrechaPanel({ data }) {
       ))}
     </div>
   );
+}
+
+// Un ajuste sobre una serie corta y poco significativa puede arrojar un año
+// de cierre matemáticamente correcto pero sin ningún valor interpretativo
+// (p. ej. el año 2482); en vez de mostrar esa cifra como si fuera una
+// estimación confiable, se acota a partir de medio siglo hacia adelante.
+const LIMITE_ANIO_CONFIABLE = 2075;
+
+function formatAnioCierre(anio) {
+  if (!anio) return "No se proyecta cierre";
+  if (anio > LIMITE_ANIO_CONFIABLE) return `> ${LIMITE_ANIO_CONFIABLE} (no confiable)`;
+  return String(anio);
 }
 
 function MiniStat({ label, value }) {
@@ -263,4 +286,28 @@ function buildChartData(pred) {
 
 function round2(n) {
   return Math.round(n * 100) / 100;
+}
+
+function extractUnit(nombre) {
+  const m = /\(([^)]+)\)\s*$/.exec(nombre || "");
+  if (!m) return "";
+  return m[1] === "%" ? "%" : ` ${m[1]}`;
+}
+
+// Etiqueta directa con el valor en el último punto no nulo de una serie
+// (evita repetir un número en cada punto; ver skill dataviz).
+function lastPointLabel(data, key, color, unidad) {
+  let targetIdx = -1;
+  for (let i = data.length - 1; i >= 0; i--) {
+    if (data[i][key] != null) { targetIdx = i; break; }
+  }
+  return (props) => {
+    const { x, y, index, value } = props;
+    if (index !== targetIdx || value == null) return null;
+    return (
+      <text x={x + 8} y={y + 4} fontSize={11} fontWeight={700} fill={color}>
+        {value}{unidad}
+      </text>
+    );
+  };
 }
