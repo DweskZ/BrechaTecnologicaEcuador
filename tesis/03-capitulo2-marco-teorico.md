@@ -11,6 +11,19 @@ finalmente, se sitúa el estudio en el marco conceptual y de política pública 
 es una manifestación tecnológica de desigualdades socioeconómicas estructurales y, por
 tanto, su análisis exige integrar datos sociales y tecnológicos a lo largo del tiempo.
 
+La revisión de antecedentes cubre tres escalas —internacional, regional y nacional— porque cada
+una aporta un tipo distinto de evidencia: los estudios internacionales (§2.1.1) establecen, con
+muestras grandes de países, qué factores explican la brecha en general; los estudios regionales
+(§2.1.2) sitúan a América Latina y a Ecuador dentro de un patrón compartido de desigualdad por
+ingreso y área geográfica; y los estudios nacionales (§2.1.3) muestran cómo ese patrón se expresa
+en microdatos ecuatorianos, aunque de forma fragmentada por año, sector o metodología. Las bases
+teóricas (§2.2) traducen esa evidencia en un aparato conceptual operacional —niveles de brecha,
+determinantes, técnicas analíticas e indicadores— que el Capítulo III retoma para diseñar la
+metodología y el Capítulo IV para interpretar los resultados. El marco de política pública (§2.3),
+finalmente, no es un añadido protocolario: fija el estándar normativo (acceso universal) frente al
+cual se evalúa, en las conclusiones, si la trayectoria observada en Ecuador se aproxima o se aleja
+de ese estándar.
+
 ## 2.1 Antecedentes / Estado del arte
 
 ### 2.1.1 Antecedentes internacionales
@@ -52,6 +65,33 @@ cada indicador (§2.2.4). Finalmente, la Unión Internacional de Telecomunicacio
 provee el marco de medición y las cifras globales que permiten comparar la posición de cada
 país.
 
+Estudios posteriores refinaron esta línea explicativa con muestras más amplias y técnicas
+complementarias, trazando una progresión metodológica pertinente para el diseño del presente
+estudio. Mocnik y Sirec (2010), sobre un panel de 160 países, aplicaron análisis factorial para
+aislar el efecto del ingreso per cápita del correspondiente a la infraestructura de
+telecomunicaciones, el capital humano y el grado de competencia entre proveedores de servicios
+de internet, y confirmaron que el nivel de desarrollo económico condiciona el uso de internet
+incluso controlando por estos otros factores; el hallazgo valida, con una muestra mayor y una
+técnica distinta, la centralidad del ingreso ya señalada por Chinn y Fairlie (2007). En un nivel
+de análisis más fino, Vicente y López (2011) evaluaron la brecha digital entre las regiones de
+los 27 países de la Unión Europea y encontraron que, si bien la brecha regional refleja en buena
+medida la desigualdad de ingreso, la diferencia urbano-rural resultó menos determinante de lo
+asumido habitualmente, mientras que factores institucionales y culturales explicaban una parte
+relevante de la varianza; este resultado matiza la lectura simplificada de "más ciudad, más
+acceso" y anticipa la necesidad de examinar la brecha territorial ecuatoriana sin asumir
+automáticamente que la ruralidad lo explica todo (§4.2.5). Por su parte, Cruz-Jesus et al. (2016),
+con datos de panel de los 28 países de la Unión Europea, se concentraron en el papel de la
+educación y hallaron que la brecha digital asociada al nivel educativo se redujo entre 2007 y
+2013 sin desaparecer, y que su magnitud varía sistemáticamente según el nivel de desarrollo de
+cada país; ello reafirma la pertinencia de la educación como variable explicativa (§2.2.2) y
+muestra que, incluso con series de duración moderada, es posible detectar y cuantificar el
+cierre gradual de una brecha —el mismo tipo de ejercicio que este estudio replica para el caso
+ecuatoriano en el Capítulo IV. En conjunto, estos tres estudios ilustran un desplazamiento
+metodológico —de la comparación transversal entre países hacia el análisis de panel, y de este
+hacia la desagregación subnacional— que el presente trabajo también sigue al combinar el
+análisis histórico agregado (§4.1), la desagregación por quintil, etnia y provincia (§4.2) y la
+modelación explicativa (§4.3).
+
 ### 2.1.2 Antecedentes regionales (América Latina y el Caribe)
 
 En América Latina, la Comisión Económica para América Latina y el Caribe (CEPAL) ha
@@ -73,6 +113,19 @@ regional es relevante porque ofrece un patrón de comparación —brechas por á
 frente al cual contrastar los hallazgos ecuatorianos (§4.2) y porque enmarca el rezago del
 Ecuador respecto a sus pares (§4.2.6).
 
+Dos elementos de este diagnóstico regional orientan directamente el diseño del presente estudio.
+Primero, la CEPAL insiste en que la brecha de *calidad* (velocidad y estabilidad de la conexión) y
+la brecha de *habilidades* pueden persistir incluso cuando la brecha de *acceso* se cierra; por
+ello, aunque los datos disponibles para Ecuador permiten medir con precisión el primer nivel
+(acceso, §2.2.1), los hallazgos de este estudio deben leerse como una condición necesaria, pero no
+suficiente, para el cierre pleno de la brecha digital, un matiz que se retoma explícitamente en las
+limitaciones de la discusión (Capítulo V). Segundo, el hecho de que la propia CEPAL sitúe a Ecuador
+por debajo del promedio regional en habilidades digitales, pese a que —como se muestra en el
+Capítulo IV— el acceso a internet ha crecido de forma sostenida, sugiere que el país podría estar
+transitando más rápido por el primer nivel de brecha que por el segundo; esta hipótesis de
+desacople entre acceso y habilidades no puede contrastarse con los datos aquí disponibles, pero se
+identifica como línea de investigación futura en las recomendaciones.
+
 ### 2.1.3 Antecedentes nacionales (Ecuador)
 
 En el Ecuador, la evidencia empírica sobre los determinantes del acceso a internet, aunque
@@ -92,19 +145,38 @@ comunidades vulnerables, y señala la pandemia de COVID-19 como catalizador del 
 la vez, como impulso para reducirlo. En el plano de la política y el diagnóstico
 institucional, el Banco Mundial (2024) elaboró un diagnóstico de la economía digital del
 Ecuador que identifica las brechas de infraestructura y de habilidades como obstáculos para
-el desarrollo. En conjunto, estos antecedentes nacionales coinciden en el diagnóstico, pero
-mayoritariamente se basan en un solo año, en una sola fuente o en un abordaje cualitativo.
+el desarrollo.
+
+Investigaciones más recientes profundizan el diagnóstico desde sectores específicos. En el
+ámbito educativo, Muñoz Olvera et al. (2024) analizaron, mediante un diseño mixto de corte
+transversal aplicado en 360 instituciones de educación secundaria ecuatorianas, el acceso y uso
+de recursos tecnológicos, y documentaron diferencias significativas entre instituciones públicas
+y privadas y entre zonas urbanas y rurales, junto con vacíos en la capacitación docente y en la
+integración curricular de la tecnología; sus hallazgos son consistentes con la brecha
+urbano-rural que este estudio cuantifica a escala nacional y provincial (§4.2). En el ámbito del
+gobierno electrónico, Veintimilla Rojas (2025), en un trabajo de titulación de la Universidad
+Técnica Particular de Loja, examinó la relación entre el índice de desarrollo del gobierno
+electrónico y la brecha tecnológica en el Ecuador con una década de datos oficiales, y concluyó
+que la exclusión tecnológica es más pronunciada en las zonas rurales, lo que refuerza la
+necesidad de alfabetización digital para mejorar la relación ciudadano-Estado. Ambos estudios,
+sin embargo, se concentran en un sector —educación o gobierno electrónico— sin integrar el
+conjunto amplio de factores socioeconómicos (pobreza, empleo, PIB per cápita) que aquí se
+contrasta con el acceso a las TIC de manera agregada y longitudinal. En conjunto, los
+antecedentes nacionales revisados coinciden en el diagnóstico, pero mayoritariamente se basan en
+un solo año, en una sola fuente, en un abordaje cualitativo o en un sector específico.
 
 **Síntesis del vacío.** La literatura revisada establece sólidamente *qué* factores se
 asocian con la brecha digital (ingreso, educación, área, etnia, infraestructura) y *que* la
 brecha es expresión de desigualdades estructurales. Sin embargo, para el caso ecuatoriano
-persisten tres vacíos: (1) los estudios suelen ser transversales —un año— y no integran la
+persisten cuatro vacíos: (1) los estudios suelen ser transversales —un año— y no integran la
 trayectoria histórica con la situación actual y su proyección; (2) la información
 socioeconómica y tecnológica permanece dispersa entre el INEC y el Banco Mundial, en formatos
-heterogéneos que dificultan su correlación; y (3) la desagregación territorial fina (por
-provincia, con factores de expansión) rara vez se explota. El presente estudio aborda estos
-vacíos integrando fuentes oficiales en un sistema reproducible y analizando la brecha digital
-en sus dimensiones histórica, actual, explicativa y prospectiva.
+heterogéneos que dificultan su correlación; (3) la desagregación territorial fina (por
+provincia, con factores de expansión) rara vez se explota; y (4) los estudios ecuatorianos
+disponibles suelen enfocarse en un solo sector (educación, gobierno electrónico) en lugar de
+integrar el conjunto de determinantes socioeconómicos con el acceso TIC de manera agregada. El
+presente estudio aborda estos vacíos integrando fuentes oficiales en un sistema reproducible y
+analizando la brecha digital en sus dimensiones histórica, actual, explicativa y prospectiva.
 
 ## 2.2 Bases teóricas
 
@@ -122,7 +194,12 @@ resultados, relativo a los beneficios sociales y económicos que efectivamente s
 uso. La presente investigación se centra en el **primer nivel** (acceso de hogares y uso de
 personas), por ser el directamente medible con los datos oficiales disponibles, sin desconocer
 que el cierre del acceso no garantiza el cierre de las brechas de habilidades y resultados —una
-advertencia recurrente en Norris (2001) y van Dijk (2020) que se retoma en la discusión.
+advertencia recurrente en Norris (2001) y van Dijk (2020) que se retoma en la discusión. Conviene
+además evitar una lectura puramente geográfica del primer nivel: Vicente y López (2011)
+mostraron que, junto con la ubicación urbana o rural, los factores institucionales e ingreso
+explican una parte sustancial de la brecha regional, por lo que en el Capítulo IV la brecha
+territorial ecuatoriana (§4.2.5) se interpreta siempre en conjunto con el ingreso y la pobreza, y
+no como un efecto autónomo de la ruralidad.
 
 ### 2.2.2 Factores socioeconómicos determinantes del acceso a las TIC
 
@@ -131,19 +208,31 @@ que en este estudio constituyen las variables independientes:
 
 - **Ingreso y nivel de desarrollo económico.** El ingreso per cápita es el determinante
   individual de mayor peso en la explicación de la brecha digital entre países (Chinn &
-  Fairlie, 2007) y entre hogares (Botello-Peñaloza, 2015), pues condiciona la capacidad de
-  adquirir dispositivos y contratar servicios. Se aproxima mediante el PIB per cápita.
+  Fairlie, 2007; Mocnik & Sirec, 2010) y entre hogares (Botello-Peñaloza, 2015), pues condiciona
+  la capacidad de adquirir dispositivos y contratar servicios. Se aproxima mediante el PIB
+  per cápita.
 - **Pobreza.** Como cara inversa del ingreso, mayores niveles de pobreza restringen el acceso;
   la CEPAL (2018) documenta que la población sin conexión se concentra en los quintiles más
-  bajos.
+  bajos. A diferencia del PIB per cápita, que capta el nivel agregado de desarrollo económico, la
+  incidencia de pobreza por ingresos capta directamente la proporción de hogares que no alcanza
+  el umbral de consumo básico, por lo que ambas variables se incluyen de forma complementaria —no
+  sustituta— en el modelo explicativo del Capítulo IV (§4.3.2): la primera aproxima la capacidad
+  agregada del país y la segunda, la vulnerabilidad de sus hogares más pobres.
 - **Educación y capital humano.** La escolaridad y la alfabetización se asocian positivamente
   con el uso de internet, tanto por la capacidad de uso como por la valoración de su utilidad
-  (Chinn & Fairlie, 2007; Botello-Peñaloza, 2015).
+  (Chinn & Fairlie, 2007; Botello-Peñaloza, 2015); esta asociación se mantiene en el tiempo, aunque
+  tiende a atenuarse a medida que el acceso se generaliza (Cruz-Jesus et al., 2016).
 - **Empleo.** La inserción laboral condiciona el ingreso disponible y la necesidad funcional
-  de conectividad; su efecto es menos directo y se incluye como variable de contexto.
+  de conectividad; su efecto es menos directo y se incluye como variable de contexto. Un empleo
+  formal, además, suele demandar competencias y usos digitales (correo electrónico, banca en
+  línea, plataformas de trabajo remoto) que refuerzan la apropiación de las TIC más allá de la
+  simple disponibilidad de ingreso, por lo que la tasa de empleo adecuado se incorpora en la
+  matriz de correlaciones (§4.3.1) como variable de contexto, sin tratarla como determinante
+  principal.
 - **Urbanización.** La concentración urbana abarata el despliegue de infraestructura y, por
   tanto, se asocia con mayor acceso, lo que explica la persistente brecha urbano-rural
-  (Norris, 2001; CEPAL, 2018).
+  (Norris, 2001; CEPAL, 2018), si bien esta asociación no es puramente geográfica: factores
+  institucionales y el ingreso regional también contribuyen a explicarla (Vicente & López, 2011).
 
 La hipótesis de la presente investigación (§1.5) se deriva directamente de este marco: si el
 ingreso, la pobreza y la educación determinan el acceso a nivel internacional y de hogares,
@@ -170,6 +259,24 @@ técnicas, cada una con respaldo metodológico:
 Estas técnicas permiten abordar las cuatro dimensiones del estudio —pasado, presente,
 relación y futuro— de manera coherente con los objetivos específicos.
 
+El uso responsable de estas técnicas exige reconocer sus supuestos y límites. La regresión por
+mínimos cuadrados ordinarios asume linealidad en los parámetros, independencia y homoscedasticidad
+de los residuos, y ausencia de multicolinealidad severa entre las variables explicativas (Draper &
+Smith, 1998; Gujarati & Porter, 2009); dado que el ingreso, la pobreza y la educación tienden a
+moverse juntos en una serie nacional agregada, el Capítulo IV reporta el factor de inflación de la
+varianza (VIF) de cada predictor para verificar que los coeficientes estimados sean interpretables
+individualmente (§4.3.2). Un segundo límite, propio de series con un número reducido de
+observaciones anuales como las que aquí se emplean (INEC: 9–12 puntos; Banco Mundial: hasta 26
+puntos), es la menor potencia estadística para detectar efectos pequeños y la mayor sensibilidad de
+los coeficientes a observaciones atípicas; por ello, los resultados se acompañan siempre del tamaño
+muestral (*n*), el valor *p* y, cuando corresponde, el intervalo de confianza, y se evita generalizar
+más allá del período observado. Finalmente, y de manera transversal a todo el capítulo de
+resultados, una correlación o un coeficiente de regresión estadísticamente significativo **no
+implica causalidad**: la ausencia de un diseño experimental o cuasi-experimental impide descartar
+variables omitidas o relaciones inversas (por ejemplo, que un mayor uso de internet incremente a su
+vez el ingreso), por lo que el texto emplea sistemáticamente expresiones como "se asocia con" o
+"coincide con" en lugar de relaciones causales (Draper & Smith, 1998).
+
 ### 2.2.4 Indicadores y su medición
 
 La validez de los resultados depende de la definición operativa precisa de cada indicador
@@ -183,6 +290,19 @@ Mundial (PIB per cápita, gasto público en educación, urbanización, suscripci
 banda ancha). La operacionalización completa —variable, dimensión, indicador, unidad y
 fuente— se detalla en el diccionario de variables (Anexo A) y se resume en el Capítulo III.
 
+La calidad de estos indicadores depende, a su vez, de la calidad del diseño muestral que los
+produce. Los indicadores del INEC provienen de la Encuesta Nacional de Empleo, Desempleo y
+Subempleo (ENEMDU), un muestreo probabilístico, estratificado y por conglomerados con cobertura
+nacional urbana y rural, cuyos resultados se expanden a la población total mediante factores de
+expansión calculados por el propio instituto (§3.3); ignorar estos factores —o, peor, agregar los
+microdatos sin ellos— produce estimaciones sesgadas, un riesgo que se documenta explícitamente en
+el diccionario de variables (Anexo A, §6.1) a propósito de la reconstrucción de la serie provincial
+de acceso a internet empleada en §4.2.5. Los indicadores del Banco Mundial, por su parte, provienen
+de registros administrativos y encuestas armonizadas internacionalmente (principalmente de la
+ITU y la UNESCO), lo que permite la comparación entre países pero introduce rezagos de publicación
+de hasta dos años frente a la fuente nacional —una limitación que se hace explícita cada vez que
+se contrastan cifras de ambas fuentes en el Capítulo IV.
+
 ## 2.3 Marco conceptual y de política pública
 
 El acceso a las TIC se inscribe, en el ordenamiento ecuatoriano, dentro del derecho a la
@@ -190,10 +310,43 @@ comunicación y al acceso a la información reconocido en la Constitución de la
 Ecuador (2008), que asigna al Estado un rol en la garantía del acceso universal a las
 tecnologías de la información. En el plano sectorial, la rectoría corresponde al Ministerio de
 Telecomunicaciones y de la Sociedad de la Información (MINTEL), que ha impulsado políticas de
-ampliación de la conectividad. Este marco es pertinente porque convierte el cierre de la
-brecha digital en un objetivo de política pública —no solo en un fenómeno de mercado— y porque
-ofrece el horizonte normativo frente al cual se formulan las recomendaciones de este estudio
-(Capítulo de conclusiones).
+ampliación de la conectividad.
+
+El instrumento legal de mayor jerarquía en el sector es la Ley Orgánica de Telecomunicaciones
+(2015), publicada en el Registro Oficial Suplemento N.º 439 del 18 de febrero de 2015, cuyo
+artículo 1 establece que su objeto es "desarrollar[...] el régimen general de telecomunicaciones
+y del espectro radioeléctrico como sectores estratégicos del Estado", bajo los principios y
+derechos constitucionalmente establecidos. De manera directamente pertinente para el fenómeno
+estudiado, la ley y su marco de aplicación imponen a los prestadores de servicios obligaciones de
+**acceso universal y servicio universal**, y establecen que el otorgamiento y la renovación de los
+títulos habilitantes deben considerar "las necesidades de desarrollo sostenido del sector y del
+Estado y el acceso universal a las tecnologías de la información y comunicación". Estas
+disposiciones convierten el cierre de la brecha digital —en particular su primer nivel, de acceso
+material (§2.2.1)— en una obligación normativa y no solo en un resultado esperado del mercado, lo
+que es especialmente relevante frente a la persistente brecha urbano-rural documentada en el
+Capítulo IV (§4.2.5): la ley provee el fundamento jurídico para que las recomendaciones de este
+estudio (Capítulo de conclusiones) se dirijan a la extensión de infraestructura en las zonas menos
+conectadas y no únicamente a la sensibilización ciudadana.
+
+En el plano de la planificación de mediano plazo, el MINTEL (2022) formuló la *Agenda de
+Transformación Digital del Ecuador 2022-2025* (Acuerdo N.º MINTEL-MINTEL-2022-022), que organiza
+la política pública sectorial en siete ejes: infraestructura digital, cultura e inclusión digital,
+economía digital, tecnologías emergentes para el desarrollo sostenible, gobierno digital,
+interoperabilidad y tratamiento de datos, y seguridad digital y confianza. Dos de estos ejes se
+conectan de forma directa con las variables de este estudio. El primero, **infraestructura
+digital**, se propone ampliar el acceso a redes de banda ancha de alta capacidad de manera
+asequible, con énfasis explícito en las zonas rurales —el mismo primer nivel de brecha que aquí se
+mide como acceso de hogares y personas (§2.2.1, §4.1, §4.2)—. El segundo, **cultura e inclusión
+digital**, busca incorporar competencias digitales en el sistema educativo formal, impulsar
+programas de habilidades digitales y reducir la brecha de género en TIC, es decir, el segundo
+nivel de brecha (habilidades y usos) que van Dijk (2020) y Hargittai (2002) sitúan como la
+siguiente frontera una vez ampliado el acceso material. Este marco de política pública es
+pertinente porque convierte el cierre de la brecha digital en un objetivo explícito y medible del
+Estado ecuatoriano —no solo en un fenómeno de mercado— y porque ofrece el horizonte normativo
+frente al cual se formulan las recomendaciones de este estudio (Capítulo de conclusiones): en la
+medida en que los hallazgos del Capítulo IV muestren qué provincias, quintiles o grupos étnicos
+concentran el rezago de acceso o de habilidades, dichos hallazgos permiten priorizar la ejecución
+territorial de los ejes 1 y 2 de la Agenda.
 
 ---
 
