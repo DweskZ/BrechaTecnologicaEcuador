@@ -9,23 +9,47 @@
 
 **De lo general:** La brecha digital —entendida como la desigualdad en el acceso, uso y
 apropiación de las TIC— se ha consolidado como un determinante del desarrollo y un
-amplificador de las desigualdades socioeconómicas preexistentes (Hilbert, 2011).
+amplificador de las desigualdades socioeconómicas preexistentes (Hilbert, 2011). Desde los
+primeros estudios comparativos entre países (Norris, 2001; Chinn & Fairlie, 2007) hasta la
+evidencia más reciente de panel (Mocnik & Sirec, 2010; Cruz-Jesus et al., 2016), la
+literatura converge en que el ingreso, la educación y el área de residencia condicionan de
+forma sistemática el acceso a las TIC, y que esta desigualdad tecnológica no se corrige
+automáticamente por la sola expansión de la infraestructura (§2.1, §2.2).
+
+**Al contexto regional:** América Latina no es ajena a este patrón. La CEPAL (2025) reporta
+que la región mantiene brechas de acceso por ingreso y por área geográfica superiores a los
+30 puntos porcentuales, además de un rezago sostenido en habilidades digitales —Ecuador
+figura entre los países con menor penetración de habilidades básicas de la región (24 %,
+frente a un promedio regional de 45 %)—, lo que sitúa el caso ecuatoriano dentro de un
+problema estructural compartido y no como una anomalía aislada (§2.1.2).
 
 **Al contexto nacional:** En el Ecuador, el acceso a recursos tecnológicos está
 distribuido de forma desigual entre áreas geográficas, niveles de ingreso y grupos
 étnicos. En 2025, mientras el 76,6 % de los hogares urbanos disponía de acceso a internet,
 en el área rural la cifra descendía al 58,7 %, una diferencia de 17,9 puntos porcentuales
 (INEC, 2025). Simultáneamente, persisten factores socioeconómicos como la pobreza por
-ingresos —cuya incidencia nacional fue del 21,4 % en diciembre de 2025 (INEC, 2025)— que
-limitarían la capacidad de los hogares para adquirir dispositivos y contratar servicios de
-conectividad.
+ingresos —cuya incidencia nacional fue del 21,4 % en diciembre de 2025 (INEC, 2025)— y una
+tasa de desempleo del 2,6 % que convive con niveles altos de subempleo, que limitarían la
+capacidad de los hogares para adquirir dispositivos y contratar servicios de conectividad.
+A esto se suma una dimensión territorial poco explorada: la desagregación por provincia
+(§4.2.5) revela que la diferencia entre la provincia con mayor y menor acceso a internet en
+el hogar alcanza decenas de puntos porcentuales, una brecha considerablemente mayor que el
+promedio urbano-rural nacional, lo que sugiere que la geografía por sí sola no explica el
+fenómeno y que deben intervenir factores socioeconómicos locales (pobreza, empleo,
+composición étnica) —hipótesis que este estudio contrasta de manera directa (§1.5, §4.3).
 
 **El problema concreto de información:** Los datos necesarios para estudiar esta relación
 se encuentran dispersos en múltiples fuentes institucionales (INEC y Banco Mundial), en
 formatos heterogéneos que no facilitan su integración ni la correlación efectiva entre
-las variables sociales y la disponibilidad tecnológica. Esto dificulta responder, con
+las variables sociales y la disponibilidad tecnológica. El INEC publica indicadores TIC,
+de empleo y de pobreza en tabulados separados, con formatos y periodicidades distintas
+entre sí, mientras que el Banco Mundial ofrece series comparables internacionalmente pero
+con rezagos de publicación de uno a dos años; ningún producto oficial actualmente
+disponible une ambas fuentes en un dataset analítico único. Esto dificulta responder, con
 evidencia integrada, en qué medida los factores socioeconómicos condicionan el acceso
-tecnológico en el país.
+tecnológico en el país, y explica por qué los antecedentes nacionales revisados (§2.1.3)
+suelen limitarse a un año, una fuente o un sector específico en lugar de una mirada
+longitudinal e integrada.
 
 ## 1.2 Formulación del problema
 
@@ -74,18 +98,39 @@ sus dimensiones histórica, actual y prospectiva.
 
 - **Teórica:** Aporta evidencia local a la discusión sobre los determinantes
   socioeconómicos de la brecha digital, contrastando el caso ecuatoriano con el marco
-  conceptual internacional.
-- **Práctica:** Integra en un único sistema reproducible datos hasta hoy dispersos, y
-  ofrece un instrumento analítico (API + dashboard) para explorar la brecha digital.
-- **Social:** Identifica qué grupos poblacionales están más excluidos digitalmente,
-  insumo para el diseño de políticas públicas de conectividad e inclusión digital.
+  conceptual internacional (§2.1, §2.2). A diferencia de los antecedentes nacionales
+  disponibles —transversales, dispersos entre fuentes o acotados a un sector (§2.1.3)—,
+  este estudio integra la trayectoria histórica, el diagnóstico actual, la relación
+  estadística y la proyección en un mismo marco analítico, lo que permite valorar si los
+  determinantes identificados en la literatura internacional se sostienen también cuando
+  se observan a lo largo del tiempo y no solo en un corte transversal.
+- **Práctica:** Integra en un único sistema reproducible datos hasta hoy dispersos entre el
+  INEC y el Banco Mundial, y ofrece un instrumento analítico (API REST + dashboard
+  interactivo) para explorar la brecha digital sin depender de hojas de cálculo manuales;
+  este instrumento puede ser reutilizado por investigadores, estudiantes o funcionarios
+  públicos para actualizar el diagnóstico a medida que se publiquen nuevos datos.
+- **Social:** Identifica qué grupos poblacionales están más excluidos digitalmente —por
+  área, quintil de ingreso, sexo, etnia y provincia—, un insumo directo para priorizar el
+  diseño y la focalización de políticas públicas de conectividad e inclusión digital, en
+  particular frente a los ejes de infraestructura digital y de cultura e inclusión digital
+  de la Agenda de Transformación Digital del Ecuador 2022-2025 (§2.3).
 - **Metodológica:** Demuestra la aplicación de técnicas de analítica de datos (integración
-  de fuentes, correlación, regresión, modelos de proyección) sobre datos secundarios
-  oficiales, con un proceso documentado y reproducible.
+  de fuentes, análisis de tendencias, correlación, regresión múltiple con diagnóstico de
+  multicolinealidad, y modelos de proyección con validación por backtesting) sobre datos
+  secundarios oficiales, con un proceso íntegramente documentado y reproducible (Capítulo
+  III), lo que puede servir de referencia metodológica para estudios similares sobre otras
+  dimensiones de desigualdad en el país.
 
 ## 1.5 Hipótesis
 
 > Aplica por tratarse de un estudio cuantitativo de alcance correlacional-explicativo.
+
+Esta hipótesis se deriva directamente del marco teórico (§2.2.2): si el ingreso, la
+educación y la pobreza son los determinantes del acceso tecnológico identificados de forma
+convergente por la literatura internacional (Chinn & Fairlie, 2007; Mocnik & Sirec, 2010),
+regional (CEPAL, 2018, 2025) y nacional (Botello-Peñaloza, 2015), entonces una asociación
+análoga debería observarse también en la serie agregada del Ecuador durante el período de
+estudio.
 
 - **Hipótesis de investigación (Hi):** Los factores socioeconómicos se asocian
   significativamente con el acceso a recursos tecnológicos en el Ecuador; en particular,
@@ -94,19 +139,33 @@ sus dimensiones histórica, actual y prospectiva.
 - **Hipótesis nula (H0):** No existe asociación estadísticamente significativa entre los
   factores socioeconómicos y el acceso a recursos tecnológicos.
 
-> El contraste se realiza en §4.3 mediante la matriz de correlaciones y el modelo de
-> regresión múltiple OLS (significancia *p* < 0,05). Nota: la asociación estadística no
-> implica causalidad.
+> El contraste se realiza en §4.3 mediante la matriz de correlaciones (Pearson y Spearman)
+> y el modelo de regresión múltiple OLS que estima el efecto conjunto del PIB per cápita, la
+> pobreza y el gasto en educación sobre el uso de internet (significancia *p* < 0,05; se
+> reporta además el VIF de cada predictor, §2.2.3). Rechazar H0 respaldaría Hi, pero no
+> demostraría causalidad: la asociación estadística no implica causalidad, y los hallazgos
+> se interpretan siempre con esa cautela (§2.2.3, §3.7).
 
 ## 1.6 Delimitación
 
-- **Temporal:** Banco Mundial 2000–2024/2025; INEC TIC 2014–2025 (sin dato 2021); INEC
-  empleo y pobreza 2007–2025/2026.
+- **Temporal:** Banco Mundial 2000–2024/2025; INEC TIC 2014–2025 (sin dato 2021, por el
+  cambio metodológico de la encuesta durante la pandemia de COVID-19); INEC empleo y
+  pobreza 2007–2025/2026. El estudio no proyecta más allá de 2030 ni retrocede antes del
+  año 2000, límites que corresponden al rango efectivamente cubierto por las fuentes
+  oficiales disponibles.
 - **Espacial:** Ecuador (nacional, con desagregación urbano/rural y por provincia donde
-  los microdatos lo permiten).
+  los microdatos lo permiten). No se incluyen comparaciones con otros países más allá de
+  las cifras de contexto regional ya publicadas por la CEPAL y el Banco Mundial (§2.1.2);
+  el estudio no releva datos primarios en otros países.
 - **De contenido:** acceso y uso de TIC y su relación con factores socioeconómicos
   (pobreza, empleo, ingreso, educación) y de contexto (PIB, urbanización). Se excluyen
-  aspectos de calidad de servicio, ciberseguridad y consumo de contenidos.
+  aspectos de calidad de servicio (velocidad, latencia), ciberseguridad y consumo de
+  contenidos, no porque carezcan de importancia, sino porque el INEC y el Banco Mundial no
+  publican series históricas comparables sobre ellos para el período de estudio; abordarlos
+  exigiría una fuente primaria (encuesta propia) fuera del alcance de este trabajo. Tampoco
+  se abordan las brechas de segundo y tercer nivel —habilidades y resultados del uso
+  (§2.2.1)— más allá de mencionarlas como limitación interpretativa, dado que los datos
+  oficiales disponibles miden fundamentalmente el primer nivel (acceso).
 
 ## 1.7 Variables
 
