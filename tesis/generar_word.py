@@ -8,6 +8,7 @@ import re
 from docx import Document
 from docx.shared import Pt, Cm
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -83,7 +84,11 @@ def add_paragraph(text, style=None, align=None, first_indent=None, space_after=N
 
 
 def heading(text, level):
-    p = doc.add_paragraph()
+    # Se asigna el estilo "Heading N" nativo de Word (ademas del formato manual
+    # de abajo) para que el campo TOC y el panel de navegacion puedan
+    # encontrar los titulos; el formato de caracter explicito sobrescribe la
+    # apariencia por defecto del estilo, asi que el aspecto visual no cambia.
+    p = doc.add_paragraph(style=f"Heading {level}")
     p.paragraph_format.space_before = Pt(18 if level == 1 else 12)
     p.paragraph_format.space_after = Pt(6)
     p.paragraph_format.keep_with_next = True
@@ -101,6 +106,45 @@ def heading(text, level):
         run.font.size = Pt(12)
         run.italic = True
     return p
+
+
+def add_toc(doc):
+    """Inserta un campo TOC nativo de Word (indice de 3 niveles).
+
+    Word recalcula el indice (con numeros de pagina reales) la primera vez
+    que se abre el documento, gracias a `settings.xml` (ver
+    `enable_update_fields_on_open`). Antes de esa actualizacion se muestra el
+    texto placeholder.
+    """
+    p = doc.add_paragraph()
+    run = p.add_run()
+    r = run._r
+
+    fld_begin = OxmlElement("w:fldChar")
+    fld_begin.set(qn("w:fldCharType"), "begin")
+    instr = OxmlElement("w:instrText")
+    instr.set(qn("xml:space"), "preserve")
+    instr.text = 'TOC \\o "1-3" \\h \\z \\u'
+    fld_sep = OxmlElement("w:fldChar")
+    fld_sep.set(qn("w:fldCharType"), "separate")
+    placeholder = OxmlElement("w:t")
+    placeholder.text = "Actualice el campo (clic derecho -> Actualizar campos) para generar el indice."
+    fld_end = OxmlElement("w:fldChar")
+    fld_end.set(qn("w:fldCharType"), "end")
+
+    r.append(fld_begin)
+    r.append(instr)
+    r.append(fld_sep)
+    r.append(placeholder)
+    r.append(fld_end)
+    return p
+
+
+def enable_update_fields_on_open(doc):
+    """Indica a Word que recalcule todos los campos (el TOC incluido) al abrir."""
+    element = OxmlElement("w:updateFields")
+    element.set(qn("w:val"), "true")
+    doc.settings.element.append(element)
 
 
 def add_table(rows):
@@ -146,7 +190,32 @@ def parse_table(lines, idx):
     return rows, idx
 
 
-def render_file(path, is_portada=False):
+IMG_RE = re.compile(r"^!\[[^\]]*\]\(([^)]+)\)$")
+
+
+def add_image(rel_path):
+    """Inserta una figura centrada, ajustada al ancho util de la pagina."""
+    full_path = os.path.join(BASE, rel_path)
+    if not os.path.exists(full_path):
+        print(f"[AVISO] Imagen no encontrada, se omite: {rel_path}")
+        return
+    doc.add_picture(full_path, width=Cm(15.5))
+    doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+
+def add_code_block(code_lines):
+    """Bloque de codigo/formula: fuente monoespaciada, sin sangria, sin justificar."""
+    for code_line in code_lines:
+        p = doc.add_paragraph()
+        p.paragraph_format.left_indent = Cm(0.5)
+        p.paragraph_format.space_after = Pt(0)
+        run = p.add_run(code_line if code_line else " ")
+        run.font.name = "Consolas"
+        run.font.size = Pt(9.5)
+        run._element.rPr.rFonts.set(qn("w:eastAsia"), "Consolas")
+
+
+def render_file(path, is_portada=False, is_referencias=False):
     with open(path, encoding="utf-8") as f:
         lines = f.read().split("\n")
 
@@ -162,6 +231,26 @@ def render_file(path, is_portada=False):
             i += 1
             continue
 
+        # imagen markdown -> figura incrustada
+        m = IMG_RE.match(stripped)
+        if m:
+            add_image(m.group(1))
+            in_lista = False
+            i += 1
+            continue
+
+        # bloque de codigo/formula (```...```)
+        if stripped.startswith("```"):
+            i += 1
+            code_lines = []
+            while i < len(lines) and not lines[i].strip().startswith("```"):
+                code_lines.append(lines[i].rstrip())
+                i += 1
+            i += 1  # saltar el cierre ```
+            add_code_block(code_lines)
+            in_lista = False
+            continue
+
         # blockquote -> nota en cursiva (se omite si es metadata del skill)
         if stripped.startswith(">"):
             # unir bloque entero
@@ -172,8 +261,12 @@ def render_file(path, is_portada=False):
             texto = " ".join(b for b in block if b)
             if not texto:
                 continue
+            # el marcador del indice general se reemplaza por el campo TOC real
+            if "Se genera automáticamente" in texto:
+                add_toc(doc)
+                continue
             # omitir notas administrativas del skill
-            skip = ["PENDIENTE", "INSERTAR", "Se genera automáticamente",
+            skip = ["PENDIENTE", "INSERTAR",
                     "El número de página", "OPCIONAL"]
             if any(s in texto for s in skip) and "Elaboración propia" not in texto and "Tabla" not in texto and "Figura" not in texto:
                 continue
@@ -239,10 +332,18 @@ def render_file(path, is_portada=False):
             i += 1
             continue
 
-        # párrafo normal (sangría primera línea, justificado)
+        # párrafo normal
         p = doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-        p.paragraph_format.first_line_indent = Cm(1.25)
+        if is_referencias:
+            # APA 7: sangria francesa, alineado a la izquierda (sin justificar
+            # ni sangria de primera linea).
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            p.paragraph_format.left_indent = Cm(1.27)
+            p.paragraph_format.first_line_indent = Cm(-1.27)
+            p.paragraph_format.space_after = Pt(8)
+        else:
+            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            p.paragraph_format.first_line_indent = Cm(1.25)
         add_run_rich(p, stripped)
         in_lista = False
         i += 1
@@ -250,7 +351,9 @@ def render_file(path, is_portada=False):
 
 for fname in ORDEN:
     path = os.path.join(BASE, fname)
-    render_file(path)
+    render_file(path, is_referencias=(fname == "08-referencias.md"))
+
+enable_update_fields_on_open(doc)
 
 out = os.path.join(BASE, "TESIS.docx")
 doc.save(out)

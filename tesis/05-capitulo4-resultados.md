@@ -382,6 +382,19 @@ intervenciones de política pública dirigidas específicamente a las zonas rura
 provincias más rezagadas identificadas en §4.2.5, antes que de la mera continuación de la
 tendencia.
 
+El mismo ejercicio aplicado a la brecha urbano-rural en el *uso* de internet por personas
+ilustra con más fuerza esta cautela metodológica: el ajuste lineal sobre esa serie tiene un
+poder explicativo prácticamente nulo (R² = 0,003; *p* = 0,867), y el año teórico de cierre que
+arroja la extrapolación cae varios siglos hacia adelante, un resultado que carece de todo
+significado sustantivo y que solo confirma que la tendencia histórica es, en este caso,
+indistinguible de una ausencia de tendencia. Por ello, en el sistema desarrollado para este
+estudio, cualquier año de cierre estimado más allá de un horizonte de aproximadamente medio
+siglo se reporta como "no confiable" en lugar de mostrarse como una fecha puntual, para evitar
+que una cifra matemáticamente válida pero sin poder predictivo se lea como un pronóstico. La
+lectura correcta no es "la brecha se cerrará el año X", sino que **con los datos y el método
+disponibles no puede estimarse de forma confiable cuándo se cerraría** ninguna de las dos
+brechas —hogares o personas— si solo se extrapola la tendencia pasada.
+
 > **Figura 3.** *Proyección del acceso a internet al 2030 con banda de escenarios.* (Página
 > *Proyecciones* del sistema; ver Anexo G.) *Nota. Elaboración propia.*
 
