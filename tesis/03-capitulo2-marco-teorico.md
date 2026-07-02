@@ -62,11 +62,16 @@ ubicación geográfica y el nivel de ingreso: en el país con mayor brecha urban
 diferencia de penetración alcanzaba 40 puntos porcentuales, con un promedio regional de
 27 puntos, mientras que las brechas entre el quintil más rico y el más pobre llegaban hasta
 20 puntos porcentuales en algunos países. Informes posteriores (CEPAL, 2025) ratifican que,
-pese al crecimiento del acceso, la región mantiene rezagos de calidad, asequibilidad y
-habilidades, y que el costo de la conexión representa una carga proporcionalmente mayor para
-los hogares de menores ingresos. Esta literatura regional es relevante porque ofrece un
-patrón de comparación —brechas por área e ingreso— frente al cual contrastar los hallazgos
-ecuatorianos (§4.2) y porque enmarca el rezago del Ecuador respecto a sus pares (§4.2.6).
+pese al crecimiento del acceso, la región mantiene rezagos de calidad —la velocidad de la
+banda ancha móvil se ubica por debajo del promedio mundial— y de habilidades digitales,
+donde Ecuador figura entre los países de la región con menor penetración de habilidades
+básicas (24 %, frente a un promedio regional de 45 % y a Corea con 81 %); además, las
+brechas de acceso por nivel de ingreso y por área geográfica superan los 30 puntos
+porcentuales, en parte porque los costos elevados de conexión limitan en particular el
+acceso de los hogares de menores ingresos y de las zonas más remotas. Esta literatura
+regional es relevante porque ofrece un patrón de comparación —brechas por área e ingreso—
+frente al cual contrastar los hallazgos ecuatorianos (§4.2) y porque enmarca el rezago del
+Ecuador respecto a sus pares (§4.2.6).
 
 ### 2.1.3 Antecedentes nacionales (Ecuador)
 

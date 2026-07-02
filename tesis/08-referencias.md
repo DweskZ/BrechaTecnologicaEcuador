@@ -16,7 +16,7 @@ Instituto Nacional de Estadística y Censos. (2025). *Pobreza por ingresos – R
 
 ## Fuentes conceptuales y metodológicas
 
-Banco Mundial. (2024). *Economía digital para América Latina y el Caribe: Diagnóstico de país – Ecuador*. Grupo Banco Mundial. https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099028101262416449
+Banco Mundial. (2024). *Economía digital para América Latina y el Caribe - Diagnóstico de país: Ecuador*. Grupo del Banco Mundial. https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099028101262416449
 
 Botello-Peñaloza, H. A. (2015). Determinantes del acceso al internet: Evidencia de los hogares del Ecuador. *Entramado, 11*(2), 12–19. https://doi.org/10.18041/entramado.2015v11n2.22205
 
