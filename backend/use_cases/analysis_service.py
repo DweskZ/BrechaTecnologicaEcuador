@@ -126,8 +126,10 @@ class AnalysisService:
             q5 = sub[sub["categoria_valor"] == "Quintil 5"]["valor"].values
 
             if len(q1) > 0 and len(q5) > 0:
+                periodo = sub["periodo"].iloc[0] if "periodo" in sub.columns and len(sub["periodo"]) else None
                 results.append({
                     "indicador": ind,
+                    "periodo": periodo,
                     "quintil_1": round(float(q1[0]), 2),
                     "quintil_5": round(float(q5[0]), 2),
                     "brecha_absoluta": round(float(q5[0] - q1[0]), 2),
@@ -143,7 +145,8 @@ class AnalysisService:
 
         for ind in etnia["indicador"].unique():
             sub = etnia[etnia["indicador"] == ind]
-            row = {"indicador": ind}
+            periodo = sub["periodo"].iloc[0] if "periodo" in sub.columns and len(sub["periodo"]) else None
+            row = {"indicador": ind, "periodo": periodo}
             for _, r in sub.iterrows():
                 row[r["categoria_valor"].lower()] = r["valor"]
             results.append(row)
@@ -545,6 +548,10 @@ class AnalysisService:
         indicador = df["indicador"].iloc[0]
 
         sub = df[df["anio"] == anio]
+        n_muestra_por_provincia = (
+            sub[sub["area"] == "Total"].set_index("provincia_codigo")["n_muestra"].to_dict()
+            if "n_muestra" in sub.columns else {}
+        )
         pivot = sub.pivot_table(
             index=["provincia_codigo", "provincia"],
             columns="area",
@@ -569,6 +576,7 @@ class AnalysisService:
                 "urbana": round(float(urbana), 2) if pd.notna(urbana) else None,
                 "rural": round(float(rural), 2) if pd.notna(rural) else None,
                 "brecha_urbano_rural": brecha_ur,
+                "n_muestra": int(n_muestra_por_provincia.get(row["provincia_codigo"], 0)) or None,
             })
 
         provincias.sort(key=lambda p: p["total"], reverse=True)

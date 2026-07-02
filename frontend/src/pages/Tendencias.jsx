@@ -1,6 +1,9 @@
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { Card, Loading, ErrorMsg, PageHeader, ChartNote } from "../components/ui";
+import {
+  Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote,
+} from "../components/ui";
+import { axisProps, dotShapes, gridProps, lastPointLabel, legendProps, responsiveTwoCol } from "../components/chartUtils";
 import { chart as C } from "../theme";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
@@ -10,80 +13,86 @@ export default function Tendencias() {
   const pobrezaInternet = useApi(() => api.pobrezaVsInternet());
   const empleoInternet = useApi(() => api.empleoVsInternet());
   const pobreza = useApi(() => api.pobreza({ tipo: "Pobreza" }));
+  const corrPobrezaInternet = useApi(() => api.correlacion("SI.POV.DDAY", "IT.NET.USER.ZS"));
 
   return (
     <div>
       <PageHeader
-        title="Tendencias Temporales"
-        subtitle="Evolución de los indicadores socioeconómicos y tecnológicos a lo largo del tiempo"
+        title="Tendencias temporales"
+        subtitle="Evolucion de indicadores socioeconomicos y tecnologicos a lo largo del tiempo"
       />
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 20 }}>
-        <Card title="Pobreza vs Acceso a Internet (tendencias cruzadas)">
+      <div style={{ ...responsiveTwoCol, marginBottom: 20 }}>
+        <Card title="Pobreza vs acceso a internet">
           {pobrezaInternet.loading ? <Loading /> : pobrezaInternet.error ? <ErrorMsg message={pobrezaInternet.error} /> : (
             <div>
               <ChartNote>
-                A medida que la pobreza disminuye, el acceso a internet aumenta. Ambas curvas se cruzan, evidenciando la relación inversa.
+                La relacion visual se contrasta con Pearson: {formatCorr(corrPobrezaInternet.data)}.
               </ChartNote>
               <ResponsiveContainer width="100%" height={300}>
                 <LineChart data={pobrezaInternet.data}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
-                  <XAxis dataKey="anio" fontSize={12} />
-                  <YAxis fontSize={12} domain={[0, 100]} />
-                  <Tooltip />
-                  <Legend wrapperStyle={{ fontSize: 12 }} />
+                  <CartesianGrid {...gridProps} />
+                  <XAxis dataKey="anio" {...axisProps} />
+                  <YAxis {...axisProps} domain={[0, 100]} unit="%" />
+                  <Tooltip formatter={(v) => `${v}%`} />
+                  <Legend {...legendProps} />
                   <Line type="monotone" dataKey="pobreza" stroke={C[1]} strokeWidth={2.5}
-                    name="Pobreza (%)" dot={{ r: 3 }} />
+                    name="Pobreza (%)" dot={dotShapes[1]} legendType="square"
+                    label={lastPointLabel(pobrezaInternet.data || [], "pobreza", C[1], "%")} />
                   <Line type="monotone" dataKey="internet" stroke={C[0]} strokeWidth={2.5}
-                    name="Hogares con Internet (%)" dot={{ r: 3 }} />
+                    name="Hogares con internet (%)" dot={dotShapes[0]} legendType="circle"
+                    label={lastPointLabel(pobrezaInternet.data || [], "internet", C[0], "%")} />
                 </LineChart>
               </ResponsiveContainer>
+              <FuenteNote fuente="INEC, ENEMDU-Pobreza y ENEMDU-TIC" periodo={periodFromYears(pobrezaInternet.data)} unidad="%" />
             </div>
           )}
         </Card>
 
-        <Card title="Empleo Adecuado vs Acceso a Internet">
+        <Card title="Empleo adecuado vs acceso a internet">
           {empleoInternet.loading ? <Loading /> : empleoInternet.error ? <ErrorMsg message={empleoInternet.error} /> : (
             <div>
               <ChartNote>
-                El empleo adecuado muestra una relación menos directa con el acceso a internet que la pobreza.
+                El empleo adecuado se compara con el acceso a internet sin asumir causalidad directa.
               </ChartNote>
               <ResponsiveContainer width="100%" height={300}>
                 <LineChart data={empleoInternet.data}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
-                  <XAxis dataKey="anio" fontSize={12} />
-                  <YAxis fontSize={12} domain={[0, 100]} />
-                  <Tooltip />
-                  <Legend wrapperStyle={{ fontSize: 12 }} />
+                  <CartesianGrid {...gridProps} />
+                  <XAxis dataKey="anio" {...axisProps} />
+                  <YAxis {...axisProps} domain={[0, 100]} unit="%" />
+                  <Tooltip formatter={(v) => `${v}%`} />
+                  <Legend {...legendProps} />
                   <Line type="monotone" dataKey="empleo_adecuado" stroke={C[2]} strokeWidth={2.5}
-                    name="Empleo Adecuado (%)" dot={{ r: 3 }} />
+                    name="Empleo adecuado (%)" dot={dotShapes[2]} legendType="triangle" />
                   <Line type="monotone" dataKey="internet" stroke={C[0]} strokeWidth={2.5}
-                    name="Hogares con Internet (%)" dot={{ r: 3 }} />
+                    name="Hogares con internet (%)" dot={dotShapes[0]} legendType="circle" />
                 </LineChart>
               </ResponsiveContainer>
+              <FuenteNote fuente="INEC, ENEMDU-Empleo y ENEMDU-TIC" periodo={periodFromYears(empleoInternet.data)} unidad="%" />
             </div>
           )}
         </Card>
       </div>
 
-      <Card title="Evolución de la Pobreza por Área Geográfica">
+      <Card title="Evolucion de la pobreza por area geografica">
         {pobreza.loading ? <Loading /> : pobreza.error ? <ErrorMsg message={pobreza.error} /> : (
           <div>
             <ChartNote>
-              La pobreza rural se mantiene consistentemente por encima de la urbana y nacional, reflejando la desigualdad estructural.
+              La pobreza rural se mantiene por encima de la urbana y nacional; la lectura se muestra como brecha estructural, no como explicacion causal unica.
             </ChartNote>
             <ResponsiveContainer width="100%" height={350}>
               <LineChart data={buildPobrezaByArea(pobreza.data)}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
-                <XAxis dataKey="anio" fontSize={12} />
-                <YAxis fontSize={12} domain={[0, 70]} />
-                <Tooltip />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Line type="monotone" dataKey="Nacional" stroke={C[0]} strokeWidth={2.5} dot={{ r: 2 }} />
-                <Line type="monotone" dataKey="Urbana" stroke={C[2]} strokeWidth={2} dot={{ r: 2 }} />
-                <Line type="monotone" dataKey="Rural" stroke={C[1]} strokeWidth={2} dot={{ r: 2 }} />
+                <CartesianGrid {...gridProps} />
+                <XAxis dataKey="anio" {...axisProps} />
+                <YAxis {...axisProps} domain={[0, 70]} unit="%" />
+                <Tooltip formatter={(v) => `${v}%`} />
+                <Legend {...legendProps} />
+                <Line type="monotone" dataKey="Nacional" stroke={C[0]} strokeWidth={2.5} dot={dotShapes[0]} legendType="circle" />
+                <Line type="monotone" dataKey="Urbana" stroke={C[2]} strokeWidth={2} dot={dotShapes[2]} legendType="triangle" />
+                <Line type="monotone" dataKey="Rural" stroke={C[1]} strokeWidth={2} dot={dotShapes[1]} legendType="square" />
               </LineChart>
             </ResponsiveContainer>
+            <FuenteNote fuente="INEC, ENEMDU-Pobreza" periodo={periodFromYears(buildPobrezaByArea(pobreza.data))} unidad="%" />
           </div>
         )}
       </Card>
@@ -100,4 +109,15 @@ function buildPobrezaByArea(data) {
     byYear[d.anio][d.area] = d.valor;
   });
   return Object.values(byYear).sort((a, b) => a.anio - b.anio);
+}
+
+function formatCorr(data) {
+  if (!data?.pearson) return "estadistico cargando";
+  return `r = ${data.pearson.r}, p = ${data.pearson.p_value}, n = ${data.n_observaciones}`;
+}
+
+function periodFromYears(rows) {
+  const years = (rows || []).map((row) => row.anio).filter(Boolean);
+  if (!years.length) return "sin periodo";
+  return `${Math.min(...years)}-${Math.max(...years)}`;
 }

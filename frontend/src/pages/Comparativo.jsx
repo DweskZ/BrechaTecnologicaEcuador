@@ -1,6 +1,7 @@
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { Card, Loading, ErrorMsg, PageHeader, SectionTitle } from "../components/ui";
+import { Card, Loading, ErrorMsg, PageHeader, SectionTitle, FuenteNote } from "../components/ui";
+import { axisProps, dotShapes, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
 import { colors, chart } from "../theme";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
@@ -53,7 +54,7 @@ export default function Comparativo() {
           </Card>
 
           <SectionTitle hint="Misma realidad, dos mediciones superpuestas">Indicadores en común</SectionTitle>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+          <div style={responsiveTwoCol}>
             {comp.data.comparaciones.map((c) => (
               <Card key={c.clave} title={`${c.titulo} (${c.unidad})`}>
                 <p style={{ fontSize: 12, color: colors.muted, margin: "0 0 12px", lineHeight: 1.5 }}>
@@ -61,17 +62,18 @@ export default function Comparativo() {
                 </p>
                 <ResponsiveContainer width="100%" height={300}>
                   <LineChart data={c.serie}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
-                    <XAxis dataKey="anio" fontSize={12} />
-                    <YAxis fontSize={12} />
-                    <Tooltip />
-                    <Legend wrapperStyle={{ fontSize: 12 }} />
+                    <CartesianGrid {...gridProps} />
+                    <XAxis dataKey="anio" {...axisProps} />
+                    <YAxis {...axisProps} />
+                    <Tooltip formatter={(v) => v == null ? "Sin dato" : `${v}${c.unidad === "%" ? "%" : ""}`} />
+                    <Legend {...legendProps} />
                     <Line type="monotone" dataKey="banco_mundial" stroke={chart[0]} strokeWidth={2.5}
-                      name="Banco Mundial" dot={{ r: 3 }} connectNulls />
+                      name="Banco Mundial" dot={dotShapes[0]} legendType="circle" connectNulls />
                     <Line type="monotone" dataKey="inec" stroke={chart[2]} strokeWidth={2.5}
-                      name="INEC" dot={{ r: 3 }} connectNulls />
+                      name="INEC" dot={dotShapes[2]} legendType="triangle" connectNulls />
                   </LineChart>
                 </ResponsiveContainer>
+                <FuenteNote fuente="Banco Mundial WDI e INEC" periodo={periodFromSerie(c.serie)} unidad={c.unidad} />
               </Card>
             ))}
           </div>
@@ -83,3 +85,9 @@ export default function Comparativo() {
 
 const th = { padding: "9px 12px", fontWeight: 700, whiteSpace: "nowrap", fontSize: 12, textTransform: "uppercase", letterSpacing: "0.04em" };
 const td = { padding: "11px 12px", verticalAlign: "top", color: "#374151" };
+
+function periodFromSerie(rows) {
+  const years = (rows || []).map((row) => row.anio).filter(Boolean);
+  if (!years.length) return "sin periodo";
+  return `${Math.min(...years)}-${Math.max(...years)}`;
+}

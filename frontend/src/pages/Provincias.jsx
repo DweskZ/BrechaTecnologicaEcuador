@@ -1,26 +1,20 @@
 import { useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { Card, KpiCard, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote } from "../components/ui";
-import { colors } from "../theme";
+import {
+  Card, KpiCard, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote, SegmentedControl,
+} from "../components/ui";
+import { axisProps, gridProps } from "../components/chartUtils";
+import { colors, sequentialBlue } from "../theme";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, ReferenceLine,
 } from "recharts";
 
-// Escala de color por intensidad de acceso (rojo → ámbar → verde).
 function scaleColor(value, min, max) {
-  if (max === min) return "#6b73ff";
+  if (max === min) return sequentialBlue[2];
   const t = (value - min) / (max - min);
-  const stops = [
-    [192, 41, 74],   // rojo (menor acceso)
-    [245, 158, 11],  // ámbar
-    [16, 185, 129],  // verde (mayor acceso)
-  ];
-  const seg = t < 0.5 ? 0 : 1;
-  const localT = t < 0.5 ? t / 0.5 : (t - 0.5) / 0.5;
-  const [a, b] = [stops[seg], stops[seg + 1]];
-  const mix = (i) => Math.round(a[i] + (b[i] - a[i]) * localT);
-  return `rgb(${mix(0)}, ${mix(1)}, ${mix(2)})`;
+  const index = Math.min(sequentialBlue.length - 1, Math.max(0, Math.floor(t * sequentialBlue.length)));
+  return sequentialBlue[index];
 }
 
 export default function Provincias() {
@@ -30,26 +24,22 @@ export default function Provincias() {
   return (
     <div>
       <PageHeader
-        title="Brecha Digital por Provincia"
-        subtitle="Acceso a internet en el hogar por provincia, re-agregado desde los microdatos ENEMDU-TIC con factor de expansión y validado contra las cifras oficiales nacionales del INEC."
+        title="Brecha digital por provincia"
+        subtitle="Acceso a internet en el hogar por provincia, re-agregado desde microdatos ENEMDU-TIC con factor de expansion."
       />
       {loading && <Loading />}
       {error && <ErrorMsg message={error} />}
-      {data && !loading && !error && <Contenido data={data} anio={anio} setAnio={setAnio} />}
+      {data && !loading && !error && <Contenido data={data} setAnio={setAnio} />}
     </div>
   );
 }
 
-function Contenido({ data, anio, setAnio }) {
+function Contenido({ data, setAnio }) {
   const { provincias, resumen, nacional, anios_disponibles, anio: anioActual, indicador } = data;
   const valores = provincias.map((p) => p.total);
   const min = Math.min(...valores);
   const max = Math.max(...valores);
-
-  const chartData = provincias.map((p) => ({
-    name: p.provincia,
-    valor: p.total,
-  }));
+  const chartData = provincias.map((p) => ({ name: p.provincia, valor: p.total }));
 
   return (
     <div>
@@ -60,77 +50,50 @@ function Contenido({ data, anio, setAnio }) {
         }}>
           Año de la encuesta
         </p>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          {anios_disponibles.map((y) => (
-            <button
-              key={y}
-              onClick={() => setAnio(y)}
-              style={{
-                padding: "8px 16px", borderRadius: 8, border: "none", cursor: "pointer",
-                fontSize: 13.5, fontWeight: 600,
-                background: y === anioActual ? colors.brand : "#e7e9f2",
-                color: y === anioActual ? "#fff" : "#374151",
-              }}
-            >
-              {y}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          items={anios_disponibles.map((y) => ({ id: y, label: String(y) }))}
+          value={anioActual}
+          onChange={setAnio}
+          ariaLabel="Año de la encuesta"
+        />
         <p style={{ fontSize: 12, color: colors.muted, margin: "8px 0 0", lineHeight: 1.5 }}>
-          Corte anual de la ENEMDU-TIC (INEC) · Indicador: {indicador ? indicador.toLowerCase() : "hogares con acceso a internet"}.
+          Corte anual de la ENEMDU-TIC (INEC). Indicador: {indicador ? indicador.toLowerCase() : "hogares con acceso a internet"}.
         </p>
       </div>
 
       <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 24 }}>
-        <KpiCard title="Promedio nacional" value={nacional} unit="%" subtitle={`Hogares con internet · ${anioActual}`} />
-        <KpiCard
-          title="Mayor acceso"
-          value={resumen.valor_mayor}
-          unit="%"
-          subtitle={resumen.provincia_mayor_acceso}
-          color={colors.positive}
-        />
-        <KpiCard
-          title="Menor acceso"
-          value={resumen.valor_menor}
-          unit="%"
-          subtitle={resumen.provincia_menor_acceso}
-          color={colors.danger}
-        />
-        <KpiCard
-          title="Brecha territorial"
-          value={resumen.brecha_territorial_pp}
-          unit="pp"
-          subtitle="Entre la mejor y la peor provincia"
-          color="#f59e0b"
-        />
+        <KpiCard title="Promedio nacional" value={nacional} unit="%" subtitle={`Hogares con internet, ${anioActual}`} />
+        <KpiCard title="Mayor acceso" value={resumen.valor_mayor} unit="%" subtitle={resumen.provincia_mayor_acceso} color={colors.positive} />
+        <KpiCard title="Menor acceso" value={resumen.valor_menor} unit="%" subtitle={resumen.provincia_menor_acceso} color={colors.danger} />
+        <KpiCard title="Brecha territorial" value={resumen.brecha_territorial_pp} unit="pp" subtitle="Entre la mejor y la peor provincia" color="#b36b00" />
       </div>
 
-      <SectionTitle hint={`${provincias.length} provincias · ${anioActual}`}>
+      <SectionTitle hint={`${provincias.length} provincias, ${anioActual}`}>
         Ranking de acceso a internet en el hogar
       </SectionTitle>
       <Card style={{ marginBottom: 24 }}>
         <ChartNote>
-          Hogares con internet por provincia, ordenadas de mayor a menor; el color va de rojo (menor acceso) a verde (mayor) y la línea vertical marca el promedio nacional para ver quién está por encima o por debajo.
+          Provincias ordenadas de mayor a menor. La intensidad azul codifica acceso, para sobrevivir daltonismo e impresion en blanco y negro; la linea vertical marca el promedio nacional.
         </ChartNote>
         <ResponsiveContainer width="100%" height={Math.max(420, provincias.length * 22)}>
           <BarChart data={chartData} layout="vertical" margin={{ left: 10, right: 30 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" horizontal={false} />
-            <XAxis type="number" domain={[0, 100]} fontSize={12} unit="%" />
-            <YAxis type="category" dataKey="name" fontSize={11} width={185} />
+            <CartesianGrid {...gridProps} horizontal={false} />
+            <XAxis type="number" domain={[0, 100]} {...axisProps} unit="%" />
+            <YAxis type="category" dataKey="name" {...axisProps} width={185} />
             <Tooltip formatter={(v) => [`${v}%`, "Hogares con internet"]} />
             <ReferenceLine x={nacional} stroke={colors.ink} strokeDasharray="4 4"
-              label={{ value: `Nacional ${nacional}%`, position: "top", fontSize: 11, fill: colors.ink }} />
+              label={{ value: `Nacional ${nacional}%`, position: "top", fontSize: 12, fill: colors.ink }} />
             <Bar dataKey="valor" radius={[0, 4, 4, 0]} isAnimationActive={false}>
-              {chartData.map((d, i) => (
-                <Cell key={i} fill={scaleColor(d.valor, min, max)} />
+              {chartData.map((d) => (
+                <Cell key={d.name} fill={scaleColor(d.valor, min, max)} />
               ))}
             </Bar>
           </BarChart>
         </ResponsiveContainer>
+        <FuenteNote fuente="INEC, ENEMDU-TIC microdatos ponderados" periodo={String(anioActual)} unidad="%" extra={`n provincias: ${provincias.length}`} />
       </Card>
 
-      <SectionTitle>Detalle por provincia y área</SectionTitle>
+      <SectionTitle>Detalle por provincia y area</SectionTitle>
       <Card>
         <TablaProvincias provincias={provincias} min={min} max={max} />
       </Card>
@@ -158,6 +121,7 @@ function TablaProvincias({ provincias, min, max }) {
             <th style={{ ...th, textAlign: "right" }}>Urbana</th>
             <th style={{ ...th, textAlign: "right" }}>Rural</th>
             <th style={{ ...th, textAlign: "right" }}>Brecha U-R</th>
+            <th style={{ ...th, textAlign: "right" }}>n</th>
           </tr>
         </thead>
         <tbody>
@@ -172,11 +136,12 @@ function TablaProvincias({ provincias, min, max }) {
                 {p.provincia}
               </td>
               <td style={{ ...num, fontWeight: 700, color: colors.ink }}>{p.total}%</td>
-              <td style={num}>{p.urbana ?? "—"}{p.urbana != null ? "%" : ""}</td>
-              <td style={num}>{p.rural ?? "—"}{p.rural != null ? "%" : ""}</td>
+              <td style={num}>{p.urbana ?? "-"}{p.urbana != null ? "%" : ""}</td>
+              <td style={num}>{p.rural ?? "-"}{p.rural != null ? "%" : ""}</td>
               <td style={{ ...num, color: p.brecha_urbano_rural > 20 ? colors.danger : colors.muted, fontWeight: 600 }}>
-                {p.brecha_urbano_rural != null ? `${p.brecha_urbano_rural} pp` : "—"}
+                {p.brecha_urbano_rural != null ? `${p.brecha_urbano_rural} pp` : "-"}
               </td>
+              <td style={num}>{p.n_muestra ?? "-"}</td>
             </tr>
           ))}
         </tbody>

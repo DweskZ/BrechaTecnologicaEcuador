@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { Card, Loading, ErrorMsg, PageHeader, ChartNote } from "../components/ui";
+import { Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote } from "../components/ui";
+import { axisProps, gridProps } from "../components/chartUtils";
 import { colors, chart as C } from "../theme";
 import {
   ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -79,17 +80,18 @@ export default function Correlaciones() {
             </ChartNote>
             <ResponsiveContainer width="100%" height={400}>
               <ScatterChart>
-                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
-                <XAxis dataKey={varX} name={INDICATOR_LABELS[varX]} fontSize={12}
-                  label={{ value: INDICATOR_LABELS[varX], position: "bottom", offset: -5, fontSize: 12 }} />
-                <YAxis dataKey={varY} name={INDICATOR_LABELS[varY]} fontSize={12}
-                  label={{ value: INDICATOR_LABELS[varY], angle: -90, position: "insideLeft", offset: 10, fontSize: 12 }} />
+                <CartesianGrid {...gridProps} />
+                <XAxis dataKey={varX} name={INDICATOR_LABELS[varX]} {...axisProps}
+                  label={{ value: INDICATOR_LABELS[varX], position: "bottom", offset: -5, fontSize: 13 }} />
+                <YAxis dataKey={varY} name={INDICATOR_LABELS[varY]} {...axisProps}
+                  label={{ value: INDICATOR_LABELS[varY], angle: -90, position: "insideLeft", offset: 10, fontSize: 13 }} />
                 <ZAxis dataKey="anio" range={[40, 200]} name="Año" />
                 <Tooltip cursor={{ strokeDasharray: "3 3" }}
                   formatter={(val, name) => [typeof val === "number" ? val.toFixed(2) : val, name]} />
                 <Scatter data={corr.data?.datos || []} fill={C[0]} fillOpacity={0.7} />
               </ScatterChart>
             </ResponsiveContainer>
+            <FuenteNote fuente="Banco Mundial, WDI" periodo={periodFromDatos(corr.data?.datos)} unidad="segun indicador" extra={`n: ${corr.data?.n_observaciones ?? "N/D"}`} />
           </Card>
 
           <Card title="Resultado del Análisis">
@@ -121,6 +123,12 @@ export default function Correlaciones() {
       )}
     </div>
   );
+}
+
+function periodFromDatos(rows) {
+  const years = (rows || []).map((row) => row.anio).filter(Boolean);
+  if (!years.length) return "sin periodo";
+  return `${Math.min(...years)}-${Math.max(...years)}`;
 }
 
 function StatBox({ label, value, pValue, desc }) {

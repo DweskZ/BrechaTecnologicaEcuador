@@ -1,6 +1,9 @@
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { KpiCard, Card, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote } from "../components/ui";
+import {
+  KpiCard, Card, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote,
+} from "../components/ui";
+import { axisProps, dotShapes, gridProps, lastPointLabel, legendProps, lineTypes, responsiveTwoCol } from "../components/chartUtils";
 import { chart as COLORS } from "../theme";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
@@ -22,11 +25,11 @@ export default function Dashboard() {
   const kpiData = kpis.data;
   const kpiCards = [
     { title: "Hogares con Internet", kpi: findKpi(kpiData, "hogares", "internet"), unit: "%", color: COLORS[0] },
-    { title: "Usan Internet", kpi: findKpi(kpiData, "utilizan", "internet"), unit: "%", color: COLORS[2] },
-    { title: "Smartphone", kpi: findKpi(kpiData, "inteligente"), unit: "%", color: COLORS[4] },
-    { title: "Analfabetismo Digital", kpi: findKpi(kpiData, "analfabetismo"), unit: "%", color: COLORS[1] },
-    { title: "Pobreza", kpi: kpiData?.pobreza, unit: "%", color: COLORS[3] },
-    { title: "Desempleo", kpi: kpiData?.desempleo, unit: "%", color: COLORS[5] },
+    { title: "Usan Internet", kpi: findKpi(kpiData, "utilizan", "internet"), unit: "%", color: COLORS[0] },
+    { title: "Smartphone", kpi: findKpi(kpiData, "inteligente"), unit: "%", color: COLORS[0] },
+    { title: "Analfabetismo Digital", kpi: findKpi(kpiData, "analfabetismo"), unit: "%", color: COLORS[0] },
+    { title: "Pobreza", kpi: kpiData?.pobreza, unit: "%", color: COLORS[0] },
+    { title: "Desempleo", kpi: kpiData?.desempleo, unit: "%", color: COLORS[0] },
   ];
 
   const seriesChart = buildSeriesChart(series.data);
@@ -47,7 +50,7 @@ export default function Dashboard() {
       </div>
 
       <SectionTitle hint="Cómo evolucionan los indicadores en el país">Panorama nacional</SectionTitle>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 28 }}>
+      <div style={{ ...responsiveTwoCol, marginBottom: 28 }}>
         <Card title="Evolución de indicadores TIC (nacional)">
           <ChartNote>
             Tendencia de los principales indicadores tecnológicos del país; las líneas que suben reflejan mayor adopción de TIC con el tiempo.
@@ -55,18 +58,20 @@ export default function Dashboard() {
           {series.loading ? <Loading /> : (
             <ResponsiveContainer width="100%" height={320}>
               <LineChart data={seriesChart}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
-                <XAxis dataKey="anio" fontSize={12} />
-                <YAxis fontSize={12} domain={[0, 100]} />
-                <Tooltip />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
+                <CartesianGrid {...gridProps} />
+                <XAxis dataKey="anio" {...axisProps} />
+                <YAxis {...axisProps} domain={[0, 100]} unit="%" />
+                <Tooltip formatter={(v) => `${v}%`} />
+                <Legend {...legendProps} />
                 {Object.keys(seriesChart[0] || {}).filter(k => k !== "anio").map((k, i) => (
                   <Line key={k} type="monotone" dataKey={k} stroke={COLORS[i % COLORS.length]}
-                    strokeWidth={2} dot={{ r: 3 }} name={k} />
+                    strokeWidth={2.25} dot={dotShapes[i % dotShapes.length]} legendType={lineTypes[i % lineTypes.length]}
+                    name={k} label={lastPointLabel(seriesChart, k, COLORS[i % COLORS.length], "%")} />
                 ))}
               </LineChart>
             </ResponsiveContainer>
           )}
+          <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodFromYears(seriesChart)} unidad="%" />
         </Card>
 
         <Card title="Brecha urbano vs rural (evolución histórica)">
@@ -76,17 +81,19 @@ export default function Dashboard() {
           {brecha.loading ? <Loading /> : (
             <ResponsiveContainer width="100%" height={320}>
               <LineChart data={brechaChart}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
-                <XAxis dataKey="anio" fontSize={12} />
-                <YAxis fontSize={12} />
-                <Tooltip />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Line type="monotone" dataKey="Urbana" stroke={COLORS[0]} strokeWidth={2} dot={{ r: 3 }} />
-                <Line type="monotone" dataKey="Rural" stroke={COLORS[1]} strokeWidth={2} dot={{ r: 3 }} />
-                <Line type="monotone" dataKey="Brecha" stroke={COLORS[3]} strokeWidth={2} strokeDasharray="5 5" dot={{ r: 3 }} />
+                <CartesianGrid {...gridProps} />
+                <XAxis dataKey="anio" {...axisProps} />
+                <YAxis {...axisProps} unit="%" />
+                <Tooltip formatter={(v, n) => [`${v}${n === "Brecha" ? " pp" : "%"}`, n]} />
+                <Legend {...legendProps} />
+                <Line type="monotone" dataKey="Urbana" stroke={COLORS[0]} strokeWidth={2.25} dot={dotShapes[0]} legendType="circle" />
+                <Line type="monotone" dataKey="Rural" stroke={COLORS[1]} strokeWidth={2.25} dot={dotShapes[1]} legendType="square" />
+                <Line type="monotone" dataKey="Brecha" stroke={COLORS[3]} strokeWidth={2.25} strokeDasharray="5 5" dot={dotShapes[2]} legendType="triangle"
+                  label={lastPointLabel(brechaChart, "Brecha", COLORS[3], " pp")} />
               </LineChart>
             </ResponsiveContainer>
           )}
+          <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodFromYears(brechaChart)} unidad="% y puntos porcentuales" />
         </Card>
       </div>
 
@@ -98,20 +105,21 @@ export default function Dashboard() {
         {quintil.loading ? <Loading /> : (
           <ResponsiveContainer width="100%" height={340}>
             <BarChart data={formatQuintil(quintil.data)} layout="vertical">
-              <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
-              <XAxis type="number" fontSize={12} domain={[0, 100]} />
-              <YAxis type="category" dataKey="name" fontSize={12} width={180} />
-              <Tooltip />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <CartesianGrid {...gridProps} />
+              <XAxis type="number" {...axisProps} domain={[0, 100]} unit="%" />
+              <YAxis type="category" dataKey="name" {...axisProps} width={180} />
+              <Tooltip formatter={(v) => `${v}%`} />
+              <Legend {...legendProps} />
               <Bar dataKey="Quintil 1" fill={COLORS[1]} radius={[0, 4, 4, 0]} />
               <Bar dataKey="Quintil 5" fill={COLORS[0]} radius={[0, 4, 4, 0]} />
             </BarChart>
           </ResponsiveContainer>
         )}
+        <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodFromRows(quintil.data)} unidad="%" />
       </Card>
 
       <SectionTitle hint="Dónde está Ecuador frente a sus vecinos">Contexto regional</SectionTitle>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+      <div style={responsiveTwoCol}>
         <Card title={`Ecuador vs la región: uso de Internet (${regional.data?.ranking_actual?.[0]?.anio ?? ""})`}>
           <ChartNote>
             Ranking del uso de internet frente a países vecinos; la barra resaltada es Ecuador, para ubicar su posición relativa en la región.
@@ -121,9 +129,9 @@ export default function Dashboard() {
           ) : (
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={buildRankingChart(regional.data)} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
-                <XAxis type="number" fontSize={12} domain={[0, 100]} unit="%" />
-                <YAxis type="category" dataKey="pais" fontSize={12} width={110} />
+                <CartesianGrid {...gridProps} />
+                <XAxis type="number" {...axisProps} domain={[0, 100]} unit="%" />
+                <YAxis type="category" dataKey="pais" {...axisProps} width={110} />
                 <Tooltip formatter={(v) => `${v}%`} />
                 <Bar dataKey="valor" radius={[0, 4, 4, 0]}>
                   {buildRankingChart(regional.data).map((entry, i) => (
@@ -144,16 +152,16 @@ export default function Dashboard() {
           ) : (
             <ResponsiveContainer width="100%" height={300}>
               <LineChart data={regional.data.evolucion_uso_internet}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
-                <XAxis dataKey="anio" fontSize={12} />
-                <YAxis fontSize={12} unit="%" />
+                <CartesianGrid {...gridProps} />
+                <XAxis dataKey="anio" {...axisProps} />
+                <YAxis {...axisProps} unit="%" />
                 <Tooltip formatter={(v) => `${v}%`} />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
+                <Legend {...legendProps} />
                 {Object.keys(PAISES_NOMBRE).map((codigo, i) => (
                   <Line key={codigo} type="monotone" dataKey={codigo} name={PAISES_NOMBRE[codigo]}
                     stroke={codigo === "ECU" ? COLORS[0] : COLORS[(i + 1) % COLORS.length]}
                     strokeWidth={codigo === "ECU" ? 3 : 1.5}
-                    dot={false} connectNulls />
+                    dot={codigo === "ECU" ? dotShapes[0] : false} legendType={lineTypes[i % lineTypes.length]} connectNulls />
                 ))}
               </LineChart>
             </ResponsiveContainer>
@@ -162,6 +170,17 @@ export default function Dashboard() {
       </div>
     </div>
   );
+}
+
+function periodFromYears(rows) {
+  const years = (rows || []).map((row) => row.anio).filter(Boolean);
+  if (!years.length) return "sin periodo";
+  return `${Math.min(...years)}-${Math.max(...years)}`;
+}
+
+function periodFromRows(rows) {
+  const periods = [...new Set((rows || []).map((row) => row.periodo).filter(Boolean))];
+  return periods.length ? periods.join(", ") : "según tabulado";
 }
 
 // Busca un KPI por palabras clave dentro de su clave o de su nombre de indicador,
