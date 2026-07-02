@@ -1,5 +1,9 @@
 # Plan de redacción y cierre de la tesis
 
+> ⚠️ **Histórico (junio de 2026).** El diagnóstico de la sección 1 quedó desactualizado: los
+> capítulos ya están redactados con datos reales. El plan vigente de mejoras y cierre está en
+> [`PLAN-MEJORAS.md`](PLAN-MEJORAS.md) (revisión del 1 de julio de 2026).
+
 > **Título:** *Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador.*
 > **Alcance de este plan:** completar el **documento académico** (carpeta `tesis/`). El **sistema** (backend FastAPI + frontend React + datos procesados) ya está construido y es la fuente empírica; su plan de desarrollo está en la raíz (`PLAN.md`) y está prácticamente cumplido.
 
