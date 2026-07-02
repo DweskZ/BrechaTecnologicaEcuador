@@ -92,6 +92,8 @@ dato para 2021.
 > brecha urbano-rural.* (Página *Tendencias* del sistema; ver Anexo G.) *Nota. Elaboración
 > propia a partir de INEC (2025).*
 
+![Figura 1. Evolución del acceso y uso de internet en Ecuador, 2014-2025, con la brecha urbano-rural](figuras/figura1_tendencia.png)
+
 ## 4.2 Diagnóstico de la brecha digital actual (OE2 — Presente)
 
 **Fuente de datos:** `/api/analisis/brecha-quintil`, `/brecha-etnia`,
@@ -234,6 +236,8 @@ de la región en el acceso individual a internet.
 > **Figura 2.** *Brecha digital por provincia y comparación regional (2024–2025).* (Páginas
 > *Provincias* y *Comparativo* del sistema; ver Anexo G.) *Nota. Elaboración propia a partir
 > de INEC (2025) y Banco Mundial (2026).*
+
+![Figura 2. Brecha digital por provincia y comparación regional](figuras/figura2_brechas.png)
 
 ## 4.3 Relación entre factores socioeconómicos y acceso a internet (OE3 — Contraste de hipótesis)
 
@@ -380,6 +384,8 @@ tendencia.
 
 > **Figura 3.** *Proyección del acceso a internet al 2030 con banda de escenarios.* (Página
 > *Proyecciones* del sistema; ver Anexo G.) *Nota. Elaboración propia.*
+
+![Figura 3. Proyección del acceso a internet al 2030 con banda de escenarios](figuras/figura3_proyeccion.png)
 
 ---
 
