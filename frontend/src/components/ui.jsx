@@ -60,6 +60,67 @@ export function ChartNote({ children }) {
   );
 }
 
+export function FuenteNote({ fuente, periodo, unidad, extra }) {
+  const parts = [
+    fuente && `Fuente: ${fuente}`,
+    periodo && `Periodo: ${periodo}`,
+    unidad && `Unidad: ${unidad}`,
+    extra,
+  ].filter(Boolean);
+  if (parts.length === 0) return null;
+  return (
+    <p style={{ fontSize: font.caption, color: colors.faint, margin: "10px 0 0", lineHeight: 1.45 }}>
+      {parts.join(" · ")}
+    </p>
+  );
+}
+
+export function EmptyState({ message = "Sin datos para este filtro." }) {
+  return (
+    <div style={{
+      minHeight: 160, display: "flex", alignItems: "center", justifyContent: "center",
+      color: colors.muted, fontSize: font.label, border: `1px dashed ${colors.border}`,
+      borderRadius: 8, background: "#fafbfe",
+    }}>
+      {message}
+    </div>
+  );
+}
+
+export function SegmentedControl({ items, value, onChange, ariaLabel }) {
+  return (
+    <div role="group" aria-label={ariaLabel} style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+      {items.map((item) => {
+        const active = item.id === value;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => onChange(item.id)}
+            aria-pressed={active}
+            style={segmentedButtonStyle(active)}
+          >
+            {item.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export function SelectControl({ label, value, onChange, children, style = {} }) {
+  return (
+    <label style={{ display: "grid", gap: 7, fontSize: font.body, color: colors.text, ...style }}>
+      <span style={{ fontSize: font.caption, color: colors.faint, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+        {label}
+      </span>
+      <select value={value} onChange={(event) => onChange(event.target.value)} style={selectStyle}>
+        {children}
+      </select>
+    </label>
+  );
+}
+
 export function Card({ title, children, style = {} }) {
   return (
     <div style={{
@@ -89,4 +150,29 @@ export function ErrorMsg({ message }) {
       Error: {message}
     </div>
   );
+}
+
+const selectStyle = {
+  height: 38,
+  border: `1px solid ${colors.border}`,
+  borderRadius: 8,
+  background: colors.surface,
+  color: colors.text,
+  fontSize: font.body,
+  padding: "0 10px",
+  minWidth: 0,
+};
+
+function segmentedButtonStyle(active) {
+  return {
+    minHeight: 38,
+    padding: "0 15px",
+    borderRadius: 8,
+    border: `1px solid ${active ? colors.brand : colors.border}`,
+    background: active ? colors.brand : colors.surface,
+    color: active ? "#fff" : colors.controlText,
+    fontSize: font.body,
+    fontWeight: 700,
+    cursor: "pointer",
+  };
 }

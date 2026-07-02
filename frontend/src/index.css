@@ -39,3 +39,37 @@ p  { margin: 0; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #b6bccb; border-radius: 5px; }
 ::-webkit-scrollbar-thumb:hover { background: #99a0b3; }
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background: #eef1f6;
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .app-shell nav {
+    width: 100% !important;
+    padding: 16px 0 !important;
+  }
+
+  .app-shell nav > div:last-child {
+    flex-direction: row !important;
+    overflow-x: auto;
+    padding: 0 12px 2px;
+  }
+
+  .app-shell nav a {
+    flex: 0 0 auto;
+    box-shadow: none !important;
+    border-radius: 8px;
+    padding: 9px 12px !important;
+  }
+
+  .app-shell main {
+    padding: 20px 14px !important;
+  }
+}

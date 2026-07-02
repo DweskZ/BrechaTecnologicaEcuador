@@ -1,9 +1,9 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { BarChart3, Database, GitCompare, TrendingUp, Home, Rocket, Scale, MapPin } from "lucide-react";
-import { chart } from "../theme";
+import { chart, colors } from "../theme";
 
 const links = [
-  { to: "/", icon: Home, label: "Dashboard" },
+  { to: "/", icon: Home, label: "Inicio" },
   { to: "/brechas", icon: BarChart3, label: "Brechas" },
   { to: "/correlaciones", icon: GitCompare, label: "Correlaciones" },
   { to: "/tendencias", icon: TrendingUp, label: "Tendencias" },
@@ -15,7 +15,7 @@ const links = [
 
 export default function Layout() {
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "#f0f2f5" }}>
+    <div className="app-shell">
       <nav style={{
         width: 240, background: "#1a1a2e", color: "#fff", padding: "24px 0",
         display: "flex", flexDirection: "column", flexShrink: 0,
@@ -40,7 +40,7 @@ export default function Layout() {
                 fontWeight: isActive ? 600 : 500,
                 color: isActive ? "#fff" : "#c4c8da",
                 background: isActive ? `${chart[0]}2e` : "transparent",
-                borderLeft: isActive ? `3px solid ${chart[0]}` : "3px solid transparent",
+                boxShadow: isActive ? `inset 3px 0 0 ${chart[0]}` : "none",
                 transition: "all 0.15s",
               })}
             >
@@ -50,7 +50,7 @@ export default function Layout() {
           ))}
         </div>
       </nav>
-      <main style={{ flex: 1, padding: 28, overflow: "auto" }}>
+      <main style={{ flex: 1, padding: 28, overflow: "auto", background: colors.bg }}>
         <Outlet />
       </main>
     </div>

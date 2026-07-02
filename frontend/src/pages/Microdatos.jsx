@@ -1,7 +1,10 @@
 import { useMemo, useState } from "react";
 import { api } from "../services/api";
 import { useApi } from "../services/useApi";
-import { Card, ChartNote, ErrorMsg, KpiCard, Loading, PageHeader, SectionTitle } from "../components/ui";
+import {
+  Card, ChartNote, ErrorMsg, KpiCard, Loading, PageHeader, SectionTitle, FuenteNote, SegmentedControl,
+} from "../components/ui";
+import { axisProps, gridProps } from "../components/chartUtils";
 import { chart, colors, font } from "../theme";
 import {
   BarChart, Bar, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
@@ -73,22 +76,16 @@ export default function Microdatos() {
       <Card style={{ marginBottom: 20 }}>
         <div style={controlsGrid}>
           <Control label="Fuente">
-            <div style={{ display: "flex", gap: 8 }}>
-              {sourceOptions.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    setSource(item.id);
-                    setVariable("");
-                    setAnio(item.id === "tic" ? "2025" : "2026");
-                  }}
-                  style={segmentedButton(source === item.id)}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              items={sourceOptions}
+              value={source}
+              onChange={(next) => {
+                setSource(next);
+                setVariable("");
+                setAnio(next === "tic" ? "2025" : "2026");
+              }}
+              ariaLabel="Fuente de microdatos"
+            />
           </Control>
 
           <Control label="Año">
@@ -121,13 +118,14 @@ export default function Microdatos() {
             </ChartNote>
             <ResponsiveContainer width="100%" height={360}>
               <BarChart data={chartData} layout="vertical" margin={{ left: 20, right: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
-                <XAxis type="number" fontSize={12} />
-                <YAxis type="category" dataKey="name" fontSize={12} width={170} />
+                <CartesianGrid {...gridProps} />
+                <XAxis type="number" {...axisProps} unit="%" />
+                <YAxis type="category" dataKey="name" {...axisProps} width={170} />
                 <Tooltip formatter={(value) => [`${Number(value).toFixed(2)}%`, "Valor"]} />
                 <Bar dataKey="valor" fill={source === "tic" ? chart[0] : chart[2]} radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>
+            <FuenteNote fuente={source === "tic" ? "INEC, ENEMDU-TIC microdatos" : "INEC, ENEMDU-Empleo microdatos"} periodo={selectedYear} unidad="%" extra={`n visible en la tabla filtrada`} />
           </Card>
 
           <Card title="Muestra filtrada">
@@ -278,20 +276,6 @@ const selectStyle = {
   padding: "0 10px",
   minWidth: 0,
 };
-
-function segmentedButton(active) {
-  return {
-    height: 38,
-    padding: "0 15px",
-    borderRadius: 8,
-    border: `1px solid ${active ? colors.brand : colors.border}`,
-    background: active ? colors.brand : colors.surface,
-    color: active ? "#fff" : colors.text,
-    fontSize: font.body,
-    fontWeight: 700,
-    cursor: "pointer",
-  };
-}
 
 const th = { padding: "9px 10px", fontWeight: 700, whiteSpace: "nowrap" };
 const td = { padding: "10px", verticalAlign: "top", color: colors.text };

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { Card, Loading, ErrorMsg, PageHeader, ChartNote } from "../components/ui";
+import { Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote } from "../components/ui";
+import { axisProps, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
 import { colors, chart as C } from "../theme";
 import {
   ComposedChart, Area, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
@@ -65,11 +66,11 @@ export default function Proyecciones() {
                 </ChartNote>
                 <ResponsiveContainer width="100%" height={360}>
                   <ComposedChart data={chartData} margin={{ top: 8, right: 48, bottom: 0, left: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
-                    <XAxis dataKey="anio" fontSize={12} />
-                    <YAxis fontSize={12} />
+                    <CartesianGrid {...gridProps} />
+                    <XAxis dataKey="anio" {...axisProps} />
+                    <YAxis {...axisProps} />
                     <Tooltip formatter={(value, name) => [`${value}${unidad}`, name]} />
-                    <Legend wrapperStyle={{ fontSize: 12 }} />
+                    <Legend {...legendProps} />
                     <ReferenceLine x={ultimoAnio} stroke="#9aa0ad" strokeDasharray="3 3"
                       label={{ value: "Proyección →", position: "insideTopRight", fontSize: 11, fill: "#9aa0ad" }} />
                     <Area dataKey="pesimista" stackId="banda" stroke="none" fill="transparent" name="IC 80% inferior" legendType="none" />
@@ -79,6 +80,7 @@ export default function Proyecciones() {
                       connectNulls label={lastPointLabel(chartData, "tendencial", C[0], unidad)} />
                   </ComposedChart>
                 </ResponsiveContainer>
+                <FuenteNote fuente={pred.data.fuente || "Serie historica del backend"} periodo={periodFromHistorico(pred.data.historico)} unidad={unidad || "valor"} />
               </Card>
             );
           })()}
@@ -89,7 +91,7 @@ export default function Proyecciones() {
         </div>
       )}
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 20 }}>
+      <div style={{ ...responsiveTwoCol, marginBottom: 20 }}>
         <Card title="¿Cuándo se cerraría la brecha urbano-rural de internet?">
           {cierre.loading ? <Loading /> : cierre.error ? <ErrorMsg message={cierre.error} /> : (
             <CierreBrechaPanel data={cierre.data} />
@@ -292,6 +294,12 @@ function extractUnit(nombre) {
   const m = /\(([^)]+)\)\s*$/.exec(nombre || "");
   if (!m) return "";
   return m[1] === "%" ? "%" : ` ${m[1]}`;
+}
+
+function periodFromHistorico(rows) {
+  const years = (rows || []).map((row) => row.anio).filter(Boolean);
+  if (!years.length) return "sin periodo";
+  return `${Math.min(...years)}-${Math.max(...years)}`;
 }
 
 // Etiqueta directa con el valor en el último punto no nulo de una serie

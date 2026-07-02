@@ -22,10 +22,15 @@ export const colors = {
   bg: "#eef1f6",
   surface: "#ffffff",
   border: "#e3e6ef",
+  control: "#e7e9f2",
+  controlText: "#374151",
 };
 
 // Paleta de series para gráficos (sobre blanco)
-export const chart = ["#6b73ff", "#ff6b8a", "#10b981", "#f59e0b", "#3aa0ef", "#a855f7"];
+export const chart = ["#4f57d8", "#d63b61", "#0f8a67", "#b36b00", "#0072b2", "#7b4cc2"];
+
+// Escala secuencial para mapas/rankings: un solo tono, robusta en daltonismo y B/N.
+export const sequentialBlue = ["#dce7f7", "#b8cdea", "#82acd8", "#4f88c2", "#2464a4"];
 
 export const font = {
   caption: 12,
@@ -33,4 +38,6 @@ export const font = {
   label: 14,
   title: 16,
   h1: 23,
+  axis: 13,
+  legend: 13,
 };
