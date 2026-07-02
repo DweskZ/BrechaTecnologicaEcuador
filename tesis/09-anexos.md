@@ -12,10 +12,10 @@
 - **Anexo F — Tablas extensas de resultados.** Ver la Tabla F1 a continuación. Fuente
   reproducible: `data/processed/inec_tic_provincias.csv` y endpoint
   `GET /api/analisis/brecha-provincia`.
-- **Anexo G — Capturas del dashboard.** Figuras de las páginas del sistema (Dashboard,
-  Brechas, Correlaciones, Tendencias, Proyecciones y Provincias), generadas desde la interfaz
-  en ejecución (`frontend`). Estas capturas sustentan las Figuras 1–3 del Capítulo IV.
-  [INSERTAR: imágenes exportadas del tablero en ejecución.]
+- **Anexo G — Capturas del dashboard.** Figuras de las 6 páginas del sistema en ejecución
+  (`frontend`, backend en `http://127.0.0.1:8000`), capturadas el 2 de julio de 2026. Estas
+  capturas sustentan las Figuras 1–3 del Capítulo IV y muestran los mismos valores citados en
+  el cuerpo del documento (p. ej. r = 0,927 en Correlaciones; R² = 0,862 en Proyecciones).
 
 ---
 
@@ -56,3 +56,43 @@
 de 2025 (INEC, 2025), aplicando el factor de expansión (`fexp`). La muestra del módulo
 comprende 8.607 hogares. Las estimaciones del corte rural en provincias con submuestras
 reducidas conllevan mayor margen de error.
+
+---
+
+## Anexo G — Capturas del dashboard en ejecución
+
+> **Figura G1.** *Página Dashboard.* KPIs 2025-2026, evolución de indicadores TIC, brecha
+> urbano-rural, quintil 1 vs quintil 5 y contexto regional.
+
+![Anexo G1. Página Dashboard](figuras/anexo_g/dashboard.png)
+
+> **Figura G2.** *Página Brechas.* Comparación urbano-rural, por quintil de ingreso y por
+> etnia para los seis indicadores TIC principales.
+
+![Anexo G2. Página Brechas](figuras/anexo_g/brechas.png)
+
+> **Figura G3.** *Página Correlaciones.* Explorador interactivo de correlación de Pearson y
+> Spearman entre pares de variables (PIB per cápita vs. uso de internet: r = 0,927; N = 25).
+
+![Anexo G3. Página Correlaciones](figuras/anexo_g/correlaciones.png)
+
+> **Figura G4.** *Página Tendencias.* Cruce de series temporales: pobreza vs. internet,
+> empleo adecuado vs. internet, y pobreza por área geográfica (2007–2025).
+
+![Anexo G4. Página Tendencias](figuras/anexo_g/tendencias.png)
+
+> **Figura G5.** *Página Provincias.* Ranking de las 24 provincias por acceso a internet en
+> el hogar (2025), KPIs de mayor/menor acceso y brecha territorial, y tabla de detalle
+> urbano-rural por provincia.
+
+![Anexo G5. Página Provincias](figuras/anexo_g/provincias.png)
+
+> **Figura G6.** *Página Proyecciones.* Proyección al 2030 con banda de escenarios,
+> metodología y validación por backtesting (MAE/MAPE), horizonte de cierre de la brecha
+> urbano-rural y modelo explicativo de regresión múltiple (R² = 0,862).
+
+![Anexo G6. Página Proyecciones](figuras/anexo_g/proyecciones.png)
+
+*Nota.* Elaboración propia. Capturas generadas con el sistema en ejecución (backend FastAPI
+en `http://127.0.0.1:8000`, frontend React en `http://localhost:5173`) el 2 de julio de 2026;
+reproducibles siguiendo las instrucciones de `README.md`.
