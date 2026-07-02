@@ -32,7 +32,7 @@ desigualdad preexistente.
 
 El diagnóstico de 2025 confirma que la brecha digital ecuatoriana reproduce las desigualdades
 socioeconómicas, en línea con el marco de Hilbert (2011) y la evidencia regional de la CEPAL
-(2018, 2024). Las brechas por quintil de ingreso (39,9 pp en acceso de hogares), por área
+(2018, 2025). Las brechas por quintil de ingreso (39,9 pp en acceso de hogares), por área
 (17,9 pp) y por etnia (28,9 pp entre población indígena y mestiza) coinciden, en sentido y
 magnitud, con los patrones que la CEPAL documenta para la región —donde las brechas por
 quintil llegaban a 20 pp y las urbano-rurales promediaban 27 pp—. El perfil del excluido
@@ -79,7 +79,7 @@ leerse como extrapolaciones condicionales, no como pronósticos deterministas. E
 relevante para la política es que el horizonte de cierre de la brecha urbano-rural es lejano e
 incierto (estimación hacia 2081, no significativa): la brecha no se cerraría por la mera
 continuación de la tendencia. Este resultado dialoga directamente con van Dijk (2020) y la
-CEPAL (2018, 2024), que insisten en que cerrar la brecha requiere intervención deliberada
+CEPAL (2018, 2025), que insisten en que cerrar la brecha requiere intervención deliberada
 —infraestructura, asequibilidad y habilidades— y no la sola difusión espontánea de la
 tecnología. En otras palabras, el componente prospectivo del estudio convierte una
 observación teórica en una implicación de política concreta.

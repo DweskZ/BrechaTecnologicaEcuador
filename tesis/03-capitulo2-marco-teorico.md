@@ -61,7 +61,7 @@ la CEPAL (2018) reportó que persisten diferencias marcadas en el acceso a inter
 ubicación geográfica y el nivel de ingreso: en el país con mayor brecha urbano-rural la
 diferencia de penetración alcanzaba 40 puntos porcentuales, con un promedio regional de
 27 puntos, mientras que las brechas entre el quintil más rico y el más pobre llegaban hasta
-20 puntos porcentuales en algunos países. Informes posteriores (CEPAL, 2024) ratifican que,
+20 puntos porcentuales en algunos países. Informes posteriores (CEPAL, 2025) ratifican que,
 pese al crecimiento del acceso, la región mantiene rezagos de calidad, asequibilidad y
 habilidades, y que el costo de la conexión representa una carga proporcionalmente mayor para
 los hogares de menores ingresos. Esta literatura regional es relevante porque ofrece un

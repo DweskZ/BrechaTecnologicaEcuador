@@ -16,13 +16,15 @@ Instituto Nacional de Estadística y Censos. (2025). *Pobreza por ingresos – R
 
 ## Fuentes conceptuales y metodológicas
 
+Banco Mundial. (2024). *Economía digital para América Latina y el Caribe: Diagnóstico de país – Ecuador*. Grupo Banco Mundial. https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099028101262416449
+
 Botello-Peñaloza, H. A. (2015). Determinantes del acceso al internet: Evidencia de los hogares del Ecuador. *Entramado, 11*(2), 12–19. https://doi.org/10.18041/entramado.2015v11n2.22205
 
 Chinn, M. D., & Fairlie, R. W. (2007). The determinants of the global digital divide: A cross-country analysis of computer and internet penetration. *Oxford Economic Papers, 59*(1), 16–44. https://doi.org/10.1093/oep/gpl024
 
 Comisión Económica para América Latina y el Caribe. (2018). *Estado de la banda ancha en América Latina y el Caribe 2017* (LC/TS.2018/11). Naciones Unidas. https://www.cepal.org/es/publicaciones/43365-estado-la-banda-ancha-america-latina-caribe-2017
 
-Comisión Económica para América Latina y el Caribe. (2024). *Estado de la banda ancha en América Latina y el Caribe 2024*. Naciones Unidas. https://www.cepal.org/es/publicaciones
+Comisión Económica para América Latina y el Caribe. (2025). *Superar las trampas del desarrollo de América Latina y el Caribe en la era digital: El potencial transformador de las tecnologías digitales y la inteligencia artificial* (LC/CMSI.9/3/Rev.1). Naciones Unidas. https://www.cepal.org/es/publicaciones/80841-superar-trampas-desarrollo-america-latina-caribe-la-era-digital-potencial
 
 Constitución de la República del Ecuador. (2008). Registro Oficial 449, 20 de octubre de 2008.
 
@@ -43,5 +45,3 @@ Montalbán Román, E. O. (2025). *La brecha digital y su impacto en la desiguald
 Norris, P. (2001). *Digital divide: Civic engagement, information poverty, and the Internet worldwide*. Cambridge University Press. https://doi.org/10.1017/CBO9781139164887
 
 van Dijk, J. A. G. M. (2020). *The digital divide*. Polity Press.
-
-World Bank. (2024). *Ecuador digital economy diagnostic*. World Bank Group. https://documents.worldbank.org
