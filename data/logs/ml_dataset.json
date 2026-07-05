@@ -1,0 +1,33 @@
+{
+  "fecha_ejecucion": "2026-07-05 22:07:15",
+  "anios": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "filas_totales": 35091,
+  "filas_completas": 34766,
+  "filas_descartadas": 325,
+  "pct_descartadas": 0.93,
+  "columnas": [
+    "anio",
+    "id_hogar",
+    "tiene_internet",
+    "fexp_n",
+    "area_label",
+    "provincia_codigo",
+    "provincia",
+    "vivienda_propia",
+    "n_miembros",
+    "n_menores",
+    "alguien_estudia",
+    "jefe_sexo",
+    "jefe_edad",
+    "jefe_nivel_instruccion",
+    "jefe_ocupado",
+    "jefe_afiliado_seguro",
+    "ingreso_per_capita"
+  ],
+  "salida": "data/processed/ml_hogares_tic.csv"
+}

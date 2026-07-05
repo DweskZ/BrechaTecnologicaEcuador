@@ -34,6 +34,7 @@ class DataRepository:
         self.micro_inventario = pd.DataFrame()
         self.micro_tic = pd.DataFrame()
         self.micro_empleo = pd.DataFrame()
+        self.ml_hogares = pd.DataFrame()
 
     def load(self):
         if self._loaded:
@@ -52,6 +53,9 @@ class DataRepository:
         self.micro_inventario = pd.read_csv(self._data_dir / "inventario_microdatos.csv")
         self.micro_tic = pd.read_csv(self._data_dir / "inec_tic_micro_agregados.csv")
         self.micro_empleo = pd.read_csv(self._data_dir / "inec_empleo_micro_agregados.csv")
+        self.ml_hogares = pd.read_csv(
+            self._data_dir / "ml_hogares_tic.csv", dtype={"provincia_codigo": str}
+        )
 
         self._normalizar_indicadores_tic()
 
@@ -94,4 +98,5 @@ class DataRepository:
             "micro_inventario": {"registros": len(self.micro_inventario), "rango": _range(self.micro_inventario)},
             "micro_tic": {"registros": len(self.micro_tic), "rango": _range(self.micro_tic)},
             "micro_empleo": {"registros": len(self.micro_empleo), "rango": _range(self.micro_empleo)},
+            "ml_hogares": {"registros": len(self.ml_hogares), "rango": _range(self.ml_hogares)},
         }

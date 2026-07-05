@@ -1,0 +1,397 @@
+"""
+Capa de Casos de Uso - Servicio de Aprendizaje Automático.
+
+Implementa el componente de inteligencia artificial (aprendizaje
+automático) del estudio, sobre los microdatos ENEMDU-TIC a nivel de hogar
+(data/processed/ml_hogares_tic.csv, construido por
+data/scripts/build_ml_dataset.py):
+
+1. Modelo predictivo de acceso a internet del hogar (clasificación
+   supervisada): regresión logística y Random Forest entrenados sobre
+   características socioeconómicas del hogar y de su jefe, ponderados por
+   el factor de expansión muestral (fexp). Se evalúan sobre una partición
+   de prueba estratificada (25%) con AUC, exactitud, precisión,
+   sensibilidad, F1 y matriz de confusión.
+
+2. Evolución de determinantes (2022-2025): reentrena la regresión
+   logística por ola anual con predictores estandarizados, para comparar
+   cómo cambia el peso de cada factor socioeconómico en el tiempo.
+
+3. Clustering de provincias (aprendizaje no supervisado): K-means sobre el
+   perfil de brecha digital provincial (acceso total, acceso rural, brecha
+   urbano-rural y variación 2022-2025), con estandarización previa y
+   selección de k por coeficiente de silueta.
+
+Los predictores excluyen deliberadamente el equipamiento tecnológico del
+hogar para evitar fuga de información (el equipamiento es parte del mismo
+constructo que la variable objetivo).
+"""
+
+import numpy as np
+import pandas as pd
+from sklearn.cluster import KMeans
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (
+    accuracy_score,
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+    silhouette_score,
+)
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+from infrastructure.data_repository import DataRepository
+
+RANDOM_STATE = 42
+TEST_SIZE = 0.25
+
+# Predictores del modelo (ver docstring del módulo).
+CATEGORICAS = ["area_label", "provincia", "jefe_sexo", "jefe_nivel_instruccion"]
+NUMERICAS = [
+    "jefe_edad", "n_miembros", "n_menores", "alguien_estudia",
+    "jefe_ocupado", "jefe_afiliado_seguro", "vivienda_propia", "log_ingreso",
+]
+
+# Etiquetas legibles para el frontend y el documento de tesis.
+ETIQUETAS = {
+    "jefe_edad": "Edad del jefe de hogar",
+    "n_miembros": "Número de miembros del hogar",
+    "n_menores": "Número de menores de 18 años",
+    "alguien_estudia": "Algún miembro asiste a clases",
+    "jefe_ocupado": "Jefe de hogar ocupado",
+    "jefe_afiliado_seguro": "Jefe afiliado a seguro social",
+    "vivienda_propia": "Vivienda propia",
+    "log_ingreso": "Ingreso per cápita (log)",
+    "area_label_Urbana": "Área urbana",
+    "jefe_sexo_Mujer": "Jefa de hogar mujer",
+}
+
+
+def _etiqueta(col: str) -> str:
+    if col in ETIQUETAS:
+        return ETIQUETAS[col]
+    if col.startswith("provincia_"):
+        return f"Provincia: {col.removeprefix('provincia_')}"
+    if col.startswith("jefe_nivel_instruccion_"):
+        return f"Instrucción del jefe: {col.removeprefix('jefe_nivel_instruccion_')}"
+    return col
+
+
+class MLService:
+    """Servicio de modelos de aprendizaje automático."""
+
+    def __init__(self, repo: DataRepository):
+        self._repo = repo
+        self._cache: dict = {}
+
+    # ── Preparación de datos ─────────────────────────────────────────
+
+    def _dataset(self, anio: int | None = None) -> pd.DataFrame:
+        df = self._repo.ml_hogares
+        if df.empty:
+            raise ValueError("Dataset ml_hogares_tic.csv no disponible")
+        if anio is not None:
+            df = df[df["anio"] == anio]
+        return df.copy()
+
+    @staticmethod
+    def _matriz(df: pd.DataFrame) -> tuple[pd.DataFrame, np.ndarray, np.ndarray]:
+        """Construye la matriz de diseño X, el objetivo y y los pesos w."""
+        d = df.copy()
+        d["log_ingreso"] = np.log1p(d["ingreso_per_capita"])
+        X = pd.get_dummies(d[CATEGORICAS], drop_first=True, dtype=float)
+        for col in NUMERICAS:
+            X[col] = d[col].astype(float).values
+        y = d["tiene_internet"].astype(int).values
+        w = d["fexp_n"].astype(float).values
+        return X, y, w
+
+    @staticmethod
+    def _escalar(Xtr: pd.DataFrame, Xte: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, StandardScaler]:
+        scaler = StandardScaler().fit(Xtr)
+        return scaler.transform(Xtr), scaler.transform(Xte), scaler
+
+    @staticmethod
+    def _metricas(y_true, proba, pesos) -> dict:
+        pred = (proba >= 0.5).astype(int)
+        vn, fp, fn, vp = confusion_matrix(y_true, pred).ravel()
+        return {
+            "auc": round(float(roc_auc_score(y_true, proba, sample_weight=pesos)), 4),
+            "exactitud": round(float(accuracy_score(y_true, pred, sample_weight=pesos)), 4),
+            "precision": round(float(precision_score(y_true, pred, sample_weight=pesos)), 4),
+            "sensibilidad": round(float(recall_score(y_true, pred, sample_weight=pesos)), 4),
+            "f1": round(float(f1_score(y_true, pred, sample_weight=pesos)), 4),
+            "matriz_confusion": {
+                "verdaderos_negativos": int(vn),
+                "falsos_positivos": int(fp),
+                "falsos_negativos": int(fn),
+                "verdaderos_positivos": int(vp),
+            },
+        }
+
+    # ── 1. Modelo predictivo de acceso a internet ────────────────────
+
+    def modelo_acceso(self, anio: int | None = None) -> dict:
+        """
+        Entrena y evalúa la regresión logística y el Random Forest para el
+        año indicado (por defecto, el más reciente disponible).
+        """
+        disponibles = sorted(int(a) for a in self._repo.ml_hogares["anio"].unique())
+        if not disponibles:
+            return {"error": "No hay microdatos de hogares disponibles"}
+        if anio is None:
+            anio = disponibles[-1]
+        if anio not in disponibles:
+            return {"error": f"Año no disponible: {anio}", "disponibles": disponibles}
+
+        clave = ("modelo_acceso", anio)
+        if clave in self._cache:
+            return self._cache[clave]
+
+        df = self._dataset(anio)
+        X, y, w = self._matriz(df)
+        Xtr, Xte, ytr, yte, wtr, wte = train_test_split(
+            X, y, w, test_size=TEST_SIZE, random_state=RANDOM_STATE, stratify=y
+        )
+
+        # Regresión logística sobre predictores estandarizados.
+        Xtr_s, Xte_s, _ = self._escalar(Xtr, Xte)
+        logistica = LogisticRegression(max_iter=2000, random_state=RANDOM_STATE)
+        logistica.fit(Xtr_s, ytr, sample_weight=wtr)
+
+        # Random Forest sobre predictores originales.
+        bosque = RandomForestClassifier(
+            n_estimators=300, min_samples_leaf=5, random_state=RANDOM_STATE, n_jobs=-1
+        )
+        bosque.fit(Xtr, ytr, sample_weight=wtr)
+
+        coeficientes = [
+            {
+                "variable": _etiqueta(col),
+                "coeficiente": round(float(c), 4),
+                "odds_ratio": round(float(np.exp(c)), 4),
+            }
+            for col, c in sorted(
+                zip(X.columns, logistica.coef_[0]), key=lambda t: abs(t[1]), reverse=True
+            )
+        ]
+        importancias = [
+            {"variable": _etiqueta(col), "importancia": round(float(v), 4)}
+            for col, v in sorted(
+                zip(X.columns, bosque.feature_importances_), key=lambda t: t[1], reverse=True
+            )
+        ]
+
+        w_total = float(df["fexp_n"].sum())
+        resultado = {
+            "anio": int(anio),
+            "anios_disponibles": disponibles,
+            "objetivo": "Hogar con acceso a internet (vi20 = 1)",
+            "datos": {
+                "hogares": int(len(df)),
+                "hogares_entrenamiento": int(len(Xtr)),
+                "hogares_prueba": int(len(Xte)),
+                "pct_con_internet_ponderado": round(
+                    float((df["fexp_n"] * df["tiene_internet"]).sum() / w_total * 100), 2
+                ),
+                "n_predictores": int(X.shape[1]),
+            },
+            "modelos": {
+                "regresion_logistica": {
+                    "nombre": "Regresión logística",
+                    "metricas": self._metricas(yte, logistica.predict_proba(Xte_s)[:, 1], wte),
+                    "coeficientes": coeficientes,
+                    "nota": (
+                        "Coeficientes sobre predictores estandarizados: su magnitud es "
+                        "comparable entre variables; odds ratio > 1 aumenta la probabilidad "
+                        "de acceso, < 1 la reduce."
+                    ),
+                },
+                "random_forest": {
+                    "nombre": "Random Forest",
+                    "metricas": self._metricas(yte, bosque.predict_proba(Xte)[:, 1], wte),
+                    "importancias": importancias,
+                    "nota": "Importancia por reducción media de impureza (Gini).",
+                },
+            },
+            "metodologia": {
+                "particion": f"{int((1-TEST_SIZE)*100)}% entrenamiento / {int(TEST_SIZE*100)}% prueba, estratificada por la variable objetivo",
+                "ponderacion": "Factor de expansión muestral (fexp) como peso de cada hogar",
+                "exclusiones": (
+                    "Se excluye el equipamiento tecnológico del hogar como predictor "
+                    "para evitar fuga de información"
+                ),
+                "semilla": RANDOM_STATE,
+            },
+        }
+        self._cache[clave] = resultado
+        return resultado
+
+    # ── 2. Evolución de determinantes ────────────────────────────────
+
+    def evolucion_determinantes(self) -> dict:
+        """
+        Entrena la regresión logística por ola anual y devuelve los
+        coeficientes estandarizados de cada año, para comparar cómo cambia
+        el peso de cada determinante socioeconómico en el tiempo.
+        """
+        clave = ("evolucion_determinantes",)
+        if clave in self._cache:
+            return self._cache[clave]
+
+        anios = sorted(int(a) for a in self._repo.ml_hogares["anio"].unique())
+        por_variable: dict[str, dict] = {}
+        resumen_anios = []
+
+        for anio in anios:
+            df = self._dataset(anio)
+            X, y, w = self._matriz(df)
+            Xtr, Xte, ytr, yte, wtr, wte = train_test_split(
+                X, y, w, test_size=TEST_SIZE, random_state=RANDOM_STATE, stratify=y
+            )
+            Xtr_s, Xte_s, _ = self._escalar(Xtr, Xte)
+            modelo = LogisticRegression(max_iter=2000, random_state=RANDOM_STATE)
+            modelo.fit(Xtr_s, ytr, sample_weight=wtr)
+            auc = float(roc_auc_score(yte, modelo.predict_proba(Xte_s)[:, 1], sample_weight=wte))
+            resumen_anios.append({"anio": anio, "hogares": int(len(df)), "auc": round(auc, 4)})
+
+            for col, c in zip(X.columns, modelo.coef_[0]):
+                # Las provincias se omiten de la comparación temporal: son 23
+                # dummies de control que dificultan la lectura del gráfico.
+                if col.startswith("provincia_"):
+                    continue
+                por_variable.setdefault(col, {"variable": _etiqueta(col), "serie": []})
+                por_variable[col]["serie"].append({"anio": anio, "coeficiente": round(float(c), 4)})
+
+        # Ordena las variables por el peso absoluto en el año más reciente.
+        variables = sorted(
+            por_variable.values(),
+            key=lambda v: abs(v["serie"][-1]["coeficiente"]),
+            reverse=True,
+        )
+
+        resultado = {
+            "anios": resumen_anios,
+            "variables": variables,
+            "nota": (
+                "Coeficientes de regresión logística sobre predictores estandarizados, "
+                "reentrenada de forma independiente para cada ola anual ENEMDU-TIC "
+                "(las dummies de provincia se incluyen en el modelo como control, "
+                "pero se omiten de esta comparación)."
+            ),
+        }
+        self._cache[clave] = resultado
+        return resultado
+
+    # ── 3. Clustering de provincias ──────────────────────────────────
+
+    def clustering_provincias(self, n_clusters: int | None = None) -> dict:
+        """
+        Agrupa las provincias por su perfil de brecha digital con K-means.
+
+        Rasgos por provincia (año más reciente): acceso total, acceso rural,
+        brecha urbano-rural (puntos porcentuales) y variación del acceso
+        total desde el primer año disponible. Si no se indica k, se elige el
+        de mayor coeficiente de silueta en el rango 2-5.
+        """
+        clave = ("clustering", n_clusters)
+        if clave in self._cache:
+            return self._cache[clave]
+
+        prov = self._repo.tic_provincias.copy()
+        prov = prov[prov["provincia"] != "Zonas no delimitadas"]
+        anio_final = int(prov["anio"].max())
+        anio_inicial = int(prov["anio"].min())
+
+        pivot = prov.pivot_table(index=["provincia_codigo", "provincia", "anio"],
+                                 columns="area", values="valor").reset_index()
+
+        actual = pivot[pivot["anio"] == anio_final].set_index(["provincia_codigo", "provincia"])
+        inicial = pivot[pivot["anio"] == anio_inicial].set_index(["provincia_codigo", "provincia"])
+
+        rasgos = pd.DataFrame({
+            "acceso_total": actual["Total"],
+            "acceso_rural": actual["Rural"],
+            "brecha_urbano_rural": actual["Urbana"] - actual["Rural"],
+            "variacion_total": actual["Total"] - inicial["Total"],
+        }).dropna()
+
+        escala = StandardScaler().fit_transform(rasgos)
+
+        if n_clusters is None:
+            candidatos = {}
+            for k in range(2, 6):
+                km = KMeans(n_clusters=k, random_state=RANDOM_STATE, n_init=10).fit(escala)
+                candidatos[k] = float(silhouette_score(escala, km.labels_))
+            n_clusters = max(candidatos, key=candidatos.get)
+            siluetas = {str(k): round(v, 4) for k, v in candidatos.items()}
+        else:
+            n_clusters = max(2, min(int(n_clusters), 6))
+            siluetas = None
+
+        km = KMeans(n_clusters=n_clusters, random_state=RANDOM_STATE, n_init=10).fit(escala)
+        rasgos = rasgos.copy()
+        rasgos["cluster"] = km.labels_
+        silueta = float(silhouette_score(escala, km.labels_))
+
+        # Ordena los clústeres por acceso total promedio (0 = más conectado)
+        # para que las etiquetas sean estables e interpretables.
+        orden = (
+            rasgos.groupby("cluster")["acceso_total"].mean().sort_values(ascending=False)
+        )
+        mapa_orden = {old: new for new, old in enumerate(orden.index)}
+        rasgos["cluster"] = rasgos["cluster"].map(mapa_orden)
+
+        nombres_perfil = {
+            0: "Conectividad alta",
+            1: "Conectividad media",
+            2: "Conectividad baja / rezago rural",
+            3: "Rezago crítico",
+            4: "Perfil atípico",
+            5: "Perfil atípico 2",
+        }
+
+        clusters = []
+        for c in sorted(rasgos["cluster"].unique()):
+            grupo = rasgos[rasgos["cluster"] == c]
+            clusters.append({
+                "cluster": int(c),
+                "perfil": nombres_perfil.get(int(c), f"Grupo {c}"),
+                "n_provincias": int(len(grupo)),
+                "promedios": {
+                    "acceso_total": round(float(grupo["acceso_total"].mean()), 2),
+                    "acceso_rural": round(float(grupo["acceso_rural"].mean()), 2),
+                    "brecha_urbano_rural": round(float(grupo["brecha_urbano_rural"].mean()), 2),
+                    "variacion_total": round(float(grupo["variacion_total"].mean()), 2),
+                },
+                "provincias": [
+                    {
+                        "provincia_codigo": str(idx[0]).zfill(2),
+                        "provincia": idx[1],
+                        "acceso_total": round(float(fila["acceso_total"]), 2),
+                        "acceso_rural": round(float(fila["acceso_rural"]), 2),
+                        "brecha_urbano_rural": round(float(fila["brecha_urbano_rural"]), 2),
+                        "variacion_total": round(float(fila["variacion_total"]), 2),
+                    }
+                    for idx, fila in grupo.iterrows()
+                ],
+            })
+
+        resultado = {
+            "anio": anio_final,
+            "anio_base_variacion": anio_inicial,
+            "algoritmo": "K-means (rasgos estandarizados, k-means++, n_init=10)",
+            "n_clusters": int(n_clusters),
+            "coeficiente_silueta": round(silueta, 4),
+            "siluetas_por_k": siluetas,
+            "rasgos": [
+                "acceso_total", "acceso_rural", "brecha_urbano_rural", "variacion_total",
+            ],
+            "clusters": clusters,
+        }
+        self._cache[clave] = resultado
+        return resultado
