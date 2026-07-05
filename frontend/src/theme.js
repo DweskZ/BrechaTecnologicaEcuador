@@ -9,13 +9,13 @@ export const colors = {
   faint: "#6b7280",   // texto terciario / captions (~5.0:1)
 
   // Marca
-  brand: "#5b62e8",       // interacción (botones, estado activo) — blanco encima pasa AA
-  brandLine: "#6b73ff",   // líneas/relleno de gráficos sobre blanco
-  brandSoftBg: "#eef0ff", // fondos suaves de marca
+  brand: "#0f5ea8",       // interacción (botones, estado activo)
+  brandLine: "#0f5ea8",   // líneas/relleno de gráficos sobre blanco
+  brandSoftBg: "#eef4fb", // fondos suaves de marca
 
   // Acentos para texto (versiones oscuras de los colores de gráfico)
-  positive: "#059669",  // verde legible como texto (~3.8:1, grande/medio)
-  danger: "#c0294a",
+  positive: "#1f7a5c",  // verde legible como texto (~3.8:1, grande/medio)
+  danger: "#b54769",
   neutral: "#9aa0ad",   // marcadores apagados (ej. "ns")
 
   // Superficies
@@ -27,9 +27,33 @@ export const colors = {
 };
 
 // Paleta de series para gráficos (sobre blanco)
-export const chart = ["#4f57d8", "#d63b61", "#0f8a67", "#b36b00", "#0072b2", "#7b4cc2"];
+export const chart = ["#0f5ea8", "#b54769", "#1f7a5c", "#c07a00", "#7a3e9d", "#4b5563"];
 
 // Escala secuencial para mapas/rankings: un solo tono, robusta en daltonismo y B/N.
+export const series = {
+  ecuador: "#0f5ea8",
+  comparador: "#b8c1cc",
+  region: "#7d8da3",
+  bancoMundial: "#0f5ea8",
+  inec: "#1f7a5c",
+  urbano: "#0f5ea8",
+  rural: "#b54769",
+  brecha: "#c07a00",
+  acceso: "#0f5ea8",
+  pobreza: "#b54769",
+  empleo: "#1f7a5c",
+  nacional: "#3f4f68",
+  quintilBajo: "#b54769",
+  quintilAlto: "#0f5ea8",
+  mestizo: "#0f5ea8",
+  indigena: "#b54769",
+  afroecuatoriano: "#1f7a5c",
+  montubio: "#c07a00",
+  historico: "#16182b",
+  proyeccion: "#0f5ea8",
+  intervalo: "#0f5ea8",
+};
+
 export const sequentialBlue = ["#dce7f7", "#b8cdea", "#82acd8", "#4f88c2", "#2464a4"];
 
 export const font = {

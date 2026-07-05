@@ -1,7 +1,5 @@
 # Capítulo II — Marco teórico
 
-> Extensión orientativa: 12–20 páginas. Todo con citas APA 7 e hilo argumental propio.
-
 Este capítulo establece la base conceptual del estudio. Primero se revisan los antecedentes
 —internacionales, regionales y nacionales— que han abordado la relación entre los factores
 socioeconómicos y la brecha digital (§2.1); luego se desarrollan las bases teóricas que
@@ -119,7 +117,7 @@ la brecha de *habilidades* pueden persistir incluso cuando la brecha de *acceso*
 ello, aunque los datos disponibles para Ecuador permiten medir con precisión el primer nivel
 (acceso, §2.2.1), los hallazgos de este estudio deben leerse como una condición necesaria, pero no
 suficiente, para el cierre pleno de la brecha digital, un matiz que se retoma explícitamente en las
-limitaciones de la discusión (Capítulo V). Segundo, el hecho de que la propia CEPAL sitúe a Ecuador
+limitaciones de la discusión (Capítulo VI). Segundo, el hecho de que la propia CEPAL sitúe a Ecuador
 por debajo del promedio regional en habilidades digitales, pese a que —como se muestra en el
 Capítulo IV— el acceso a internet ha crecido de forma sostenida, sugiere que el país podría estar
 transitando más rápido por el primer nivel de brecha que por el segundo; esta hipótesis de
@@ -165,6 +163,19 @@ contrasta con el acceso a las TIC de manera agregada y longitudinal. En conjunto
 antecedentes nacionales revisados coinciden en el diagnóstico, pero mayoritariamente se basan en
 un solo año, en una sola fuente, en un abordaje cualitativo o en un sector específico.
 
+Desde la perspectiva institucional en la que se inscribe esta investigación, conviene añadir que
+la propia ULEAM publica en su repositorio una colección específica de Ingeniería en Sistemas con
+174 trabajos disponibles, en la que predominan desarrollos aplicados —sistemas web, aplicaciones
+móviles, automatización, IoT y control de acceso— y donde incluso aparecen trabajos registrados
+como modalidad de proyecto integrador (Universidad Laica "Eloy Alfaro" de Manabí, s. f.). Este
+patrón institucional es relevante para delimitar el alcance de la presente tesis: el aporte
+tecnológico no se evalúa por la cantidad de pantallas del sistema, sino por la capacidad del
+artefacto construido para sustentar, con trazabilidad y evidencia reproducible, el análisis del
+problema de investigación. En ese sentido, el dashboard desarrollado aquí se justifica como
+instrumento analítico subordinado al objetivo central —explicar la brecha digital ecuatoriana a
+partir de factores socioeconómicos— y no como producto de software desvinculado de la pregunta
+científica.
+
 **Síntesis del vacío.** La literatura revisada establece sólidamente *qué* factores se
 asocian con la brecha digital (ingreso, educación, área, etnia, infraestructura) y *que* la
 brecha es expresión de desigualdades estructurales. Sin embargo, para el caso ecuatoriano
@@ -191,7 +202,10 @@ referido a la disponibilidad de dispositivos y conexión a internet; el **segund
 brecha de uso y habilidades, que distingue entre quienes, teniendo acceso, poseen o no las
 competencias para aprovecharlo (Hargittai, 2002); y el **tercer nivel** o brecha de
 resultados, relativo a los beneficios sociales y económicos que efectivamente se obtienen del
-uso. La presente investigación se centra en el **primer nivel** (acceso de hogares y uso de
+uso. La revisión sistemática de Scheerder et al. (2017) confirma que estos dos últimos niveles
+—habilidades y resultados— están determinados, a su vez, por los mismos factores
+socioeconómicos (ingreso, educación y edad) que explican el primer nivel, de modo que las
+desigualdades de acceso tienden a prolongarse en desigualdades de uso y de aprovechamiento. La presente investigación se centra en el **primer nivel** (acceso de hogares y uso de
 personas), por ser el directamente medible con los datos oficiales disponibles, sin desconocer
 que el cierre del acceso no garantiza el cierre de las brechas de habilidades y resultados —una
 advertencia recurrente en Norris (2001) y van Dijk (2020) que se retoma en la discusión. Conviene
@@ -303,7 +317,7 @@ ITU y la UNESCO), lo que permite la comparación entre países pero introduce re
 de hasta dos años frente a la fuente nacional —una limitación que se hace explícita cada vez que
 se contrastan cifras de ambas fuentes en el Capítulo IV.
 
-## 2.3 Marco conceptual y de política pública
+## 2.3 Marco conceptual, legal y de política pública
 
 El acceso a las TIC se inscribe, en el ordenamiento ecuatoriano, dentro del derecho a la
 comunicación y al acceso a la información reconocido en la Constitución de la República del
@@ -348,9 +362,38 @@ medida en que los hallazgos del Capítulo IV muestren qué provincias, quintiles
 concentran el rezago de acceso o de habilidades, dichos hallazgos permiten priorizar la ejecución
 territorial de los ejes 1 y 2 de la Agenda.
 
+## 2.4 Conclusiones del marco teórico y metodología de desarrollo preliminar
+
+La revisión precedente permite establecer cuatro conclusiones que orientan el resto de la
+investigación. Primera, la brecha digital no es un fenómeno estrictamente tecnológico, sino la
+expresión, en el plano digital, de desigualdades socioeconómicas estructurales —de ingreso,
+educación, territorio y etnia— (Norris, 2001; Hilbert, 2011; van Dijk, 2020), lo que justifica
+que el estudio la explique a partir de factores socioeconómicos y no solo de infraestructura.
+Segunda, entre esos factores el ingreso aparece de forma convergente como el determinante de
+mayor peso (Chinn & Fairlie, 2007; Mocnik & Sirec, 2010; Botello-Peñaloza, 2015), seguido de la
+educación y del área de residencia, lo que fundamenta la selección de variables del modelo
+explicativo (§2.2.2, §4.3). Tercera, la ampliación del acceso no clausura por sí sola la brecha:
+las desigualdades se desplazan hacia el segundo y el tercer nivel —habilidades y resultados—
+(Scheerder et al., 2017; van Dijk, 2020), por lo que los hallazgos de acceso de este estudio se
+leen como condición necesaria pero no suficiente. Cuarta, para el caso ecuatoriano subsiste un
+vacío de integración —fuentes dispersas, ausencia de una mirada longitudinal y de desagregación
+territorial fina (§2.1.3)— que la propuesta tecnológica de esta tesis busca reducir.
+
+De esta última conclusión se deriva el **entorno tecnológico y la metodología de desarrollo
+preliminar** que se aplicará en la propuesta (Capítulo V). Dado que el problema es de
+*integración y análisis reproducible de datos* —y no de gestión transaccional—, el entorno
+adecuado es un sistema de analítica compuesto por un servicio de procesamiento y análisis
+estadístico y una interfaz de visualización, antes que una aplicación con base de datos
+transaccional. Como metodología de desarrollo preliminar se prevé un enfoque **iterativo e
+incremental con prototipos** (Pressman & Maxim, 2015), en el que cada dimensión analítica se
+construye y valida por separado, sobre una arquitectura por capas que independice la lógica de
+análisis de los detalles de framework y almacenamiento (Martin, 2017). Esta previsión se concreta
+y justifica en el Capítulo V.
+
 ---
 
 > **Cierre de coherencia:** las bases teóricas de §2.2 definen las variables y técnicas que
 > operacionaliza el Capítulo III y que producen los resultados del Capítulo IV; los
 > antecedentes de §2.1 son el referente con el que se contrastan dichos resultados en la
-> discusión (Capítulo V).
+> discusión (Capítulo VI); y las conclusiones de §2.4 anticipan la propuesta tecnológica del
+> Capítulo V.

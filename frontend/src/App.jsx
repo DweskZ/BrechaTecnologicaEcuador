@@ -6,8 +6,6 @@ import Correlaciones from "./pages/Correlaciones";
 import Tendencias from "./pages/Tendencias";
 import Provincias from "./pages/Provincias";
 import Proyecciones from "./pages/Proyecciones";
-import Comparativo from "./pages/Comparativo";
-import Microdatos from "./pages/Microdatos";
 
 export default function App() {
   return (
@@ -20,8 +18,6 @@ export default function App() {
           <Route path="/tendencias" element={<Tendencias />} />
           <Route path="/provincias" element={<Provincias />} />
           <Route path="/proyecciones" element={<Proyecciones />} />
-          <Route path="/comparativo" element={<Comparativo />} />
-          <Route path="/microdatos" element={<Microdatos />} />
         </Route>
       </Routes>
     </BrowserRouter>

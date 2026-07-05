@@ -5,3 +5,6 @@ __pycache__/
 
 # Salidas regenerables de la tesis
 tesis/TESIS.docx
+
+# Archivos temporales de herramientas locales
+.superpowers/

@@ -1,9 +1,5 @@
 # Conclusiones y recomendaciones
 
-> Extensión orientativa: 3–5 páginas. Las conclusiones sintetizan lo ya mostrado (no
-> introducen cifras nuevas) y responden la pregunta de investigación. Una conclusión por
-> objetivo específico + una general.
-
 ## Conclusiones
 
 **C1 (responde a OE1 — evolución histórica).** El acceso a recursos tecnológicos en el
@@ -60,6 +56,15 @@ tecnología. El sistema de analítica desarrollado, al integrar fuentes oficiale
 dispersas y abordar las dimensiones histórica, actual, explicativa y prospectiva, constituye
 un instrumento reproducible para sustentar esas decisiones.
 
+**Conclusión tecnológica del proyecto integrador.** El producto desarrollado cumple con la
+finalidad aplicada de la modalidad de proyecto integrador: transformar un problema de análisis
+de información dispersa en un sistema funcional compuesto por backend, servicios estadísticos y
+dashboard interactivo. La API y las seis vistas del frontend permiten reproducir los resultados
+centrales de la tesis, verificar las cifras y comunicar la brecha digital con mayor claridad a
+usuarios académicos o técnicos. Se concluye que el artefacto tecnológico no es un complemento
+decorativo del documento, sino la implementación que materializa el método de integración,
+análisis y visualización de datos propuesto.
+
 ## Recomendaciones
 
 **A la política pública (MINTEL y entidades de conectividad).** Focalizar la inversión en
@@ -81,6 +86,11 @@ que el INEC y el Banco Mundial publiquen nuevas mediciones; ampliar y consolidar
 desagregación provincial incorporada en este estudio; y robustecer los modelos de proyección
 conforme se acumulen más observaciones, reevaluando periódicamente el método recomendado por
 backtesting.
+
+**Al producto tecnológico.** Preparar una versión desplegable del dashboard con documentación de
+uso, control de versiones de datos, actualización programada de fuentes y pruebas de calidad más
+amplias (rendimiento, accesibilidad y seguridad básica). Esto permitiría que el sistema pase de
+artefacto académico reproducible a herramienta institucional de consulta y apoyo a decisiones.
 
 ## Líneas de investigación futura
 

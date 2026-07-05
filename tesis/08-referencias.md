@@ -1,22 +1,11 @@
 # Referencias
 
-> APA 7, orden alfabético por apellido del primer autor, sangría francesa. **Solo lo
-> efectivamente citado en el texto**; y todo lo citado debe estar aquí. Lista acumulada y
-> deduplicada. A medida que se redacta cada capítulo, se agregan aquí las fuentes verificadas.
+> APA 7, orden alfabético por autor personal o institucional, sangría francesa. **Solo lo
+> efectivamente citado en el texto**; y todo lo citado debe estar aquí.
 
-## Fuentes de datos
+Banco Mundial. (2024). *Economía digital para América Latina y el Caribe: Diagnóstico de país, Ecuador*. https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099028101262416449
 
-Banco Mundial. (2026). *World Development Indicators* [Conjunto de datos]. The World Bank Group. https://data.worldbank.org/indicator
-
-Instituto Nacional de Estadística y Censos. (2025). *Tecnologías de la Información y Comunicación – TIC. Resultados julio 2025* [Conjunto de datos]. INEC Ecuador. https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic
-
-Instituto Nacional de Estadística y Censos. (2026). *Encuesta Nacional de Empleo, Desempleo y Subempleo – ENEMDU. Estadísticas laborales febrero 2026* [Conjunto de datos]. INEC Ecuador. https://www.ecuadorencifras.gob.ec/estadisticas-laborales-enemdu/
-
-Instituto Nacional de Estadística y Censos. (2025). *Pobreza por ingresos – Resultados diciembre 2025* [Conjunto de datos]. INEC Ecuador. https://www.ecuadorencifras.gob.ec/pobreza-por-ingresos/
-
-## Fuentes conceptuales y metodológicas
-
-Banco Mundial. (2024). *Economía digital para América Latina y el Caribe - Diagnóstico de país: Ecuador*. Grupo del Banco Mundial. https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099028101262416449
+Banco Mundial. (2026). *World Development Indicators* [Conjunto de datos]. https://data.worldbank.org/indicator
 
 Botello-Peñaloza, H. A. (2015). Determinantes del acceso al internet: Evidencia de los hogares del Ecuador. *Entramado, 11*(2), 12–19. https://doi.org/10.18041/entramado.2015v11n2.22205
 
@@ -26,7 +15,7 @@ Comisión Económica para América Latina y el Caribe. (2018). *Estado de la ban
 
 Comisión Económica para América Latina y el Caribe. (2025). *Superar las trampas del desarrollo de América Latina y el Caribe en la era digital: El potencial transformador de las tecnologías digitales y la inteligencia artificial* (LC/CMSI.9/3/Rev.1). Naciones Unidas. https://www.cepal.org/es/publicaciones/80841-superar-trampas-desarrollo-america-latina-caribe-la-era-digital-potencial
 
-Constitución de la República del Ecuador. (2008). Registro Oficial 449, 20 de octubre de 2008.
+Constitución de la República del Ecuador. (2008). Registro Oficial 449 de 20 de octubre de 2008.
 
 Cruz-Jesus, F., Vicente, M. R., Bacao, F., & Oliveira, T. (2016). The education-related digital divide: An analysis for the EU-28. *Computers in Human Behavior, 56*, 72–82. https://doi.org/10.1016/j.chb.2015.11.027
 
@@ -42,11 +31,17 @@ Holt, C. C. (2004). Forecasting seasonals and trends by exponentially weighted m
 
 Hyndman, R. J., & Athanasopoulos, G. (2021). *Forecasting: Principles and practice* (3.ª ed.). OTexts. https://otexts.com/fpp3/
 
-International Telecommunication Union. (2023). *Measuring digital development: Facts and figures 2023*. ITU. https://www.itu.int/en/ITU-D/Statistics/Pages/facts/default.aspx
+Instituto Nacional de Estadística y Censos. (2025). *Pobreza por ingresos: Resultados diciembre 2025* [Conjunto de datos]. https://www.ecuadorencifras.gob.ec/pobreza-por-ingresos/
 
-Ley Orgánica de Telecomunicaciones. (2015). Registro Oficial Suplemento N.º 439, 18 de febrero de 2015. https://www.telecomunicaciones.gob.ec/wp-content/uploads/downloads/2016/05/Ley-Org%C3%A1nica-de-Telecomunicaciones.pdf
+Instituto Nacional de Estadística y Censos. (2025). *Tecnologías de la Información y Comunicación (TIC): Resultados julio 2025* [Conjunto de datos]. https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic
 
-Ministerio de Telecomunicaciones y de la Sociedad de la Información. (2022). *Agenda de Transformación Digital del Ecuador 2022-2025* (Acuerdo N.º MINTEL-MINTEL-2022-022). https://www.telecomunicaciones.gob.ec/wp-content/uploads/2022/08/Acuerdo-Nro.-MINTEL-MINTEL-2022-022-Agenda-de-Transformacion-Digital.pdf
+International Telecommunication Union. (2023). *Measuring digital development: Facts and figures 2023*. https://www.itu.int/en/ITU-D/Statistics/Pages/facts/default.aspx
+
+Ley Orgánica de Telecomunicaciones. (2015). Registro Oficial Suplemento No. 439 de 18 de febrero de 2015. https://www.telecomunicaciones.gob.ec/wp-content/uploads/downloads/2016/05/Ley-Org%C3%A1nica-de-Telecomunicaciones.pdf
+
+Martin, R. C. (2017). *Clean architecture: A craftsman's guide to software structure and design*. Prentice Hall.
+
+Ministerio de Telecomunicaciones y de la Sociedad de la Información. (2022). *Agenda de Transformación Digital del Ecuador 2022-2025* (Acuerdo No. MINTEL-MINTEL-2022-022). https://www.telecomunicaciones.gob.ec/wp-content/uploads/2022/08/Acuerdo-Nro.-MINTEL-MINTEL-2022-022-Agenda-de-Transformacion-Digital.pdf
 
 Mocnik, D., & Sirec, K. (2010). The determinants of Internet use controlling for income level: Cross-country empirical evidence. *Information Economics and Policy, 22*(3), 243–256. https://doi.org/10.1016/j.infoecopol.2010.01.002
 
@@ -55,6 +50,12 @@ Montalbán Román, E. O. (2025). *La brecha digital y su impacto en la desiguald
 Muñoz Olvera, E. Y., Jácome Bastidas, E. G., & Medina Espinoza, G. J. (2024). Análisis de la brecha digital y el acceso a recursos tecnológicos en las instituciones de educación secundaria en Ecuador. *Ciencia Latina Revista Científica Multidisciplinar, 8*(2), 6698–6719. https://doi.org/10.37811/cl_rcm.v8i2.11086
 
 Norris, P. (2001). *Digital divide: Civic engagement, information poverty, and the Internet worldwide*. Cambridge University Press. https://doi.org/10.1017/CBO9781139164887
+
+Pressman, R. S., & Maxim, B. R. (2015). *Software engineering: A practitioner's approach* (8.ª ed.). McGraw-Hill Education.
+
+Scheerder, A., van Deursen, A. J. A. M., & van Dijk, J. A. G. M. (2017). Determinants of Internet skills, uses and outcomes. A systematic review of the second- and third-level digital divide. *Telematics and Informatics, 34*(8), 1607–1624. https://doi.org/10.1016/j.tele.2017.07.007
+
+Universidad Laica "Eloy Alfaro" de Manabí. (s. f.). *Ingeniería en Sistemas* [Colección del repositorio institucional]. Repositorio Digital ULEAM. https://repositorio.uleam.edu.ec/handle/123456789/17
 
 van Dijk, J. A. G. M. (2020). *The digital divide*. Polity Press.
 

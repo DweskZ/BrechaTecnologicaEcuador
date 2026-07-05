@@ -3,7 +3,7 @@ import { useApi } from "../services/useApi";
 import { api } from "../services/api";
 import { Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote } from "../components/ui";
 import { axisProps, gridProps } from "../components/chartUtils";
-import { colors, chart as C } from "../theme";
+import { colors, series } from "../theme";
 import {
   ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   ZAxis,
@@ -88,7 +88,7 @@ export default function Correlaciones() {
                 <ZAxis dataKey="anio" range={[40, 200]} name="Año" />
                 <Tooltip cursor={{ strokeDasharray: "3 3" }}
                   formatter={(val, name) => [typeof val === "number" ? val.toFixed(2) : val, name]} />
-                <Scatter data={corr.data?.datos || []} fill={C[0]} fillOpacity={0.7} />
+                <Scatter data={corr.data?.datos || []} fill={series.ecuador} fillOpacity={0.7} />
               </ScatterChart>
             </ResponsiveContainer>
             <FuenteNote fuente="Banco Mundial, WDI" periodo={periodFromDatos(corr.data?.datos)} unidad="segun indicador" extra={`n: ${corr.data?.n_observaciones ?? "N/D"}`} />
