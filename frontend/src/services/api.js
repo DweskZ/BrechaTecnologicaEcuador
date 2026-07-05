@@ -74,4 +74,10 @@ export const api = {
     fetchJson(`/prediccion/${serieId}?horizonte=${horizonte}`),
   cierreBrecha: (indicador = "internet") =>
     fetchJson(`/prediccion/cierre-brecha?indicador=${indicador}`),
+
+  mlModeloAcceso: (anio) =>
+    fetchJson(`/ml/modelo-acceso${anio ? "?anio=" + anio : ""}`),
+  mlEvolucionDeterminantes: () => fetchJson("/ml/evolucion-determinantes"),
+  mlClusteringProvincias: (k) =>
+    fetchJson(`/ml/clustering-provincias${k ? "?k=" + k : ""}`),
 };

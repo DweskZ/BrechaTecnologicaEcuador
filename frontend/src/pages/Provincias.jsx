@@ -9,6 +9,7 @@ import { colors, sequentialBlue } from "../theme";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, ReferenceLine,
 } from "recharts";
+import EcuadorMap from "../components/EcuadorMap";
 
 function scaleColor(value, min, max) {
   if (max === min) return sequentialBlue[2];
@@ -69,6 +70,18 @@ function Contenido({ data, setAnio }) {
       </div>
 
       <SectionTitle hint={`${provincias.length} provincias, ${anioActual}`}>
+        Mapa del acceso a internet en el hogar
+      </SectionTitle>
+      <Card style={{ marginBottom: 24 }}>
+        <ChartNote>
+          Intensidad azul proporcional al porcentaje de hogares con internet: más oscuro, mayor acceso.
+          La escala de un solo tono sobrevive daltonismo e impresión en blanco y negro.
+        </ChartNote>
+        <MapaAcceso provincias={provincias} min={min} max={max} anio={anioActual} />
+        <FuenteNote fuente="INEC, ENEMDU-TIC microdatos ponderados" periodo={String(anioActual)} unidad="%" />
+      </Card>
+
+      <SectionTitle hint={`${provincias.length} provincias, ${anioActual}`}>
         Ranking de acceso a internet en el hogar
       </SectionTitle>
       <Card style={{ marginBottom: 24 }}>
@@ -97,6 +110,31 @@ function Contenido({ data, setAnio }) {
       <Card>
         <TablaProvincias provincias={provincias} min={min} max={max} />
       </Card>
+    </div>
+  );
+}
+
+function MapaAcceso({ provincias, min, max, anio }) {
+  const valueByCode = {};
+  provincias.forEach((p) => {
+    valueByCode[String(p.provincia_codigo).padStart(2, "0")] = p;
+  });
+  return (
+    <div style={{ maxWidth: 720, margin: "0 auto" }}>
+      <EcuadorMap
+        valueByCode={valueByCode}
+        colorFor={(p) => scaleColor(p.total, min, max)}
+        labelFor={(nombre, p) => p
+          ? `${nombre} — ${p.total}% de hogares con internet (${anio})${p.brecha_urbano_rural != null ? ` · brecha U-R ${p.brecha_urbano_rural} pp` : ""}`
+          : `${nombre} — sin datos`}
+      />
+      <div style={{ display: "flex", alignItems: "center", gap: 4, marginTop: 10, justifyContent: "center" }}>
+        <span style={{ fontSize: 12, color: colors.muted, marginRight: 4 }}>{min}%</span>
+        {sequentialBlue.map((c) => (
+          <span key={c} style={{ width: 34, height: 12, background: c, display: "inline-block", borderRadius: 2 }} />
+        ))}
+        <span style={{ fontSize: 12, color: colors.muted, marginLeft: 4 }}>{max}%</span>
+      </div>
     </div>
   );
 }
