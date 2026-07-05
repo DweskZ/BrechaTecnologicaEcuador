@@ -110,3 +110,30 @@ def test_clustering_k_fijo(ml):
 
     assert resultado["n_clusters"] == 3
     assert resultado["siluetas_por_k"] is None
+
+
+# ── Validación externa (ForecastService) ──────────────────────────────
+
+
+def test_validacion_externa_pib_vs_fmi(forecast):
+    resultado = forecast.validacion_externa()
+
+    pib = resultado["pib_vs_fmi"]
+    assert "error" not in pib
+    assert "World Economic Outlook" in pib["fuente_externa"]
+    assert len(pib["comparacion"]) >= 3
+    for fila in pib["comparacion"]:
+        assert fila["fmi_weo"] > 0
+        assert abs(fila["diferencia_pct"]) < 50  # mismo orden de magnitud
+
+
+def test_validacion_externa_meta_uit(forecast):
+    resultado = forecast.validacion_externa()
+
+    meta = resultado["internet_vs_meta_uit"]
+    assert meta["anio_meta"] == 2030
+    assert len(meta["resultados"]) == 2
+    for r in meta["resultados"]:
+        assert 0 < r["proyeccion_2030_tendencial"] <= 100
+        assert r["meta_uit_pct"] == 95.0
+        assert isinstance(r["cumpliria_meta_2030"], bool)

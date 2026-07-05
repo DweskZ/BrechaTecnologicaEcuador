@@ -19,6 +19,7 @@ export default function Proyecciones() {
   const pred = useApi(() => api.prediccion(serieId, horizonte), [serieId, horizonte]);
   const cierre = useApi(() => api.cierreBrecha("internet"));
   const regresion = useApi(() => api.regresionMultiple());
+  const externa = useApi(() => api.validacionExterna());
 
   const grupos = groupByFuente(catalogo.data);
 
@@ -104,6 +105,83 @@ export default function Proyecciones() {
           )}
         </Card>
       </div>
+
+      <div style={{ ...responsiveTwoCol, marginBottom: 20 }}>
+        <Card title="Validación externa: PIB per cápita vs. proyección del FMI">
+          {externa.loading ? <Loading /> : externa.error ? <ErrorMsg message={externa.error} /> : (
+            <PibVsFmiPanel data={externa.data.pib_vs_fmi} />
+          )}
+        </Card>
+
+        <Card title="Meta de conectividad universal 2030 (UIT/ONU)">
+          {externa.loading ? <Loading /> : externa.error ? <ErrorMsg message={externa.error} /> : (
+            <MetaUitPanel data={externa.data.internet_vs_meta_uit} />
+          )}
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+function PibVsFmiPanel({ data }) {
+  if (data?.error) return <ErrorMsg message={data.error} />;
+  return (
+    <div>
+      <p style={{ fontSize: 12, color: "#475569", margin: "0 0 12px", lineHeight: 1.5 }}>
+        Proyección propia (método: {data.metodo_sistema === "holt" ? "Holt" : "regresión lineal"})
+        contrastada contra el <strong>{data.fuente_externa}</strong> del FMI.
+        Diferencia absoluta promedio: <strong>{data.diferencia_absoluta_pct_promedio}%</strong>.
+      </p>
+      <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
+        <thead>
+          <tr style={{ textAlign: "left", color: "#5a6473", borderBottom: "1px solid #eee" }}>
+            <th style={{ padding: "6px 4px" }}>Año</th>
+            <th style={{ padding: "6px 4px", textAlign: "right" }}>Sistema (USD)</th>
+            <th style={{ padding: "6px 4px", textAlign: "right" }}>FMI WEO (USD)</th>
+            <th style={{ padding: "6px 4px", textAlign: "right" }}>Dif. %</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.comparacion.map((f) => (
+            <tr key={f.anio} style={{ borderBottom: "1px solid #f5f5f5" }}>
+              <td style={{ padding: "6px 4px", fontWeight: 600 }}>{f.anio}</td>
+              <td style={{ padding: "6px 4px", textAlign: "right" }}>{f.sistema.toLocaleString("es-EC")}</td>
+              <td style={{ padding: "6px 4px", textAlign: "right" }}>{f.fmi_weo.toLocaleString("es-EC")}</td>
+              <td style={{ padding: "6px 4px", textAlign: "right", fontWeight: 600, color: Math.abs(f.diferencia_pct) <= 5 ? "#059669" : "#b36b00" }}>
+                {f.diferencia_pct > 0 ? "+" : ""}{f.diferencia_pct}%
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p style={{ fontSize: 12, color: "#6b7280", margin: "10px 0 0", lineHeight: 1.5 }}>
+        La cercanía con un pronóstico institucional independiente respalda la plausibilidad
+        de la extrapolación propia; no implica que ambas vayan a cumplirse.
+      </p>
+    </div>
+  );
+}
+
+function MetaUitPanel({ data }) {
+  if (data?.error) return <ErrorMsg message={data.error} />;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      {data.resultados.map((r) => (
+        <div key={r.serie_id} style={{ padding: "12px 14px", background: "#f8f8fc", borderRadius: 8 }}>
+          <div style={{ fontSize: 12, fontWeight: 600, color: "#333", marginBottom: 6 }}>
+            {r.indicador.replace(/ \(.*/, "")}
+          </div>
+          <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+            <MiniStat label={`Último dato (${r.ultimo_observado.anio})`} value={`${r.ultimo_observado.valor}%`} />
+            <MiniStat label="Proyección 2030" value={`${r.proyeccion_2030_tendencial}%`} />
+            <MiniStat label="Meta UIT (≥95%)" value={r.cumpliria_meta_2030 ? "Alcanzaría la meta" : "No la alcanzaría"} />
+            <MiniStat label="Año estimado de alcance" value={r.anio_estimado_alcance_meta ?? "Fuera de horizonte"} />
+          </div>
+        </div>
+      ))}
+      <p style={{ fontSize: 12, color: "#6b7280", margin: 0, lineHeight: 1.5 }}>
+        {data.referencia} La meta es un referente normativo, no un pronóstico.
+      </p>
     </div>
   );
 }
