@@ -4,7 +4,7 @@ import {
   KpiCard, Card, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote,
 } from "../components/ui";
 import { axisProps, dotShapes, gridProps, lastPointLabel, legendProps, lineTypes, responsiveTwoCol } from "../components/chartUtils";
-import { chart as COLORS } from "../theme";
+import { chart as COLORS, series } from "../theme";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
   BarChart, Bar, Cell,
@@ -14,25 +14,26 @@ const PAISES_NOMBRE = { ECU: "Ecuador", COL: "Colombia", PER: "Perú", BOL: "Bol
 
 export default function Dashboard() {
   const kpis = useApi(() => api.kpis());
-  const series = useApi(() => api.ticSeries({ area: "Total" }));
+  const ticSeries = useApi(() => api.ticSeries({ area: "Total" }));
   const brecha = useApi(() => api.brechaUrbanoRural());
   const quintil = useApi(() => api.brechaQuintil());
   const regional = useApi(() => api.comparacionRegional());
+  const comparativo = useApi(() => api.comparacionFuentes());
 
   if (kpis.loading) return <Loading />;
   if (kpis.error) return <ErrorMsg message={kpis.error} />;
 
   const kpiData = kpis.data;
   const kpiCards = [
-    { title: "Hogares con Internet", kpi: findKpi(kpiData, "hogares", "internet"), unit: "%", color: COLORS[0] },
-    { title: "Usan Internet", kpi: findKpi(kpiData, "utilizan", "internet"), unit: "%", color: COLORS[0] },
-    { title: "Smartphone", kpi: findKpi(kpiData, "inteligente"), unit: "%", color: COLORS[0] },
-    { title: "Analfabetismo Digital", kpi: findKpi(kpiData, "analfabetismo"), unit: "%", color: COLORS[0] },
-    { title: "Pobreza", kpi: kpiData?.pobreza, unit: "%", color: COLORS[0] },
-    { title: "Desempleo", kpi: kpiData?.desempleo, unit: "%", color: COLORS[0] },
+    { title: "Hogares con Internet", kpi: findKpi(kpiData, "hogares", "internet"), unit: "%", color: series.acceso },
+    { title: "Usan Internet", kpi: findKpi(kpiData, "utilizan", "internet"), unit: "%", color: series.acceso },
+    { title: "Smartphone", kpi: findKpi(kpiData, "inteligente"), unit: "%", color: series.acceso },
+    { title: "Analfabetismo Digital", kpi: findKpi(kpiData, "analfabetismo"), unit: "%", color: series.brecha },
+    { title: "Pobreza", kpi: kpiData?.pobreza, unit: "%", color: series.pobreza },
+    { title: "Desempleo", kpi: kpiData?.desempleo, unit: "%", color: series.empleo },
   ];
 
-  const seriesChart = buildSeriesChart(series.data);
+  const seriesChart = buildSeriesChart(ticSeries.data);
   const brechaChart = buildBrechaChart(brecha.data);
 
   return (
@@ -55,7 +56,7 @@ export default function Dashboard() {
           <ChartNote>
             Tendencia de los principales indicadores tecnológicos del país; las líneas que suben reflejan mayor adopción de TIC con el tiempo.
           </ChartNote>
-          {series.loading ? <Loading /> : (
+          {ticSeries.loading ? <Loading /> : (
             <ResponsiveContainer width="100%" height={320}>
               <LineChart data={seriesChart}>
                 <CartesianGrid {...gridProps} />
@@ -86,10 +87,10 @@ export default function Dashboard() {
                 <YAxis {...axisProps} unit="%" />
                 <Tooltip formatter={(v, n) => [`${v}${n === "Brecha" ? " pp" : "%"}`, n]} />
                 <Legend {...legendProps} />
-                <Line type="monotone" dataKey="Urbana" stroke={COLORS[0]} strokeWidth={2.25} dot={dotShapes[0]} legendType="circle" />
-                <Line type="monotone" dataKey="Rural" stroke={COLORS[1]} strokeWidth={2.25} dot={dotShapes[1]} legendType="square" />
-                <Line type="monotone" dataKey="Brecha" stroke={COLORS[3]} strokeWidth={2.25} strokeDasharray="5 5" dot={dotShapes[2]} legendType="triangle"
-                  label={lastPointLabel(brechaChart, "Brecha", COLORS[3], " pp")} />
+                <Line type="monotone" dataKey="Urbana" stroke={series.urbano} strokeWidth={2.25} dot={dotShapes[0]} legendType="circle" />
+                <Line type="monotone" dataKey="Rural" stroke={series.rural} strokeWidth={2.25} dot={dotShapes[1]} legendType="square" />
+                <Line type="monotone" dataKey="Brecha" stroke={series.brecha} strokeWidth={2.25} strokeDasharray="5 5" dot={dotShapes[2]} legendType="triangle"
+                  label={lastPointLabel(brechaChart, "Brecha", series.brecha, " pp")} />
               </LineChart>
             </ResponsiveContainer>
           )}
@@ -110,8 +111,8 @@ export default function Dashboard() {
               <YAxis type="category" dataKey="name" {...axisProps} width={180} />
               <Tooltip formatter={(v) => `${v}%`} />
               <Legend {...legendProps} />
-              <Bar dataKey="Quintil 1" fill={COLORS[1]} radius={[0, 4, 4, 0]} />
-              <Bar dataKey="Quintil 5" fill={COLORS[0]} radius={[0, 4, 4, 0]} />
+              <Bar dataKey="Quintil 1" fill={series.quintilBajo} radius={[0, 4, 4, 0]} />
+              <Bar dataKey="Quintil 5" fill={series.quintilAlto} radius={[0, 4, 4, 0]} />
             </BarChart>
           </ResponsiveContainer>
         )}
@@ -135,7 +136,7 @@ export default function Dashboard() {
                 <Tooltip formatter={(v) => `${v}%`} />
                 <Bar dataKey="valor" radius={[0, 4, 4, 0]}>
                   {buildRankingChart(regional.data).map((entry, i) => (
-                    <Cell key={i} fill={entry.pais_codigo === "ECU" ? COLORS[0] : "#cdd2e3"} />
+                    <Cell key={i} fill={entry.pais_codigo === "ECU" ? series.ecuador : series.comparador} />
                   ))}
                 </Bar>
               </BarChart>
@@ -159,7 +160,7 @@ export default function Dashboard() {
                 <Legend {...legendProps} />
                 {Object.keys(PAISES_NOMBRE).map((codigo, i) => (
                   <Line key={codigo} type="monotone" dataKey={codigo} name={PAISES_NOMBRE[codigo]}
-                    stroke={codigo === "ECU" ? COLORS[0] : COLORS[(i + 1) % COLORS.length]}
+                    stroke={resolveCountryColor(codigo, i)}
                     strokeWidth={codigo === "ECU" ? 3 : 1.5}
                     dot={codigo === "ECU" ? dotShapes[0] : false} legendType={lineTypes[i % lineTypes.length]} connectNulls />
                 ))}
@@ -168,6 +169,59 @@ export default function Dashboard() {
           )}
         </Card>
       </div>
+
+      <SectionTitle hint="Cómo dialogan las fuentes del estudio">Consistencia de fuentes</SectionTitle>
+      {comparativo.loading ? <Loading /> : comparativo.error ? <ErrorMsg message={comparativo.error} /> : (
+        <div style={responsiveTwoCol}>
+          <Card title="INEC y Banco Mundial en esta investigación">
+            <ChartNote>
+              El INEC aporta el detalle nacional y social del Ecuador; el Banco Mundial aporta comparabilidad internacional y series macroeconómicas de contexto.
+            </ChartNote>
+            <div style={{ overflowX: "auto" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+                <thead>
+                  <tr style={{ textAlign: "left", color: "#5a6473", borderBottom: "2px solid #e6eaf2" }}>
+                    <th style={th}>Fuente</th>
+                    <th style={th}>Cobertura</th>
+                    <th style={th}>Indicadores</th>
+                    <th style={th}>Granularidad</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparativo.data.metadatos.map((row) => (
+                    <tr key={row.fuente} style={{ borderBottom: "1px solid #eef2f7" }}>
+                      <td style={{ ...td, fontWeight: 700 }}>{row.fuente}</td>
+                      <td style={td}>{row.cobertura}</td>
+                      <td style={td}>{row.indicadores}</td>
+                      <td style={td}>{row.granularidad}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+
+          <Card title="Indicadores comunes: misma realidad, distinta medición">
+            <ChartNote>
+              Esta lectura metodológica evita confundir diferencias de fuente con contradicciones sustantivas del fenómeno.
+            </ChartNote>
+            <ResponsiveContainer width="100%" height={300}>
+              <LineChart data={buildComparativoChart(comparativo.data)}>
+                <CartesianGrid {...gridProps} />
+                <XAxis dataKey="anio" {...axisProps} />
+                <YAxis {...axisProps} />
+                <Tooltip formatter={(v) => v == null ? "Sin dato" : `${v}%`} />
+                <Legend {...legendProps} />
+                <Line type="monotone" dataKey="Banco Mundial" stroke={series.bancoMundial} strokeWidth={2.5}
+                  dot={dotShapes[0]} legendType="circle" connectNulls />
+                <Line type="monotone" dataKey="INEC" stroke={series.inec} strokeWidth={2.5}
+                  dot={dotShapes[2]} legendType="triangle" connectNulls />
+              </LineChart>
+            </ResponsiveContainer>
+            <FuenteNote fuente="Banco Mundial WDI e INEC" periodo={periodFromYears(buildComparativoChart(comparativo.data))} unidad="%" />
+          </Card>
+        </div>
+      )}
     </div>
   );
 }
@@ -239,3 +293,23 @@ function formatQuintil(data) {
       "Quintil 5": d.quintil_5,
     }));
 }
+
+function buildComparativoChart(data) {
+  const serie = data?.comparaciones?.find((item) => item.clave?.includes("internet"));
+  if (!serie?.serie?.length) return [];
+  return serie.serie.map((row) => ({
+    anio: row.anio,
+    "Banco Mundial": row.banco_mundial,
+    INEC: row.inec,
+  }));
+}
+
+function resolveCountryColor(codigo, index) {
+  if (codigo === "ECU") return series.ecuador;
+  if (codigo === "LAC") return series.region;
+  const palette = ["#7e8fa6", "#a86f8a", "#6f8f7a", "#9b844f"];
+  return palette[index % palette.length];
+}
+
+const th = { padding: "9px 12px", fontWeight: 700, whiteSpace: "nowrap", fontSize: 12, textTransform: "uppercase", letterSpacing: "0.04em" };
+const td = { padding: "11px 12px", verticalAlign: "top", color: "#374151" };

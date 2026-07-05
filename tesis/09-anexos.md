@@ -1,8 +1,5 @@
 # Anexos
 
-> Instrumentos, tablas extensas, evidencias y código si el reglamento lo pide. Cada anexo
-> se referencia en el cuerpo del texto (p. ej. "ver Anexo A").
-
 - **Anexo A — Diccionario de variables.** Ver `data/metadata/diccionario_variables.md`.
 - **Anexo B — Proceso de recolección de datos y logs de reproducibilidad.** Ver
   `data/metadata/PROCESO_RECOLECCION.md` y `data/logs/`.
@@ -13,7 +10,7 @@
   reproducible: `data/processed/inec_tic_provincias.csv` y endpoint
   `GET /api/analisis/brecha-provincia`.
 - **Anexo G — Capturas del dashboard.** Figuras de las 6 páginas del sistema en ejecución
-  (`frontend`, backend en `http://127.0.0.1:8000`), capturadas el 2 de julio de 2026. Estas
+  (`frontend`, backend en `http://127.0.0.1:8000`), capturadas el 5 de julio de 2026. Estas
   capturas sustentan las Figuras 1–3 del Capítulo IV y muestran los mismos valores citados en
   el cuerpo del documento (p. ej. r = 0,927 en Correlaciones; R² = 0,862 en Proyecciones).
 
@@ -94,5 +91,5 @@ reducidas conllevan mayor margen de error.
 ![Anexo G6. Página Proyecciones](figuras/anexo_g/proyecciones.png)
 
 *Nota.* Elaboración propia. Capturas generadas con el sistema en ejecución (backend FastAPI
-en `http://127.0.0.1:8000`, frontend React en `http://localhost:5173`) el 2 de julio de 2026;
+en `http://127.0.0.1:8000`, frontend React en `http://localhost:5173`) el 5 de julio de 2026;
 reproducibles siguiendo las instrucciones de `README.md`.

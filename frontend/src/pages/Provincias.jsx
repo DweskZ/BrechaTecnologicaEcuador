@@ -5,16 +5,28 @@ import {
   Card, KpiCard, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote, SegmentedControl,
 } from "../components/ui";
 import { axisProps, gridProps } from "../components/chartUtils";
-import { colors, sequentialBlue } from "../theme";
+import { colors } from "../theme";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, ReferenceLine,
 } from "recharts";
 
-function scaleColor(value, min, max) {
-  if (max === min) return sequentialBlue[2];
-  const t = (value - min) / (max - min);
-  const index = Math.min(sequentialBlue.length - 1, Math.max(0, Math.floor(t * sequentialBlue.length)));
-  return sequentialBlue[index];
+const aboveAverageScale = ["#d7e8f8", "#9fc3e6", "#5b95cb", "#2f6da8", "#0f4f8a"];
+const belowAverageScale = ["#fde6db", "#f7c7ae", "#ef9a73", "#d96c43", "#b64a2a"];
+
+function scaleColor(value, min, max, pivot) {
+  if (max === min) return aboveAverageScale[2];
+
+  if (value >= pivot) {
+    const upperDenominator = Math.max(max - pivot, 1);
+    const t = (value - pivot) / upperDenominator;
+    const index = Math.min(aboveAverageScale.length - 1, Math.max(0, Math.floor(t * aboveAverageScale.length)));
+    return aboveAverageScale[index];
+  }
+
+  const lowerDenominator = Math.max(pivot - min, 1);
+  const t = (pivot - value) / lowerDenominator;
+  const index = Math.min(belowAverageScale.length - 1, Math.max(0, Math.floor(t * belowAverageScale.length)));
+  return belowAverageScale[index];
 }
 
 export default function Provincias() {
@@ -73,7 +85,7 @@ function Contenido({ data, setAnio }) {
       </SectionTitle>
       <Card style={{ marginBottom: 24 }}>
         <ChartNote>
-          Provincias ordenadas de mayor a menor. La intensidad azul codifica acceso, para sobrevivir daltonismo e impresion en blanco y negro; la linea vertical marca el promedio nacional.
+          Provincias ordenadas de mayor a menor. Los tonos frios muestran provincias por encima del promedio nacional y los tonos calidos, por debajo; la linea vertical marca ese promedio.
         </ChartNote>
         <ResponsiveContainer width="100%" height={Math.max(420, provincias.length * 22)}>
           <BarChart data={chartData} layout="vertical" margin={{ left: 10, right: 30 }}>
@@ -83,9 +95,9 @@ function Contenido({ data, setAnio }) {
             <Tooltip formatter={(v) => [`${v}%`, "Hogares con internet"]} />
             <ReferenceLine x={nacional} stroke={colors.ink} strokeDasharray="4 4"
               label={{ value: `Nacional ${nacional}%`, position: "top", fontSize: 12, fill: colors.ink }} />
-            <Bar dataKey="valor" radius={[0, 4, 4, 0]} isAnimationActive={false}>
+              <Bar dataKey="valor" radius={[0, 4, 4, 0]} isAnimationActive={false}>
               {chartData.map((d) => (
-                <Cell key={d.name} fill={scaleColor(d.valor, min, max)} />
+                <Cell key={d.name} fill={scaleColor(d.valor, min, max, nacional)} />
               ))}
             </Bar>
           </BarChart>
@@ -95,13 +107,13 @@ function Contenido({ data, setAnio }) {
 
       <SectionTitle>Detalle por provincia y area</SectionTitle>
       <Card>
-        <TablaProvincias provincias={provincias} min={min} max={max} />
+        <TablaProvincias provincias={provincias} min={min} max={max} nacional={nacional} />
       </Card>
     </div>
   );
 }
 
-function TablaProvincias({ provincias, min, max }) {
+function TablaProvincias({ provincias, min, max, nacional }) {
   const th = {
     textAlign: "left", padding: "10px 12px", fontSize: 12, fontWeight: 700,
     color: colors.faint, textTransform: "uppercase", letterSpacing: "0.04em",
@@ -131,7 +143,7 @@ function TablaProvincias({ provincias, min, max }) {
               <td style={{ ...td, fontWeight: 600 }}>
                 <span style={{
                   display: "inline-block", width: 10, height: 10, borderRadius: 3, marginRight: 8,
-                  background: scaleColor(p.total, min, max),
+                  background: scaleColor(p.total, min, max, nacional),
                 }} />
                 {p.provincia}
               </td>

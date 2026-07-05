@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { BarChart3, Database, GitCompare, TrendingUp, Home, Rocket, Scale, MapPin } from "lucide-react";
+import { BarChart3, GitCompare, TrendingUp, Home, Rocket, MapPin } from "lucide-react";
 import { chart, colors } from "../theme";
 
 const links = [
@@ -9,8 +9,6 @@ const links = [
   { to: "/tendencias", icon: TrendingUp, label: "Tendencias" },
   { to: "/provincias", icon: MapPin, label: "Provincias" },
   { to: "/proyecciones", icon: Rocket, label: "Proyecciones" },
-  { to: "/comparativo", icon: Scale, label: "Comparativo" },
-  { to: "/microdatos", icon: Database, label: "Microdatos" },
 ];
 
 export default function Layout() {
