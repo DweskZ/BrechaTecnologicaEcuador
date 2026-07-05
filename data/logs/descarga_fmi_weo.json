@@ -1,0 +1,15 @@
+{
+  "fecha_ejecucion": "2026-07-05 22:21:05",
+  "api": "https://www.imf.org/external/datamapper/api/v1",
+  "pais": "ECU",
+  "indicadores": {
+    "NGDPDPC": {
+      "fuente": "World Economic Outlook (April 2026)",
+      "unidad": "U.S. dollars per capita",
+      "ultima_modificacion": "2026-04-08 16:07:36"
+    }
+  },
+  "filas": 17,
+  "rango": "2015-2031",
+  "salida": "data/processed/fmi_weo_ecuador.csv"
+}

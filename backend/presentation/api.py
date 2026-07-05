@@ -363,6 +363,10 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
     def get_prediccion_cierre_brecha(indicador: str = Query("internet")):
         return forecast.cierre_brecha(indicador)
 
+    @router.get("/prediccion/validacion-externa")
+    def get_prediccion_validacion_externa():
+        return forecast.validacion_externa()
+
     @router.get("/prediccion/{serie_id}")
     def get_prediccion(serie_id: str, horizonte: int = Query(5, ge=1, le=15)):
         return forecast.proyectar(serie_id, horizonte)

@@ -35,6 +35,7 @@ class DataRepository:
         self.micro_tic = pd.DataFrame()
         self.micro_empleo = pd.DataFrame()
         self.ml_hogares = pd.DataFrame()
+        self.fmi_weo = pd.DataFrame()
 
     def load(self):
         if self._loaded:
@@ -56,6 +57,7 @@ class DataRepository:
         self.ml_hogares = pd.read_csv(
             self._data_dir / "ml_hogares_tic.csv", dtype={"provincia_codigo": str}
         )
+        self.fmi_weo = pd.read_csv(self._data_dir / "fmi_weo_ecuador.csv")
 
         self._normalizar_indicadores_tic()
 

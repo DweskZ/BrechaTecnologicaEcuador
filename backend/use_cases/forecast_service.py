@@ -321,6 +321,115 @@ class ForecastService:
 
         return {"resultados": resultados}
 
+    # ── Validación externa (FMI y metas UIT) ─────────────────────────
+
+    # Meta de conectividad universal 2030 (UIT / Enviado de Tecnología de la
+    # ONU): 100% de hogares con internet y de población 15+ usando internet;
+    # se considera "cumplida o casi cumplida" desde el 95%.
+    META_UIT_PCT = 95.0
+    ANIO_META = 2030
+
+    def validacion_externa(self) -> dict:
+        """
+        Contrasta las proyecciones propias del sistema con referencias
+        externas independientes: las proyecciones del World Economic
+        Outlook (FMI) para el PIB per cápita, y las metas de conectividad
+        universal y significativa 2030 de la UIT para los indicadores de
+        acceso y uso de internet.
+        """
+        return {
+            "pib_vs_fmi": self._comparar_pib_con_fmi(),
+            "internet_vs_meta_uit": self._comparar_internet_con_meta(),
+            "nota": (
+                "La comparación con el FMI valida la plausibilidad de la proyección "
+                "propia contra un pronóstico institucional independiente; la meta UIT "
+                "es un referente normativo (a dónde se debería llegar), no un pronóstico."
+            ),
+        }
+
+    def _comparar_pib_con_fmi(self) -> dict:
+        fmi = self._repo.fmi_weo
+        fmi = fmi[fmi["indicador_codigo"] == "NGDPDPC"][["anio", "valor"]]
+        if fmi.empty:
+            return {"error": "Sin datos del FMI (fmi_weo_ecuador.csv)"}
+
+        propia = self.proyectar("pib_per_capita", horizonte=self.ANIO_META - 2024)
+        if "error" in propia:
+            return {"error": propia["error"]}
+
+        ultimo_observado = propia["historico"][-1]["anio"]
+        tendencial = {p["anio"]: p["valor"] for p in propia["escenarios"]["tendencial"]}
+        fmi_por_anio = dict(zip(fmi["anio"].astype(int), fmi["valor"].astype(float)))
+
+        comparacion = []
+        diferencias_pct = []
+        for anio in sorted(set(tendencial) & set(fmi_por_anio)):
+            sistema = tendencial[anio]
+            weo = fmi_por_anio[anio]
+            dif_pct = (sistema - weo) / weo * 100
+            diferencias_pct.append(abs(dif_pct))
+            comparacion.append({
+                "anio": int(anio),
+                "sistema": round(sistema, 1),
+                "fmi_weo": round(weo, 1),
+                "diferencia": round(sistema - weo, 1),
+                "diferencia_pct": round(dif_pct, 2),
+            })
+
+        return {
+            "indicador": "PIB per cápita (USD corrientes)",
+            "fuente_externa": str(self._repo.fmi_weo["fuente"].iloc[0]),
+            "metodo_sistema": propia["validacion"]["metodo_recomendado"],
+            "ultimo_anio_observado": int(ultimo_observado),
+            "comparacion": comparacion,
+            "diferencia_absoluta_pct_promedio": (
+                round(float(np.mean(diferencias_pct)), 2) if diferencias_pct else None
+            ),
+        }
+
+    def _comparar_internet_con_meta(self) -> dict:
+        resultados = []
+        for serie_id, poblacion in (
+            ("hogares_internet", "Hogares con acceso a internet"),
+            ("uso_internet_bm", "Personas que usan internet (15+ en la meta UIT)"),
+        ):
+            propia = self.proyectar(serie_id, horizonte=15)
+            if "error" in propia:
+                continue
+            tendencial = {p["anio"]: p["valor"] for p in propia["escenarios"]["tendencial"]}
+            pesimista = {p["anio"]: p["valor"] for p in propia["escenarios"]["pesimista"]}
+            valor_2030 = tendencial.get(self.ANIO_META)
+            if valor_2030 is None:
+                continue
+
+            # Año en que el escenario tendencial alcanza el umbral del 95%.
+            anio_alcance = next(
+                (a for a in sorted(tendencial) if tendencial[a] >= self.META_UIT_PCT), None
+            )
+
+            resultados.append({
+                "serie_id": serie_id,
+                "indicador": propia["nombre"],
+                "poblacion_meta": poblacion,
+                "ultimo_observado": propia["historico"][-1],
+                "proyeccion_2030_tendencial": round(min(valor_2030, 100.0), 2),
+                "proyeccion_2030_pesimista": round(min(pesimista.get(self.ANIO_META, valor_2030), 100.0), 2),
+                "meta_uit_pct": self.META_UIT_PCT,
+                "cumpliria_meta_2030": bool(valor_2030 >= self.META_UIT_PCT),
+                "anio_estimado_alcance_meta": int(anio_alcance) if anio_alcance else None,
+                "metodo_sistema": propia["validacion"]["metodo_recomendado"],
+            })
+
+        return {
+            "anio_meta": self.ANIO_META,
+            "referencia": (
+                "UIT y Oficina del Enviado de Tecnología del Secretario General de la ONU "
+                "(2022), metas de conectividad universal y significativa al 2030: la meta "
+                "se considera cumplida o casi cumplida desde el 95%."
+            ),
+            "resultados": resultados,
+        }
+
     # ── Modelo explicativo: regresión múltiple ───────────────────────
 
     def regresion_multiple(self) -> dict:
