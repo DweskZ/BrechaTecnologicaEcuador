@@ -13,6 +13,7 @@ import pytest
 from infrastructure.data_repository import DataRepository
 from use_cases.analysis_service import AnalysisService
 from use_cases.forecast_service import ForecastService
+from use_cases.ml_service import MLService
 
 DATA_DIR = Path(__file__).parent.parent / "data" / "processed"
 
@@ -32,3 +33,8 @@ def service(repo) -> AnalysisService:
 @pytest.fixture(scope="session")
 def forecast(repo) -> ForecastService:
     return ForecastService(repo=repo)
+
+
+@pytest.fixture(scope="session")
+def ml(repo) -> MLService:
+    return MLService(repo=repo)

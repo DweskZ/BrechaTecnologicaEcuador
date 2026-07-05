@@ -1,0 +1,112 @@
+"""Tests del servicio de aprendizaje automático (MLService)."""
+
+import pytest
+
+
+# ── Modelo de acceso a internet ───────────────────────────────────────
+
+
+def test_modelo_acceso_estructura(ml):
+    resultado = ml.modelo_acceso()
+
+    assert "error" not in resultado
+    assert resultado["anio"] >= 2022
+    assert resultado["datos"]["hogares"] > 5000
+    assert resultado["datos"]["hogares_entrenamiento"] > resultado["datos"]["hogares_prueba"]
+
+    modelos = resultado["modelos"]
+    assert set(modelos) == {"regresion_logistica", "random_forest"}
+
+
+def test_modelo_acceso_metricas_razonables(ml):
+    resultado = ml.modelo_acceso()
+
+    for nombre in ("regresion_logistica", "random_forest"):
+        metricas = resultado["modelos"][nombre]["metricas"]
+        # Debe superar claramente al azar (AUC 0.5) y ser un valor válido.
+        assert 0.65 <= metricas["auc"] <= 1.0
+        assert 0.6 <= metricas["exactitud"] <= 1.0
+        matriz = metricas["matriz_confusion"]
+        total = sum(matriz.values())
+        assert total == resultado["datos"]["hogares_prueba"]
+
+
+def test_modelo_acceso_coeficientes_e_importancias(ml):
+    resultado = ml.modelo_acceso()
+
+    coefs = resultado["modelos"]["regresion_logistica"]["coeficientes"]
+    assert len(coefs) > 10
+    assert all("odds_ratio" in c for c in coefs)
+    # Ordenados por magnitud absoluta descendente.
+    magnitudes = [abs(c["coeficiente"]) for c in coefs]
+    assert magnitudes == sorted(magnitudes, reverse=True)
+
+    imps = resultado["modelos"]["random_forest"]["importancias"]
+    assert len(imps) > 10
+    valores = [i["importancia"] for i in imps]
+    assert valores == sorted(valores, reverse=True)
+    assert abs(sum(valores) - 1.0) < 0.02
+
+
+def test_modelo_acceso_anio_invalido(ml):
+    resultado = ml.modelo_acceso(anio=1999)
+
+    assert "error" in resultado
+    assert "disponibles" in resultado
+
+
+def test_modelo_acceso_es_determinista(ml):
+    a = ml.modelo_acceso()
+    b = ml.modelo_acceso()
+
+    assert a["modelos"]["regresion_logistica"]["metricas"] == b["modelos"]["regresion_logistica"]["metricas"]
+
+
+# ── Evolución de determinantes ────────────────────────────────────────
+
+
+def test_evolucion_determinantes(ml):
+    resultado = ml.evolucion_determinantes()
+
+    anios = [a["anio"] for a in resultado["anios"]]
+    assert anios == sorted(anios)
+    assert len(anios) >= 4
+    assert all(0.6 <= a["auc"] <= 1.0 for a in resultado["anios"])
+
+    variables = resultado["variables"]
+    assert len(variables) >= 8
+    for var in variables:
+        assert len(var["serie"]) == len(anios)
+        # Sin dummies de provincia en la comparación temporal.
+        assert not var["variable"].startswith("Provincia:")
+
+
+# ── Clustering de provincias ──────────────────────────────────────────
+
+
+def test_clustering_provincias_estructura(ml):
+    resultado = ml.clustering_provincias()
+
+    assert 2 <= resultado["n_clusters"] <= 5
+    assert -1.0 <= resultado["coeficiente_silueta"] <= 1.0
+
+    total_provincias = sum(c["n_provincias"] for c in resultado["clusters"])
+    assert total_provincias == 24  # sin "Zonas no delimitadas"
+
+    for cluster in resultado["clusters"]:
+        assert len(cluster["provincias"]) == cluster["n_provincias"]
+        assert "acceso_total" in cluster["promedios"]
+
+
+def test_clustering_ordenado_por_acceso(ml):
+    resultado = ml.clustering_provincias()
+
+    accesos = [c["promedios"]["acceso_total"] for c in resultado["clusters"]]
+    assert accesos == sorted(accesos, reverse=True)
+
+
+def test_clustering_k_fijo(ml):
+    resultado = ml.clustering_provincias(n_clusters=3)
+
+    assert resultado["n_clusters"] == 3
+    assert resultado["siluetas_por_k"] is None

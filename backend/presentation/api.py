@@ -15,6 +15,7 @@ import pandas as pd
 
 from use_cases.analysis_service import AnalysisService
 from use_cases.forecast_service import ForecastService
+from use_cases.ml_service import MLService
 
 router = APIRouter(prefix="/api")
 
@@ -72,7 +73,7 @@ def filter_microdata(
     return data.head(limit)
 
 
-def create_router(service: AnalysisService, forecast: ForecastService) -> APIRouter:
+def create_router(service: AnalysisService, forecast: ForecastService, ml: MLService) -> APIRouter:
 
     # ── Estado ──────────────────────────────────────────────────
 
@@ -365,5 +366,23 @@ def create_router(service: AnalysisService, forecast: ForecastService) -> APIRou
     @router.get("/prediccion/{serie_id}")
     def get_prediccion(serie_id: str, horizonte: int = Query(5, ge=1, le=15)):
         return forecast.proyectar(serie_id, horizonte)
+
+    # ── Aprendizaje automático (ML) ─────────────────────────────
+
+    @router.get("/ml/modelo-acceso")
+    def get_ml_modelo_acceso(
+        anio: Optional[int] = Query(None, description="Ola ENEMDU-TIC (por defecto, la más reciente)"),
+    ):
+        return ml.modelo_acceso(anio)
+
+    @router.get("/ml/evolucion-determinantes")
+    def get_ml_evolucion_determinantes():
+        return ml.evolucion_determinantes()
+
+    @router.get("/ml/clustering-provincias")
+    def get_ml_clustering_provincias(
+        k: Optional[int] = Query(None, ge=2, le=6, description="Número de clústeres (por defecto, el de mayor silueta)"),
+    ):
+        return ml.clustering_provincias(k)
 
     return router
