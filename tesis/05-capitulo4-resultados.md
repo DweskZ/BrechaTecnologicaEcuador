@@ -286,26 +286,34 @@ no resultó significativa dentro del modelo (*p* = 0,37).
 > **Tabla 6.** *Coeficientes del modelo de regresión múltiple (variable dependiente: uso de
 > internet, %).*
 
-| Variable | Coeficiente | *p* | Significativo (*p* < 0,05) |
-|---|---|---|---|
-| Intercepto | 44,704 | 0,419 | No |
-| PIB per cápita (USD) | 0,0136 | 0,012 | Sí |
-| Pobreza < $2,15/día (%) | −1,197 | 0,366 | No |
-| Gasto en educación (% PIB) | −14,866 | 0,017 | Sí |
+| Variable | Coeficiente | *p* | Significativo (*p* < 0,05) | VIF |
+|---|---|---|---|---|
+| Intercepto | 44,704 | 0,419 | No | — |
+| PIB per cápita (USD) | 0,0136 | 0,012 | Sí | 8,46 |
+| Pobreza < $2,15/día (%) | −1,197 | 0,366 | No | 18,23 |
+| Gasto en educación (% PIB) | −14,866 | 0,017 | Sí | 5,58 |
 
 *Nota.* Elaboración propia a partir de Banco Mundial (2026). n = 17; R² = 0,86; R² ajustado
-= 0,83; *p* del modelo < 0,001.
+= 0,83; *p* del modelo < 0,001. VIF = factor de inflación de la varianza; valores > 10
+indican multicolinealidad severa y valores > 5, moderada (Gujarati & Porter, 2009).
 
-El signo negativo del gasto en educación y la pérdida de significancia de la pobreza dentro
-del modelo deben interpretarse con cautela y no como evidencia de una relación causal
-inversa. Estos resultados son consistentes con la presencia de multicolinealidad —los
-factores socioeconómicos están fuertemente correlacionados entre sí (por ejemplo, pobreza y
-urbanización presentan *r* = −0,96)— y con las limitaciones de una serie temporal corta
-(17 observaciones anuales). En el análisis bivariado, el gasto en educación no muestra
-asociación significativa con el uso de internet (§4.3.1), por lo que su coeficiente negativo
-en el modelo multivariado probablemente refleja un artefacto estadístico antes que un efecto
-sustantivo. Se reporta este hallazgo de manera transparente por exigencia de honestidad
-metodológica.
+El diagnóstico de multicolinealidad mediante el **factor de inflación de la varianza (VIF)**
+—anunciado en la metodología (§2.2.3, §3.6.3)— confirma la fuente de estas anomalías: la
+pobreza presenta un VIF de 18,23, muy por encima del umbral de 10 que señala multicolinealidad
+severa, y el PIB per cápita un VIF de 8,46, en la zona de alerta; solo el gasto en educación
+(VIF = 5,58) se mantiene en un nivel moderado. En otras palabras, la pobreza comparte tanta
+información con el resto de predictores —de forma destacada con el PIB per cápita y la
+urbanización— que su varianza estimada se infla y su coeficiente pierde precisión y
+significancia, pese a su fuerte asociación bivariada (§4.3.1). Por ello, el signo negativo del
+gasto en educación y la pérdida de significancia de la pobreza dentro del modelo deben
+interpretarse con cautela y no como evidencia de una relación causal inversa. Estos resultados
+son consistentes con la presencia de multicolinealidad —los factores socioeconómicos están
+fuertemente correlacionados entre sí (por ejemplo, pobreza y urbanización presentan
+*r* = −0,96)— y con las limitaciones de una serie temporal corta (17 observaciones anuales).
+En el análisis bivariado, el gasto en educación no muestra asociación significativa con el uso
+de internet (§4.3.1), por lo que su coeficiente negativo en el modelo multivariado
+probablemente refleja un artefacto estadístico antes que un efecto sustantivo. Se reporta este
+hallazgo de manera transparente por exigencia de honestidad metodológica.
 
 ### 4.3.3 Contraste de la hipótesis
 
@@ -512,6 +520,16 @@ reproducibilidad. La sensibilidad elevada y la menor especificidad reflejan que 
 mayoritaria es tener acceso (71,4 % ponderado): los modelos aciertan más al identificar
 hogares conectados que hogares excluidos.
 
+La curva característica operativa del receptor (ROC) de ambos modelos (Figura 4) se sitúa
+claramente por encima de la diagonal de azar en todo el rango, confirmando visualmente la
+capacidad discriminativa reportada en la Tabla 9 y la práctica equivalencia entre la regresión
+logística y el bosque aleatorio.
+
+> **Figura 4.** *Curva ROC del modelo de acceso a internet del hogar (2025).* *Nota.
+> Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025).*
+
+![Figura 4. Curva ROC del modelo de acceso a internet del hogar](figuras/figura4_roc.png)
+
 ### 4.5.2 Determinantes del acceso a nivel de hogar
 
 Los coeficientes estandarizados de la regresión logística —cuyas magnitudes son comparables
@@ -559,11 +577,40 @@ dependencia infantil y el efecto negativo de la edad del jefe de hogar, que apun
 brecha generacional. Cabe reiterar que, por tratarse de datos observacionales de corte
 transversal, estos coeficientes describen asociaciones y no efectos causales.
 
-> **Figura 4.** *Determinantes socioeconómicos del acceso a internet del hogar según la
+Para traducir estos coeficientes a una magnitud interpretable, la Tabla 11 reporta la
+**probabilidad de acceso a internet que el modelo predice** para tres perfiles de hogar
+contrastantes, definidos a partir de los propios microdatos de 2025. El gradiente es
+pronunciado: un hogar rural cuyo jefe tiene instrucción baja (ninguna, alfabetización o
+básica) y se ubica en el quintil de ingreso más bajo tiene una probabilidad predicha de
+acceso cercana al 50 %, frente a un 85 % de un hogar urbano de instrucción media e ingreso
+intermedio y a más del 90 % de un hogar urbano con jefe de instrucción superior e ingreso
+alto. Que la probabilidad de estar conectado prácticamente se duplique entre el primer y el
+tercer perfil ilustra, en términos concretos, cómo la acumulación de ventajas socioeconómicas
+—área, educación e ingreso— estructura el acceso. Además, las probabilidades predichas
+coinciden estrechamente con las tasas efectivamente observadas en cada grupo (por ejemplo,
+49,5 % predicho frente a 50,0 % observado en el primer perfil), lo que evidencia que el modelo
+está bien calibrado y no solo ordena correctamente los casos.
+
+> **Tabla 11.** *Probabilidad de acceso a internet predicha por el modelo para perfiles de
+> hogar contrastantes (ola de julio de 2025).*
+
+| Perfil de hogar | Acceso observado (%) | P. predicha logística (%) | P. predicha RF (%) | n |
+|---|---|---|---|---|
+| Rural · jefe instrucción baja · ingreso bajo (Q1) | 50,0 | 49,5 | 52,7 | 697 |
+| Urbano · jefe instrucción media · ingreso medio | 87,3 | 85,0 | 85,9 | 1 149 |
+| Urbano · jefe instrucción superior · ingreso alto (Q4) | 90,7 | 91,5 | 88,5 | 1 047 |
+
+*Nota.* Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025), ponderados por el
+factor de expansión. La probabilidad predicha es el promedio ponderado de la probabilidad que
+cada modelo asigna a los hogares que cumplen el perfil; "ingreso bajo/alto" corresponde al
+primer y al cuarto cuartil del ingreso per cápita del hogar. La cercanía entre la probabilidad
+predicha y el acceso observado indica una buena calibración del modelo.
+
+> **Figura 5.** *Determinantes socioeconómicos del acceso a internet del hogar según la
 > regresión logística y el Random Forest (2025).* (Página *Modelo IA* del sistema; ver Anexo
 > G.) *Nota. Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025).*
 
-![Figura 4. Determinantes socioeconómicos del acceso a internet del hogar según ambos modelos](figuras/figura4_modelo_ml.png)
+![Figura 5. Determinantes socioeconómicos del acceso a internet del hogar según ambos modelos](figuras/figura5_modelo_ml.png)
 
 ### 4.5.3 Evolución de los determinantes (2022–2025)
 
@@ -593,7 +640,7 @@ de su perfil de brecha digital en 2025: el acceso total a internet del hogar, el
 El número de grupos se seleccionó maximizando el coeficiente de silueta —una medida de la
 calidad del agrupamiento— en el rango de 2 a 5, resultando óptimo k = 3 (silueta = 0,35).
 
-El agrupamiento revela tres perfiles territoriales nítidos (ver Tabla 11):
+El agrupamiento revela tres perfiles territoriales nítidos (ver Tabla 12):
 
 - **Conectividad alta** (10 provincias: Azuay, Cañar, Carchi, El Oro, Manabí, Pichincha,
   Tungurahua, Zamora Chinchipe, Sucumbíos y Santo Domingo de los Tsáchilas): acceso promedio
@@ -611,7 +658,7 @@ El agrupamiento revela tres perfiles territoriales nítidos (ver Tabla 11):
   propio: su perfil no es una versión más pobre del grupo intermedio, sino un caso
   cualitativamente distinto.
 
-> **Tabla 11.** *Perfiles territoriales de brecha digital identificados por K-means
+> **Tabla 12.** *Perfiles territoriales de brecha digital identificados por K-means
 > (promedios por grupo, 2025).*
 
 | Perfil | Provincias | Acceso total (%) | Acceso rural (%) | Brecha U-R (pp) | Variación 2022–2025 (pp) |
@@ -637,11 +684,11 @@ aquí formalizado como un perfil territorial propio. Esta tipología, visualizad
 coroplético en la página *Modelo IA* del sistema, ofrece un criterio de focalización
 directamente accionable que el promedio nacional oculta.
 
-> **Figura 5.** *Mapa de los perfiles territoriales de brecha digital identificados por
+> **Figura 6.** *Mapa de los perfiles territoriales de brecha digital identificados por
 > K-means (2025).* *Nota. Elaboración propia a partir de la re-agregación de microdatos
 > ENEMDU-TIC (INEC, 2025); límites provinciales de geoBoundaries.*
 
-![Figura 5. Mapa de los perfiles territoriales de brecha digital identificados por K-means](figuras/figura5_clusters.png)
+![Figura 6. Mapa de los perfiles territoriales de brecha digital identificados por K-means](figuras/figura6_clusters.png)
 
 ---
 
