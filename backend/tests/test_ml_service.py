@@ -31,6 +31,20 @@ def test_modelo_acceso_metricas_razonables(ml):
         assert total == resultado["datos"]["hogares_prueba"]
 
 
+def test_modelo_acceso_curva_roc(ml):
+    resultado = ml.modelo_acceso()
+
+    for nombre in ("regresion_logistica", "random_forest"):
+        roc = resultado["modelos"][nombre]["metricas"]["curva_roc"]
+        assert set(roc) == {"fpr", "tpr"}
+        assert len(roc["fpr"]) == len(roc["tpr"]) > 1
+        # La curva parte cerca de (0,0) y termina cerca de (1,1); es monótona.
+        assert roc["fpr"][0] <= 0.05 and roc["tpr"][0] <= 0.05
+        assert roc["fpr"][-1] >= 0.95 and roc["tpr"][-1] >= 0.95
+        assert roc["fpr"] == sorted(roc["fpr"])
+        assert roc["tpr"] == sorted(roc["tpr"])
+
+
 def test_modelo_acceso_coeficientes_e_importancias(ml):
     resultado = ml.modelo_acceso()
 

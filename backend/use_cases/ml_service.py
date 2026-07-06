@@ -39,6 +39,7 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
     roc_auc_score,
+    roc_curve,
     silhouette_score,
 )
 from sklearn.model_selection import train_test_split
@@ -116,7 +117,19 @@ class MLService:
         return scaler.transform(Xtr), scaler.transform(Xte), scaler
 
     @staticmethod
-    def _metricas(y_true, proba, pesos) -> dict:
+    def _curva_roc(y_true, proba, pesos, n_puntos: int = 50) -> dict:
+        """Puntos (fpr, tpr) de la curva ROC, submuestreados para exposición."""
+        fpr, tpr, _ = roc_curve(y_true, proba, sample_weight=pesos)
+        if len(fpr) > n_puntos:
+            idx = np.linspace(0, len(fpr) - 1, n_puntos).round().astype(int)
+            fpr, tpr = fpr[idx], tpr[idx]
+        return {
+            "fpr": [round(float(v), 4) for v in fpr],
+            "tpr": [round(float(v), 4) for v in tpr],
+        }
+
+    @classmethod
+    def _metricas(cls, y_true, proba, pesos) -> dict:
         pred = (proba >= 0.5).astype(int)
         vn, fp, fn, vp = confusion_matrix(y_true, pred).ravel()
         return {
@@ -131,6 +144,7 @@ class MLService:
                 "falsos_negativos": int(fn),
                 "verdaderos_positivos": int(vp),
             },
+            "curva_roc": cls._curva_roc(y_true, proba, pesos),
         }
 
     # ── 1. Modelo predictivo de acceso a internet ────────────────────

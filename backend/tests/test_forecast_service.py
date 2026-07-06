@@ -107,6 +107,24 @@ def test_regresion_multiple_estructura(forecast):
     assert len(resultado["interpretacion"]) > 0
 
 
+def test_regresion_multiple_reporta_vif(forecast):
+    resultado = forecast.regresion_multiple()
+
+    assert "vif" in resultado
+    # VIF para cada predictor (no para el intercepto), positivo y >= 1.
+    predictores = {"NY.GDP.PCAP.CD", "SI.POV.DDAY", "SE.XPD.TOTL.GD.ZS"}
+    assert set(resultado["vif"]) == predictores
+    for valor in resultado["vif"].values():
+        assert valor is not None and valor >= 1.0
+
+    # El VIF también aparece en cada coeficiente (salvo el intercepto).
+    for c in resultado["coeficientes"]:
+        if c["codigo"] == "const":
+            assert c["vif"] is None
+        else:
+            assert c["vif"] == resultado["vif"][c["codigo"]]
+
+
 # ── Helpers estadísticos (unitarios) ─────────────────────────────────
 
 

@@ -23,6 +23,7 @@ import pandas as pd
 from scipy import stats
 from statsmodels.tsa.holtwinters import Holt
 from statsmodels.api import OLS, add_constant
+from statsmodels.stats.outliers_influence import variance_inflation_factor
 
 from infrastructure.data_repository import DataRepository
 
@@ -457,6 +458,17 @@ class ForecastService:
         y = sub[col_y]
         modelo = OLS(y, X).fit()
 
+        # Factor de inflación de la varianza (VIF) de cada predictor, para
+        # documentar la multicolinealidad entre los factores socioeconómicos.
+        vif = {}
+        for i, nombre_col in enumerate(X.columns):
+            if nombre_col == "const":
+                continue
+            try:
+                vif[nombre_col] = round(float(variance_inflation_factor(X.values, i)), 2)
+            except Exception:
+                vif[nombre_col] = None
+
         coeficientes = []
         for nombre_col in X.columns:
             coeficientes.append({
@@ -465,6 +477,7 @@ class ForecastService:
                 "coeficiente": round(float(modelo.params[nombre_col]), 6),
                 "p_value": round(float(modelo.pvalues[nombre_col]), 6),
                 "significativo": bool(modelo.pvalues[nombre_col] < 0.05),
+                "vif": vif.get(nombre_col),
             })
 
         return {
@@ -475,6 +488,7 @@ class ForecastService:
             "r2_ajustado": round(float(modelo.rsquared_adj), 4),
             "f_pvalue": round(float(modelo.f_pvalue), 6),
             "coeficientes": coeficientes,
+            "vif": vif,
             "interpretacion": self._interpretar_regresion(coeficientes, modelo),
         }
 
