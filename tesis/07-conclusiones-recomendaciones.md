@@ -77,7 +77,7 @@ esas decisiones.
 **Conclusión tecnológica del proyecto integrador.** El producto desarrollado cumple con la
 finalidad aplicada de la modalidad de proyecto integrador: transformar un problema de análisis
 de información dispersa en un sistema funcional compuesto por backend, servicios estadísticos y
-dashboard interactivo. La API y las seis vistas del frontend permiten reproducir los resultados
+dashboard interactivo. La API y las siete vistas del frontend permiten reproducir los resultados
 centrales de la tesis, verificar las cifras y comunicar la brecha digital con mayor claridad a
 usuarios académicos o técnicos. Se concluye que el artefacto tecnológico no es un complemento
 decorativo del documento, sino la implementación que materializa el método de integración,
@@ -91,7 +91,25 @@ los hogares del quintil de ingresos más bajo, la población indígena y, de for
 las provincias amazónicas y de la sierra central con mayor rezago (en particular Pastaza, Napo
 y Morona Santiago). Dado que el nivel educativo es el principal eje de desigualdad, las
 políticas de conectividad deben acompañarse de programas de alfabetización y competencias
-digitales, abordando así no solo el primer nivel de la brecha, sino también el segundo.
+digitales, abordando así no solo el primer nivel de la brecha, sino también el segundo. La
+tipología territorial de §4.6 permite traducir esta recomendación en una **estrategia de
+focalización diferenciada por perfil**, que se sintetiza en la Tabla 13: no todas las provincias
+enfrentan el mismo problema, por lo que el mismo presupuesto rinde más si se asigna según el
+perfil de cada territorio.
+
+> **Tabla 13.** *Estrategia de focalización de política sugerida según el perfil territorial
+> identificado (§4.6).*
+
+| Perfil territorial | Provincias (n) | Diagnóstico dominante | Prioridad de intervención sugerida |
+|---|---|---|---|
+| Conectividad alta | 10 | Acceso urbano y rural relativamente integrados (brecha U-R ≈ 7 pp) | Universalizar el tramo final y consolidar el segundo nivel de brecha: habilidades y usos digitales, calidad y asequibilidad del servicio. |
+| Conectividad media / rezago rural | 13 | Acceso urbano aceptable pero área rural rezagada (brecha U-R ≈ 24 pp) | Extensión de infraestructura de banda ancha fija a las parroquias rurales; subsidio focalizado a hogares rurales de bajo ingreso. |
+| Rezago crítico | 1 (Pastaza) | Acceso muy bajo y en retroceso; brecha U-R extrema (56 pp) | Intervención integral y prioritaria (infraestructura troncal + última milla + asequibilidad), con seguimiento específico por su tendencia negativa. |
+
+*Nota.* Elaboración propia a partir de los perfiles de §4.6. La estrategia asume que la
+focalización por perfil es más costo-eficiente que una asignación uniforme, dado que el
+problema característico difiere entre grupos (universalización vs. brecha rural interna vs.
+rezago estructural).
 
 **A la academia.** Extender el modelado a nivel de hogar iniciado en este estudio hacia diseños
 longitudinales de panel que sigan a los mismos hogares en el tiempo y permitan aproximarse a
