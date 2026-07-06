@@ -11,10 +11,16 @@ orden de los objetivos específicos: la evolución histórica del acceso (§4.1)
 diagnóstico de la brecha digital actual y su desagregación territorial y social (§4.2), la
 relación estadística entre los factores socioeconómicos y el acceso a internet con el
 contraste de la hipótesis (§4.3) y la proyección de los indicadores con la estimación del
-horizonte de cierre de la brecha (§4.4). Todas las cifras provienen de los tabulados y
+horizonte de cierre de la brecha y su validación contra referencias externas (§4.4). Dos
+secciones adicionales profundizan estos resultados mediante técnicas de aprendizaje
+automático: un modelo predictivo del acceso a internet a nivel de hogar, entrenado sobre
+los microdatos de la encuesta (§4.5, profundización del OE3), y una tipología de perfiles
+territoriales de brecha digital construida por agrupamiento no supervisado de las
+provincias (§4.6, profundización del OE2). Todas las cifras provienen de los tabulados y
 microdatos del INEC (2025) y de los indicadores del Banco Mundial (2026), procesados por el
 sistema desarrollado para este estudio; los cálculos derivados (tasas de crecimiento,
-correlaciones, regresiones y proyecciones) son de elaboración propia.
+correlaciones, regresiones, proyecciones y modelos de aprendizaje automático) son de
+elaboración propia.
 
 ## 4.1 Evolución histórica del acceso tecnológico (OE1 — Pasado)
 
@@ -400,8 +406,253 @@ brechas —hogares o personas— si solo se extrapola la tendencia pasada.
 
 ![Figura 3. Proyección del acceso a internet al 2030 con banda de escenarios](figuras/figura3_proyeccion.png)
 
+### 4.4.3 Validación externa de las proyecciones
+
+**Fuente de datos:** `/api/prediccion/validacion-externa`; `fmi_weo_ecuador.csv` (FMI,
+2026); metas de conectividad de la UIT y la ONU (ITU & Office of the Secretary-General's
+Envoy on Technology, 2022).
+
+Para valorar la plausibilidad de las proyecciones propias, estas se contrastaron con dos
+referencias externas independientes. La primera es un contraste contra un **pronóstico
+institucional**: la proyección del PIB per cápita generada por el sistema (método de Holt,
+seleccionado por backtesting) se comparó con la del *World Economic Outlook* de abril de
+2026 del Fondo Monetario Internacional, que constituye el pronóstico macroeconómico de
+referencia a nivel internacional. Ambas trayectorias resultan consistentes: la diferencia
+absoluta promedio en el período 2025–2030 es de 3,6 %, con una divergencia que crece
+gradualmente desde −1,3 % en 2025 hasta −5,3 % en 2030 (ver Tabla 8). La proyección propia
+es sistemáticamente más conservadora que la del FMI —lo esperable, dado que el método de
+Holt extrapola la tendencia histórica observada sin incorporar los supuestos de política
+económica que el FMI sí modela—, pero se mantiene en el mismo orden de magnitud y con la
+misma dirección, lo que respalda que el módulo prospectivo del sistema produce
+extrapolaciones plausibles y no artefactos del método.
+
+> **Tabla 8.** *Proyección propia del PIB per cápita frente al World Economic Outlook del
+> FMI (USD corrientes).*
+
+| Año | Sistema (Holt) | FMI WEO (abr. 2026) | Diferencia (%) |
+|---|---|---|---|
+| 2025 | 7 103,6 | 7 198,6 | −1,3 |
+| 2026 | 7 332,4 | 7 574,9 | −3,2 |
+| 2027 | 7 561,3 | 7 839,4 | −3,6 |
+| 2028 | 7 790,1 | 8 102,7 | −3,9 |
+| 2029 | 8 019,0 | 8 389,9 | −4,4 |
+| 2030 | 8 247,8 | 8 706,5 | −5,3 |
+
+*Nota.* Elaboración propia a partir de FMI (2026). La proyección propia parte del último
+dato observado del Banco Mundial (2024); la del FMI incorpora estimaciones y supuestos de
+política propios.
+
+La segunda referencia es un contraste contra una **meta normativa**: las metas de
+conectividad universal y significativa al año 2030 establecidas por la Unión Internacional
+de Telecomunicaciones y la Oficina del Enviado para la Tecnología del Secretario General de
+las Naciones Unidas, que fijan como aspiración la universalidad del uso de internet (población
+de 15 años y más) y del acceso de los hogares, y consideran la meta "cumplida o casi
+cumplida" a partir del 95 % (ITU & Office of the Secretary-General's Envoy on Technology,
+2022). El contraste arroja un resultado dual: en el **uso individual de internet**, el
+escenario tendencial del sistema (96,1 % en 2030, serie del Banco Mundial) alcanzaría el
+umbral del 95 % precisamente en 2030, por lo que el Ecuador cumpliría la meta si la
+tendencia se sostiene; en cambio, en el **acceso de los hogares**, el escenario tendencial
+(90,8 % en 2030) quedaría por debajo del umbral, que solo se alcanzaría hacia 2032, y el
+escenario pesimista lo situaría aún más lejos (83,5 % en 2030). Conviene subrayar la
+naturaleza distinta de ambos contrastes: la comparación con el FMI valida el método (dos
+pronósticos independientes convergen), mientras que la meta UIT valora la suficiencia del
+ritmo (a dónde debería llegar el país); que el primero sea favorable y el segundo solo
+parcialmente refuerza la conclusión de §4.4.2: la trayectoria inercial es buena pero no
+basta, especialmente en la dimensión del hogar, donde pesa la brecha territorial y rural
+documentada en §4.2.
+
+## 4.5 Modelo predictivo del acceso a internet a nivel de hogar (profundización del OE3)
+
+**Fuente de datos:** `/api/ml/modelo-acceso`, `/api/ml/evolucion-determinantes`;
+`ml_hogares_tic.csv` (construido desde los microdatos ENEMDU-TIC 2022–2025).
+
+El análisis de §4.3 estableció la asociación entre factores socioeconómicos y acceso a
+internet sobre series agregadas anuales (n = 17 años), un diseño informativo pero limitado
+por el reducido número de observaciones y por la multicolinealidad entre agregados
+nacionales. Para superar esas limitaciones, esta sección desciende al nivel del **hogar
+individual**: se entrenaron modelos de clasificación supervisada que predicen si un hogar
+tiene acceso a internet (variable `vi20` de la ENEMDU-TIC) a partir de sus características
+socioeconómicas, usando los microdatos de la ola de julio de 2025 (8 526 hogares con
+información completa, el 99,1 % de la muestra) ponderados por el factor de expansión.
+
+### 4.5.1 Especificación y desempeño de los modelos
+
+Se entrenaron dos modelos complementarios: una **regresión logística** (interpretable: sus
+coeficientes cuantifican la dirección y magnitud del efecto de cada variable) y un **bosque
+aleatorio** (*Random Forest*; capaz de capturar relaciones no lineales e interacciones). Los
+predictores comprenden el área de residencia, la provincia, la tenencia de la vivienda, el
+tamaño y la composición del hogar (número de miembros, menores de edad, asistencia de algún
+miembro a clases) y las características del jefe de hogar (sexo, edad, nivel de instrucción,
+ocupación, afiliación a la seguridad social e ingreso per cápita del hogar, en logaritmo).
+De forma deliberada se **excluyó el equipamiento tecnológico del hogar** (computadora,
+teléfono inteligente, televisor inteligente) como predictor, pues forma parte del mismo
+constructo que la variable objetivo —el acceso a recursos tecnológicos— y su inclusión
+habría inflado artificialmente el desempeño (fuga de información). Los modelos se evaluaron
+sobre una partición de prueba del 25 % (2 132 hogares), estratificada y nunca vista durante
+el entrenamiento.
+
+Ambos modelos alcanzan un desempeño satisfactorio y prácticamente equivalente: un área bajo
+la curva ROC (AUC) de 0,795 la regresión logística y de 0,797 el bosque aleatorio, con una
+exactitud ponderada de 79,0 % y 78,3 % respectivamente (ver Tabla 9). Que un conjunto de
+variables puramente socioeconómicas —sin ninguna variable tecnológica— permita clasificar
+correctamente a cerca de cuatro de cada cinco hogares constituye, en sí mismo, el hallazgo
+central: **la condición socioeconómica del hogar contiene información suficiente para
+anticipar su acceso a internet**, lo que refuerza a escala micro el rechazo de la hipótesis
+nula establecido en §4.3.3. La equivalencia entre ambos modelos indica, además, que la
+relación es fundamentalmente aditiva y monótona: el bosque aleatorio, pese a su capacidad de
+capturar no linealidades, no supera de forma material al modelo lineal.
+
+> **Tabla 9.** *Desempeño de los modelos de clasificación sobre la partición de prueba
+> (2 132 hogares, ola de julio de 2025; métricas ponderadas por factor de expansión).*
+
+| Métrica | Regresión logística | Random Forest |
+|---|---|---|
+| AUC (ROC) | 0,795 | 0,797 |
+| Exactitud | 0,790 | 0,783 |
+| Precisión | 0,811 | 0,799 |
+| Sensibilidad | 0,926 | 0,934 |
+| F1 | 0,864 | 0,862 |
+
+*Nota.* Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025). Partición
+75 % entrenamiento / 25 % prueba, estratificada por la variable objetivo; semilla fija para
+reproducibilidad. La sensibilidad elevada y la menor especificidad reflejan que la clase
+mayoritaria es tener acceso (71,4 % ponderado): los modelos aciertan más al identificar
+hogares conectados que hogares excluidos.
+
+### 4.5.2 Determinantes del acceso a nivel de hogar
+
+Los coeficientes estandarizados de la regresión logística —cuyas magnitudes son comparables
+entre variables— y las importancias del bosque aleatorio son convergentes en la
+identificación de los determinantes (ver Tabla 10). En la regresión logística, los mayores
+efectos positivos corresponden al tamaño del hogar (β = 1,17; *odds ratio* [OR] = 3,22), al
+nivel de instrucción superior del jefe de hogar (β = 0,92; OR = 2,51 respecto a un jefe sin
+instrucción) y medio (β = 0,85; OR = 2,35), a la presencia de algún miembro que asiste a
+clases (β = 0,60; OR = 1,83) y al ingreso per cápita del hogar (β = 0,52; OR = 1,68). El
+número de menores de 18 años presenta el mayor efecto negativo (β = −0,84; OR = 0,43),
+manteniendo constante el tamaño del hogar: a igual número de miembros, los hogares con más
+niños —típicamente de mayor dependencia económica— tienen menor probabilidad de estar
+conectados. En el bosque aleatorio, el ingreso per cápita es la variable individual más
+importante (22,6 % de la importancia total), seguida del tamaño del hogar (16,4 %) y de la
+edad del jefe (13,8 %).
+
+> **Tabla 10.** *Principales determinantes del acceso a internet del hogar según ambos
+> modelos (ola de julio de 2025).*
+
+| Variable | β (logística, estandarizado) | Odds ratio | Importancia RF |
+|---|---|---|---|
+| Número de miembros del hogar | +1,17 | 3,22 | 0,164 |
+| Instrucción del jefe: superior | +0,92 | 2,51 | 0,020 |
+| Instrucción del jefe: media/bachillerato | +0,85 | 2,35 | 0,024 |
+| Número de menores de 18 años | −0,84 | 0,43 | 0,061 |
+| Algún miembro asiste a clases | +0,60 | 1,83 | 0,054 |
+| Ingreso per cápita (log) | +0,52 | 1,68 | 0,226 |
+| Jefe afiliado a seguro social | +0,29 | 1,34 | 0,047 |
+| Edad del jefe de hogar | −0,27 | 0,77 | 0,138 |
+
+*Nota.* Elaboración propia. Los coeficientes de la regresión logística están estandarizados
+(comparables entre sí); el odds ratio indica cuántas veces aumenta (>1) o disminuye (<1) la
+probabilidad relativa de acceso por cada desviación estándar de la variable (o frente a la
+categoría de referencia). La importancia del Random Forest es la reducción media de
+impureza (las 37 variables del modelo suman 1). Las categorías de instrucción se comparan
+contra "sin instrucción"; las variables de provincia se incluyen como control y se omiten
+de la tabla.
+
+Estos resultados confirman a nivel micro los tres determinantes que el análisis agregado
+(§4.3) y la literatura (Chinn & Fairlie, 2007; Botello-Peñaloza, 2015) identifican: el
+**ingreso**, la **educación** y la **composición del hogar**, y añaden matices que el
+análisis agregado no podía revelar: el efecto protector de tener miembros estudiando
+—coherente con la demanda educativa de conectividad—, la penalización asociada a la
+dependencia infantil y el efecto negativo de la edad del jefe de hogar, que apunta a una
+brecha generacional. Cabe reiterar que, por tratarse de datos observacionales de corte
+transversal, estos coeficientes describen asociaciones y no efectos causales.
+
+> **Figura 4.** *Determinantes socioeconómicos del acceso a internet del hogar según la
+> regresión logística y el Random Forest (2025).* (Página *Modelo IA* del sistema; ver Anexo
+> G.) *Nota. Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025).*
+
+![Figura 4. Determinantes socioeconómicos del acceso a internet del hogar según ambos modelos](figuras/figura4_modelo_ml.png)
+
+### 4.5.3 Evolución de los determinantes (2022–2025)
+
+Para examinar la estabilidad temporal de los determinantes, la regresión logística se
+reentrenó de forma independiente para cada ola anual disponible (2022, 2023, 2024 y 2025;
+entre 8 525 y 8 860 hogares por ola). Dos hallazgos destacan. Primero, la **capacidad
+predictiva del modelo disminuye de forma monótona**: el AUC pasa de 0,834 en 2022 a 0,829
+(2023), 0,819 (2024) y 0,795 (2025). Dado que los predictores son exclusivamente
+socioeconómicos, esta caída admite una lectura sustantiva: a medida que el acceso se
+masifica (del 60,4 % de los hogares en 2022 al 71,3 % en 2025), el acceso deja de estar tan
+estrictamente estratificado por la condición socioeconómica; la conectividad se "des-elitiza"
+y los factores socioeconómicos pierden —gradualmente— poder de discriminación. Segundo, la
+**jerarquía de los determinantes se mantiene estable**: el tamaño del hogar (β entre 1,17 y
+1,30), el número de menores (β entre −0,80 y −0,99) y el ingreso per cápita (β entre 0,52 y
+0,74) conservan su signo y orden de magnitud en las cuatro olas, lo que respalda la robustez
+de los hallazgos de §4.5.2 frente al año concreto de medición.
+
+## 4.6 Perfiles territoriales de la brecha digital (profundización del OE2)
+
+**Fuente de datos:** `/api/ml/clustering-provincias`; `inec_tic_provincias.csv`.
+
+El análisis provincial de §4.2.5 ordenó las provincias en un ranking unidimensional. Esta
+sección lo complementa con una **tipología multidimensional**: se agruparon las 24 provincias
+mediante el algoritmo K-means (aprendizaje no supervisado) sobre cuatro rasgos estandarizados
+de su perfil de brecha digital en 2025: el acceso total a internet del hogar, el acceso en el
+área rural, la brecha interna urbano-rural y la variación del acceso total entre 2022 y 2025.
+El número de grupos se seleccionó maximizando el coeficiente de silueta —una medida de la
+calidad del agrupamiento— en el rango de 2 a 5, resultando óptimo k = 3 (silueta = 0,35).
+
+El agrupamiento revela tres perfiles territoriales nítidos (ver Tabla 11):
+
+- **Conectividad alta** (10 provincias: Azuay, Cañar, Carchi, El Oro, Manabí, Pichincha,
+  Tungurahua, Zamora Chinchipe, Sucumbíos y Santo Domingo de los Tsáchilas): acceso promedio
+  de 78,0 %, con un área rural relativamente integrada (73,5 %) y, en consecuencia, una
+  brecha urbano-rural interna reducida (6,9 pp). Es además el grupo que más avanzó en el
+  período (+18,7 pp desde 2022).
+- **Conectividad media con rezago rural** (13 provincias: Bolívar, Cotopaxi, Chimborazo,
+  Esmeraldas, Guayas, Imbabura, Loja, Los Ríos, Morona Santiago, Napo, Galápagos, Orellana y
+  Santa Elena): acceso promedio de 64,8 %, pero con un área rural claramente rezagada
+  (52,6 %) y una brecha interna de 24,0 pp, más de tres veces la del primer grupo. Su avance
+  (+15,6 pp) fue algo menor.
+- **Rezago crítico** (1 provincia: Pastaza): acceso de 20,3 %, área rural de 15,6 %, la
+  brecha interna más extrema del país (56,3 pp) y, a contracorriente de todo el resto, una
+  variación **negativa** (−2,8 pp desde 2022). El algoritmo aísla a Pastaza en un grupo
+  propio: su perfil no es una versión más pobre del grupo intermedio, sino un caso
+  cualitativamente distinto.
+
+> **Tabla 11.** *Perfiles territoriales de brecha digital identificados por K-means
+> (promedios por grupo, 2025).*
+
+| Perfil | Provincias | Acceso total (%) | Acceso rural (%) | Brecha U-R (pp) | Variación 2022–2025 (pp) |
+|---|---|---|---|---|---|
+| Conectividad alta | 10 | 78,0 | 73,5 | 6,9 | +18,7 |
+| Conectividad media / rezago rural | 13 | 64,8 | 52,6 | 24,0 | +15,6 |
+| Rezago crítico | 1 (Pastaza) | 20,3 | 15,6 | 56,3 | −2,8 |
+
+*Nota.* Elaboración propia a partir de la re-agregación de microdatos ENEMDU-TIC (INEC,
+2025). K-means sobre rasgos estandarizados (k-means++, 10 inicializaciones); k = 3
+seleccionado por coeficiente de silueta (0,35) frente a k = 2 (0,34), k = 4 (0,32) y k = 5
+(0,33). Se excluyen las zonas no delimitadas.
+
+Dos implicaciones se desprenden de esta tipología. La primera es que **la brecha relevante
+dentro de la mayoría del territorio es la urbano-rural interna**: 13 provincias que
+concentran a la mayor parte de la población —incluida Guayas, la más poblada del país—
+pertenecen al perfil intermedio, cuyo problema característico no es el acceso urbano sino el
+rezago de sus zonas rurales. La segunda es que la política pública no enfrenta un continuo
+homogéneo sino **tres problemas distintos**: mantener y universalizar en el primer grupo,
+cerrar la brecha rural interna en el segundo, e intervenir de forma integral y prioritaria
+en Pastaza, cuyo retroceso mientras el resto del país avanza (ya señalado en §4.2.5) queda
+aquí formalizado como un perfil territorial propio. Esta tipología, visualizada como mapa
+coroplético en la página *Modelo IA* del sistema, ofrece un criterio de focalización
+directamente accionable que el promedio nacional oculta.
+
+> **Figura 5.** *Mapa de los perfiles territoriales de brecha digital identificados por
+> K-means (2025).* *Nota. Elaboración propia a partir de la re-agregación de microdatos
+> ENEMDU-TIC (INEC, 2025); límites provinciales de geoBoundaries.*
+
+![Figura 5. Mapa de los perfiles territoriales de brecha digital identificados por K-means](figuras/figura5_clusters.png)
+
 ---
 
 > **Verificación de trazabilidad:** cada §4.x responde a su objetivo específico (OE1–OE4)
-> y alimenta su conclusión (C1–C4). Toda cifra que aparezca en el resumen, la discusión o
-> las conclusiones debe aparecer primero aquí, con su fuente.
+> y alimenta su conclusión (C1–C4); §4.5 profundiza el OE3 a nivel de microdato y §4.6
+> profundiza la dimensión territorial del OE2. Toda cifra que aparezca en el resumen, la
+> discusión o las conclusiones debe aparecer primero aquí, con su fuente.
