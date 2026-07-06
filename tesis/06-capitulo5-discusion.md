@@ -1,19 +1,15 @@
-# Capítulo V — Discusión
+# Capítulo VI — Discusión
 
-> Extensión orientativa: 4–8 páginas. Contrasta los resultados (Cap. IV) con el marco
-> teórico y los antecedentes (Cap. II): ¿coinciden, contradicen, amplían? Explica el
-> porqué. No introduce cifras nuevas: discute las ya presentadas.
-
-Este capítulo interpreta los resultados del Capítulo IV a la luz del marco teórico y los
-antecedentes del Capítulo II. La discusión se organiza por objetivo específico y culmina con
-las limitaciones del estudio. El argumento general que recorre el capítulo es que los
+Este capítulo interpreta los resultados del Capítulo IV —y la propuesta tecnológica del
+Capítulo V— a la luz del marco teórico y los antecedentes del Capítulo II. La discusión se
+organiza por objetivo específico y culmina con las limitaciones del estudio. El argumento general que recorre el capítulo es que los
 hallazgos empíricos del caso ecuatoriano confirman, con matices, el modelo teórico según el
 cual la brecha digital es una expresión tecnológica de desigualdades socioeconómicas
 estructurales.
 
-## 5.1 Discusión por objetivo
+## 6.1 Discusión por objetivo
 
-### 5.1.1 Sobre la evolución histórica (OE1)
+### 6.1.1 Sobre la evolución histórica (OE1)
 
 Los resultados muestran un crecimiento sostenido y estadísticamente robusto del acceso a
 internet —de 32,4 % a 71,3 % de los hogares y de 45,6 % a 80,1 % de las personas entre 2014 y
@@ -28,7 +24,7 @@ recomponen antes que cerrarse de manera mecánica. Asimismo, el salto de adopci�
 pandemia de COVID-19, que aceleró la incorporación digital pero sobre una estructura de
 desigualdad preexistente.
 
-### 5.1.2 Sobre el diagnóstico actual (OE2)
+### 6.1.2 Sobre el diagnóstico actual (OE2)
 
 El diagnóstico de 2025 confirma que la brecha digital ecuatoriana reproduce las desigualdades
 socioeconómicas, en línea con el marco de Hilbert (2011) y la evidencia regional de la CEPAL
@@ -59,7 +55,7 @@ promedio provincial hacia la brecha *dentro* de cada provincia. Finalmente, la p
 rezagada del Ecuador frente a la región (§4.2.6) es consistente con la brecha global descrita
 por Norris (2001) y con el diagnóstico del Banco Mundial (2024).
 
-### 5.1.3 Sobre la relación socioeconómica (OE3)
+### 6.1.3 Sobre la relación socioeconómica (OE3)
 
 El contraste de hipótesis (§4.3) respalda el modelo teórico de determinantes: la fuerte
 correlación del uso de internet con el PIB per cápita (*r* = 0,93) y con la pobreza
@@ -99,7 +95,7 @@ documentaron la reducción gradual —sin desaparición— de la brecha educativ
 a medida que el acceso se masifica, pierde estratificación socioeconómica; la desigualdad no
 desaparece, pero se atenúa en el margen.
 
-### 5.1.4 Sobre las proyecciones (OE4)
+### 6.1.4 Sobre las proyecciones (OE4)
 
 Las proyecciones (§4.4) sugieren que, de mantenerse las tendencias, el uso de internet
 superaría el 95 % y el acceso de los hogares rondaría el 91 % hacia 2030. Estos escenarios son
@@ -128,7 +124,28 @@ individuales (datos móviles) antes de que sus hogares dispongan de una conexió
 que la meta más exigente —y la que mejor refleja la infraestructura— sigue requiriendo
 intervención deliberada.
 
-## 5.2 Limitaciones del estudio
+### 6.1.5 Sobre el producto tecnológico del proyecto integrador
+
+El sistema de analítica desarrollado cumple una función metodológica y aplicada: integra
+fuentes oficiales dispersas, automatiza los cálculos principales y presenta los resultados en
+un dashboard reproducible. Esto es coherente con la modalidad de proyecto integrador, en la que
+la memoria escrita debe evidenciar no solo el diagnóstico del problema, sino también una
+propuesta tecnológica vinculada con la formación profesional. En este caso, el producto no
+pretende reemplazar los tabulados oficiales del INEC ni los indicadores del Banco Mundial; su
+aporte consiste en articularlos en un flujo común de descarga, limpieza, análisis, predicción y
+visualización. De esta forma, el artefacto tecnológico fortalece la trazabilidad de la tesis:
+cada resultado puede ubicarse en una fuente, un script, un endpoint y una vista del dashboard.
+
+La principal fortaleza del producto es su reproducibilidad. Frente a una problemática cuyos
+datos suelen estar dispersos en portales, archivos ZIP, hojas de cálculo y formatos
+heterogéneos, la API y el dashboard permiten consultar los hallazgos sin repetir manualmente el
+proceso de integración. Su límite, en cambio, es que se trata de una herramienta analítica de
+apoyo a la investigación y no de una plataforma institucional en producción; por ello no
+incluye autenticación, gestión multiusuario ni actualización automática programada. Esta
+delimitación es adecuada para el alcance del estudio, pero marca una línea clara para trabajos
+futuros orientados a despliegue institucional.
+
+## 6.2 Limitaciones del estudio
 
 Los hallazgos deben interpretarse considerando las siguientes limitaciones:
 
@@ -141,7 +158,7 @@ Los hallazgos deben interpretarse considerando las siguientes limitaciones:
   atraviesan.
 - **Multicolinealidad en el modelo explicativo.** La alta correlación entre los factores
   socioeconómicos limita la interpretación de los coeficientes individuales de la regresión
-  múltiple, como se discutió en §5.1.3.
+  múltiple, como se discutió en §6.1.3.
 - **Naturaleza observacional y secundaria de los datos.** Tanto el análisis agregado como el
   modelo de nivel de hogar se basan en datos observacionales oficiales; describen asociaciones,
   no efectos causales, y se asume el diseño muestral del INEC.
@@ -161,6 +178,10 @@ Los hallazgos deben interpretarse considerando las siguientes limitaciones:
 - **Alcance limitado al primer nivel de la brecha.** El estudio mide acceso y uso (primer
   nivel), pero no las habilidades ni los resultados del uso (segundo y tercer nivel; Hargittai,
   2002; van Dijk, 2020), que requerirían instrumentos distintos.
+- **Alcance del producto tecnológico.** El dashboard fue desarrollado como artefacto de
+  investigación reproducible, no como sistema institucional en producción. Por ello, su
+  evaluación se limita a la consistencia funcional y analítica de sus vistas, endpoints y datos,
+  sin incluir pruebas de carga, seguridad o adopción por usuarios finales.
 
 Estas limitaciones no invalidan los hallazgos, pero delimitan su alcance y fundamentan las
 líneas de investigación futura propuestas en las conclusiones.

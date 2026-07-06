@@ -106,8 +106,6 @@ endpoints de la API.
 | `/provincias` | Brecha Digital por Provincia | Acceso a internet en el hogar por provincia (24 provincias, 2022–2025), con mapa coroplético, ranking, desagregación urbano-rural y brecha territorial. |
 | `/proyecciones` | Proyecciones al Futuro | Proyecciones de series TIC/Banco Mundial con regresión lineal y Holt, cierre de la brecha urbano-rural, modelo explicativo de regresión múltiple y validación externa (FMI WEO y metas UIT 2030). |
 | `/modelo-ia` | Modelo IA | Modelo predictivo del acceso a internet del hogar (regresión logística + Random Forest sobre microdatos ENEMDU-TIC), evolución de determinantes 2022–2025 y mapa de perfiles territoriales por K-means. |
-| `/comparativo` | Comparativo Regional | Posición del Ecuador frente a los países de la región en los principales indicadores. |
-| `/microdatos` | Microdatos | Exploración de los agregados construidos desde microdatos ENEMDU. |
 
 ## Datos
 

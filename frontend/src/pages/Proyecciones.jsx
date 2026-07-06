@@ -3,7 +3,7 @@ import { useApi } from "../services/useApi";
 import { api } from "../services/api";
 import { Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote } from "../components/ui";
 import { axisProps, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
-import { colors, chart as C } from "../theme";
+import { series } from "../theme";
 import {
   ComposedChart, Area, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
   ReferenceLine,
@@ -75,10 +75,10 @@ export default function Proyecciones() {
                     <ReferenceLine x={ultimoAnio} stroke="#9aa0ad" strokeDasharray="3 3"
                       label={{ value: "Proyección →", position: "insideTopRight", fontSize: 11, fill: "#9aa0ad" }} />
                     <Area dataKey="pesimista" stackId="banda" stroke="none" fill="transparent" name="IC 80% inferior" legendType="none" />
-                    <Area dataKey="rango" stackId="banda" stroke="none" fill={C[0]} fillOpacity={0.15} name="Intervalo de confianza 80%" />
-                    <Line dataKey="historico" stroke={colors.ink} strokeWidth={2.5} dot={{ r: 3 }} name="Histórico" connectNulls />
-                    <Line dataKey="tendencial" stroke={C[0]} strokeWidth={2.5} strokeDasharray="6 4" dot={{ r: 3 }} name="Proyección (tendencial)"
-                      connectNulls label={lastPointLabel(chartData, "tendencial", C[0], unidad)} />
+                    <Area dataKey="rango" stackId="banda" stroke="none" fill={series.intervalo} fillOpacity={0.15} name="Intervalo de confianza 80%" />
+                    <Line dataKey="historico" stroke={series.historico} strokeWidth={2.5} dot={{ r: 3 }} name="Histórico" connectNulls />
+                    <Line dataKey="tendencial" stroke={series.proyeccion} strokeWidth={2.5} strokeDasharray="6 4" dot={{ r: 3 }} name="Proyección (tendencial)"
+                      connectNulls label={lastPointLabel(chartData, "tendencial", series.proyeccion, unidad)} />
                   </ComposedChart>
                 </ResponsiveContainer>
                 <FuenteNote fuente={pred.data.fuente || "Serie historica del backend"} periodo={periodFromHistorico(pred.data.historico)} unidad={unidad || "valor"} />

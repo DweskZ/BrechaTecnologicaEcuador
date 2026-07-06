@@ -16,8 +16,11 @@ CARRERA DE INGENIERÍA EN SOFTWARE
 Trabajo de Integración Curricular — Proyecto Integrador
 previo a la obtención del título de Ingeniero en Software
 
-**Autor:** Luis Emilio Figueroa Arteaga
-**Tutor:** [INSERTAR: nombre del tutor]
+**Autores:**
+Luis Emilio Figueroa Arteaga
+Carlos Chile Silva
+
+**Tutor:** Por confirmar
 
 Manta — Ecuador
 2026
@@ -26,18 +29,51 @@ Manta — Ecuador
 
 ---
 
-## Certificación del tutor / declaración de autoría / cesión de derechos
+## Certificación del director de trabajo de titulación
 
-> [PENDIENTE: usar los formatos institucionales oficiales de la ULEAM. No se redactan
-> aquí porque son plantillas administrativas con firmas.]
+En calidad de docente tutor(a) de la Facultad de Ciencias de la Vida y Tecnologías de la
+Universidad Laica "Eloy Alfaro" de Manabí, CERTIFICO: haber dirigido y revisado el trabajo de
+titulación bajo la autoría de los estudiantes **Luis Emilio Figueroa Arteaga** y **Carlos Chile
+Silva**, legalmente matriculados en la carrera de Software, período académico 2025-2026, bajo la
+opción de titulación de Proyecto Integrador, cuyo tema es "*Analítica de datos sobre factores
+socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador*". La presente
+investigación ha sido desarrollada en apego a los requisitos académicos exigidos por el
+Reglamento de Régimen Académico, reuniendo los méritos suficientes para ser sometida a la
+evaluación del tribunal de titulación.
+
+Manta, ____ de ____________ de 2026.
+
+Lo certifico,
+
+Ing. ____________________ — Docente Tutor *(por confirmar)*
+
+## Tribunal de sustentación
+
+Trabajo de titulación modalidad Proyecto Integrador, previo a la obtención del título de
+**Ingeniero en Software**. Tribunal examinador que declara APROBADO el trabajo:
+
+- Presidente del tribunal: ____________________
+- Miembro del tribunal: ____________________
+- Miembro del tribunal: ____________________
+
+Manta, ____ de ____________ de 2026.
+
+## Declaración expresa de autoría
+
+Nosotros, **Luis Emilio Figueroa Arteaga** (C.I.: __________) y **Carlos Chile Silva**
+(C.I.: __________), estudiantes de la Universidad Laica "Eloy Alfaro" de Manabí, Facultad de
+Ciencias de la Vida y Tecnologías, carrera de Software, libre y voluntariamente declaramos que
+el trabajo de titulación "*Analítica de datos sobre factores socioeconómicos y su impacto en el
+acceso a recursos tecnológicos en el Ecuador*" es de nuestra exclusiva responsabilidad, excepto
+aquellas partes que se encuentran debidamente citadas.
 
 ## Dedicatoria
 
-> [OPCIONAL: breve.]
+*(Texto de dedicatoria a incorporar por los autores.)*
 
-## Agradecimientos
+## Agradecimiento
 
-> [OPCIONAL: breve.]
+*(Texto de agradecimiento a incorporar por los autores.)*
 
 ## Índice general
 

@@ -1,9 +1,4 @@
-# Capítulo IV — Resultados y análisis
-
-> Extensión orientativa: 12–20 páginas. **El corazón empírico. Solo datos reales.**
-> Organizado por objetivo específico. Patrón por hallazgo: (1) enunciar el dato, (2)
-> remitir a la tabla/figura, (3) interpretar respecto al objetivo y la teoría, (4) acotar.
-> Cada cifra se obtiene del endpoint o CSV indicado.
+# Capítulo IV — Análisis y presentación de resultados
 
 El presente capítulo expone los resultados del análisis de los factores socioeconómicos y
 su relación con el acceso a recursos tecnológicos en el Ecuador. La presentación sigue el
@@ -95,8 +90,7 @@ R² provienen de una regresión lineal sobre el tiempo. La serie TIC del INEC no
 dato para 2021.
 
 > **Figura 1.** *Evolución del acceso y uso de internet en el Ecuador, 2014–2025, con la
-> brecha urbano-rural.* (Página *Tendencias* del sistema; ver Anexo G.) *Nota. Elaboración
-> propia a partir de INEC (2025).*
+> brecha urbano-rural.* *Nota. Elaboración propia a partir de INEC (2025).*
 
 ![Figura 1. Evolución del acceso y uso de internet en Ecuador, 2014-2025, con la brecha urbano-rural](figuras/figura1_tendencia.png)
 
@@ -239,9 +233,8 @@ por 100 habitantes), por encima de Colombia, Bolivia y Perú. Esta comparación 
 pese al avance interno, el Ecuador no ha cerrado su distancia respecto a los países líderes
 de la región en el acceso individual a internet.
 
-> **Figura 2.** *Brecha digital por provincia y comparación regional (2024–2025).* (Páginas
-> *Provincias* y *Comparativo* del sistema; ver Anexo G.) *Nota. Elaboración propia a partir
-> de INEC (2025) y Banco Mundial (2026).*
+> **Figura 2.** *Brecha digital por provincia y comparación regional (2024–2025).* *Nota.
+> Elaboración propia a partir de INEC (2025) y Banco Mundial (2026).*
 
 ![Figura 2. Brecha digital por provincia y comparación regional](figuras/figura2_brechas.png)
 
@@ -401,8 +394,8 @@ lectura correcta no es "la brecha se cerrará el año X", sino que **con los dat
 disponibles no puede estimarse de forma confiable cuándo se cerraría** ninguna de las dos
 brechas —hogares o personas— si solo se extrapola la tendencia pasada.
 
-> **Figura 3.** *Proyección del acceso a internet al 2030 con banda de escenarios.* (Página
-> *Proyecciones* del sistema; ver Anexo G.) *Nota. Elaboración propia.*
+> **Figura 3.** *Proyección del acceso a internet al 2030 con banda de escenarios.* *Nota.
+> Elaboración propia.*
 
 ![Figura 3. Proyección del acceso a internet al 2030 con banda de escenarios](figuras/figura3_proyeccion.png)
 
@@ -656,3 +649,8 @@ directamente accionable que el promedio nacional oculta.
 > y alimenta su conclusión (C1–C4); §4.5 profundiza el OE3 a nivel de microdato y §4.6
 > profundiza la dimensión territorial del OE2. Toda cifra que aparezca en el resumen, la
 > discusión o las conclusiones debe aparecer primero aquí, con su fuente.
+
+> El resultado tecnológico del proyecto integrador —el sistema de analítica que produce,
+> integra y visualiza los datos presentados en este capítulo— se elabora y valida como
+> propuesta en el Capítulo V — Marco Propositivo, donde se documenta su descripción, los
+> recursos empleados, las etapas de desarrollo y su validación funcional (Anexo G).

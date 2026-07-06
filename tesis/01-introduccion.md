@@ -60,7 +60,13 @@ explicativa) y su proyección futura (dimensión prospectiva). De este modo, el 
 describe la brecha, sino que la explica y la proyecta, ofreciendo además un instrumento
 analítico —una interfaz de programación de aplicaciones (API) y un tablero interactivo con seis
 páginas de visualización— para su exploración por parte de investigadores, estudiantes y
-tomadores de decisión.
+tomadores de decisión. Esta decisión de diseño es consistente con el contexto institucional del
+trabajo de titulación en la Universidad Laica Eloy Alfaro de Manabí (ULEAM): en la colección
+de Ingeniería en Sistemas del repositorio institucional predominan los trabajos orientados a
+resolver un problema concreto mediante un artefacto tecnológico, incluidos los presentados bajo
+la modalidad de proyecto integrador, por lo que en esta investigación el dashboard se asume
+como un instrumento de apoyo a la argumentación empírica y no como un fin autónomo en sí mismo
+(Universidad Laica "Eloy Alfaro" de Manabí, s. f.).
 
 La relevancia de este trabajo es, a la vez, teórica, práctica y social. En lo teórico, permite
 contrastar si los determinantes de la brecha digital identificados por la literatura
@@ -72,13 +78,16 @@ están más excluidos digitalmente, un insumo directo para la Agenda de Transfor
 del Ecuador 2022-2025 (§2.3), cuyos ejes de infraestructura y de inclusión digital dependen de
 un diagnóstico focalizado para asignar recursos con eficacia.
 
-El presente trabajo se organiza en cinco capítulos. El Capítulo I plantea el problema, la
-pregunta de investigación, los objetivos, la justificación, la hipótesis y la delimitación del
-estudio; el Capítulo II desarrolla el marco teórico, revisando los antecedentes
-internacionales, regionales y nacionales y las bases teóricas y de política pública que
-sustentan la investigación; el Capítulo III describe la metodología, con el enfoque, el diseño,
-la población y muestra, y las técnicas de recolección y análisis empleadas; el Capítulo IV
-presenta los resultados organizados según los cuatro objetivos específicos; y el Capítulo V
+El presente trabajo se organiza en seis capítulos. El Capítulo I plantea el problema —con su
+análisis macro, meso y micro—, la pregunta de investigación, los objetivos, la justificación,
+los impactos esperados, la hipótesis y la delimitación del estudio; el Capítulo II desarrolla el
+marco teórico, revisando los antecedentes internacionales, regionales y nacionales, las bases
+teóricas y el marco legal y de política pública que sustentan la investigación; el Capítulo III
+—marco investigativo— describe el diseño metodológico, con el enfoque, el diseño, la población y
+muestra, y las técnicas de recolección y análisis empleadas; el Capítulo IV presenta el análisis
+y los resultados organizados según los cuatro objetivos específicos; el Capítulo V —marco
+propositivo— elabora la propuesta tecnológica del proyecto integrador (el sistema de analítica),
+describiendo sus recursos, sus etapas de desarrollo y su validación funcional; y el Capítulo VI
 discute los hallazgos a la luz del marco teórico y reconoce las limitaciones del estudio.
 Finalmente, se exponen las conclusiones y recomendaciones, las referencias bibliográficas y los
 anexos que documentan las fuentes, el procesamiento de datos y la arquitectura del sistema

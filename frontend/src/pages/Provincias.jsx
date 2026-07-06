@@ -5,17 +5,29 @@ import {
   Card, KpiCard, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote, SegmentedControl,
 } from "../components/ui";
 import { axisProps, gridProps } from "../components/chartUtils";
-import { colors, sequentialBlue } from "../theme";
+import { colors } from "../theme";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, ReferenceLine,
 } from "recharts";
 import EcuadorMap from "../components/EcuadorMap";
 
-function scaleColor(value, min, max) {
-  if (max === min) return sequentialBlue[2];
-  const t = (value - min) / (max - min);
-  const index = Math.min(sequentialBlue.length - 1, Math.max(0, Math.floor(t * sequentialBlue.length)));
-  return sequentialBlue[index];
+const aboveAverageScale = ["#d7e8f8", "#9fc3e6", "#5b95cb", "#2f6da8", "#0f4f8a"];
+const belowAverageScale = ["#fde6db", "#f7c7ae", "#ef9a73", "#d96c43", "#b64a2a"];
+
+function scaleColor(value, min, max, pivot) {
+  if (max === min) return aboveAverageScale[2];
+
+  if (value >= pivot) {
+    const upperDenominator = Math.max(max - pivot, 1);
+    const t = (value - pivot) / upperDenominator;
+    const index = Math.min(aboveAverageScale.length - 1, Math.max(0, Math.floor(t * aboveAverageScale.length)));
+    return aboveAverageScale[index];
+  }
+
+  const lowerDenominator = Math.max(pivot - min, 1);
+  const t = (pivot - value) / lowerDenominator;
+  const index = Math.min(belowAverageScale.length - 1, Math.max(0, Math.floor(t * belowAverageScale.length)));
+  return belowAverageScale[index];
 }
 
 export default function Provincias() {
@@ -77,7 +89,7 @@ function Contenido({ data, setAnio }) {
           Intensidad azul proporcional al porcentaje de hogares con internet: más oscuro, mayor acceso.
           La escala de un solo tono sobrevive daltonismo e impresión en blanco y negro.
         </ChartNote>
-        <MapaAcceso provincias={provincias} min={min} max={max} anio={anioActual} />
+        <MapaAcceso provincias={provincias} min={min} max={max} nacional={nacional} anio={anioActual} />
         <FuenteNote fuente="INEC, ENEMDU-TIC microdatos ponderados" periodo={String(anioActual)} unidad="%" />
       </Card>
 
@@ -86,7 +98,7 @@ function Contenido({ data, setAnio }) {
       </SectionTitle>
       <Card style={{ marginBottom: 24 }}>
         <ChartNote>
-          Provincias ordenadas de mayor a menor. La intensidad azul codifica acceso, para sobrevivir daltonismo e impresion en blanco y negro; la linea vertical marca el promedio nacional.
+          Provincias ordenadas de mayor a menor. Los tonos frios muestran provincias por encima del promedio nacional y los tonos calidos, por debajo; la linea vertical marca ese promedio.
         </ChartNote>
         <ResponsiveContainer width="100%" height={Math.max(420, provincias.length * 22)}>
           <BarChart data={chartData} layout="vertical" margin={{ left: 10, right: 30 }}>
@@ -96,9 +108,9 @@ function Contenido({ data, setAnio }) {
             <Tooltip formatter={(v) => [`${v}%`, "Hogares con internet"]} />
             <ReferenceLine x={nacional} stroke={colors.ink} strokeDasharray="4 4"
               label={{ value: `Nacional ${nacional}%`, position: "top", fontSize: 12, fill: colors.ink }} />
-            <Bar dataKey="valor" radius={[0, 4, 4, 0]} isAnimationActive={false}>
+              <Bar dataKey="valor" radius={[0, 4, 4, 0]} isAnimationActive={false}>
               {chartData.map((d) => (
-                <Cell key={d.name} fill={scaleColor(d.valor, min, max)} />
+                <Cell key={d.name} fill={scaleColor(d.valor, min, max, nacional)} />
               ))}
             </Bar>
           </BarChart>
@@ -108,38 +120,42 @@ function Contenido({ data, setAnio }) {
 
       <SectionTitle>Detalle por provincia y area</SectionTitle>
       <Card>
-        <TablaProvincias provincias={provincias} min={min} max={max} />
+        <TablaProvincias provincias={provincias} min={min} max={max} nacional={nacional} />
       </Card>
     </div>
   );
 }
 
-function MapaAcceso({ provincias, min, max, anio }) {
+function MapaAcceso({ provincias, min, max, nacional, anio }) {
   const valueByCode = {};
   provincias.forEach((p) => {
     valueByCode[String(p.provincia_codigo).padStart(2, "0")] = p;
   });
+  const leyenda = [...belowAverageScale].reverse().concat(aboveAverageScale);
   return (
     <div style={{ maxWidth: 720, margin: "0 auto" }}>
       <EcuadorMap
         valueByCode={valueByCode}
-        colorFor={(p) => scaleColor(p.total, min, max)}
+        colorFor={(p) => scaleColor(p.total, min, max, nacional)}
         labelFor={(nombre, p) => p
           ? `${nombre} — ${p.total}% de hogares con internet (${anio})${p.brecha_urbano_rural != null ? ` · brecha U-R ${p.brecha_urbano_rural} pp` : ""}`
           : `${nombre} — sin datos`}
       />
       <div style={{ display: "flex", alignItems: "center", gap: 4, marginTop: 10, justifyContent: "center" }}>
         <span style={{ fontSize: 12, color: colors.muted, marginRight: 4 }}>{min}%</span>
-        {sequentialBlue.map((c) => (
-          <span key={c} style={{ width: 34, height: 12, background: c, display: "inline-block", borderRadius: 2 }} />
+        {leyenda.map((c, i) => (
+          <span key={`${c}-${i}`} style={{ width: 24, height: 12, background: c, display: "inline-block", borderRadius: 2 }} />
         ))}
         <span style={{ fontSize: 12, color: colors.muted, marginLeft: 4 }}>{max}%</span>
       </div>
+      <p style={{ fontSize: 11, color: colors.muted, textAlign: "center", margin: "6px 0 0" }}>
+        Tonos cálidos: por debajo del promedio nacional ({nacional}%) · tonos fríos: por encima.
+      </p>
     </div>
   );
 }
 
-function TablaProvincias({ provincias, min, max }) {
+function TablaProvincias({ provincias, min, max, nacional }) {
   const th = {
     textAlign: "left", padding: "10px 12px", fontSize: 12, fontWeight: 700,
     color: colors.faint, textTransform: "uppercase", letterSpacing: "0.04em",
@@ -169,7 +185,7 @@ function TablaProvincias({ provincias, min, max }) {
               <td style={{ ...td, fontWeight: 600 }}>
                 <span style={{
                   display: "inline-block", width: 10, height: 10, borderRadius: 3, marginRight: 8,
-                  background: scaleColor(p.total, min, max),
+                  background: scaleColor(p.total, min, max, nacional),
                 }} />
                 {p.provincia}
               </td>

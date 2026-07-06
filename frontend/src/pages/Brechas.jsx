@@ -4,8 +4,8 @@ import { api } from "../services/api";
 import {
   Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote, SegmentedControl,
 } from "../components/ui";
-import { axisProps, dotShapes, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
-import { colors, chart as C } from "../theme";
+import { axisProps, dotShapes, gridProps, legendProps } from "../components/chartUtils";
+import { colors, series } from "../theme";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
   LineChart, Line,
@@ -46,11 +46,17 @@ function BrechaUrbanoRural({ data }) {
   if (data.error) return <ErrorMsg message={data.error} />;
 
   const indicadores = [...new Set(data.data.map((d) => d.indicador))];
+  const gridStyle = {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))",
+    maxWidth: 1240,
+    gap: 20,
+  };
 
   return (
-    <div style={responsiveTwoCol}>
+    <div style={gridStyle}>
       {indicadores.map((ind) => {
-        const series = data.data
+        const chartData = data.data
           .filter((d) => d.indicador === ind)
           .sort((a, b) => a.anio - b.anio);
         const label = cleanIndicator(ind);
@@ -60,18 +66,18 @@ function BrechaUrbanoRural({ data }) {
               Compara el indicador en area urbana y rural; la linea punteada muestra la brecha en puntos porcentuales.
             </ChartNote>
             <ResponsiveContainer width="100%" height={260}>
-              <LineChart data={series}>
+              <LineChart data={chartData}>
                 <CartesianGrid {...gridProps} />
                 <XAxis dataKey="anio" {...axisProps} />
                 <YAxis {...axisProps} unit="%" />
                 <Tooltip formatter={(v, n) => [`${v}${n === "Brecha" ? " pp" : "%"}`, n]} />
                 <Legend {...legendProps} />
-                <Line type="monotone" dataKey="urbana" stroke={C[0]} strokeWidth={2.25} name="Urbana" dot={dotShapes[0]} legendType="circle" />
-                <Line type="monotone" dataKey="rural" stroke={C[1]} strokeWidth={2.25} name="Rural" dot={dotShapes[1]} legendType="square" />
-                <Line type="monotone" dataKey="brecha" stroke={C[3]} strokeWidth={2.25} name="Brecha" strokeDasharray="5 5" dot={dotShapes[2]} legendType="triangle" />
+                <Line type="monotone" dataKey="urbana" stroke={series.urbano} strokeWidth={2.25} name="Urbana" dot={dotShapes[0]} legendType="circle" />
+                <Line type="monotone" dataKey="rural" stroke={series.rural} strokeWidth={2.25} name="Rural" dot={dotShapes[1]} legendType="square" />
+                <Line type="monotone" dataKey="brecha" stroke={series.brecha} strokeWidth={2.25} name="Brecha" strokeDasharray="5 5" dot={dotShapes[2]} legendType="triangle" />
               </LineChart>
             </ResponsiveContainer>
-            <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodFromYears(series)} unidad="% y puntos porcentuales" />
+            <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodFromYears(chartData)} unidad="% y puntos porcentuales" />
           </Card>
         );
       })}
@@ -105,8 +111,8 @@ function BrechaQuintil({ data }) {
             <YAxis type="category" dataKey="name" {...axisProps} width={160} />
             <Tooltip formatter={(v) => `${v}%`} />
             <Legend {...legendProps} />
-            <Bar dataKey="Q1 (mas pobre)" fill={C[1]} radius={[0, 4, 4, 0]} />
-            <Bar dataKey="Q5 (mas rico)" fill={C[0]} radius={[0, 4, 4, 0]} />
+            <Bar dataKey="Q1 (mas pobre)" fill={series.quintilBajo} radius={[0, 4, 4, 0]} />
+            <Bar dataKey="Q5 (mas rico)" fill={series.quintilAlto} radius={[0, 4, 4, 0]} />
           </BarChart>
         </ResponsiveContainer>
         <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodo} unidad="%" extra="n muestral: no disponible en tabulado porcentual" />
@@ -119,7 +125,7 @@ function BrechaQuintil({ data }) {
         {chart.filter((d) => d["Ratio Q5/Q1"] > 0).map((d) => (
           <div key={d.name} style={{ marginBottom: 12, padding: "10px 14px", background: "#f8f8fc", borderRadius: 8 }}>
             <div style={{ fontSize: 12, color: colors.text }}>{d.name}</div>
-            <div style={{ fontSize: 24, fontWeight: 700, color: C[0] }}>{d["Ratio Q5/Q1"]}x</div>
+            <div style={{ fontSize: 24, fontWeight: 700, color: series.quintilAlto }}>{d["Ratio Q5/Q1"]}x</div>
             <div style={{ fontSize: 12, color: colors.muted }}>Brecha: {d.Brecha} pp</div>
           </div>
         ))}
@@ -155,10 +161,10 @@ function BrechaEtnia({ data }) {
           <YAxis type="category" dataKey="name" {...axisProps} width={170} />
           <Tooltip formatter={(v) => `${v}%`} />
           <Legend {...legendProps} />
-          <Bar dataKey="Mestizo" fill={C[0]} radius={[0, 3, 3, 0]} />
-          <Bar dataKey="Indigena" fill={C[1]} radius={[0, 3, 3, 0]} />
-          <Bar dataKey="Afroecuatoriano" fill={C[4]} radius={[0, 3, 3, 0]} />
-          <Bar dataKey="Montubio" fill={C[3]} radius={[0, 3, 3, 0]} />
+          <Bar dataKey="Mestizo" fill={series.mestizo} radius={[0, 3, 3, 0]} />
+          <Bar dataKey="Indigena" fill={series.indigena} radius={[0, 3, 3, 0]} />
+          <Bar dataKey="Afroecuatoriano" fill={series.afroecuatoriano} radius={[0, 3, 3, 0]} />
+          <Bar dataKey="Montubio" fill={series.montubio} radius={[0, 3, 3, 0]} />
         </BarChart>
       </ResponsiveContainer>
       <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodo} unidad="%" extra="n muestral: no disponible en tabulado porcentual" />
