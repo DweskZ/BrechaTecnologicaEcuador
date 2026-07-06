@@ -25,28 +25,44 @@ nivel educativo (hasta 61,3 pp). El perfil del excluido digital corresponde a qu
 desventajas —hogares rurales, del quintil más pobre, indígenas y con bajo nivel de
 instrucción— y se reproduce además territorialmente: la brecha entre la provincia más
 conectada (Azuay) y la menos conectada (Pastaza) alcanza 66,0 pp e incluso se amplió entre
-2022 y 2025. En el plano regional, el Ecuador se ubica rezagado frente a sus pares en uso de
-internet. Se concluye que el crecimiento agregado del acceso convive con desigualdades
-estructurales persistentes.
+2022 y 2025. La tipología territorial construida por aprendizaje no supervisado precisa este
+diagnóstico al identificar tres perfiles provinciales cualitativamente distintos: diez
+provincias de conectividad alta con área rural integrada, trece de conectividad media cuyo
+problema característico es el rezago de sus zonas rurales internas, y el caso crítico de
+Pastaza, único territorio que retrocede mientras el resto avanza. En el plano regional, el
+Ecuador se ubica rezagado frente a sus pares en uso de internet. Se concluye que el
+crecimiento agregado del acceso convive con desigualdades estructurales persistentes y que la
+política pública enfrenta tres problemas territoriales distintos, no un continuo homogéneo.
 
 **C3 (responde a OE3 — relación socioeconómica).** Se rechaza la hipótesis nula: los factores
 socioeconómicos se asocian de manera estadísticamente significativa con el acceso a internet.
 El uso de internet correlaciona de forma muy fuerte y positiva con el PIB per cápita
 (*r* = 0,93) y negativa con la pobreza (*r* = −0,71), y el modelo de regresión múltiple es
 globalmente significativo (R² = 0,86; *p* < 0,001), con el PIB per cápita como predictor
-significativo. El respaldo a la hipótesis de investigación es, no obstante, parcial: se
-confirma el papel del ingreso, mientras que el efecto de la pobreza pierde significancia en el
-modelo multivariado y el del gasto en educación no se confirma, atribuible a multicolinealidad
-y a la brevedad de la serie. Se concluye que los factores socioeconómicos —de manera destacada
-el ingreso— condicionan el acceso tecnológico, sin que ello autorice a inferir causalidad.
+significativo. El respaldo a la hipótesis de investigación es, no obstante, parcial en el plano
+agregado: se confirma el papel del ingreso, mientras que el efecto de la pobreza pierde
+significancia en el modelo multivariado y el del gasto en educación no se confirma, atribuible
+a multicolinealidad y a la brevedad de la serie. El modelo de aprendizaje automático a nivel de
+hogar confirma la relación de forma independiente y a otra escala: con variables exclusivamente
+socioeconómicas —ingreso per cápita, instrucción del jefe de hogar, composición del hogar—, los
+clasificadores anticipan el acceso a internet de un hogar con un AUC cercano a 0,80, y la
+jerarquía de esos determinantes se mantiene estable en las cuatro olas analizadas (2022–2025),
+aunque su poder de discriminación disminuye a medida que el acceso se masifica. Se concluye que
+los factores socioeconómicos —de manera destacada el ingreso y la educación— condicionan el
+acceso tecnológico, sin que ello autorice a inferir causalidad.
 
 **C4 (responde a OE4 — futuro).** De mantenerse las tendencias, los principales indicadores de
 acceso continuarían creciendo hacia 2030 (uso de internet por encima del 95 % y acceso de
-hogares en torno al 91 % en el escenario tendencial). Sin embargo, el horizonte de cierre de
-la brecha urbano-rural es lejano e incierto: la tendencia de reducción no es significativa y
-su extrapolación sitúa el cierre teórico muy lejos del horizonte de planificación. Se concluye
-que la brecha territorial no se cerraría por la sola continuación de la tendencia y que su
-cierre depende de intervenciones deliberadas de política pública.
+hogares en torno al 91 % en el escenario tendencial). La validación externa respalda la
+plausibilidad de estas proyecciones —la trayectoria propia del PIB per cápita converge con el
+pronóstico independiente del FMI, con una diferencia promedio de 3,6 %— y, a la vez, califica
+su suficiencia frente a las metas de conectividad universal de la UIT y la ONU: el uso
+individual alcanzaría el umbral del 95 % en 2030, pero el acceso de los hogares quedaría por
+debajo de la meta. Además, el horizonte de cierre de la brecha urbano-rural es lejano e
+incierto: la tendencia de reducción no es significativa y su extrapolación sitúa el cierre
+teórico muy lejos del horizonte de planificación. Se concluye que la brecha territorial no se
+cerraría por la sola continuación de la tendencia y que su cierre depende de intervenciones
+deliberadas de política pública.
 
 **Conclusión general (responde a la pregunta central).** Los factores socioeconómicos influyen
 de manera significativa en el acceso a recursos tecnológicos en el Ecuador: el ingreso, la
@@ -57,8 +73,10 @@ preexistentes. Aunque el acceso ha crecido de forma notable en la última décad
 desigualdades de fondo persisten, por lo que el cierre de la brecha exige políticas focalizadas
 en los grupos y territorios más rezagados, antes que confiar en la difusión espontánea de la
 tecnología. El sistema de analítica desarrollado, al integrar fuentes oficiales hasta hoy
-dispersas y abordar las dimensiones histórica, actual, explicativa y prospectiva, constituye
-un instrumento reproducible para sustentar esas decisiones.
+dispersas y abordar las dimensiones histórica, actual, explicativa y prospectiva —incluido un
+componente de aprendizaje automático que modela el acceso a escala de hogar y tipifica los
+perfiles territoriales de la brecha—, constituye un instrumento reproducible para sustentar
+esas decisiones.
 
 ## Recomendaciones
 
@@ -70,17 +88,20 @@ y Morona Santiago). Dado que el nivel educativo es el principal eje de desiguald
 políticas de conectividad deben acompañarse de programas de alfabetización y competencias
 digitales, abordando así no solo el primer nivel de la brecha, sino también el segundo.
 
-**A la academia.** Profundizar el análisis a nivel de microdato con factores de expansión para
-modelar la probabilidad de acceso a escala individual y provincial; incorporar las dimensiones
-de habilidades y de resultados del uso (segundo y tercer nivel de la brecha), no capturadas por
-los indicadores de acceso; y desarrollar diseños que permitan aproximarse a relaciones causales
-más allá de la asociación.
+**A la academia.** Extender el modelado a nivel de hogar iniciado en este estudio hacia diseños
+longitudinales de panel que sigan a los mismos hogares en el tiempo y permitan aproximarse a
+relaciones causales más allá de la asociación; incorporar las dimensiones de habilidades y de
+resultados del uso (segundo y tercer nivel de la brecha), no capturadas por los indicadores de
+acceso; y refinar la tipología territorial con más rasgos (calidad y asequibilidad del
+servicio) y unidades de menor escala (cantones).
 
 **Técnicas / del sistema.** Mantener actualizado el pipeline de integración de datos a medida
 que el INEC y el Banco Mundial publiquen nuevas mediciones; ampliar y consolidar la
-desagregación provincial incorporada en este estudio; y robustecer los modelos de proyección
+desagregación provincial incorporada en este estudio; robustecer los modelos de proyección
 conforme se acumulen más observaciones, reevaluando periódicamente el método recomendado por
-backtesting.
+backtesting; y reentrenar los modelos de aprendizaje automático con cada nueva ola de la
+ENEMDU-TIC, monitoreando la evolución de su capacidad discriminativa como indicador indirecto
+de la desestratificación del acceso.
 
 ## Líneas de investigación futura
 

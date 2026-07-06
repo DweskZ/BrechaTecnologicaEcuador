@@ -47,9 +47,17 @@ La dimensión provincial (§4.2.5) amplía la literatura previa, que rara vez de
 nivel de desagregación para el Ecuador: la brecha territorial de 66,0 pp entre Azuay y Pastaza
 y, sobre todo, su ampliación entre 2022 y 2025, matizan el optimismo de la mejora nacional y
 muestran que el crecimiento agregado puede coexistir con el estancamiento de las provincias más
-rezagadas. Finalmente, la posición rezagada del Ecuador frente a la región (§4.2.6) es
-consistente con la brecha global descrita por Norris (2001) y con el diagnóstico del Banco
-Mundial (2024).
+rezagadas. La tipología territorial obtenida por aprendizaje no supervisado (§4.6) precisa
+este diagnóstico: las 24 provincias no forman un continuo homogéneo sino tres perfiles
+cualitativamente distintos —conectividad alta con área rural integrada, conectividad media con
+rezago rural marcado, y el rezago crítico de Pastaza, que retrocede mientras el resto avanza—.
+Este hallazgo dialoga con Vicente y López (2011), quienes advirtieron que la brecha regional no
+se reduce a la dicotomía urbano-rural: en efecto, el rasgo que separa a los dos grupos
+mayoritarios no es su nivel de acceso urbano —relativamente alto en ambos— sino la integración
+o el abandono de sus zonas rurales internas, lo que desplaza el foco de la política desde el
+promedio provincial hacia la brecha *dentro* de cada provincia. Finalmente, la posición
+rezagada del Ecuador frente a la región (§4.2.6) es consistente con la brecha global descrita
+por Norris (2001) y con el diagnóstico del Banco Mundial (2024).
 
 ### 5.1.3 Sobre la relación socioeconómica (OE3)
 
@@ -70,6 +78,27 @@ asociación significativa. Reportar este resultado de forma transparente, en lug
 es coherente con la exigencia de honestidad metodológica y con la advertencia, recurrente en
 la literatura, de no confundir asociación con causalidad.
 
+El modelo predictivo a nivel de hogar (§4.5) refuerza esta conclusión desde un diseño que
+supera precisamente las dos debilidades del análisis agregado —la serie corta y la
+multicolinealidad—, al trabajar con 8 526 hogares individuales de la ola de 2025 (y 34 766 en
+el conjunto 2022–2025). Que un clasificador alimentado exclusivamente con variables
+socioeconómicas alcance un AUC cercano a 0,80 demuestra que la condición socioeconómica del
+hogar contiene información suficiente para anticipar su acceso a internet, lo que constituye
+una confirmación independiente —a otra escala y con otra técnica— del rechazo de la hipótesis
+nula. Los determinantes identificados (ingreso per cápita, nivel de instrucción del jefe de
+hogar, composición del hogar) coinciden con los que Botello-Peñaloza (2015) halló con un
+modelo logit sobre los microdatos de 2013, lo que indica que la estructura de la exclusión ha
+permanecido estable durante más de una década, y con el peso del ingreso y del capital humano
+que Chinn y Fairlie (2007) documentan entre países. La práctica equivalencia entre la
+regresión logística y el bosque aleatorio (AUC de 0,795 frente a 0,797) aporta, además, un
+matiz metodológico relevante: la relación entre condición socioeconómica y acceso es
+esencialmente aditiva y monótona, sin interacciones complejas que el modelo lineal no capture
+(James et al., 2021). Finalmente, la caída monótona del AUC entre 2022 y 2025 (de 0,834 a
+0,795) admite una lectura sustantiva coherente con Cruz-Jesus et al. (2016), quienes
+documentaron la reducción gradual —sin desaparición— de la brecha educativa digital en Europa:
+a medida que el acceso se masifica, pierde estratificación socioeconómica; la desigualdad no
+desaparece, pero se atenúa en el margen.
+
 ### 5.1.4 Sobre las proyecciones (OE4)
 
 Las proyecciones (§4.4) sugieren que, de mantenerse las tendencias, el uso de internet
@@ -83,6 +112,21 @@ CEPAL (2018, 2025), que insisten en que cerrar la brecha requiere intervención 
 —infraestructura, asequibilidad y habilidades— y no la sola difusión espontánea de la
 tecnología. En otras palabras, el componente prospectivo del estudio convierte una
 observación teórica en una implicación de política concreta.
+
+La validación externa (§4.4.3) fortalece la credibilidad de estas extrapolaciones por dos
+vías complementarias. Por un lado, la proyección propia del PIB per cápita converge con el
+pronóstico independiente del FMI (diferencia absoluta promedio de 3,6 % en 2025–2030), lo que
+indica que el módulo prospectivo no produce artefactos del método sino trayectorias del mismo
+orden que las de un organismo especializado; la ligera posición conservadora de la proyección
+propia es coherente con su naturaleza puramente extrapolativa. Por otro lado, el contraste con
+las metas de conectividad universal al 2030 de la UIT y la ONU arroja un resultado dual que
+enriquece la lectura de política: el uso individual de internet alcanzaría el umbral del 95 %
+justo en 2030, pero el acceso de los hogares quedaría por debajo (90,8 %), y no lo alcanzaría
+hasta cerca de 2032. Esta asimetría entre persona y hogar es consistente con el peso de la
+brecha territorial y rural documentada en §4.2 y §4.6: las personas pueden conectarse por vías
+individuales (datos móviles) antes de que sus hogares dispongan de una conexión fija, de modo
+que la meta más exigente —y la que mejor refleja la infraestructura— sigue requiriendo
+intervención deliberada.
 
 ## 5.2 Limitaciones del estudio
 
@@ -98,9 +142,16 @@ Los hallazgos deben interpretarse considerando las siguientes limitaciones:
 - **Multicolinealidad en el modelo explicativo.** La alta correlación entre los factores
   socioeconómicos limita la interpretación de los coeficientes individuales de la regresión
   múltiple, como se discutió en §5.1.3.
-- **Naturaleza agregada y secundaria de los datos.** El análisis se basa en indicadores
-  agregados oficiales; no permite inferencia causal ni un modelado a nivel individual, y se
-  asume el diseño muestral del INEC.
+- **Naturaleza observacional y secundaria de los datos.** Tanto el análisis agregado como el
+  modelo de nivel de hogar se basan en datos observacionales oficiales; describen asociaciones,
+  no efectos causales, y se asume el diseño muestral del INEC.
+- **Alcance del modelo de aprendizaje automático.** El modelo de hogar es de corte transversal
+  repetido (no sigue a los mismos hogares en el tiempo), su capacidad discriminativa es
+  satisfactoria pero no alta (AUC ≈ 0,80) y acierta más al identificar hogares conectados que
+  excluidos, por el desbalance de clases. La tipología provincial, por su parte, agrupa solo
+  24 unidades con una calidad de agrupamiento moderada (silueta = 0,35), por lo que debe
+  leerse como un instrumento descriptivo de focalización y no como una clasificación
+  definitiva.
 - **Estimaciones provinciales con submuestras pequeñas.** Las cifras por provincia, en especial
   el corte rural, se basan en muestras reducidas y conllevan mayor margen de error.
 - **Diferencias conceptuales entre fuentes.** La pobreza por línea nacional del INEC no es
