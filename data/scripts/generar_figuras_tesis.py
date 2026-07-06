@@ -259,8 +259,128 @@ def figura3():
     print(f"OK -> {out}")
 
 
+# ---------------------------------------------------------------------------
+# Figura 4: determinantes del acceso segun el modelo de aprendizaje automatico
+# ---------------------------------------------------------------------------
+
+def figura4():
+    resp = requests.get(f"{API}/api/ml/modelo-acceso", timeout=120)
+    resp.raise_for_status()
+    data = resp.json()
+
+    logistica = data["modelos"]["regresion_logistica"]
+    bosque = data["modelos"]["random_forest"]
+
+    # Top coeficientes sin dummies de provincia (controles), para legibilidad.
+    coefs = [c for c in logistica["coeficientes"] if not c["variable"].startswith("Provincia:")][:8]
+    imps = [i for i in bosque["importancias"] if not i["variable"].startswith("Provincia:")][:8]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.6, 4.0), dpi=200)
+
+    cdf = pd.DataFrame(coefs).iloc[::-1]
+    colores = [BLUE if v >= 0 else RED for v in cdf["coeficiente"]]
+    ax1.barh(cdf["variable"], cdf["coeficiente"], color=colores)
+    ax1.axvline(0, color=INK, linewidth=0.9)
+    ax1.set_xlabel("Coeficiente estandarizado")
+    ax1.set_title(f"Regresión logística (AUC = {logistica['metricas']['auc']:.2f})",
+                   fontsize=9.5, fontweight="bold", color=INK, loc="left")
+    ax1.tick_params(axis="y", labelsize=7.5)
+    for spine in ("top", "right"):
+        ax1.spines[spine].set_visible(False)
+
+    idf = pd.DataFrame(imps).iloc[::-1]
+    ax2.barh(idf["variable"], idf["importancia"], color=GREEN)
+    ax2.set_xlabel("Importancia (Gini)")
+    ax2.set_title(f"Random Forest (AUC = {bosque['metricas']['auc']:.2f})",
+                   fontsize=9.5, fontweight="bold", color=INK, loc="left")
+    ax2.tick_params(axis="y", labelsize=7.5)
+    for spine in ("top", "right"):
+        ax2.spines[spine].set_visible(False)
+
+    fig.suptitle(
+        f"Determinantes socioeconómicos del acceso a internet del hogar ({data['anio']})",
+        fontsize=11, fontweight="bold", color=INK, x=0.02, ha="left", y=1.03,
+    )
+    fig.tight_layout()
+    out = OUT_DIR / "figura4_modelo_ml.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    print(f"OK -> {out}")
+
+
+# ---------------------------------------------------------------------------
+# Figura 5: mapa de perfiles territoriales de brecha digital (K-means)
+# ---------------------------------------------------------------------------
+
+def figura5():
+    from matplotlib.patches import Polygon as MplPolygon, Patch
+    from matplotlib.collections import PatchCollection
+
+    resp = requests.get(f"{API}/api/ml/clustering-provincias", timeout=60)
+    resp.raise_for_status()
+    data = resp.json()
+
+    cluster_por_codigo = {}
+    for cl in data["clusters"]:
+        for p in cl["provincias"]:
+            cluster_por_codigo[p["provincia_codigo"]] = cl["cluster"]
+
+    geo = json.loads(
+        Path("frontend/src/assets/ecuador_provincias.json").read_text(encoding="utf-8")
+    )
+
+    colores_cluster = {0: "#2464a4", 1: "#82acd8", 2: RED}
+    etiquetas = {cl["cluster"]: f"{cl['perfil']} ({cl['n_provincias']})" for cl in data["clusters"]}
+
+    def rings(geometry):
+        if geometry["type"] == "Polygon":
+            return geometry["coordinates"]
+        return [ring for poly in geometry["coordinates"] for ring in poly]
+
+    fig, ax = plt.subplots(figsize=(6.0, 5.4), dpi=200)
+
+    for feature in geo["features"]:
+        cod = feature["properties"]["provincia_codigo"]
+        if cod == "20":  # Galápagos se dibuja en recuadro aparte
+            continue
+        color = colores_cluster.get(cluster_por_codigo.get(cod), "#e5e5e0")
+        patches = [MplPolygon(ring, closed=True) for ring in rings(feature["geometry"])]
+        ax.add_collection(PatchCollection(patches, facecolor=color, edgecolor="white", linewidth=0.6))
+
+    ax.autoscale_view()
+    ax.set_aspect("equal")
+    ax.axis("off")
+
+    # Recuadro de Galápagos (esquina inferior izquierda).
+    gal = next(f for f in geo["features"] if f["properties"]["provincia_codigo"] == "20")
+    axg = fig.add_axes([0.10, 0.13, 0.20, 0.17])
+    color_gal = colores_cluster.get(cluster_por_codigo.get("20"), "#e5e5e0")
+    patches = [MplPolygon(ring, closed=True) for ring in rings(gal["geometry"])]
+    axg.add_collection(PatchCollection(patches, facecolor=color_gal, edgecolor="white", linewidth=0.4))
+    axg.autoscale_view()
+    axg.set_aspect("equal")
+    axg.set_xticks([]); axg.set_yticks([])
+    for s in axg.spines.values():
+        s.set_color(GRID)
+    axg.set_title("Galápagos", fontsize=7, color=SECONDARY_INK)
+
+    handles = [Patch(facecolor=colores_cluster[c], label=etiquetas[c]) for c in sorted(etiquetas)]
+    ax.legend(handles=handles, loc="lower right", frameon=False, fontsize=8)
+    ax.set_title(
+        f"Perfiles territoriales de brecha digital, K-means ({data['anio']})",
+        fontsize=11, fontweight="bold", color=INK, loc="left",
+    )
+
+    out = OUT_DIR / "figura5_clusters.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    print(f"OK -> {out}")
+
+
 if __name__ == "__main__":
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     figura1()
     figura2()
     figura3()
+    figura4()
+    figura5()
