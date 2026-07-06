@@ -241,7 +241,7 @@ debería observarse una asociación análoga en la serie agregada del Ecuador.
 ### 2.2.3 Analítica de datos aplicada a datos socioeconómicos
 
 El estudio adopta un enfoque de **analítica de datos**, entendido como el proceso de integrar,
-procesar y modelar datos para extraer conocimiento accionable. Se emplean cuatro familias de
+procesar y modelar datos para extraer conocimiento accionable. Se emplean cinco familias de
 técnicas, cada una con respaldo metodológico:
 
 - **Análisis de tendencias** sobre series temporales: tasa de crecimiento anual compuesta
@@ -255,9 +255,48 @@ técnicas, cada una con respaldo metodológico:
 - **Modelos de proyección**: regresión lineal con intervalos de predicción y suavizado
   exponencial de Holt, adecuados para series cortas con tendencia, validados por backtesting
   (Holt, 2004; Hyndman & Athanasopoulos, 2021).
+- **Aprendizaje automático (machine learning)** sobre microdatos y unidades territoriales:
+  clasificación supervisada y agrupamiento no supervisado, que se detallan a continuación por
+  constituir la aportación metodológica diferencial del estudio.
 
 Estas técnicas permiten abordar las cuatro dimensiones del estudio —pasado, presente,
 relación y futuro— de manera coherente con los objetivos específicos.
+
+Dentro de la quinta familia, el **aprendizaje supervisado** aborda el problema de predecir una
+variable de respuesta a partir de un conjunto de predictores, aprendiendo la relación desde los
+datos y evaluándola sobre observaciones no vistas durante el entrenamiento (James et al., 2021).
+Para respuestas binarias —como tener o no acceso a internet en el hogar— el modelo de referencia
+es la **regresión logística**, que estima la probabilidad del evento mediante una función
+logística de una combinación lineal de los predictores; sus coeficientes, expresables como
+*odds ratios*, cuantifican la dirección y magnitud del efecto de cada variable, lo que la hace
+especialmente apta para estudios explicativos (Hosmer et al., 2013). Es, además, la técnica que
+Botello-Peñaloza (2015) empleó sobre los microdatos ecuatorianos de 2013, lo que permite una
+comparación directa con los antecedentes (§2.1.3). Como contrapunto no lineal se emplea el
+**bosque aleatorio** (*Random Forest*), un método de ensamble que agrega las predicciones de
+múltiples árboles de decisión entrenados sobre remuestreos de los datos y subconjuntos
+aleatorios de variables, capaz de capturar interacciones y no linealidades sin especificarlas a
+priori, y que provee una medida de la importancia relativa de cada predictor (Breiman, 2001).
+El uso conjunto de ambos modelos tiene una lógica precisa: si el método flexible no supera de
+forma material al lineal, puede concluirse que la relación subyacente es esencialmente aditiva
+y monótona (James et al., 2021). La evaluación honesta de estos modelos exige separar una
+partición de prueba nunca vista durante el entrenamiento y reportar métricas independientes del
+umbral de clasificación, como el área bajo la curva ROC (AUC), junto con la exactitud, la
+precisión, la sensibilidad y la medida F1 (James et al., 2021).
+
+El **aprendizaje no supervisado**, por su parte, no predice una respuesta sino que descubre
+estructura en los datos. El algoritmo **K-means** (MacQueen, 1967) particiona las observaciones
+en *k* grupos minimizando la distancia de cada observación al centroide de su grupo, y es la
+técnica estándar para construir tipologías a partir de múltiples rasgos cuantitativos —aquí,
+perfiles provinciales de brecha digital—. Dado que *k* debe fijarse de antemano, su elección se
+valida con el **coeficiente de silueta** (Rousseeuw, 1987), que mide, para cada observación, si
+está más cerca de su propio grupo que del grupo vecino más próximo; el promedio de silueta
+permite comparar particiones alternativas y elegir la de mejor calidad. Ambas familias de
+algoritmos se implementan con la biblioteca *scikit-learn* (Pedregosa et al., 2011), estándar
+de facto del aprendizaje automático en Python. La aplicación de estas técnicas en el Capítulo IV
+(§4.5 y §4.6) no sustituye al análisis estadístico clásico, sino que lo complementa: desciende
+del agregado nacional al hogar individual (donde la muestra es tres órdenes de magnitud mayor y
+la multicolinealidad agregada se disuelve) y del ranking provincial unidimensional a una
+tipología multidimensional accionable para la política pública.
 
 El uso responsable de estas técnicas exige reconocer sus supuestos y límites. La regresión por
 mínimos cuadrados ordinarios asume linealidad en los parámetros, independencia y homoscedasticidad

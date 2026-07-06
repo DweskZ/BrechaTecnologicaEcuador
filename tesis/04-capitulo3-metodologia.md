@@ -2,8 +2,8 @@
 
 > Extensión orientativa: 6–10 páginas. Describe el método **real** del estudio. Coherente
 > con el enfoque declarado. Fuentes de verdad: `data/metadata/FUENTES.md`,
-> `PROCESO_RECOLECCION.md`, `PROCESO_LIMPIEZA.md`, `METODOLOGIA_PREDICCION.md` y
-> `diccionario_variables.md`.
+> `PROCESO_RECOLECCION.md`, `PROCESO_LIMPIEZA.md`, `METODOLOGIA_PREDICCION.md`,
+> `METODOLOGIA_ML.md` y `diccionario_variables.md`.
 
 ## 3.1 Enfoque
 
@@ -32,7 +32,10 @@ reciente (desagregaciones de 2025). La combinación longitudinal-transversal no 
 redundante: la serie longitudinal permite caracterizar tendencias y proyectar (OE1, OE4),
 mientras que el corte transversal más reciente permite desagregar la brecha con el mayor
 nivel de detalle disponible —quintil, sexo, etnia y provincia— en un único momento
-comparable (OE2).
+comparable (OE2). El diseño incorpora, además, un **componente de nivel micro**: los
+microdatos de hogar de las cuatro olas del módulo ENEMDU-TIC (2022–2025) se emplean para
+modelar la probabilidad de acceso a internet a escala de hogar individual (§3.6.3, OE3) y
+para replicar el modelo por ola y examinar la estabilidad temporal de sus determinantes.
 
 ## 3.4 Población y muestra
 
@@ -64,6 +67,16 @@ sobre-muestreados por razones de precisión estadística, un error que se detect
 la construcción de `data/processed/inec_tic_provincias.csv` (ver nota metodológica del mismo
 anexo).
 
+**Submuestra analítica del modelo de nivel de hogar.** Para el componente de aprendizaje
+automático (§3.6.3) se construyó un dataset consolidado con las cuatro olas del módulo TIC
+(julio de 2022, 2023, 2024 y 2025), uniendo la base de hogares con la de personas mediante una
+clave compuesta de identificación (ciudad-conglomerado-panel-vivienda-hogar) para derivar las
+características del jefe de hogar y la composición del hogar. El resultado son 34 766 hogares
+con información completa (entre 8 525 y 8 860 por ola, más del 99 % de cada muestra), cada uno
+con su factor de expansión. La agregación ponderada del dataset reproduce las cifras oficiales
+del INEC (por ejemplo, 71,4 % de hogares con internet en 2025, frente al 71,3 % del tabulado
+oficial), lo que valida la construcción (script `data/scripts/build_ml_dataset.py`).
+
 ## 3.5 Operacionalización de variables
 
 > Resumen; el detalle completo está en `data/metadata/diccionario_variables.md`.
@@ -78,6 +91,8 @@ anexo).
 | PIB per cápita | Independiente | NY.GDP.PCAP.CD | USD corrientes | Banco Mundial |
 | Gasto en educación | Independiente | SE.XPD.TOTL.GD.ZS | % PIB | Banco Mundial (UNESCO) |
 | Empleo / desempleo | Independiente | tasas ENEMDU | % | INEC ENEMDU |
+| Acceso a internet del hogar (micro) | Dependiente (modelo ML) | `vi20` = 1 | Binaria (0/1) | INEC ENEMDU-TIC (microdato) |
+| Características del hogar y su jefe | Independientes (modelo ML) | área, provincia, tenencia de vivienda, tamaño y composición del hogar; sexo, edad, instrucción, ocupación, seguridad social e ingreso per cápita del jefe | Mixtas | INEC ENEMDU-TIC (microdato) |
 
 ## 3.6 Técnicas e instrumentos
 
@@ -92,8 +107,9 @@ pipeline de seis etapas, cada una con su propio script y su propio registro de t
 
 5. Análisis         →  6. Exposición y visualización
    (AnalysisService /     (API REST FastAPI  →  dashboard React:
-   ForecastService)       Dashboard, Brechas, Correlaciones,
-                          Tendencias, Provincias, Proyecciones)
+   ForecastService /      Dashboard, Brechas, Correlaciones,
+   MLService)             Tendencias, Provincias, Proyecciones,
+                          Modelo IA, Comparativo, Microdatos)
 ```
 
 ### 3.6.1 Recolección
@@ -170,16 +186,42 @@ completo en `data/metadata/PROCESO_LIMPIEZA.md`.
   construyen tres escenarios (tendencial, optimista y pesimista) y, para la brecha
   urbano-rural, se estima el año en que la tendencia lineal cruzaría cero. Detalle completo
   en `data/metadata/METODOLOGIA_PREDICCION.md`.
+- **Predictivo a nivel de hogar (aprendizaje supervisado):** regresión logística con
+  predictores numéricos estandarizados (Hosmer et al., 2013) y bosque aleatorio de 300
+  árboles (Breiman, 2001), entrenados sobre el dataset de microdatos descrito en §3.4 para
+  predecir el acceso a internet del hogar (`vi20`) a partir de características exclusivamente
+  socioeconómicas —se excluye deliberadamente el equipamiento tecnológico para evitar fuga de
+  información—. Partición 75 % entrenamiento / 25 % prueba, estratificada por la variable
+  objetivo y con semilla fija; entrenamiento y evaluación ponderados por el factor de
+  expansión. Se reportan AUC, exactitud, precisión, sensibilidad, F1 y matriz de confusión
+  sobre la partición de prueba, además de los coeficientes estandarizados y *odds ratios*
+  (logística) y las importancias de variables (bosque aleatorio). El modelo se reentrena por
+  ola anual (2022–2025) para examinar la estabilidad temporal de los determinantes.
+- **Tipológico territorial (aprendizaje no supervisado):** agrupamiento K-means
+  (MacQueen, 1967; inicialización k-means++, 10 arranques, semilla fija) de las 24 provincias
+  sobre cuatro rasgos estandarizados de su perfil de brecha digital (acceso total, acceso
+  rural, brecha urbano-rural interna y variación 2022–2025); el número de grupos se
+  selecciona maximizando el coeficiente de silueta (Rousseeuw, 1987) en el rango k = 2–5.
+- **Validación externa de proyecciones:** la proyección propia del PIB per cápita se
+  contrasta con el *World Economic Outlook* del FMI (abril de 2026, descargado de su API
+  pública mediante `data/scripts/download_fmi_weo.py`) y las proyecciones de uso y acceso a
+  internet se contrastan con las metas de conectividad universal al 2030 de la UIT y la ONU
+  (umbral del 95 %), distinguiendo entre validación de método (pronóstico contra pronóstico)
+  y valoración normativa (pronóstico contra meta).
 
 ### 3.6.4 Herramientas
 
 Python 3.12 (pandas para manipulación de datos; scipy para pruebas estadísticas y regresión
-simple; statsmodels para OLS, VIF y Holt) implementa los cuatro servicios de análisis
-(`AnalysisService`, `ForecastService`) expuestos mediante una API REST en FastAPI bajo
-arquitectura limpia (Clean Architecture: capas de dominio, casos de uso y presentación), y
-consumidos por un dashboard interactivo en React con ocho páginas (Dashboard, Brechas,
-Correlaciones, Tendencias, Provincias, Proyecciones, Comparativo, Microdatos). La
-arquitectura completa del sistema se documenta en `data/metadata/ARQUITECTURA.md`.
+simple; statsmodels para OLS, VIF y Holt; scikit-learn para regresión logística, bosque
+aleatorio y K-means; Pedregosa et al., 2011) implementa los servicios de análisis
+(`AnalysisService`, `ForecastService`, `MLService`) expuestos mediante una API REST en FastAPI
+bajo arquitectura limpia (Clean Architecture: capas de dominio, casos de uso y presentación), y
+consumidos por un dashboard interactivo en React con nueve páginas (Dashboard, Brechas,
+Correlaciones, Tendencias, Provincias, Proyecciones, Modelo IA, Comparativo, Microdatos),
+que incluye mapas coropléticos provinciales construidos sobre límites administrativos de
+geoBoundaries (Runfola et al., 2020). La arquitectura completa del sistema se documenta en
+`data/metadata/ARQUITECTURA.md` y la metodología del componente de aprendizaje automático en
+`data/metadata/METODOLOGIA_ML.md`.
 
 ## 3.7 Consideraciones metodológicas y éticas
 
