@@ -8,6 +8,8 @@
 
 Banco Mundial. (2026). *World Development Indicators* [Conjunto de datos]. The World Bank Group. https://data.worldbank.org/indicator
 
+Fondo Monetario Internacional. (2026). *World Economic Outlook database: Abril de 2026* [Conjunto de datos]. International Monetary Fund. https://www.imf.org/en/Publications/WEO
+
 Instituto Nacional de Estadística y Censos. (2025). *Tecnologías de la Información y Comunicación – TIC. Resultados julio 2025* [Conjunto de datos]. INEC Ecuador. https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic
 
 Instituto Nacional de Estadística y Censos. (2026). *Encuesta Nacional de Empleo, Desempleo y Subempleo – ENEMDU. Estadísticas laborales febrero 2026* [Conjunto de datos]. INEC Ecuador. https://www.ecuadorencifras.gob.ec/estadisticas-laborales-enemdu/
@@ -19,6 +21,8 @@ Instituto Nacional de Estadística y Censos. (2025). *Pobreza por ingresos – R
 Banco Mundial. (2024). *Economía digital para América Latina y el Caribe - Diagnóstico de país: Ecuador*. Grupo del Banco Mundial. https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099028101262416449
 
 Botello-Peñaloza, H. A. (2015). Determinantes del acceso al internet: Evidencia de los hogares del Ecuador. *Entramado, 11*(2), 12–19. https://doi.org/10.18041/entramado.2015v11n2.22205
+
+Breiman, L. (2001). Random forests. *Machine Learning, 45*(1), 5–32. https://doi.org/10.1023/A:1010933404324
 
 Chinn, M. D., & Fairlie, R. W. (2007). The determinants of the global digital divide: A cross-country analysis of computer and internet penetration. *Oxford Economic Papers, 59*(1), 16–44. https://doi.org/10.1093/oep/gpl024
 
@@ -40,11 +44,19 @@ Hilbert, M. (2011). The end justifies the definition: The manifold outlooks on t
 
 Holt, C. C. (2004). Forecasting seasonals and trends by exponentially weighted moving averages. *International Journal of Forecasting, 20*(1), 5–10. https://doi.org/10.1016/j.ijforecast.2003.09.015
 
+Hosmer, D. W., Lemeshow, S., & Sturdivant, R. X. (2013). *Applied logistic regression* (3.ª ed.). Wiley. https://doi.org/10.1002/9781118548387
+
 Hyndman, R. J., & Athanasopoulos, G. (2021). *Forecasting: Principles and practice* (3.ª ed.). OTexts. https://otexts.com/fpp3/
 
 International Telecommunication Union. (2023). *Measuring digital development: Facts and figures 2023*. ITU. https://www.itu.int/en/ITU-D/Statistics/Pages/facts/default.aspx
 
+International Telecommunication Union & Office of the Secretary-General's Envoy on Technology. (2022). *Achieving universal and meaningful digital connectivity: Setting a baseline and targets for 2030*. ITU. https://www.itu.int/itu-d/meetings/statistics/umc2030/
+
+James, G., Witten, D., Hastie, T., & Tibshirani, R. (2021). *An introduction to statistical learning: With applications in R* (2.ª ed.). Springer. https://doi.org/10.1007/978-1-0716-1418-1
+
 Ley Orgánica de Telecomunicaciones. (2015). Registro Oficial Suplemento N.º 439, 18 de febrero de 2015. https://www.telecomunicaciones.gob.ec/wp-content/uploads/downloads/2016/05/Ley-Org%C3%A1nica-de-Telecomunicaciones.pdf
+
+MacQueen, J. (1967). Some methods for classification and analysis of multivariate observations. En L. M. Le Cam & J. Neyman (Eds.), *Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability* (Vol. 1, pp. 281–297). University of California Press.
 
 Ministerio de Telecomunicaciones y de la Sociedad de la Información. (2022). *Agenda de Transformación Digital del Ecuador 2022-2025* (Acuerdo N.º MINTEL-MINTEL-2022-022). https://www.telecomunicaciones.gob.ec/wp-content/uploads/2022/08/Acuerdo-Nro.-MINTEL-MINTEL-2022-022-Agenda-de-Transformacion-Digital.pdf
 
@@ -55,6 +67,12 @@ Montalbán Román, E. O. (2025). *La brecha digital y su impacto en la desiguald
 Muñoz Olvera, E. Y., Jácome Bastidas, E. G., & Medina Espinoza, G. J. (2024). Análisis de la brecha digital y el acceso a recursos tecnológicos en las instituciones de educación secundaria en Ecuador. *Ciencia Latina Revista Científica Multidisciplinar, 8*(2), 6698–6719. https://doi.org/10.37811/cl_rcm.v8i2.11086
 
 Norris, P. (2001). *Digital divide: Civic engagement, information poverty, and the Internet worldwide*. Cambridge University Press. https://doi.org/10.1017/CBO9781139164887
+
+Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830. https://jmlr.org/papers/v12/pedregosa11a.html
+
+Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. *Journal of Computational and Applied Mathematics, 20*, 53–65. https://doi.org/10.1016/0377-0427(87)90125-7
+
+Runfola, D., Anderson, A., Baier, H., Crittenden, M., Dowker, E., Fuhrig, S., Goodman, S., Grimsley, G., Layko, R., Melville, G., Mulder, M., Oberman, R., Panganiban, J., Peck, A., Seitz, L., Shea, S., Slevin, H., Youngerman, R., & Hobbs, L. (2020). geoBoundaries: A global database of political administrative boundaries. *PLOS ONE, 15*(4), Article e0231866. https://doi.org/10.1371/journal.pone.0231866
 
 van Dijk, J. A. G. M. (2020). *The digital divide*. Polity Press.
 
