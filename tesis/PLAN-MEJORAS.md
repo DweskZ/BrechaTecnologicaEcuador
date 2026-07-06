@@ -1,5 +1,27 @@
 # Plan de mejoras y cierre — Revisión de alineación (1 de julio de 2026)
 
+> **Actualización (5 de julio de 2026) — ampliación con aprendizaje automático.** A partir de
+> la recomendación del tutor ("entrenar un modelo y compararlo con predicciones externas"),
+> se ejecutó una ampliación mayor, ya integrada en el sistema y en el documento:
+>
+> - **Modelo predictivo a nivel de hogar** (§4.5): regresión logística + Random Forest sobre
+>   34 766 hogares de los microdatos ENEMDU-TIC 2022–2025 (`build_ml_dataset.py`,
+>   `MLService`, endpoints `/api/ml/*`, página *Modelo IA* del dashboard). AUC ≈ 0,80 con
+>   variables exclusivamente socioeconómicas.
+> - **Tipología territorial K-means** (§4.6): tres perfiles provinciales de brecha digital,
+>   con mapa coroplético en el dashboard (D.12 ✔).
+> - **Validación externa** (§4.4.3): proyección propia del PIB pc contrastada con el WEO
+>   abril-2026 del FMI (`download_fmi_weo.py`) y proyecciones de internet contra las metas
+>   UIT/ONU 2030.
+> - **Documento**: nuevas Tablas 8–11 y Figuras 4–5 (generadas con matplotlib), Cap. II
+>   ampliado con las bases teóricas de ML (Breiman, Hosmer, MacQueen, Rousseeuw, James et
+>   al.), Cap. III con el diseño del componente micro, Cap. V y conclusiones actualizados,
+>   nueve referencias nuevas verificadas, Anexo G con 7 capturas reales (B.4 ✔, B.5 ✔ para
+>   las figuras 4–5) y `data/metadata/METODOLOGIA_ML.md`.
+> - Los puntos B.5 (Figuras 1–3), B.6 (`generar_word.py` con imágenes y TOC) y B.7 quedaron
+>   resueltos en iteraciones anteriores; los bloqueantes de la sección A siguen en manos del
+>   estudiante.
+
 > **Veredicto de la revisión:** el proyecto **sí está bien encaminado** al tema
 > *"Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos
 > tecnológicos en el Ecuador"*. El sistema (backend FastAPI + dashboard React + datos

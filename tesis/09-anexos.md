@@ -7,15 +7,17 @@
 - **Anexo B — Proceso de recolección de datos y logs de reproducibilidad.** Ver
   `data/metadata/PROCESO_RECOLECCION.md` y `data/logs/`.
 - **Anexo C — Proceso de limpieza y transformación.** Ver `data/metadata/PROCESO_LIMPIEZA.md`.
-- **Anexo D — Metodología del módulo de proyecciones.** Ver `data/metadata/METODOLOGIA_PREDICCION.md`.
+- **Anexo D — Metodología de los módulos de proyección y de aprendizaje automático.** Ver
+  `data/metadata/METODOLOGIA_PREDICCION.md` y `data/metadata/METODOLOGIA_ML.md`.
 - **Anexo E — Arquitectura del sistema de analítica.** Ver `data/metadata/ARQUITECTURA.md`.
 - **Anexo F — Tablas extensas de resultados.** Ver la Tabla F1 a continuación. Fuente
   reproducible: `data/processed/inec_tic_provincias.csv` y endpoint
   `GET /api/analisis/brecha-provincia`.
-- **Anexo G — Capturas del dashboard.** Figuras de las 6 páginas del sistema en ejecución
-  (`frontend`, backend en `http://127.0.0.1:8000`), capturadas el 2 de julio de 2026. Estas
-  capturas sustentan las Figuras 1–3 del Capítulo IV y muestran los mismos valores citados en
-  el cuerpo del documento (p. ej. r = 0,927 en Correlaciones; R² = 0,862 en Proyecciones).
+- **Anexo G — Capturas del dashboard.** Figuras de las 7 páginas analíticas del sistema en
+  ejecución (`frontend`, backend en `http://127.0.0.1:8000`), capturadas el 2 y el 5 de julio
+  de 2026. Estas capturas sustentan las Figuras 1–5 del Capítulo IV y muestran los mismos
+  valores citados en el cuerpo del documento (p. ej. r = 0,927 en Correlaciones; R² = 0,862 en
+  Proyecciones; AUC = 0,795 en Modelo IA).
 
 ---
 
@@ -81,18 +83,27 @@ reducidas conllevan mayor margen de error.
 
 ![Anexo G4. Página Tendencias](figuras/anexo_g/tendencias.png)
 
-> **Figura G5.** *Página Provincias.* Ranking de las 24 provincias por acceso a internet en
-> el hogar (2025), KPIs de mayor/menor acceso y brecha territorial, y tabla de detalle
-> urbano-rural por provincia.
+> **Figura G5.** *Página Provincias.* Mapa coroplético del acceso a internet en el hogar por
+> provincia (2025), ranking de las 24 provincias, KPIs de mayor/menor acceso y brecha
+> territorial, y tabla de detalle urbano-rural por provincia.
 
 ![Anexo G5. Página Provincias](figuras/anexo_g/provincias.png)
 
 > **Figura G6.** *Página Proyecciones.* Proyección al 2030 con banda de escenarios,
 > metodología y validación por backtesting (MAE/MAPE), horizonte de cierre de la brecha
-> urbano-rural y modelo explicativo de regresión múltiple (R² = 0,862).
+> urbano-rural, modelo explicativo de regresión múltiple (R² = 0,862) y validación externa
+> contra el World Economic Outlook del FMI y las metas de conectividad 2030 de la UIT/ONU.
 
 ![Anexo G6. Página Proyecciones](figuras/anexo_g/proyecciones.png)
 
+> **Figura G7.** *Página Modelo IA.* Modelo predictivo del acceso a internet del hogar
+> (regresión logística y Random Forest sobre microdatos ENEMDU-TIC): métricas de desempeño
+> (AUC, exactitud, precisión, sensibilidad, F1), determinantes e importancias de variables,
+> matrices de confusión, evolución de los determinantes 2022–2025 y mapa de los perfiles
+> territoriales identificados por K-means.
+
+![Anexo G7. Página Modelo IA](figuras/anexo_g/modelo_ia.png)
+
 *Nota.* Elaboración propia. Capturas generadas con el sistema en ejecución (backend FastAPI
-en `http://127.0.0.1:8000`, frontend React en `http://localhost:5173`) el 2 de julio de 2026;
-reproducibles siguiendo las instrucciones de `README.md`.
+en `http://127.0.0.1:8000`, frontend React) el 2 y el 5 de julio de 2026; reproducibles
+siguiendo las instrucciones de `README.md`.
