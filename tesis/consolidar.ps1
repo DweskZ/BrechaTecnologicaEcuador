@@ -9,6 +9,7 @@ $files = @(
   "03-capitulo2-marco-teorico.md",
   "04-capitulo3-metodologia.md",
   "05-capitulo4-resultados.md",
+  "06-marco-propositivo.md",
   "06-capitulo5-discusion.md",
   "07-conclusiones-recomendaciones.md",
   "08-referencias.md",
@@ -18,7 +19,7 @@ $header = @"
 # Documento consolidado de tesis
 
 > **Título:** Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador  
-> **Autor:** Luis Emilio Figueroa Arteaga · **Institución:** ULEAM  
+> **Autores:** Luis Emilio Figueroa Arteaga · Carlos Chile Silva · **Institución:** ULEAM
 > **Generado:** $(Get-Date -Format 'yyyy-MM-dd') — consolidación automática de los capítulos en ``tesis/``.  
 > Para editar, modifique el archivo de capítulo correspondiente y vuelva a ejecutar ``consolidar.ps1``.
 

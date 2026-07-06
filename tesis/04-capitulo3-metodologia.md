@@ -1,11 +1,6 @@
-# Capítulo III — Metodología
+# Capítulo III — Marco Investigativo (Diseño metodológico)
 
-> Extensión orientativa: 6–10 páginas. Describe el método **real** del estudio. Coherente
-> con el enfoque declarado. Fuentes de verdad: `data/metadata/FUENTES.md`,
-> `PROCESO_RECOLECCION.md`, `PROCESO_LIMPIEZA.md`, `METODOLOGIA_PREDICCION.md`,
-> `METODOLOGIA_ML.md` y `diccionario_variables.md`.
-
-## 3.1 Enfoque
+## 3.1 Enfoque y tipo de investigación
 
 Cuantitativo. El estudio mide variables numéricas (indicadores socioeconómicos y
 tecnológicos) y analiza sus relaciones mediante técnicas estadísticas, en línea con el marco
@@ -107,9 +102,9 @@ pipeline de seis etapas, cada una con su propio script y su propio registro de t
 
 5. Análisis         →  6. Exposición y visualización
    (AnalysisService /     (API REST FastAPI  →  dashboard React:
-   ForecastService /      Dashboard, Brechas, Correlaciones,
+   ForecastService /      Inicio, Brechas, Correlaciones,
    MLService)             Tendencias, Provincias, Proyecciones,
-                          Modelo IA, Comparativo, Microdatos)
+                          Modelo IA)
 ```
 
 ### 3.6.1 Recolección
@@ -214,14 +209,26 @@ completo en `data/metadata/PROCESO_LIMPIEZA.md`.
 Python 3.12 (pandas para manipulación de datos; scipy para pruebas estadísticas y regresión
 simple; statsmodels para OLS, VIF y Holt; scikit-learn para regresión logística, bosque
 aleatorio y K-means; Pedregosa et al., 2011) implementa los servicios de análisis
-(`AnalysisService`, `ForecastService`, `MLService`) expuestos mediante una API REST en FastAPI
+(`AnalysisService`, `ForecastService` y `MLService`) expuestos mediante una API REST en FastAPI
 bajo arquitectura limpia (Clean Architecture: capas de dominio, casos de uso y presentación), y
-consumidos por un dashboard interactivo en React con nueve páginas (Dashboard, Brechas,
-Correlaciones, Tendencias, Provincias, Proyecciones, Modelo IA, Comparativo, Microdatos),
-que incluye mapas coropléticos provinciales construidos sobre límites administrativos de
-geoBoundaries (Runfola et al., 2020). La arquitectura completa del sistema se documenta en
-`data/metadata/ARQUITECTURA.md` y la metodología del componente de aprendizaje automático en
-`data/metadata/METODOLOGIA_ML.md`.
+consumidos por un dashboard interactivo en React con siete páginas de visualización (`Inicio`,
+`Brechas`, `Correlaciones`, `Tendencias`, `Provincias`, `Proyecciones` y `Modelo IA`), que
+incluye mapas coropléticos provinciales construidos sobre límites administrativos de
+geoBoundaries (Runfola et al., 2020). Esta decisión metodológica responde al propio carácter del
+trabajo de titulación de pregrado: en la colección institucional de Ingeniería en Sistemas de la
+ULEAM predominan soluciones aplicadas presentadas como trabajos de titulación o proyectos
+integradores, donde el artefacto tecnológico cumple una función instrumental y demostrativa
+respecto del problema abordado, antes que una lógica de expansión funcional propia de un producto
+comercial (Universidad Laica "Eloy Alfaro" de Manabí, s. f.). En consecuencia, el tablero de esta
+investigación se restringe a las vistas estrictamente necesarias para sostener los cuatro
+objetivos específicos del estudio y su profundización mediante aprendizaje automático (página
+`Modelo IA`). La arquitectura completa del sistema se documenta en `data/metadata/ARQUITECTURA.md`
+y la metodología del componente de aprendizaje automático en `data/metadata/METODOLOGIA_ML.md`.
+
+> El producto tecnológico (sistema de analítica: API REST y dashboard) y su validación
+> funcional se desarrollan como propuesta del proyecto integrador en el Capítulo V — Marco
+> Propositivo. Este capítulo se limita al diseño investigativo que sustenta los resultados del
+> Capítulo IV.
 
 ## 3.7 Consideraciones metodológicas y éticas
 

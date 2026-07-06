@@ -1,13 +1,9 @@
 # Capítulo I — El problema
 
-> Extensión orientativa: 5–8 páginas.
+## 1.1 Planteamiento del problema (análisis macro, meso y micro)
 
-## 1.1 Planteamiento del problema
 
-> Describir el problema real, de lo general a lo específico, aterrizando en el contexto
-> ecuatoriano (lugar, población, período). Incluir cifras que dimensionen el problema.
-
-**De lo general:** La brecha digital —entendida como la desigualdad en el acceso, uso y
+**Nivel macro (contexto global).** La brecha digital —entendida como la desigualdad en el acceso, uso y
 apropiación de las TIC— se ha consolidado como un determinante del desarrollo y un
 amplificador de las desigualdades socioeconómicas preexistentes (Hilbert, 2011). Desde los
 primeros estudios comparativos entre países (Norris, 2001; Chinn & Fairlie, 2007) hasta la
@@ -16,14 +12,14 @@ literatura converge en que el ingreso, la educación y el área de residencia co
 forma sistemática el acceso a las TIC, y que esta desigualdad tecnológica no se corrige
 automáticamente por la sola expansión de la infraestructura (§2.1, §2.2).
 
-**Al contexto regional:** América Latina no es ajena a este patrón. La CEPAL (2025) reporta
+**Nivel meso (América Latina y el Caribe).** América Latina no es ajena a este patrón. La CEPAL (2025) reporta
 que la región mantiene brechas de acceso por ingreso y por área geográfica superiores a los
 30 puntos porcentuales, además de un rezago sostenido en habilidades digitales —Ecuador
 figura entre los países con menor penetración de habilidades básicas de la región (24 %,
 frente a un promedio regional de 45 %)—, lo que sitúa el caso ecuatoriano dentro de un
 problema estructural compartido y no como una anomalía aislada (§2.1.2).
 
-**Al contexto nacional:** En el Ecuador, el acceso a recursos tecnológicos está
+**Nivel micro (Ecuador).** En el Ecuador, el acceso a recursos tecnológicos está
 distribuido de forma desigual entre áreas geográficas, niveles de ingreso y grupos
 étnicos. En 2025, mientras el 76,6 % de los hogares urbanos disponía de acceso a internet,
 en el área rural la cifra descendía al 58,7 %, una diferencia de 17,9 puntos porcentuales
@@ -38,7 +34,7 @@ promedio urbano-rural nacional, lo que sugiere que la geografía por sí sola no
 fenómeno y que deben intervenir factores socioeconómicos locales (pobreza, empleo,
 composición étnica) —hipótesis que este estudio contrasta de manera directa (§1.5, §4.3).
 
-**El problema concreto de información:** Los datos necesarios para estudiar esta relación
+**El problema concreto de información.** Los datos necesarios para estudiar esta relación
 se encuentran dispersos en múltiples fuentes institucionales (INEC y Banco Mundial), en
 formatos heterogéneos que no facilitan su integración ni la correlación efectiva entre
 las variables sociales y la disponibilidad tecnológica. El INEC publica indicadores TIC,
@@ -66,6 +62,32 @@ en el Ecuador durante el período de estudio?
   ingreso, educación) y el acceso a internet?
 - ¿Cómo evolucionarían los indicadores de acceso tecnológico y cuándo podría cerrarse la
   brecha urbano-rural si las tendencias actuales continúan?
+
+### Diagrama causa-efecto del problema
+
+Las causas del problema central —*la influencia no cuantificada de los factores socioeconómicos
+sobre el acceso desigual a recursos tecnológicos en el Ecuador, agravada por la dispersión de la
+información*— y sus efectos se sintetizan en el siguiente esquema causa-efecto (Ishikawa):
+
+```
+        CAUSAS                                              EFECTOS
+────────────────────────────────┐              ┌────────────────────────────────
+ Socioeconómicas                 │              │ Exclusión digital de los
+  · pobreza e ingreso desigual   │              │  grupos más vulnerables
+  · bajo nivel educativo         │              │
+ Territoriales                   │              │ Reproducción de la desigualdad
+  · dispersión rural / amazónica │──►  PROBLEMA │  socioeconómica en el plano digital
+  · baja densidad de infraestr.  │    CENTRAL   │
+ De información                   │──►          │ Diagnóstico fragmentado que
+  · datos dispersos INEC / BM    │              │  dificulta focalizar la política
+  · formatos heterogéneos        │              │  pública de conectividad
+ Institucionales/mercado         │              │ Persistencia de la brecha
+  · cierre no automático de la   │              │  urbano-rural y territorial
+    brecha por el mercado        │              │
+────────────────────────────────┘              └────────────────────────────────
+```
+
+> **Figura.** *Diagrama causa-efecto de la problemática central.* Nota. Elaboración propia.
 
 ## 1.3 Objetivos
 
@@ -120,6 +142,18 @@ sus dimensiones histórica, actual y prospectiva.
   secundarios oficiales, con un proceso íntegramente documentado y reproducible (Capítulo
   III), lo que puede servir de referencia metodológica para estudios similares sobre otras
   dimensiones de desigualdad en el país.
+
+### Impactos esperados
+
+- **Impacto tecnológico.** La entrega de un sistema de analítica reproducible (API REST y
+  *dashboard*) que integra fuentes oficiales hasta hoy dispersas y automatiza el cálculo de
+  brechas, correlaciones y proyecciones, disponible como base para futuras extensiones (§5.1).
+- **Impacto social.** La identificación focalizada de los grupos y territorios más excluidos
+  digitalmente —por área, quintil de ingreso, sexo, etnia y provincia—, insumo para orientar
+  con mayor equidad las políticas de conectividad e inclusión digital (§1.4, §4.2).
+- **Impacto económico.** Una base de evidencia para priorizar la inversión pública en
+  conectividad hacia las zonas de mayor rezago, donde el retorno social de ampliar el acceso es
+  mayor, evitando la dispersión de recursos que supone un diagnóstico solo nacional.
 
 ## 1.5 Hipótesis
 

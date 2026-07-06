@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """
 Genera TESIS.docx consolidando los markdown de la carpeta tesis/
 con la estructura de una tesis de pregrado ULEAM (APA 7).
@@ -18,31 +18,51 @@ ORDEN = [
     "01-introduccion.md",
     "02-capitulo1-problema.md",
     "03-capitulo2-marco-teorico.md",
-    "04-capitulo3-metodologia.md",
-    "05-capitulo4-resultados.md",
-    "06-capitulo5-discusion.md",
+    "04-capitulo3-metodologia.md",       # Capítulo III — Marco Investigativo
+    "05-capitulo4-resultados.md",        # Capítulo IV — Análisis y presentación de resultados
+    "06-marco-propositivo.md",           # Capítulo V — Marco Propositivo (propuesta / producto)
+    "06-capitulo5-discusion.md",         # Capítulo VI — Discusión
     "07-conclusiones-recomendaciones.md",
     "08-referencias.md",
     "09-anexos.md",
 ]
 
+ORDEN_MINIMO = [
+    "00-portada-preliminares.md",
+    "01-introduccion.md",
+    "02-capitulo1-problema.md",
+    "04-capitulo3-metodologia.md",
+    "05-capitulo4-resultados.md",
+    "06-marco-propositivo.md",
+    "07-conclusiones-recomendaciones.md",
+    "08-referencias.md",
+]
+
+ORDEN_ULTRA = [
+    "10-version-20paginas.md",
+]
+
 FUENTE = "Times New Roman"
+COMPACTO = os.environ.get("TESIS_COMPACTO") == "1"
+MINIMO = os.environ.get("TESIS_MINIMO") == "1"
+ULTRA = os.environ.get("TESIS_ULTRA") == "1"
 doc = Document()
 
 normal = doc.styles["Normal"]
 normal.font.name = FUENTE
-normal.font.size = Pt(12)
+normal.font.size = Pt(10 if MINIMO else (11 if COMPACTO else 12))
 normal._element.rPr.rFonts.set(qn("w:eastAsia"), FUENTE)
 pf = normal.paragraph_format
-pf.line_spacing = 1.5
+pf.line_spacing = 1.0 if MINIMO else (1.15 if COMPACTO else 2.0)
 pf.space_after = Pt(0)
 pf.space_before = Pt(0)
 
 for sec in doc.sections:
-    sec.top_margin = Cm(2.5)
-    sec.bottom_margin = Cm(2.5)
-    sec.left_margin = Cm(3.0)
-    sec.right_margin = Cm(2.5)
+    margin = Cm(1.7 if MINIMO else (2.0 if COMPACTO else 2.54))
+    sec.top_margin = margin
+    sec.bottom_margin = margin
+    sec.left_margin = margin
+    sec.right_margin = margin
 
 
 def add_run_rich(par, text):
@@ -88,20 +108,21 @@ def heading(text, level):
     # de abajo) para que el campo TOC y el panel de navegacion puedan
     # encontrar los titulos; el formato de caracter explicito sobrescribe la
     # apariencia por defecto del estilo, asi que el aspecto visual no cambia.
+    should_page_break = level == 1 and any(p.text.strip() for p in doc.paragraphs)
     p = doc.add_paragraph(style=f"Heading {level}")
-    p.paragraph_format.space_before = Pt(18 if level == 1 else 12)
-    p.paragraph_format.space_after = Pt(6)
+    p.paragraph_format.space_before = Pt(6 if MINIMO else (10 if COMPACTO else (18 if level == 1 else 12)))
+    p.paragraph_format.space_after = Pt(2 if MINIMO else (3 if COMPACTO else 6))
     p.paragraph_format.keep_with_next = True
     if level == 1:
-        p.paragraph_format.page_break_before = True
+        p.paragraph_format.page_break_before = should_page_break
     run = p.add_run(text)
     run.bold = True
     run.font.name = FUENTE
     if level == 1:
-        run.font.size = Pt(16)
+        run.font.size = Pt(12 if MINIMO else (13 if COMPACTO else 16))
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     elif level == 2:
-        run.font.size = Pt(14)
+        run.font.size = Pt(10 if MINIMO else (11 if COMPACTO else 14))
     else:
         run.font.size = Pt(12)
         run.italic = True
@@ -171,7 +192,7 @@ def add_table(rows):
         for cell in row.cells:
             for p in cell.paragraphs:
                 for r in p.runs:
-                    r.font.size = Pt(10)
+                    r.font.size = Pt(7 if MINIMO else (7.5 if COMPACTO else 10))
                     r.font.name = FUENTE
 
 
@@ -199,7 +220,8 @@ def add_image(rel_path):
     if not os.path.exists(full_path):
         print(f"[AVISO] Imagen no encontrada, se omite: {rel_path}")
         return
-    doc.add_picture(full_path, width=Cm(15.5))
+    doc.add_picture(full_path, width=Cm(8.5 if MINIMO else (10.5 if COMPACTO else 15.5))
+    )
     doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
 
 
@@ -234,6 +256,9 @@ def render_file(path, is_portada=False, is_referencias=False):
         # imagen markdown -> figura incrustada
         m = IMG_RE.match(stripped)
         if m:
+            if COMPACTO and os.path.basename(path) == "09-anexos.md":
+                i += 1
+                continue
             add_image(m.group(1))
             in_lista = False
             i += 1
@@ -260,6 +285,18 @@ def render_file(path, is_portada=False, is_referencias=False):
                 i += 1
             texto = " ".join(b for b in block if b)
             if not texto:
+                continue
+            skip_internal = [
+                "Extensión orientativa",
+                "Extension orientativa",
+                "Verificación de trazabilidad",
+                "Verificacion de trazabilidad",
+                "Instrumentos, tablas extensas",
+                "PENDIENTE",
+                "INSERTAR",
+                "OPCIONAL",
+            ]
+            if any(s in texto for s in skip_internal):
                 continue
             # el marcador del indice general se reemplaza por el campo TOC real
             if "Se genera automáticamente" in texto:
@@ -349,12 +386,13 @@ def render_file(path, is_portada=False, is_referencias=False):
         i += 1
 
 
-for fname in ORDEN:
+for fname in (ORDEN_ULTRA if ULTRA else (ORDEN_MINIMO if MINIMO else ORDEN)):
     path = os.path.join(BASE, fname)
     render_file(path, is_referencias=(fname == "08-referencias.md"))
 
 enable_update_fields_on_open(doc)
 
-out = os.path.join(BASE, "TESIS.docx")
+out = os.environ.get("TESIS_DOCX_OUT") or os.path.join(BASE, "TESIS.docx")
 doc.save(out)
 print("Generado:", out)
+

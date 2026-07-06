@@ -4,7 +4,7 @@ import {
   Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote,
 } from "../components/ui";
 import { axisProps, dotShapes, gridProps, lastPointLabel, legendProps, responsiveTwoCol } from "../components/chartUtils";
-import { chart as C } from "../theme";
+import { series } from "../theme";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
@@ -36,12 +36,12 @@ export default function Tendencias() {
                   <YAxis {...axisProps} domain={[0, 100]} unit="%" />
                   <Tooltip formatter={(v) => `${v}%`} />
                   <Legend {...legendProps} />
-                  <Line type="monotone" dataKey="pobreza" stroke={C[1]} strokeWidth={2.5}
+                  <Line type="monotone" dataKey="pobreza" stroke={series.pobreza} strokeWidth={2.5}
                     name="Pobreza (%)" dot={dotShapes[1]} legendType="square"
-                    label={lastPointLabel(pobrezaInternet.data || [], "pobreza", C[1], "%")} />
-                  <Line type="monotone" dataKey="internet" stroke={C[0]} strokeWidth={2.5}
+                    label={lastPointLabel(pobrezaInternet.data || [], "pobreza", series.pobreza, "%")} />
+                  <Line type="monotone" dataKey="internet" stroke={series.acceso} strokeWidth={2.5}
                     name="Hogares con internet (%)" dot={dotShapes[0]} legendType="circle"
-                    label={lastPointLabel(pobrezaInternet.data || [], "internet", C[0], "%")} />
+                    label={lastPointLabel(pobrezaInternet.data || [], "internet", series.acceso, "%")} />
                 </LineChart>
               </ResponsiveContainer>
               <FuenteNote fuente="INEC, ENEMDU-Pobreza y ENEMDU-TIC" periodo={periodFromYears(pobrezaInternet.data)} unidad="%" />
@@ -62,9 +62,9 @@ export default function Tendencias() {
                   <YAxis {...axisProps} domain={[0, 100]} unit="%" />
                   <Tooltip formatter={(v) => `${v}%`} />
                   <Legend {...legendProps} />
-                  <Line type="monotone" dataKey="empleo_adecuado" stroke={C[2]} strokeWidth={2.5}
+                  <Line type="monotone" dataKey="empleo_adecuado" stroke={series.empleo} strokeWidth={2.5}
                     name="Empleo adecuado (%)" dot={dotShapes[2]} legendType="triangle" />
-                  <Line type="monotone" dataKey="internet" stroke={C[0]} strokeWidth={2.5}
+                  <Line type="monotone" dataKey="internet" stroke={series.acceso} strokeWidth={2.5}
                     name="Hogares con internet (%)" dot={dotShapes[0]} legendType="circle" />
                 </LineChart>
               </ResponsiveContainer>
@@ -87,9 +87,9 @@ export default function Tendencias() {
                 <YAxis {...axisProps} domain={[0, 70]} unit="%" />
                 <Tooltip formatter={(v) => `${v}%`} />
                 <Legend {...legendProps} />
-                <Line type="monotone" dataKey="Nacional" stroke={C[0]} strokeWidth={2.5} dot={dotShapes[0]} legendType="circle" />
-                <Line type="monotone" dataKey="Urbana" stroke={C[2]} strokeWidth={2} dot={dotShapes[2]} legendType="triangle" />
-                <Line type="monotone" dataKey="Rural" stroke={C[1]} strokeWidth={2} dot={dotShapes[1]} legendType="square" />
+                <Line type="monotone" dataKey="Nacional" stroke={series.nacional} strokeWidth={2.5} dot={dotShapes[0]} legendType="circle" />
+                <Line type="monotone" dataKey="Urbana" stroke={series.urbano} strokeWidth={2} dot={dotShapes[2]} legendType="triangle" />
+                <Line type="monotone" dataKey="Rural" stroke={series.rural} strokeWidth={2} dot={dotShapes[1]} legendType="square" />
               </LineChart>
             </ResponsiveContainer>
             <FuenteNote fuente="INEC, ENEMDU-Pobreza" periodo={periodFromYears(buildPobrezaByArea(pobreza.data))} unidad="%" />
