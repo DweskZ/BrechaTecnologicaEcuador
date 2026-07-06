@@ -12,7 +12,7 @@ product
 
 ## Product Purpose
 
-Dashboard analítico de la tesis *"Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador"*. Expone en 8 páginas (Dashboard, Brechas, Correlaciones, Tendencias, Provincias, Proyecciones, Comparativo, Microdatos) los resultados del backend FastAPI: tendencias históricas, brechas por quintil/etnia/área/provincia, correlaciones, regresión múltiple y proyecciones con backtesting. El éxito = el tribunal entiende cada hallazgo sin explicación verbal, y cada cifra visible coincide con la citada en el documento.
+Dashboard analítico de la tesis *"Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador"*. Expone en 7 páginas (Inicio, Brechas, Correlaciones, Tendencias, Provincias, Proyecciones, Modelo IA) los resultados del backend FastAPI: tendencias históricas, brechas por quintil/etnia/área/provincia, correlaciones, regresión múltiple, proyecciones con backtesting y un módulo de aprendizaje automático (modelo predictivo del acceso a internet del hogar y tipología territorial por clustering). El éxito = el tribunal entiende cada hallazgo sin explicación verbal, y cada cifra visible coincide con la citada en el documento.
 
 ## Brand Personality
 
@@ -29,7 +29,7 @@ Académico, sobrio, confiable. Evoca rigor estadístico (INEC/Banco Mundial), no
 1. **La cifra manda**: cada gráfico existe para sostener una cifra del Capítulo IV; la decoración que no ayude a leerla sobra.
 2. **Honestidad estadística visible**: significancia, intervalos, advertencias de no-confiabilidad y n muestral se muestran, no se esconden.
 3. **Legible proyectado e impreso**: contraste AA, series distinguibles por forma además de color, tamaños que sobreviven a un proyector de aula.
-4. **Consistencia entre páginas**: mismo vocabulario de tarjetas, KPIs, tooltips y leyendas en las 8 páginas.
+4. **Consistencia entre páginas**: mismo vocabulario de tarjetas, KPIs, tooltips y leyendas en las 7 páginas.
 5. **Trazable**: lo que se ve en pantalla debe poder citarse (fuente, año, unidad siempre visibles).
 
 ## Accessibility & Inclusion
