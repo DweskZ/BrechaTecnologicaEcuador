@@ -1941,9 +1941,14 @@ requieren un panorama focalizado de la brecha para priorizar intervenciones. Cad
 cuatro objetivos específicos del estudio tiene una representación operativa dentro del sistema:
 la evolución histórica (OE1) se observa en la vista de tendencias; el diagnóstico actual (OE2),
 en las vistas de brechas y provincias; la relación socioeconómica (OE3), en la vista de
-correlaciones; y la proyección (OE4), en la vista de proyecciones. En consecuencia, el alcance
-del producto se delimita deliberadamente a las seis vistas necesarias para sostener esos
-objetivos, en línea con el carácter instrumental del artefacto discutido en §2.1.3 y §3.6.
+correlaciones; y la proyección (OE4), en la vista de proyecciones. A estas vistas se suma una
+séptima —**Modelo IA**— que profundiza los objetivos OE2 y OE3 mediante técnicas de aprendizaje
+automático: un modelo predictivo del acceso a internet a nivel de hogar (regresión logística y
+bosque aleatorio sobre microdatos ENEMDU-TIC) y una tipología territorial de la brecha digital
+obtenida por agrupamiento (K-means), visualizada como mapa coroplético (§4.5 y §4.6). En
+consecuencia, el alcance del producto se delimita deliberadamente a las siete vistas necesarias
+para sostener esos objetivos y su profundización analítica, en línea con el carácter instrumental
+del artefacto discutido en §2.1.3 y §3.6.
 
 ## 5.2 Determinación de recursos
 
@@ -1954,12 +1959,16 @@ El desarrollo de la propuesta empleó los siguientes recursos:
   de análisis y del *frontend*), con el acompañamiento del tutor asignado.
 - **Recursos de datos.** Fuentes oficiales de acceso libre: los tabulados y microdatos del
   módulo TIC y de los módulos de empleo y pobreza de la ENEMDU (INEC) y los *World Development
-  Indicators* del Banco Mundial (§3.6.1), bajo licencia abierta con atribución.
+  Indicators* del Banco Mundial (§3.6.1), bajo licencia abierta con atribución. Para el módulo de
+  aprendizaje automático se construyó adicionalmente un conjunto de 34 766 hogares a partir de los
+  microdatos ENEMDU-TIC 2022–2025 y se incorporaron las proyecciones del *World Economic Outlook*
+  del Fondo Monetario Internacional como referencia de validación externa (§4.4.3, §4.5).
 - **Recursos tecnológicos (software).** Python 3.12 con las bibliotecas pandas, SciPy y
-  statsmodels para el procesamiento y el análisis estadístico; FastAPI y Uvicorn para la API
-  REST; Pydantic para la validación de datos; pytest y httpx para las pruebas; y React 19 con
-  Vite, Recharts, react-router-dom y lucide-react para el *dashboard*. Todo el ecosistema es de
-  código abierto y sin costo de licencia.
+  statsmodels para el procesamiento y el análisis estadístico; scikit-learn para los modelos de
+  aprendizaje automático (regresión logística, bosque aleatorio y K-means); FastAPI y Uvicorn
+  para la API REST; Pydantic para la validación de datos; pytest y httpx para las pruebas; y
+  React 19 con Vite, Recharts, react-router-dom y lucide-react para el *dashboard*. Todo el
+  ecosistema es de código abierto y sin costo de licencia.
 - **Recursos de hardware.** Un equipo de desarrollo estándar; el sistema no requiere
   infraestructura especializada, pues los datos procesados (cerca de 8.600 registros en siete
   archivos CSV) se mantienen en memoria sin necesidad de una base de datos (§5.3).
@@ -1989,20 +1998,25 @@ descrito en §3.6:
    entidades `Indicador`, `BrechaDigital`, `ResultadoCorrelacion`, `KPI`, entre otras),
    casos de uso, infraestructura y presentación— con dependencias que apuntan siempre hacia la
    capa más interna (Martin, 2017).
-4. **Implementación de los servicios de análisis.** Dos casos de uso concentran la lógica de
+4. **Implementación de los servicios de análisis.** Tres casos de uso concentran la lógica de
    negocio: `AnalysisService` (correlaciones de Pearson y Spearman, brechas urbano-rural, por
    quintil y por etnia, tendencias históricas, matriz de correlaciones, perfil de la brecha y
-   comparación regional) y `ForecastService` (proyecciones con regresión lineal y suavizado de
-   Holt, *backtesting*, cierre de la brecha urbano-rural y regresión múltiple explicativa). Ambos
-   se apoyan en el repositorio de datos y en SciPy y statsmodels.
+   comparación regional); `ForecastService` (proyecciones con regresión lineal y suavizado de
+   Holt, *backtesting*, cierre de la brecha urbano-rural, regresión múltiple explicativa y
+   validación externa contra el FMI y las metas UIT); y `MLService` (modelo de acceso por
+   regresión logística y bosque aleatorio, evolución anual de los determinantes y agrupamiento
+   provincial por K-means). Los tres se apoyan en el repositorio de datos y en SciPy, statsmodels
+   y scikit-learn.
 5. **Exposición mediante la API REST.** La capa de presentación publica los resultados en
    *endpoints* organizados por dominio funcional (estado, Banco Mundial, TIC, empleo, pobreza,
-   análisis y predicción), que devuelven los datos en formato JSON y cuentan con documentación
-   automática (OpenAPI/Swagger).
+   análisis, predicción y aprendizaje automático), que devuelven los datos en formato JSON y
+   cuentan con documentación automática (OpenAPI/Swagger).
 6. **Construcción del dashboard.** El *frontend* en React consume la API mediante una única capa
-   de acceso (`services/api.js`) y el *hook* `useApi`, y presenta los resultados en seis vistas
-   con componentes reutilizables y gráficos de Recharts. Cada vista se corresponde con un
-   objetivo específico del estudio.
+   de acceso (`services/api.js`) y el *hook* `useApi`, y presenta los resultados en siete vistas
+   con componentes reutilizables y gráficos de Recharts, incluida la vista *Modelo IA* y los mapas
+   coropléticos provinciales construidos sobre los límites administrativos de geoBoundaries. Cada
+   vista se corresponde con un objetivo específico del estudio o con su profundización mediante
+   aprendizaje automático.
 
 La decisión de no emplear una base de datos relacional responde al volumen reducido de los datos
 procesados, que se cargan una sola vez en memoria al iniciar el servidor; de escalar el sistema,
@@ -2026,15 +2040,17 @@ Segundo, la **verificación de integración y compilación**: se generó el *bui
 *frontend* con Vite para comprobar que la interfaz compila sin errores y que consume
 correctamente los *endpoints* de la API.
 
-Tercero, la **evidencia de funcionamiento**: se capturaron las seis vistas del sistema en
+Tercero, la **evidencia de funcionamiento**: se capturaron las siete vistas del sistema en
 ejecución (Anexo G). Cada captura demuestra que el *dashboard* expone los mismos resultados del
 Capítulo IV de forma interactiva y trazable: los KPIs nacionales y la evolución de los
 indicadores TIC (Figura G1), las brechas por área, quintil y etnia (Figura G2), el explorador de
 correlaciones —donde, por ejemplo, el PIB per cápita frente al uso de internet reproduce
 *r* = 0,927 (Figura G3)—, el cruce de series socioeconómicas y de conectividad (Figura G4), el
-*ranking* de las 24 provincias con la brecha territorial (Figura G5) y las proyecciones al 2030
-con la validación por *backtesting* y el modelo explicativo de regresión múltiple, con
-R² = 0,862 (Figura G6).
+mapa y el *ranking* de las 24 provincias con la brecha territorial (Figura G5), las proyecciones
+al 2030 con la validación por *backtesting* y el modelo explicativo de regresión múltiple, con
+R² = 0,862 (Figura G6), y el modelo predictivo del acceso a internet del hogar con sus
+determinantes, matrices de confusión y mapa de perfiles territoriales, con un AUC de 0,795
+(Figura G7).
 
 En conjunto, estos experimentos evidencian que el producto cumple su finalidad: no es un
 complemento decorativo del documento, sino la implementación que operacionaliza el método de
