@@ -375,3 +375,29 @@ La nueva capa generada por `data/scripts/build_microdata_aggregates.py` usa fact
 - `data/logs/microdatos_cobertura.json`: variables usadas, archivos procesados y cobertura.
 
 Esta capa permite analisis por area, provincia, sexo y grupos de edad cuando las columnas estan disponibles. Los tabulados oficiales siguen siendo la fuente canonica para cifras nacionales de publicacion.
+
+---
+
+## 12. Ampliación: aprendizaje automático y validación externa (5 de julio de 2026)
+
+### 12.1 Dataset de hogares para el modelo predictivo
+
+El script `data/scripts/build_ml_dataset.py` construye un dataset a nivel de hogar a partir
+de los microdatos ENEMDU-TIC (olas de julio 2022–2025), uniendo hogares y personas mediante
+una clave compuesta y derivando características socioeconómicas del hogar y de su jefe:
+
+- `data/processed/ml_hogares_tic.csv`: 34,766 hogares (2022: 8,855; 2023: 8,525; 2024: 8,860;
+  2025: 8,526), con variable objetivo `tiene_internet` (`vi20`) y factor de expansión `fexp`.
+- Metodología completa en `data/metadata/METODOLOGIA_ML.md`.
+
+### 12.2 Proyecciones del FMI para validación externa
+
+- **Fuente:** Fondo Monetario Internacional, *World Economic Outlook database* (abril 2026),
+  API pública DataMapper (`https://www.imf.org/external/datamapper/api/v1/`).
+- **Método de obtención:** script `data/scripts/download_fmi_weo.py`.
+- **Indicador:** PIB per cápita en USD corrientes (`NGDPDPC`) para Ecuador, con proyecciones
+  hasta 2030.
+- **Datos procesados:** `data/processed/fmi_weo_ecuador.csv`.
+- **Uso:** contraste de la proyección propia del sistema (endpoint
+  `GET /api/prediccion/validacion-externa`), junto con las metas de conectividad universal
+  2030 de la UIT/ONU (umbral del 95%).

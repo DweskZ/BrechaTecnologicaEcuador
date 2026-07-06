@@ -103,8 +103,11 @@ endpoints de la API.
 | `/brechas` | Análisis de Brechas Digitales | Acceso tecnológico desagregado por quintil de ingreso y por etnia. |
 | `/correlaciones` | Explorador de Correlaciones | Correlación de Pearson/Spearman entre pares de indicadores del Banco Mundial. |
 | `/tendencias` | Tendencias Temporales | Cruce de series temporales: pobreza vs. internet, empleo adecuado vs. internet, pobreza por área. |
-| `/provincias` | Brecha Digital por Provincia | Acceso a internet en el hogar por provincia (24 provincias, 2022–2025), con ranking, desagregación urbano-rural y brecha territorial. |
-| `/proyecciones` | Proyecciones al Futuro | Proyecciones de series TIC/Banco Mundial con regresión lineal y Holt, cierre de la brecha urbano-rural y modelo explicativo de regresión múltiple. |
+| `/provincias` | Brecha Digital por Provincia | Acceso a internet en el hogar por provincia (24 provincias, 2022–2025), con mapa coroplético, ranking, desagregación urbano-rural y brecha territorial. |
+| `/proyecciones` | Proyecciones al Futuro | Proyecciones de series TIC/Banco Mundial con regresión lineal y Holt, cierre de la brecha urbano-rural, modelo explicativo de regresión múltiple y validación externa (FMI WEO y metas UIT 2030). |
+| `/modelo-ia` | Modelo IA | Modelo predictivo del acceso a internet del hogar (regresión logística + Random Forest sobre microdatos ENEMDU-TIC), evolución de determinantes 2022–2025 y mapa de perfiles territoriales por K-means. |
+| `/comparativo` | Comparativo Regional | Posición del Ecuador frente a los países de la región en los principales indicadores. |
+| `/microdatos` | Microdatos | Exploración de los agregados construidos desde microdatos ENEMDU. |
 
 ## Datos
 
@@ -119,3 +122,4 @@ de recolección/limpieza está en `data/metadata/`:
 - [diccionario_variables.md](data/metadata/diccionario_variables.md) — diccionario de variables.
 - [ARQUITECTURA.md](data/metadata/ARQUITECTURA.md) — arquitectura del backend.
 - [METODOLOGIA_PREDICCION.md](data/metadata/METODOLOGIA_PREDICCION.md) — metodología del módulo de proyecciones.
+- [METODOLOGIA_ML.md](data/metadata/METODOLOGIA_ML.md) — metodología del módulo de aprendizaje automático.
