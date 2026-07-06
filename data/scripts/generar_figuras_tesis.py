@@ -260,7 +260,50 @@ def figura3():
 
 
 # ---------------------------------------------------------------------------
-# Figura 4: determinantes del acceso segun el modelo de aprendizaje automatico
+# Figura 4: curva ROC del modelo de acceso a internet del hogar
+# ---------------------------------------------------------------------------
+
+def figura_roc():
+    resp = requests.get(f"{API}/api/ml/modelo-acceso", timeout=120)
+    resp.raise_for_status()
+    data = resp.json()
+
+    logistica = data["modelos"]["regresion_logistica"]
+    bosque = data["modelos"]["random_forest"]
+
+    import decimal
+
+    def auc3(x):
+        # Redondeo medio-arriba a 3 decimales, coherente con el texto de la tesis.
+        q = decimal.Decimal(str(x)).quantize(decimal.Decimal("0.001"), rounding=decimal.ROUND_HALF_UP)
+        return str(q).replace(".", ",")
+
+    fig, ax = plt.subplots(figsize=(5.2, 4.6), dpi=200)
+    ax.plot([0, 1], [0, 1], color=GRID, linewidth=1.0, linestyle="--", label="Azar (AUC = 0,50)")
+    for modelo, color in ((logistica, BLUE), (bosque, GREEN)):
+        roc = modelo["metricas"]["curva_roc"]
+        auc = modelo["metricas"]["auc"]
+        ax.plot(roc["fpr"], roc["tpr"], color=color, linewidth=2.0,
+                label=f"{modelo['nombre']} (AUC = {auc3(auc)})")
+    ax.set_xlim(0, 1); ax.set_ylim(0, 1.005)
+    ax.set_xlabel("Tasa de falsos positivos (1 − especificidad)")
+    ax.set_ylabel("Tasa de verdaderos positivos (sensibilidad)")
+    ax.set_title(
+        f"Curva ROC del modelo de acceso a internet del hogar ({data['anio']})",
+        fontsize=10.5, fontweight="bold", color=INK, loc="left",
+    )
+    ax.legend(loc="lower right", frameon=False, fontsize=8.5)
+    for spine in ("top", "right"):
+        ax.spines[spine].set_visible(False)
+    fig.tight_layout()
+    out = OUT_DIR / "figura4_roc.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    print(f"OK -> {out}")
+
+
+# ---------------------------------------------------------------------------
+# Figura 5: determinantes del acceso segun el modelo de aprendizaje automatico
 # ---------------------------------------------------------------------------
 
 def figura4():
@@ -302,14 +345,14 @@ def figura4():
         fontsize=11, fontweight="bold", color=INK, x=0.02, ha="left", y=1.03,
     )
     fig.tight_layout()
-    out = OUT_DIR / "figura4_modelo_ml.png"
+    out = OUT_DIR / "figura5_modelo_ml.png"
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
     print(f"OK -> {out}")
 
 
 # ---------------------------------------------------------------------------
-# Figura 5: mapa de perfiles territoriales de brecha digital (K-means)
+# Figura 6: mapa de perfiles territoriales de brecha digital (K-means)
 # ---------------------------------------------------------------------------
 
 def figura5():
@@ -371,7 +414,7 @@ def figura5():
         fontsize=11, fontweight="bold", color=INK, loc="left",
     )
 
-    out = OUT_DIR / "figura5_clusters.png"
+    out = OUT_DIR / "figura6_clusters.png"
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
     print(f"OK -> {out}")
@@ -382,5 +425,6 @@ if __name__ == "__main__":
     figura1()
     figura2()
     figura3()
+    figura_roc()
     figura4()
     figura5()
