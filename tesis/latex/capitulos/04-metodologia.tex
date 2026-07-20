@@ -86,7 +86,7 @@ factor de expansión al reagregar microdatos habría subestimado
 sistemáticamente a las provincias con sectores rurales sobre-muestreados
 por razones de precisión estadística, un error que se detectó y corrigió
 durante la construcción de
-\texttt{data/processed/inec\_tic\_provincias.csv} (ver nota metodológica
+\texttt{data/\allowbreak{}processed/\allowbreak{}inec\_\allowbreak{}tic\_\allowbreak{}provincias.\allowbreak{}csv} (ver nota metodológica
 del mismo anexo).
 
 \textbf{Submuestra analítica del modelo de nivel de hogar.} Para el
@@ -101,7 +101,7 @@ resultado son 34 766 hogares con información completa (entre 8 525 y 8
 expansión. La agregación ponderada del dataset reproduce las cifras
 oficiales del INEC (por ejemplo, 71,4 \% de hogares con internet en
 2025, frente al 71,3 \% del tabulado oficial), lo que valida la
-construcción (script \texttt{data/scripts/build\_ml\_dataset.py}).
+construcción (script \texttt{data/\allowbreak{}scripts/\allowbreak{}build\_\allowbreak{}ml\_\allowbreak{}dataset.\allowbreak{}py}).
 
 \section*{3.5 Operacionalización de
 variables}
@@ -110,7 +110,7 @@ variables}\label{operacionalizaciuxf3n-de-variables}
 
 \begin{quote}
 Resumen; el detalle completo está en
-\texttt{data/metadata/diccionario\_variables.md}.
+\texttt{data/\allowbreak{}metadata/\allowbreak{}diccionario\_\allowbreak{}variables.\allowbreak{}md}.
 \end{quote}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -167,7 +167,7 @@ El proceso completo ---de la fuente oficial a la cifra citada en el
 Capítulo IV--- sigue un pipeline de seis etapas, cada una con su propio
 script y su propio registro de trazabilidad:
 
-\begin{verbatim}
+{\scriptsize\begin{verbatim}
 1. Descarga        ->  2. Extracción   ->  3. Limpieza      ->  4. Consolidación
    (API BM /            (ZIP -> CSV/       (codificación,      (datasets
    scraping INEC)         XLSX)            separadores,        analíticos
@@ -178,28 +178,28 @@ script y su propio registro de trazabilidad:
    ForecastService /      Inicio, Brechas, Correlaciones,
    MLService)             Tendencias, Provincias, Proyecciones,
                           Modelo IA)
-\end{verbatim}
+\end{verbatim}}
 
 \subsection*{3.6.1 Recolección}
 \addcontentsline{toc}{subsection}{3.6.1 Recolección}\label{recolecciuxf3n}
 
 Datos secundarios obtenidos mediante scripts automatizados que consumen
 la API REST del Banco Mundial (WDI v2,
-\texttt{data/scripts/download\_banco\_mundial.py}) y rastrean el portal
-web del INEC (\texttt{data/scripts/download\_inec\_tic.py},
-\texttt{download\_inec\_socio\_v2.py}), dado que el INEC no ofrece una
+\texttt{data/\allowbreak{}scripts/\allowbreak{}download\_\allowbreak{}banco\_\allowbreak{}mundial.\allowbreak{}py}) y rastrean el portal
+web del INEC (\texttt{data/\allowbreak{}scripts/\allowbreak{}download\_\allowbreak{}inec\_\allowbreak{}tic.\allowbreak{}py},
+\texttt{download\_\allowbreak{}inec\_\allowbreak{}socio\_\allowbreak{}v2.\allowbreak{}py}), dado que el INEC no ofrece una
 API pública equivalente. En total se descargaron 46 archivos ---19 del
 Banco Mundial (9 indicadores en JSON y CSV, más un consolidado), 17 del
 módulo TIC del INEC (2017--2025, con 2021 ausente por el cambio
 metodológico de la pandemia) y 10 de los módulos socioeconómicos (empleo
 y pobreza)---, de los que se extrajeron cerca de 384 archivos
 individuales tras descomprimir los paquetes ZIP
-(\texttt{data/scripts/extract\_zips.py}). Cada descarga genera un log en
-formato JSON (\texttt{data/logs/}) con la fecha, la URL exacta, el
+(\texttt{data/\allowbreak{}scripts/\allowbreak{}extract\_\allowbreak{}zips.\allowbreak{}py}). Cada descarga genera un log en
+formato JSON (\texttt{data/\allowbreak{}logs/\allowbreak{}}) con la fecha, la URL exacta, el
 tamaño y el hash MD5 del archivo, lo que permite a cualquier
 investigador verificar que obtuvo exactamente los mismos datos y en qué
 momento se recolectaron. Detalle completo en
-\texttt{data/metadata/PROCESO\_RECOLECCION.md}.
+\texttt{data/\allowbreak{}metadata/\allowbreak{}PROCESO\_\allowbreak{}RECOLECCION.\allowbreak{}md}.
 
 \subsection*{3.6.2 Procesamiento y
 limpieza}
@@ -213,35 +213,35 @@ campos con punto y coma en vez de coma, separador decimal con coma en
 vez de punto, encabezados repartidos en 2--3 filas en lugar de una fila
 estándar, y formato ancho (una columna por categoría) en lugar de
 formato largo. Se resolvieron con scripts dedicados
-(\texttt{clean\_all.py} para Banco Mundial, TIC y empleo;
-\texttt{clean\_pobreza\_v2.py} para el Excel de pobreza, de estructura
+(\texttt{clean\_\allowbreak{}all.\allowbreak{}py} para Banco Mundial, TIC y empleo;
+\texttt{clean\_\allowbreak{}pobreza\_\allowbreak{}v2.\allowbreak{}py} para el Excel de pobreza, de estructura
 más compleja) que homologan la codificación, detectan el separador
 correcto, reconstruyen un encabezado único y reestructuran los tabulados
 a formato largo (\emph{tidy data}; \parencite{wickham2014}), en el que cada fila
 es una observación, cada columna una variable y cada celda un valor. Por
 ejemplo, un tabulado del INEC en formato ancho como:
 
-\begin{verbatim}
+{\scriptsize\begin{verbatim}
 Encuesta | Periodo | Indicador            | Total | Urbana | Rural
 ENEMDU   | jul-25  | Hogares con internet | 71,3  | 64,3   | 48,3
-\end{verbatim}
+\end{verbatim}}
 
 se transforma en el formato largo utilizado por el sistema:
 
-\begin{verbatim}
+{\scriptsize\begin{verbatim}
 indicador,anio,area,valor,fuente
 Hogares con acceso a internet (%),2025,Total,71.3,INEC-ENEMDU-TIC
 Hogares con acceso a internet (%),2025,Urbana,64.3,INEC-ENEMDU-TIC
 Hogares con acceso a internet (%),2025,Rural,48.3,INEC-ENEMDU-TIC
-\end{verbatim}
+\end{verbatim}}
 
 El resultado son cinco datasets analíticos consolidados en
-\texttt{data/processed/} ---indicadores del Banco Mundial, series y
+\texttt{data/\allowbreak{}processed/\allowbreak{}} ---indicadores del Banco Mundial, series y
 porcentajes TIC del INEC, tasas de empleo y pobreza---, que suman 8.050
 registros sin valores nulos, validados contrastando una muestra de
 cifras (PIB, uso de internet, desempleo, pobreza) contra las
 publicaciones oficiales correspondientes. Detalle completo en
-\texttt{data/metadata/PROCESO\_LIMPIEZA.md}.
+\texttt{data/\allowbreak{}metadata/\allowbreak{}PROCESO\_\allowbreak{}LIMPIEZA.\allowbreak{}md}.
 
 \subsection*{3.6.3 Análisis}
 \addcontentsline{toc}{subsection}{3.6.3 Análisis}\label{anuxe1lisis}
@@ -254,7 +254,7 @@ publicaciones oficiales correspondientes. Detalle completo en
   \texttt{CAGR\ =\ (valor\_final\ /\ valor\_inicial)\^{}(1/n)\ -\ 1},
   donde \emph{n} es el número de años entre ambos puntos; variación
   absoluta por período; y regresión lineal simple del valor sobre el
-  tiempo (\texttt{scipy.stats.linregress}), de la que se reportan la
+  tiempo (\texttt{scipy.\allowbreak{}stats.\allowbreak{}linregress}), de la que se reportan la
   pendiente (velocidad de cambio anual), el coeficiente de determinación
   R² y el valor \emph{p}.
 \item
@@ -276,7 +276,7 @@ publicaciones oficiales correspondientes. Detalle completo en
   \textbf{Prospectivo:} dos métodos independientes por serie
   ---regresión lineal con intervalos de predicción al 80 \% y 95 \%
   (fórmula de \parencite{drapersmith1998}) y suavizado exponencial doble de
-  Holt (\texttt{statsmodels.tsa.holtwinters.Holt})---, entre los que se
+  Holt (\texttt{statsmodels.\allowbreak{}tsa.\allowbreak{}holtwinters.\allowbreak{}Holt})---, entre los que se
   elige el de menor error en un \emph{backtesting}: se reentrena cada
   modelo omitiendo los últimos dos años observados, se proyectan esos
   años y se comparan contra el valor real mediante el error absoluto
@@ -284,7 +284,7 @@ publicaciones oficiales correspondientes. Detalle completo en
   método recomendado se construyen tres escenarios (tendencial,
   optimista y pesimista) y, para la brecha urbano-rural, se estima el
   año en que la tendencia lineal cruzaría cero. Detalle completo en
-  \texttt{data/metadata/METODOLOGIA\_PREDICCION.md}.
+  \texttt{data/\allowbreak{}metadata/\allowbreak{}METODOLOGIA\_\allowbreak{}PREDICCION.\allowbreak{}md}.
 \item
   \textbf{Predictivo a nivel de hogar (aprendizaje supervisado):}
   regresión logística con predictores numéricos estandarizados \parencite{hosmer2013} y bosque aleatorio de 300 árboles \parencite{breiman2001},
@@ -313,7 +313,7 @@ publicaciones oficiales correspondientes. Detalle completo en
   \textbf{Validación externa de proyecciones:} la proyección propia del
   PIB per cápita se contrasta con el \emph{World Economic Outlook} del
   FMI (abril de 2026, descargado de su API pública mediante
-  \texttt{data/scripts/download\_fmi\_weo.py}) y las proyecciones de uso
+  \texttt{data/\allowbreak{}scripts/\allowbreak{}download\_\allowbreak{}fmi\_\allowbreak{}weo.\allowbreak{}py}) y las proyecciones de uso
   y acceso a internet se contrastan con las metas de conectividad
   universal al 2030 de la UIT y la ONU (umbral del 95 \%), distinguiendo
   entre validación de método (pronóstico contra pronóstico) y valoración
@@ -347,9 +347,9 @@ el tablero de esta investigación se restringe a las vistas estrictamente
 necesarias para sostener los cuatro objetivos específicos del estudio y
 su profundización mediante aprendizaje automático (página
 \texttt{Modelo\ IA}). La arquitectura completa del sistema se documenta
-en \texttt{data/metadata/ARQUITECTURA.md} y la metodología del
+en \texttt{data/\allowbreak{}metadata/\allowbreak{}ARQUITECTURA.\allowbreak{}md} y la metodología del
 componente de aprendizaje automático en
-\texttt{data/metadata/METODOLOGIA\_ML.md}.
+\texttt{data/\allowbreak{}metadata/\allowbreak{}METODOLOGIA\_\allowbreak{}ML.\allowbreak{}md}.
 
 \begin{quote}
 El producto tecnológico (sistema de analítica: API REST y dashboard) y
@@ -394,7 +394,7 @@ IV.
 \item
   Reproducibilidad: todo el proceso ---descarga, limpieza, análisis---
   es ejecutable de nuevo a partir de los scripts versionados en
-  \texttt{data/scripts/} y los logs en \texttt{data/logs/}, por lo que
+  \texttt{data/\allowbreak{}scripts/\allowbreak{}} y los logs en \texttt{data/\allowbreak{}logs/\allowbreak{}}, por lo que
   las cifras citadas en este documento pueden verificarse de manera
   independiente.
 \end{itemize}

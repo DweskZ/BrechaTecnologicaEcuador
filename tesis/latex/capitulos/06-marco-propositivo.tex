@@ -128,7 +128,7 @@ El desarrollo se organizó en las siguientes etapas, que corresponden al
   \textbf{Procesamiento y limpieza.} Los archivos crudos se homologan
   (codificación, separadores, encabezados) y se reestructuran a formato
   largo (\emph{tidy data}), produciendo cinco conjuntos de datos
-  analíticos consolidados en \texttt{data/processed/} (§3.6.2).
+  analíticos consolidados en \texttt{data/\allowbreak{}processed/\allowbreak{}} (§3.6.2).
 \item
   \textbf{Diseño de la arquitectura.} Se definieron las cuatro capas del
   \emph{backend} ---dominio (las entidades \texttt{Indicador},
@@ -157,7 +157,7 @@ El desarrollo se organizó en las siguientes etapas, que corresponden al
 \item
   \textbf{Construcción del dashboard.} El \emph{frontend} en React
   consume la API mediante una única capa de acceso
-  (\texttt{services/api.js}) y el \emph{hook} \texttt{useApi}, y
+  (\texttt{services/\allowbreak{}api.\allowbreak{}js}) y el \emph{hook} \texttt{useApi}, y
   presenta los resultados en siete vistas con componentes reutilizables
   y gráficos de Recharts, incluida la vista \emph{Modelo IA} y los mapas
   coropléticos provinciales construidos sobre los límites
@@ -183,10 +183,10 @@ propuesta se evaluó ---conforme a la guía de titulación--- mediante
 \textbf{experimentos de funcionalidad}, en tres niveles.
 
 Primero, la \textbf{verificación funcional automatizada}: la suite de
-pruebas \texttt{pytest} (\texttt{backend/tests/}) ejercita cada método
+pruebas \texttt{pytest} (\texttt{backend/\allowbreak{}tests/\allowbreak{}}) ejercita cada método
 público de los servicios de análisis y de predicción y cada
 \emph{endpoint} de la API de extremo a extremo, usando los datos reales
-de \texttt{data/processed/} con las mismas dependencias que ensambla el
+de \texttt{data/\allowbreak{}processed/\allowbreak{}} con las mismas dependencias que ensambla el
 punto de entrada del sistema. Las pruebas confirman que las cifras que
 el producto entrega (correlaciones, brechas, tendencias, proyecciones)
 coinciden con los valores reportados en el Capítulo IV.
