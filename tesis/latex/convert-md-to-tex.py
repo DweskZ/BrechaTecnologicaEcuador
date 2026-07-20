@@ -72,14 +72,23 @@ def convert(md, out):
     tex = subprocess.run([PANDOC, md, "-t", "latex", "--top-level-division=chapter"],
                          capture_output=True, text=True, check=True).stdout
 
-    def _ascii(c):
-        if c in MATH: return MATH[c]
+    # Reemplazo de caracteres consciente del verbatim: dentro de un bloque
+    # verbatim los comandos LaTeX no se ejecutan, así que todo va a ASCII.
+    VB = {"·": "*", "β": "b", "α": "a", "χ": "x", "≈": "~", "≤": "<=", "≥": ">=",
+          "±": "+-", "×": "x", "−": "-", "₀": "0", "₁": "1", "₂": "2", "₃": "3",
+          "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9"}
+    def _sym(c, vb):
         o = ord(c)
         if 0x2500 <= o <= 0x257F: return {"─": "-", "━": "-", "│": "|", "┃": "|"}.get(c, "+")
         if 0x2580 <= o <= 0x25FF: return {"►": ">", "▶": ">", "◄": "<", "◀": "<", "▲": "^", "▼": "v"}.get(c, "*")
         if 0x2190 <= o <= 0x21FF: return {"→": "->", "←": "<-", "↔": "<->", "⇒": "=>"}.get(c, "->")
+        if vb: return VB.get(c, c)
+        if c in MATH: return MATH[c]
         return c
-    tex = "".join(_ascii(c) for c in tex)
+    parts = re.split(r"(\\begin\{verbatim\}.*?\\end\{verbatim\})", tex, flags=re.S)
+    tex = "".join("".join(_sym(c, p.startswith(r"\begin{verbatim}")) for c in p) for p in parts)
+    # achicar los bloques verbatim (diagramas/código anchos) para que quepan
+    tex = tex.replace(r"\begin{verbatim}", r"{\scriptsize\begin{verbatim}").replace(r"\end{verbatim}", r"\end{verbatim}}")
 
     for cmd in ("chapter", "subsubsection", "subsection", "section"):
         tex = re.sub(r"\\%s\{([^}]*)\}" % cmd,
@@ -119,6 +128,10 @@ def convert(md, out):
         return r"\parencite{%s}" % ",".join(re.findall(r"⟦([^⟧]+)⟧", m.group(0)))
     tex = re.sub(r"\(\s*⟦[^⟧()]+⟧(?:\s*;\s*⟦[^⟧()]+⟧)*\s*\)", collapse, tex)
     tex = re.sub(r"⟦([^⟧]+)⟧", r"\\parencite{\1}", tex)
+
+    # permitir cortes de línea dentro de rutas/código en línea (\texttt) para evitar overfull
+    tex = re.sub(r"\\texttt\{([^{}]*)\}",
+                 lambda m: r"\texttt{%s}" % re.sub(r"([/_.])", r"\1\\allowbreak{}", m.group(1)), tex)
 
     with open(out, "w") as f:
         f.write(tex)
