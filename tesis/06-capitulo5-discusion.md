@@ -28,7 +28,7 @@ desigualdad preexistente.
 
 El diagnóstico de 2025 confirma que la brecha digital ecuatoriana reproduce las desigualdades
 socioeconómicas, en línea con el marco de Hilbert (2011) y la evidencia regional de la CEPAL
-(2018, 2025). Las brechas por quintil de ingreso (39,9 pp en acceso de hogares), por área
+(2018, 2025). Las brechas por quintil de ingreso (33,5 pp en acceso de hogares), por área
 (17,9 pp) y por etnia (28,9 pp entre población indígena y mestiza) coinciden, en sentido y
 magnitud, con los patrones que la CEPAL documenta para la región —donde las brechas por
 quintil llegaban a 20 pp y las urbano-rurales promediaban 27 pp—. El perfil del excluido
@@ -162,6 +162,19 @@ Los hallazgos deben interpretarse considerando las siguientes limitaciones:
 - **Naturaleza observacional y secundaria de los datos.** Tanto el análisis agregado como el
   modelo de nivel de hogar se basan en datos observacionales oficiales; describen asociaciones,
   no efectos causales, y se asume el diseño muestral del INEC.
+- **Inferencia sin corrección por el diseño muestral complejo.** Las estimaciones puntuales se
+  ponderan con el factor de expansión de la ENEMDU, pero las pruebas de significancia
+  (correlaciones, regresión múltiple y regresión logística) no ajustan los errores estándar por
+  la estratificación y la conglomeración del diseño muestral. Ello tiende a subestimar la
+  varianza y, por tanto, a sobrestimar la significancia, por lo que los valores *p* deben
+  leerse como indicativos.
+- **Riesgo de correlación espuria en las series temporales.** Varias asociaciones del análisis
+  agregado (§4.3) se calculan entre series anuales que comparten una tendencia común en el
+  tiempo —por ejemplo, el aumento del acceso y la reducción de la pobreza—, lo que expone los
+  coeficientes al riesgo de correlación espuria; no se aplicaron pruebas de estacionariedad ni
+  de diferenciación. Además, la regresión múltiple explicativa se estima con un número reducido
+  de observaciones anuales (n = 17), lo que limita la potencia estadística y la robustez de la
+  inferencia.
 - **Alcance del modelo de aprendizaje automático.** El modelo de hogar es de corte transversal
   repetido (no sigue a los mismos hogares en el tiempo), su capacidad discriminativa es
   satisfactoria pero no alta (AUC ≈ 0,80) y acierta más al identificar hogares conectados que

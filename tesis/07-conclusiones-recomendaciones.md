@@ -15,9 +15,9 @@ consolidada.
 
 **C2 (responde a OE2 — diagnóstico actual).** En 2025 la brecha digital ecuatoriana
 permanece fuertemente estructurada por condiciones socioeconómicas: el acceso aumenta con el
-quintil de ingreso (brecha de 39,9 pp entre Q1 y Q5), es menor en el área rural (17,9 pp) y
+quintil de ingreso (brecha de 33,5 pp entre Q1 y Q5), es menor en el área rural (17,9 pp) y
 en la población indígena (28,9 pp respecto a la mestiza), y su eje de mayor desigualdad es el
-nivel educativo (hasta 61,3 pp). El perfil del excluido digital corresponde a quienes acumulan
+nivel educativo (hasta 61,3 pp). La desagregación por sexo, en cambio, muestra una brecha reducida y de sentido variable —favorable a los hogares de jefatura masculina en el acceso del hogar (5,4 pp), pero favorable a las mujeres en el uso individual de internet—, lo que la distingue de las demás dimensiones. El perfil del excluido digital corresponde a quienes acumulan
 desventajas —hogares rurales, del quintil más pobre, indígenas y con bajo nivel de
 instrucción— y se reproduce además territorialmente: la brecha entre la provincia más
 conectada (Azuay) y la menos conectada (Pastaza) alcanza 66,0 pp e incluso se amplió entre
@@ -44,7 +44,7 @@ socioeconómicas —ingreso per cápita, instrucción del jefe de hogar, composi
 clasificadores anticipan el acceso a internet de un hogar con un AUC cercano a 0,80, y la
 jerarquía de esos determinantes se mantiene estable en las cuatro olas analizadas (2022–2025),
 aunque su poder de discriminación disminuye a medida que el acceso se masifica. Se concluye que
-los factores socioeconómicos —de manera destacada el ingreso y la educación— condicionan el
+los factores socioeconómicos —de manera destacada el ingreso y la educación— se asocian de forma significativa con el
 acceso tecnológico, sin que ello autorice a inferir causalidad.
 
 **C4 (responde a OE4 — futuro).** De mantenerse las tendencias, los principales indicadores de
@@ -60,8 +60,8 @@ teórico muy lejos del horizonte de planificación. Se concluye que la brecha te
 cerraría por la sola continuación de la tendencia y que su cierre depende de intervenciones
 deliberadas de política pública.
 
-**Conclusión general (responde a la pregunta central).** Los factores socioeconómicos influyen
-de manera significativa en el acceso a recursos tecnológicos en el Ecuador: el ingreso, la
+**Conclusión general (responde a la pregunta central).** Los factores socioeconómicos se asocian
+de manera significativa con el acceso a recursos tecnológicos en el Ecuador: el ingreso, la
 pobreza, el nivel educativo, el área de residencia, la pertenencia étnica y la ubicación
 provincial estructuran de forma consistente quién accede y quién queda excluido. La brecha
 digital ecuatoriana es, por tanto, la expresión tecnológica de desigualdades socioeconómicas
@@ -93,11 +93,11 @@ y Morona Santiago). Dado que el nivel educativo es el principal eje de desiguald
 políticas de conectividad deben acompañarse de programas de alfabetización y competencias
 digitales, abordando así no solo el primer nivel de la brecha, sino también el segundo. La
 tipología territorial de §4.6 permite traducir esta recomendación en una **estrategia de
-focalización diferenciada por perfil**, que se sintetiza en la Tabla 13: no todas las provincias
+focalización diferenciada por perfil**, que se sintetiza en la Tabla 14: no todas las provincias
 enfrentan el mismo problema, por lo que el mismo presupuesto rinde más si se asigna según el
 perfil de cada territorio.
 
-> **Tabla 13.** *Estrategia de focalización de política sugerida según el perfil territorial
+> **Tabla 14.** *Estrategia de focalización de política sugerida según el perfil territorial
 > identificado (§4.6).*
 
 | Perfil territorial | Provincias (n) | Diagnóstico dominante | Prioridad de intervención sugerida |

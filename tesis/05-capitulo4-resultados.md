@@ -110,23 +110,23 @@ instrucción y la provincia.
 ### 4.2.1 Brecha por quintil de ingreso
 
 El acceso tecnológico aumenta de manera consistente con el nivel de ingreso del hogar. En el
-acceso a internet de los hogares, el quintil más pobre (Q1) registró 39,3 % frente al 79,2 %
-del quintil más rico (Q5), una brecha de 39,9 pp y una razón de 2,0 veces (ver Tabla 2). La
-desigualdad es aún mayor en el equipamiento tecnológico del hogar (Q1 = 21,4 %; Q5 = 64,4 %;
-razón de 3,0 veces) y en la tenencia de teléfono inteligente (razón de 2,5 veces). El
-analfabetismo digital muestra el patrón inverso: afecta al 23,0 % del Q1 frente al 0,8 % del
-Q5. Estos resultados respaldan la idea de que la capacidad económica del hogar es un
-determinante directo de la adquisición de dispositivos y de la contratación de servicios de
+acceso a internet de los hogares, el quintil más pobre (Q1) registró 50,8 % frente al 84,3 %
+del quintil más rico (Q5), una brecha de 33,5 pp y una razón de 1,7 veces (ver Tabla 2). La
+desigualdad es aún más marcada en el equipamiento tecnológico del hogar (Q1 = 11,6 %; Q5 = 57,8 %;
+razón de 5,0 veces) y en la tenencia de teléfono inteligente (razón de 2,1 veces). El
+analfabetismo digital muestra el patrón inverso: afecta al 7,4 % del Q1 frente al 0,3 % del
+Q5. Estos resultados respaldan la idea de que la capacidad económica del hogar se asocia
+estrechamente con la adquisición de dispositivos y con la contratación de servicios de
 conectividad.
 
 > **Tabla 2.** *Acceso tecnológico por quintil de ingreso (julio de 2025).*
 
 | Indicador | Q1 (más pobre) | Q5 (más rico) | Brecha (pp) | Razón Q5/Q1 |
 |---|---|---|---|---|
-| Hogares con equipamiento tecnológico (%) | 21,4 | 64,4 | 43,0 | 3,01 |
-| Hogares con acceso a internet (%) | 39,3 | 79,2 | 39,9 | 2,02 |
-| Personas que usan internet (%) | 49,6 | 82,4 | 32,8 | 1,66 |
-| Personas con teléfono inteligente (%) | 29,7 | 73,6 | 43,9 | 2,48 |
+| Hogares con equipamiento tecnológico (%) | 11,6 | 57,8 | 46,2 | 4,98 |
+| Hogares con acceso a internet (%) | 50,8 | 84,3 | 33,5 | 1,66 |
+| Personas que usan internet (%) | 65,5 | 86,5 | 21,0 | 1,32 |
+| Personas con teléfono inteligente (%) | 36,2 | 77,5 | 41,3 | 2,14 |
 
 *Nota.* Elaboración propia a partir de INEC (2025).
 
@@ -628,6 +628,14 @@ y los factores socioeconómicos pierden —gradualmente— poder de discriminaci
 0,74) conservan su signo y orden de magnitud en las cuatro olas, lo que respalda la robustez
 de los hallazgos de §4.5.2 frente al año concreto de medición.
 
+Esta des-elitización se corrobora en la evolución descriptiva de la brecha por quintil: la
+razón de acceso entre el quintil más rico (Q5) y el más pobre (Q1) descendió de 2,01 en 2022 a
+1,66 en 2025, pues el quintil más pobre ganó 11,5 puntos porcentuales de acceso en el período
+(de 39,3 % a 50,8 %) frente a 5,1 del más rico (de 79,2 % a 84,3 %). Ambas señales —la caída
+monótona del AUC y el estrechamiento de la brecha por ingreso— apuntan en el mismo sentido:
+aunque la desigualdad persiste (§4.2.1), el peso de la condición socioeconómica en el acceso se
+atenúa a medida que la conectividad se generaliza.
+
 ## 4.6 Perfiles territoriales de la brecha digital (profundización del OE2)
 
 **Fuente de datos:** `/api/ml/clustering-provincias`; `inec_tic_provincias.csv`.
@@ -690,11 +698,78 @@ directamente accionable que el promedio nacional oculta.
 
 ![Figura 6. Mapa de los perfiles territoriales de brecha digital identificados por K-means](figuras/figura6_clusters.png)
 
+### 4.7 La brecha emergente: la asequibilidad del acceso a la inteligencia artificial
+
+Los resultados anteriores caracterizaron la brecha digital ecuatoriana en su dimensión de
+acceso a internet y equipamiento. No obstante, la evolución tecnológica reciente introduce un
+nuevo nivel de desigualdad: el acceso efectivo a las herramientas de inteligencia artificial
+(IA) generativa. En el marco de los niveles de la brecha digital (van Dijk, 2020), este acceso
+constituye una manifestación emergente del segundo nivel —las condiciones materiales y las
+habilidades para el uso de la tecnología—, en tanto las aplicaciones de IA de uso extendido
+operan mayoritariamente bajo modelos de suscripción de pago. En consecuencia, la capacidad de
+pago del hogar se convierte en una barrera estructural, análoga a la que históricamente se
+asoció con el acceso a internet.
+
+Para dimensionar esta barrera se realizó un análisis de asequibilidad por escenarios. A
+diferencia de las secciones previas, este análisis no mide el uso observado de IA —variable no
+disponible en la ENEMDU—, sino la carga económica que representaría su adopción. Se utilizó el
+ingreso per cápita mensual real de los hogares (microdatos ENEMDU-TIC de julio de 2025,
+n = 8 526 hogares, ponderado por el factor de expansión) y se contrastó con el costo de una
+suscripción mensual a un servicio de IA generativa en dos escenarios de precio: 20 USD,
+correspondiente al plan individual de referencia ChatGPT Plus (OpenAI, 2026), y 5 USD, como
+escenario de plan reducido. Como referencia de asequibilidad se adopta el umbral internacional
+de la Comisión de Banda Ancha para el Desarrollo Sostenible, que fija en el 2 % del ingreso
+mensual la frontera por debajo de la cual un servicio digital de nivel básico se considera
+asequible (Broadband Commission for Sustainable Development, 2018).
+
+> **Tabla 13.** *Costo de una suscripción de IA como proporción del ingreso per cápita mensual,
+> por quintil de ingreso (Ecuador, 2025).*
+
+| Quintil de ingreso | Ingreso per cápita (USD/mes) | IA a 20 USD/mes (% del ingreso) | IA a 5 USD/mes (% del ingreso) |
+|---|---|---|---|
+| Q1 (más pobre) | 68,3 | 29,3 | 7,3 |
+| Q2 | 131,0 | 15,3 | 3,8 |
+| Q3 | 192,6 | 10,4 | 2,6 |
+| Q4 | 291,7 | 6,9 | 1,7 |
+| Q5 (más rico) | 683,5 | 2,9 | 0,7 |
+
+*Nota.* Elaboración propia a partir de los microdatos ENEMDU-TIC de julio de 2025 (ingreso per
+cápita ponderado por el factor de expansión). Los precios de la IA constituyen supuestos de
+escenario, no valores observados.
+
+Los datos revelan una brecha de asequibilidad cercana a diez a uno: para el quintil más pobre,
+una suscripción de 20 USD mensuales equivale al 29,3 % de su ingreso per cápita, frente al
+2,9 % del quintil más rico. Contrastados con el umbral del 2 % de la Comisión de Banda Ancha,
+los resultados son concluyentes: a 20 USD mensuales el costo supera dicho umbral en los cinco
+quintiles —esto es, para la totalidad de la población, incluido el quintil más rico—, de modo
+que una suscripción de IA a precio corriente no resulta asequible para ningún grupo de ingreso
+en el Ecuador. Aun en el escenario de precio reducido (5 USD), el costo permanece por encima
+del umbral de asequibilidad para los tres quintiles de menores ingresos.
+
+Este hallazgo cobra mayor relevancia al vincularlo con el modelo de focalización desarrollado
+en la §4.5. Los hogares que dicho modelo identifica como estructuralmente excluidos del acceso
+a internet —caracterizados por menor ingreso, menor nivel educativo y residencia rural— son,
+en su mayoría, los mismos para los que la adopción de IA resulta económicamente inviable. La
+desigualdad no se limita, por tanto, a reproducirse en la nueva capa tecnológica, sino que
+tiende a agravarse: un mismo hogar acumula la exclusión del acceso a internet y la exclusión
+del acceso a las herramientas de IA, configurando un fenómeno de doble exclusión digital.
+
+Debe subrayarse el carácter prospectivo y de escenario de este análisis, que no responde a un
+objetivo específico del estudio sino que proyecta sus hallazgos hacia una desigualdad
+emergente. Sus resultados dependen de supuestos de precio sujetos a variación —la tendencia a
+la baja de los costos podría atenuar la brecha en el futuro— y comparan el costo de una
+suscripción individual con el ingreso per cápita del hogar. No obstante, el anclaje empírico en
+la distribución real del ingreso permite sostener que, bajo las condiciones de precios
+vigentes, el acceso a la IA generativa reproduciría —y con probabilidad intensificaría— el
+patrón de estratificación socioeconómica documentado a lo largo de este capítulo. Esta
+proyección se retoma en la discusión y en las recomendaciones como una de las principales
+líneas de continuidad del estudio.
+
 ---
 
 > **Verificación de trazabilidad:** cada §4.x responde a su objetivo específico (OE1–OE4)
 > y alimenta su conclusión (C1–C4); §4.5 profundiza el OE3 a nivel de microdato y §4.6
-> profundiza la dimensión territorial del OE2. Toda cifra que aparezca en el resumen, la
+> profundiza la dimensión territorial del OE2; §4.7 constituye una proyección prospectiva complementaria, ajena a los objetivos específicos. Toda cifra que aparezca en el resumen, la
 > discusión o las conclusiones debe aparecer primero aquí, con su fuente.
 
 > El resultado tecnológico del proyecto integrador —el sistema de analítica que produce,
