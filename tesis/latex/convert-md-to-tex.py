@@ -85,6 +85,12 @@ def convert(md, out):
         tex = re.sub(r"\\%s\{([^}]*)\}" % cmd,
                      r"\\%s*{\1}\n\\addcontentsline{toc}{%s}{\1}" % (cmd, cmd), tex)
 
+    # índice de tablas: registrar cada "Tabla N. título" en el LOT
+    def _lot(m):
+        n, t = m.group(1), re.sub(r"\s+", " ", m.group(2)).strip().rstrip(".")
+        return m.group(0) + r"\addcontentsline{lot}{table}{\protect\numberline{%s}%s}" % (n, t)
+    tex = re.sub(r"\\textbf\{Tabla\s*(\d+)\.?\}\s*\\emph\{([^}]*)\}", _lot, tex)
+
     tex = re.sub(r"\bINEC\s*\(2025\)", lambda m: r"\textcite{%s}" % inec_key(tex[max(0, m.start()-70):m.start()]), tex)
     tex = re.sub(r"\bINEC,\s*2025", lambda m: "⟦%s⟧" % inec_key(tex[max(0, m.start()-70):m.start()]), tex)
 
