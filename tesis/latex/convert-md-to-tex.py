@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Convierte un capítulo Markdown de la tesis a LaTeX (pandoc) y transforma
+las citas de texto plano a \\parencite/\\textcite (biblatex), anclando en los
+apellidos reales del .bib para no tocar paréntesis que no son citas."""
+import re, subprocess, sys
+
+PANDOC = "/Users/figueroa/.local/pandoc/pandoc-3.10-arm64/bin/pandoc"
+A = r"\s+(?:\\&|&|y)\s+"  # separador de autores (pandoc escapa & como \&)
+
+AUTHORS = [
+ (r"Hilbert", {"2011": "hilbert2011"}),
+ (r"van\s+Dijk", {"2020": "vandijk2020"}),
+ (r"Norris", {"2001": "norris2001"}),
+ (rf"Chinn{A}Fairlie", {"2007": "chinnfairlie2007"}),
+ (rf"Mocnik{A}Sirec", {"2010": "mocniksirec2010"}),
+ (rf"Vicente{A}López", {"2011": "vicentelopez2011"}),
+ (r"Cruz-Jesus", {"2016": "cruzjesus2016"}),
+ (r"Botello-Peñaloza", {"2015": "botello2015"}),
+ (r"Scheerder", {"2017": "scheerder2017"}),
+ (r"Hargittai", {"2002": "hargittai2002"}),
+ (rf"Hyndman{A}Athanasopoulos", {"2021": "hyndman2021"}),
+ (rf"Draper{A}Smith", {"1998": "drapersmith1998"}),
+ (rf"Gujarati{A}Porter", {"2009": "gujarati2009"}),
+ (r"Holt", {"2004": "holt2004"}),
+ (r"Hosmer", {"2013": "hosmer2013"}),
+ (r"James", {"2021": "james2021"}),
+ (r"Breiman", {"2001": "breiman2001"}),
+ (r"MacQueen", {"1967": "macqueen1967"}),
+ (r"Rousseeuw", {"1987": "rousseeuw1987"}),
+ (r"Pedregosa", {"2011": "pedregosa2011"}),
+ (rf"Pressman{A}Maxim", {"2015": "pressman2015"}),
+ (r"Martin", {"2017": "martin2017"}),
+ (r"Runfola", {"2020": "runfola2020"}),
+ (r"Wickham", {"2014": "wickham2014"}),
+ (r"Montalbán\s+Román", {"2025": "montalban2025"}),
+ (r"Veintimilla(?:\s+Rojas)?", {"2025": "veintimilla2025"}),
+ (r"Muñoz\s+Olvera", {"2024": "munoz2024"}),
+ (r"Comisión\s+Económica\s+para\s+América\s+Latina\s+y\s+el\s+Caribe", {"2018": "cepal2018", "2025": "cepal2025"}),
+ (r"CEPAL", {"2018": "cepal2018", "2025": "cepal2025"}),
+ (r"Banco\s+Mundial", {"2024": "bancomundial2024", "2026": "bancomundial2026wdi"}),
+ (r"MINTEL", {"2022": "mintel2022"}),
+ (r"ITU\s+(?:\\&|&)\s+Office[^,)]*", {"2022": "itu2022"}),
+ (r"Fondo\s+Monetario\s+Internacional", {"2026": "fmi2026"}),
+ (r"FMI", {"2026": "fmi2026"}),
+ (r"UIT", {"2022": "itu2022", "2023": "itu2023"}),
+ (r"ITU", {"2022": "itu2022", "2023": "itu2023"}),
+ (r"OpenAI", {"2026": "openai2026"}),
+ (r"Broadband\s+Commission(?:\s+for\s+Sustainable\s+Development)?", {"2018": "broadband2018"}),
+ (r"Universidad\s+Laica[^,)]*", {r"s\.\s?f\.": "uleam_sf"}),
+ (r"ULEAM", {r"s\.\s?f\.": "uleam_sf"}),
+]
+
+CEPAL = r"(?:Comisión\s+Económica\s+para\s+América\s+Latina\s+y\s+el\s+Caribe|CEPAL)"
+MULTIYEAR = [                        # parentético "Autor, 2018, 2025"
+ (rf"{CEPAL},?\s*2018,\s*2025", "⟦cepal2018⟧⟦cepal2025⟧"),
+]
+NARR_MULTIYEAR = [                   # narrativo "Autor (2018, 2025)"
+ (rf"{CEPAL}\s*\(2018,\s*2025\)", r"\textcite{cepal2018,cepal2025}"),
+]
+
+MATH = {"β": r"\ensuremath{\beta}", "α": r"\ensuremath{\alpha}", "χ": r"\ensuremath{\chi}",
+        "≈": r"\ensuremath{\approx}", "≤": r"\ensuremath{\le}", "≥": r"\ensuremath{\ge}",
+        "±": r"\ensuremath{\pm}", "×": r"\ensuremath{\times}", "−": "-", "·": r"\ensuremath{\cdot}",
+        "₀": r"\textsubscript{0}", "₁": r"\textsubscript{1}", "₂": r"\textsubscript{2}",
+        "₃": r"\textsubscript{3}", "₄": r"\textsubscript{4}", "₅": r"\textsubscript{5}",
+        "₆": r"\textsubscript{6}", "₇": r"\textsubscript{7}", "₈": r"\textsubscript{8}", "₉": r"\textsubscript{9}"}
+
+def inec_key(ctx):
+    return "inec2025pobreza" if re.search(r"pobreza|empleo|desemple|ingreso", ctx, re.I) else "inec2025tic"
+
+def convert(md, out):
+    tex = subprocess.run([PANDOC, md, "-t", "latex", "--top-level-division=chapter"],
+                         capture_output=True, text=True, check=True).stdout
+
+    def _ascii(c):
+        if c in MATH: return MATH[c]
+        o = ord(c)
+        if 0x2500 <= o <= 0x257F: return {"─": "-", "━": "-", "│": "|", "┃": "|"}.get(c, "+")
+        if 0x2580 <= o <= 0x25FF: return {"►": ">", "▶": ">", "◄": "<", "◀": "<", "▲": "^", "▼": "v"}.get(c, "*")
+        if 0x2190 <= o <= 0x21FF: return {"→": "->", "←": "<-", "↔": "<->", "⇒": "=>"}.get(c, "->")
+        return c
+    tex = "".join(_ascii(c) for c in tex)
+
+    for cmd in ("chapter", "subsubsection", "subsection", "section"):
+        tex = re.sub(r"\\%s\{([^}]*)\}" % cmd,
+                     r"\\%s*{\1}\n\\addcontentsline{toc}{%s}{\1}" % (cmd, cmd), tex)
+
+    tex = re.sub(r"\bINEC\s*\(2025\)", lambda m: r"\textcite{%s}" % inec_key(tex[max(0, m.start()-70):m.start()]), tex)
+    tex = re.sub(r"\bINEC,\s*2025", lambda m: "⟦%s⟧" % inec_key(tex[max(0, m.start()-70):m.start()]), tex)
+
+    for pat, repl in MULTIYEAR + NARR_MULTIYEAR:
+        tex = re.sub(pat, repl, tex)
+
+    for name, years in AUTHORS:
+        for yr, key in years.items():
+            tex = re.sub(r"\b%s(?:\s+et\s+al\.?)?\s*\((?:%s)\)" % (name, yr), r"\\textcite{%s}" % key, tex)
+            tex = re.sub(r"\b%s(?:\s+et\s+al\.?)?,\s*(?:%s)" % (name, yr), "⟦%s⟧" % key, tex)
+
+    def collapse(m):
+        return r"\parencite{%s}" % ",".join(re.findall(r"⟦([^⟧]+)⟧", m.group(0)))
+    tex = re.sub(r"\(\s*⟦[^⟧()]+⟧(?:\s*;\s*⟦[^⟧()]+⟧)*\s*\)", collapse, tex)
+    tex = re.sub(r"⟦([^⟧]+)⟧", r"\\parencite{\1}", tex)
+
+    with open(out, "w") as f:
+        f.write(tex)
+
+    cites = re.findall(r"\\(?:paren|text)cite\{[^}]+\}", tex)
+    leftover = [x for x in re.findall(r"\([^()]*\b(?:19|20)\d{2}\b[^()]*\)", tex)
+                if not re.search(r"\d{4}\s*[–-]+\s*\d{4}", x) and "cite{" not in x
+                and not re.fullmatch(r"\(\s*\d{4}[a-z]?\s*\)", x)]
+    print("OUT:", out.split("/")[-1], "| CITAS:", len(cites))
+    if leftover:
+        print("  REVISAR:", "; ".join(sorted(set(re.sub(r"\s+", " ", l) for l in leftover)))[:400])
+
+if __name__ == "__main__":
+    convert(sys.argv[1], sys.argv[2])
