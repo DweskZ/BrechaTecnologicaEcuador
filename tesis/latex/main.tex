@@ -1,0 +1,107 @@
+% ============================================================================
+%  Tesis ULEAM — documento maestro
+%  Compilar:  pdflatex main  ->  biber main  ->  pdflatex main  ->  pdflatex main
+%  (o simplemente: latexmk -pdf main.tex)
+% ============================================================================
+\documentclass[12pt,oneside]{report}
+
+% --- Idioma y codificación ---------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+
+% --- Tipografía y espaciado (formato pregrado ULEAM) -------------------------
+\usepackage{mathptmx}                 % Times New Roman (portable, pdflatex)
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing                        % interlineado 1,5
+
+% --- Tablas, figuras, utilidades --------------------------------------------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{ragged2e}
+\usepackage{csquotes}
+\graphicspath{{../figuras/}{figuras/}} % reutiliza las figuras existentes
+
+% --- Referencias APA 7 (biblatex + biber) -----------------------------------
+\usepackage[backend=biber,style=apa,language=spanish,sortcites=true]{biblatex}
+\DeclareLanguageMapping{spanish}{spanish-apa}
+\addbibresource{referencias.bib}
+
+% --- Títulos e hipervínculos -------------------------------------------------
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% Numeración de capítulos: "Capítulo I" en romano (estilo ULEAM)
+\renewcommand{\thechapter}{\Roman{chapter}}
+
+\begin{document}
+
+% ============================================================================
+%  PORTADA
+%  NOTA: los campos entre [corchetes] son datos administrativos pendientes
+%  (facultad, carrera, título, tutor). Reemplazarlos antes de la entrega.
+% ============================================================================
+\begin{titlepage}
+\centering
+{\scshape\large Universidad Laica Eloy Alfaro de Manabí\par}
+\vspace{0.3cm}
+{\scshape [Facultad de \ldots]\par}
+{\scshape [Carrera de \ldots]\par}
+\vfill
+{\large Trabajo de Integración Curricular — Proyecto Integrador\par}
+{\large previo a la obtención del título de\par}
+{\large [Título profesional]\par}
+\vfill
+{\Large\bfseries ANALÍTICA DE DATOS SOBRE FACTORES SOCIOECONÓMICOS Y SU
+IMPACTO EN EL ACCESO A RECURSOS TECNOLÓGICOS EN EL ECUADOR\par}
+\vfill
+{\large\itshape Autores:\par}
+{\large Luis Emilio Figueroa Arteaga\par}
+{\large Carlos Chile Silva\par}
+\vspace{0.5cm}
+{\large\itshape Tutor:\par}
+{\large [Nombre del tutor]\par}
+\vfill
+{\large Manta — Ecuador\par}
+{\large 2026\par}
+\end{titlepage}
+
+% ============================================================================
+%  PÁGINAS PRELIMINARES (índices)
+%  Los .tex de resumen/abstract/certificación se agregan al convertir 00-*.
+% ============================================================================
+\pagenumbering{roman}
+
+\tableofcontents
+\listoftables
+\listoffigures
+
+\clearpage
+\pagenumbering{arabic}
+
+% ============================================================================
+%  CUERPO DE LA TESIS
+%  Se agrega un \input por capítulo a medida que se convierte de Markdown.
+% ============================================================================
+
+\input{capitulos/01-introduccion}
+
+% Capítulos pendientes de convertir (descomentar a medida que se agreguen):
+% \input{capitulos/02-problema}
+% \input{capitulos/03-marco-teorico}
+% \input{capitulos/04-metodologia}
+% \input{capitulos/05-resultados}
+% \input{capitulos/06-marco-propositivo}
+% \input{capitulos/07-discusion}
+% \input{capitulos/08-conclusiones}
+
+% ============================================================================
+%  REFERENCIAS (APA 7, generadas desde referencias.bib)
+% ============================================================================
+\printbibliography[title={Referencias}, heading=bibintoc]
+
+\end{document}
