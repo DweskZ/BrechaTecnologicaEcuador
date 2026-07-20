@@ -1,0 +1,197 @@
+\chapter*{Anexos}
+\addcontentsline{toc}{chapter}{Anexos}\label{anexos}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Anexo A --- Diccionario de variables.} Ver
+  \texttt{data/metadata/diccionario\_variables.md}.
+\item
+  \textbf{Anexo B --- Proceso de recolección de datos y logs de
+  reproducibilidad.} Ver \texttt{data/metadata/PROCESO\_RECOLECCION.md}
+  y \texttt{data/logs/}.
+\item
+  \textbf{Anexo C --- Proceso de limpieza y transformación.} Ver
+  \texttt{data/metadata/PROCESO\_LIMPIEZA.md}.
+\item
+  \textbf{Anexo D --- Metodología de los módulos de proyección y de
+  aprendizaje automático.} Ver
+  \texttt{data/metadata/METODOLOGIA\_PREDICCION.md} y
+  \texttt{data/metadata/METODOLOGIA\_ML.md}.
+\item
+  \textbf{Anexo E --- Arquitectura del sistema de analítica.} Ver
+  \texttt{data/metadata/ARQUITECTURA.md}.
+\item
+  \textbf{Anexo F --- Tablas extensas de resultados.} Ver la Tabla F1 a
+  continuación. Fuente reproducible:
+  \texttt{data/processed/inec\_tic\_provincias.csv} y endpoint
+  \texttt{GET\ /api/analisis/brecha-provincia}.
+\item
+  \textbf{Anexo G --- Capturas del dashboard.} Figuras de las 7 páginas
+  analíticas del sistema en ejecución (\texttt{frontend}, backend en
+  \texttt{http://127.0.0.1:8000}), capturadas el 2 y el 5 de julio de
+  2026. Estas capturas sustentan las Figuras 1--6 del Capítulo IV y
+  muestran los mismos valores citados en el cuerpo del documento (p.~ej.
+  r = 0,927 en Correlaciones; R² = 0,862 en Proyecciones; AUC = 0,795 en
+  Modelo IA).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section*{Anexo F --- Acceso a internet en el hogar por provincia
+(2025)}
+\addcontentsline{toc}{section}{Anexo F --- Acceso a internet en el hogar por provincia
+(2025)}\label{anexo-f-acceso-a-internet-en-el-hogar-por-provincia-2025}
+
+\begin{quote}
+\textbf{Tabla F1.} \emph{Ranking completo de las 24 provincias por
+acceso a internet en el hogar, con desagregación urbano-rural (julio de
+2025).}
+\end{quote}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llllll@{}}
+\toprule\noalign{}
+\# & Provincia & Total (\%) & Urbana (\%) & Rural (\%) & Brecha U-R
+(pp) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Azuay & 86,3 & 91,0 & 79,5 & 11,5 \\
+2 & Pichincha & 84,7 & 85,7 & 76,5 & 9,2 \\
+3 & Sucumbíos & 79,8 & 87,1 & 69,8 & 17,3 \\
+4 & Manabí & 78,7 & 79,6 & 77,5 & 2,1 \\
+5 & Zamora Chinchipe & 78,7 & 81,2 & 75,5 & 5,7 \\
+6 & El Oro & 78,1 & 79,7 & 70,0 & 9,7 \\
+7 & Cañar & 76,6 & 77,1 & 76,2 & 0,9 \\
+8 & Tungurahua & 73,3 & 72,3 & 73,7 & -1,4 \\
+9 & Carchi & 73,3 & 80,4 & 66,5 & 13,9 \\
+10 & Loja & 71,0 & 78,8 & 53,5 & 25,2 \\
+11 & Santo Domingo de los Tsáchilas & 70,2 & 70,2 & 69,6 & 0,6 \\
+12 & Santa Elena & 69,6 & 70,8 & 57,0 & 13,8 \\
+13 & Guayas & 68,2 & 71,1 & 52,9 & 18,1 \\
+14 & Chimborazo & 67,3 & 86,6 & 47,4 & 39,2 \\
+15 & Imbabura & 66,8 & 78,9 & 48,5 & 30,4 \\
+16 & Galápagos & 66,1 & 72,9 & 60,3 & 12,6 \\
+17 & Bolívar & 64,2 & 83,5 & 51,2 & 32,3 \\
+18 & Cotopaxi & 63,7 & 79,3 & 54,9 & 24,4 \\
+19 & Los Ríos & 63,4 & 66,6 & 57,2 & 9,3 \\
+20 & Orellana & 62,8 & 73,5 & 44,2 & 29,4 \\
+21 & Esmeraldas & 62,6 & 67,0 & 55,2 & 11,9 \\
+22 & Morona Santiago & 61,8 & 90,5 & 52,8 & 37,6 \\
+23 & Napo & 55,4 & 76,3 & 48,5 & 27,8 \\
+24 & Pastaza & 20,3 & 71,9 & 15,6 & 56,3 \\
+--- & \textbf{Nacional} & \textbf{71,3} & \textbf{76,6} & \textbf{58,7}
+& \textbf{17,9} \\
+\end{longtable}
+}
+
+\emph{Nota.} Elaboración propia a partir de la re-agregación de los
+microdatos ENEMDU-TIC de julio de 2025 \parencite{inec2025tic}, aplicando el factor
+de expansión (\texttt{fexp}). La muestra del módulo comprende 8.607
+hogares. Las estimaciones del corte rural en provincias con submuestras
+reducidas conllevan mayor margen de error.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section*{Anexo G --- Capturas del dashboard en
+ejecución}
+\addcontentsline{toc}{section}{Anexo G --- Capturas del dashboard en
+ejecución}\label{anexo-g-capturas-del-dashboard-en-ejecuciuxf3n}
+
+\begin{quote}
+\textbf{Figura G1.} \emph{Página Dashboard.} KPIs 2025-2026, evolución
+de indicadores TIC, brecha urbano-rural, quintil 1 vs quintil 5 y
+contexto regional.
+\end{quote}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Anexo G1. Página Dashboard}]{figuras/anexo_g/dashboard.png}}
+\caption{Anexo G1. Página Dashboard}
+\end{figure}
+
+\begin{quote}
+\textbf{Figura G2.} \emph{Página Brechas.} Comparación urbano-rural, por
+quintil de ingreso y por etnia para los seis indicadores TIC
+principales.
+\end{quote}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Anexo G2. Página Brechas}]{figuras/anexo_g/brechas.png}}
+\caption{Anexo G2. Página Brechas}
+\end{figure}
+
+\begin{quote}
+\textbf{Figura G3.} \emph{Página Correlaciones.} Explorador interactivo
+de correlación de Pearson y Spearman entre pares de variables (PIB per
+cápita vs.~uso de internet: r = 0,927; N = 25).
+\end{quote}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Anexo G3. Página Correlaciones}]{figuras/anexo_g/correlaciones.png}}
+\caption{Anexo G3. Página Correlaciones}
+\end{figure}
+
+\begin{quote}
+\textbf{Figura G4.} \emph{Página Tendencias.} Cruce de series
+temporales: pobreza vs.~internet, empleo adecuado vs.~internet, y
+pobreza por área geográfica (2007--2025).
+\end{quote}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Anexo G4. Página Tendencias}]{figuras/anexo_g/tendencias.png}}
+\caption{Anexo G4. Página Tendencias}
+\end{figure}
+
+\begin{quote}
+\textbf{Figura G5.} \emph{Página Provincias.} Mapa coroplético del
+acceso a internet en el hogar por provincia (2025), ranking de las 24
+provincias, KPIs de mayor/menor acceso y brecha territorial, y tabla de
+detalle urbano-rural por provincia.
+\end{quote}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Anexo G5. Página Provincias}]{figuras/anexo_g/provincias.png}}
+\caption{Anexo G5. Página Provincias}
+\end{figure}
+
+\begin{quote}
+\textbf{Figura G6.} \emph{Página Proyecciones.} Proyección al 2030 con
+banda de escenarios, metodología y validación por backtesting
+(MAE/MAPE), horizonte de cierre de la brecha urbano-rural, modelo
+explicativo de regresión múltiple (R² = 0,862) y validación externa
+contra el World Economic Outlook del FMI y las metas de conectividad
+2030 de la UIT/ONU.
+\end{quote}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Anexo G6. Página Proyecciones}]{figuras/anexo_g/proyecciones.png}}
+\caption{Anexo G6. Página Proyecciones}
+\end{figure}
+
+\begin{quote}
+\textbf{Figura G7.} \emph{Página Modelo IA.} Modelo predictivo del
+acceso a internet del hogar (regresión logística y Random Forest sobre
+microdatos ENEMDU-TIC): métricas de desempeño (AUC, exactitud,
+precisión, sensibilidad, F1), determinantes e importancias de variables,
+matrices de confusión, evolución de los determinantes 2022--2025 y mapa
+de los perfiles territoriales identificados por K-means.
+\end{quote}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Anexo G7. Página Modelo IA}]{figuras/anexo_g/modelo_ia.png}}
+\caption{Anexo G7. Página Modelo IA}
+\end{figure}
+
+\emph{Nota.} Elaboración propia. Capturas generadas con el sistema en
+ejecución (backend FastAPI en \texttt{http://127.0.0.1:8000}, frontend
+React) el 2 y el 5 de julio de 2026; reproducibles siguiendo las
+instrucciones de \texttt{README.md}.
