@@ -780,6 +780,81 @@ sea favorable y el segundo solo parcialmente refuerza la conclusión de
 la dimensión del hogar, donde pesa la brecha territorial y rural
 documentada en §4.2.
 
+\subsection*{4.4.4 Comparación de modelos de
+proyección}
+\addcontentsline{toc}{subsection}{4.4.4 Comparación de modelos de
+proyección}\label{comparaciuxf3n-de-modelos-de-proyecciuxf3n}
+
+Para robustecer las proyecciones y valorar su sensibilidad al método
+elegido, se contrastaron cuatro modelos sobre la serie de uso de
+internet a nivel de personas (2014-2025, once observaciones anuales): la
+regresión lineal y el suavizado exponencial de Holt ---ya empleados en
+§4.4.1---, un modelo ARIMA (autorregresivo integrado de media móvil, con
+orden seleccionado por el criterio de información de Akaike) y un modelo
+de crecimiento logístico, apropiado para una variable acotada que satura
+cerca del 100 \%. Los cuatro se validaron por backtesting, ocultando los
+dos últimos años observados y comparando la predicción con el valor real
+(Tabla 9); la Figura 4 muestra las trayectorias proyectadas al año 2030.
+
+\begin{quote}
+\textbf{Tabla 9.} \emph{Comparación de modelos de proyección del uso de
+internet: error de backtesting y proyección al año 2030.}\addcontentsline{lot}{table}{\protect\numberline{9}Comparación de modelos de proyección del uso de internet: error de backtesting y proyección al año 2030}
+\end{quote}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Modelo & MAE & MAPE (\%) & Proyección 2030 (\%) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Regresión lineal & 0,23 & 0,29 & 95,3 \\
+Holt (suavizado exponencial) & 0,43 & 0,55 & 97,5 \\
+ARIMA (1,1,2) & 5,95 & 7,53 & 97,7 \\
+Crecimiento logístico & 2,53 & 3,20 & 88,1 \\
+\end{longtable}
+}
+
+\emph{Nota.} Elaboración propia a partir de la serie ENEMDU-TIC
+2014-2025 (uso de internet por personas). MAE: error absoluto medio;
+MAPE: error porcentual absoluto medio, calculados sobre los dos últimos
+años ocultados en el backtesting.
+
+\begin{quote}
+\textbf{Figura 4.} \emph{Proyección del uso de internet en el Ecuador al
+2030: comparación de cuatro modelos.}\addcontentsline{lof}{figure}{\protect\numberline{4}Proyección del uso de internet en el Ecuador al 2030: comparación de cuatro modelos}
+\end{quote}
+
+\begin{figure}[H]
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figura 4. Proyección del uso de internet al 2030 según cuatro modelos}]{figuras/figura_comparacion_modelos.png}}
+\end{figure}
+
+Tres lecturas se desprenden de la comparación. Primera, los modelos más
+simples ---la regresión lineal y Holt--- obtienen el menor error de
+backtesting (MAPE de 0,3 \% y 0,6 \%), lo que respalda su elección como
+métodos principales del estudio: con una serie anual corta, la
+parsimonia supera a la complejidad. Segunda, el modelo ARIMA, pese a su
+mayor sofisticación, produce el mayor error (MAPE de 7,5 \%), resultado
+consistente con la advertencia de que los modelos autorregresivos
+requieren series más largas para estimar sus parámetros con fiabilidad;
+su inclusión, por tanto, no mejora la proyección sino que ilustra ese
+límite metodológico. Tercera, el modelo de crecimiento logístico ofrece
+la proyección más conservadora (88,1 \% en 2030) porque incorpora
+explícitamente la saturación del indicador, mientras que los modelos
+lineales extrapolan el crecimiento sin ese freno. En conjunto, las
+cuatro estimaciones para 2030 se sitúan en un rango de 88 \% a 98 \% que
+envuelve la proyección central del estudio (§4.4.1) y confirma su
+robustez frente a la elección del modelo.
+
+Dos modelos habituales en la comparación de pronósticos ---SARIMA y
+Prophet--- no se incorporaron por adecuación a los datos: SARIMA modela
+estacionalidad, ausente en una serie anual, y Prophet está diseñado para
+series largas y de alta frecuencia, condiciones que la serie disponible
+no cumple. Esta acotación se retoma en las limitaciones del componente
+prospectivo (Capítulo VI).
+
 \section*{4.5 Modelo predictivo del acceso a internet a nivel de hogar
 (profundización del
 OE3)}
@@ -829,7 +904,7 @@ vista durante el entrenamiento.
 Ambos modelos alcanzan un desempeño satisfactorio y prácticamente
 equivalente: un área bajo la curva ROC (AUC) de 0,795 la regresión
 logística y de 0,797 el bosque aleatorio, con una exactitud ponderada de
-79,0 \% y 78,3 \% respectivamente (ver Tabla 9). Que un conjunto de
+79,0 \% y 78,3 \% respectivamente (ver Tabla 10). Que un conjunto de
 variables puramente socioeconómicas ---sin ninguna variable
 tecnológica--- permita clasificar correctamente a cerca de cuatro de
 cada cinco hogares constituye, en sí mismo, el hallazgo central:
@@ -842,9 +917,9 @@ capacidad de capturar no linealidades, no supera de forma material al
 modelo lineal.
 
 \begin{quote}
-\textbf{Tabla 9.} \emph{Desempeño de los modelos de clasificación sobre
+\textbf{Tabla 10.} \emph{Desempeño de los modelos de clasificación sobre
 la partición de prueba (2 132 hogares, ola de julio de 2025; métricas
-ponderadas por factor de expansión).}\addcontentsline{lot}{table}{\protect\numberline{9}Desempeño de los modelos de clasificación sobre la partición de prueba (2 132 hogares, ola de julio de 2025; métricas ponderadas por factor de expansión)}
+ponderadas por factor de expansión).}\addcontentsline{lot}{table}{\protect\numberline{10}Desempeño de los modelos de clasificación sobre la partición de prueba (2 132 hogares, ola de julio de 2025; métricas ponderadas por factor de expansión)}
 \end{quote}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -870,20 +945,20 @@ mayoritaria es tener acceso (71,4 \% ponderado): los modelos aciertan
 más al identificar hogares conectados que hogares excluidos.
 
 La curva característica operativa del receptor (ROC) de ambos modelos
-(Figura 4) se sitúa claramente por encima de la diagonal de azar en todo
+(Figura 5) se sitúa claramente por encima de la diagonal de azar en todo
 el rango, confirmando visualmente la capacidad discriminativa reportada
-en la Tabla 9 y la práctica equivalencia entre la regresión logística y
+en la Tabla 10 y la práctica equivalencia entre la regresión logística y
 el bosque aleatorio.
 
 \begin{quote}
-\textbf{Figura 4.} \emph{Curva ROC del modelo de acceso a internet del
-hogar (2025).}\addcontentsline{lof}{figure}{\protect\numberline{4}Curva ROC del modelo de acceso a internet del hogar (2025)} \emph{Nota. Elaboración propia a partir de microdatos
+\textbf{Figura 5.} \emph{Curva ROC del modelo de acceso a internet del
+hogar (2025).}\addcontentsline{lof}{figure}{\protect\numberline{5}Curva ROC del modelo de acceso a internet del hogar (2025)} \emph{Nota. Elaboración propia a partir de microdatos
 ENEMDU-TIC \parencite{inec2025tic}.}
 \end{quote}
 
 \begin{figure}[H]
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figura 4. Curva ROC del modelo de acceso a internet del hogar}]{figuras/figura4_roc.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figura 5. Curva ROC del modelo de acceso a internet del hogar}]{figuras/figura4_roc.png}}
 \end{figure}
 
 \subsection*{4.5.2 Determinantes del acceso a nivel de
@@ -894,7 +969,7 @@ hogar}\label{determinantes-del-acceso-a-nivel-de-hogar}
 Los coeficientes estandarizados de la regresión logística ---cuyas
 magnitudes son comparables entre variables--- y las importancias del
 bosque aleatorio son convergentes en la identificación de los
-determinantes (ver Tabla 10). En la regresión logística, los mayores
+determinantes (ver Tabla 11). En la regresión logística, los mayores
 efectos positivos corresponden al tamaño del hogar (\ensuremath{\beta} = 1,17; \emph{odds
 ratio} {[}OR{]} = 3,22), al nivel de instrucción superior del jefe de
 hogar (\ensuremath{\beta} = 0,92; OR = 2,51 respecto a un jefe sin instrucción) y medio
@@ -910,8 +985,8 @@ importancia total), seguida del tamaño del hogar (16,4 \%) y de la edad
 del jefe (13,8 \%).
 
 \begin{quote}
-\textbf{Tabla 10.} \emph{Principales determinantes del acceso a internet
-del hogar según ambos modelos (ola de julio de 2025).}\addcontentsline{lot}{table}{\protect\numberline{10}Principales determinantes del acceso a internet del hogar según ambos modelos (ola de julio de 2025)}
+\textbf{Tabla 11.} \emph{Principales determinantes del acceso a internet
+del hogar según ambos modelos (ola de julio de 2025).}\addcontentsline{lot}{table}{\protect\numberline{11}Principales determinantes del acceso a internet del hogar según ambos modelos (ola de julio de 2025)}
 \end{quote}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -967,7 +1042,7 @@ de corte transversal, estos coeficientes describen asociaciones y no
 efectos causales.
 
 Para traducir estos coeficientes a una magnitud interpretable, la Tabla
-11 reporta la \textbf{probabilidad de acceso a internet que el modelo
+12 reporta la \textbf{probabilidad de acceso a internet que el modelo
 predice} para tres perfiles de hogar contrastantes, definidos a partir
 de los propios microdatos de 2025. El gradiente es pronunciado: un hogar
 rural cuyo jefe tiene instrucción baja (ninguna, alfabetización o
@@ -985,8 +1060,8 @@ perfil), lo que evidencia que el modelo está bien calibrado y no solo
 ordena correctamente los casos.
 
 \begin{quote}
-\textbf{Tabla 11.} \emph{Probabilidad de acceso a internet predicha por
-el modelo para perfiles de hogar contrastantes (ola de julio de 2025).}\addcontentsline{lot}{table}{\protect\numberline{11}Probabilidad de acceso a internet predicha por el modelo para perfiles de hogar contrastantes (ola de julio de 2025)}
+\textbf{Tabla 12.} \emph{Probabilidad de acceso a internet predicha por
+el modelo para perfiles de hogar contrastantes (ola de julio de 2025).}\addcontentsline{lot}{table}{\protect\numberline{12}Probabilidad de acceso a internet predicha por el modelo para perfiles de hogar contrastantes (ola de julio de 2025)}
 \end{quote}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -1029,15 +1104,15 @@ entre la probabilidad predicha y el acceso observado indica una buena
 calibración del modelo.
 
 \begin{quote}
-\textbf{Figura 5.} \emph{Determinantes socioeconómicos del acceso a
+\textbf{Figura 6.} \emph{Determinantes socioeconómicos del acceso a
 internet del hogar según la regresión logística y el Random Forest
-(2025).}\addcontentsline{lof}{figure}{\protect\numberline{5}Determinantes socioeconómicos del acceso a internet del hogar según la regresión logística y el Random Forest (2025)} (Página \emph{Modelo IA} del sistema; ver Anexo G.) \emph{Nota.
+(2025).}\addcontentsline{lof}{figure}{\protect\numberline{6}Determinantes socioeconómicos del acceso a internet del hogar según la regresión logística y el Random Forest (2025)} (Página \emph{Modelo IA} del sistema; ver Anexo G.) \emph{Nota.
 Elaboración propia a partir de microdatos ENEMDU-TIC \parencite{inec2025tic}.}
 \end{quote}
 
 \begin{figure}[H]
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figura 5. Determinantes socioeconómicos del acceso a internet del hogar según ambos modelos}]{figuras/figura5_modelo_ml.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figura 6. Determinantes socioeconómicos del acceso a internet del hogar según ambos modelos}]{figuras/figura5_modelo_ml.png}}
 \end{figure}
 
 \subsection*{4.5.3 Evolución de los determinantes
@@ -1095,7 +1170,7 @@ calidad del agrupamiento--- en el rango de 2 a 5, resultando óptimo k =
 3 (silueta = 0,35).
 
 El agrupamiento revela tres perfiles territoriales nítidos (ver Tabla
-12):
+13):
 
 \begin{itemize}
 \tightlist
@@ -1123,8 +1198,8 @@ El agrupamiento revela tres perfiles territoriales nítidos (ver Tabla
 \end{itemize}
 
 \begin{quote}
-\textbf{Tabla 12.} \emph{Perfiles territoriales de brecha digital
-identificados por K-means (promedios por grupo, 2025).}\addcontentsline{lot}{table}{\protect\numberline{12}Perfiles territoriales de brecha digital identificados por K-means (promedios por grupo, 2025)}
+\textbf{Tabla 13.} \emph{Perfiles territoriales de brecha digital
+identificados por K-means (promedios por grupo, 2025).}\addcontentsline{lot}{table}{\protect\numberline{13}Perfiles territoriales de brecha digital identificados por K-means (promedios por grupo, 2025)}
 \end{quote}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -1182,14 +1257,14 @@ criterio de focalización directamente accionable que el promedio
 nacional oculta.
 
 \begin{quote}
-\textbf{Figura 6.} \emph{Mapa de los perfiles territoriales de brecha
-digital identificados por K-means (2025).}\addcontentsline{lof}{figure}{\protect\numberline{6}Mapa de los perfiles territoriales de brecha digital identificados por K-means (2025)} \emph{Nota. Elaboración
+\textbf{Figura 7.} \emph{Mapa de los perfiles territoriales de brecha
+digital identificados por K-means (2025).}\addcontentsline{lof}{figure}{\protect\numberline{7}Mapa de los perfiles territoriales de brecha digital identificados por K-means (2025)} \emph{Nota. Elaboración
 propia a partir de la re-agregación de microdatos ENEMDU-TIC \parencite{inec2025tic}; límites provinciales de geoBoundaries.}
 \end{quote}
 
 \begin{figure}[H]
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figura 6. Mapa de los perfiles territoriales de brecha digital identificados por K-means}]{figuras/figura6_clusters.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figura 7. Mapa de los perfiles territoriales de brecha digital identificados por K-means}]{figuras/figura6_clusters.png}}
 \end{figure}
 
 \subsection*{4.7 La brecha emergente: la asequibilidad del acceso a la
@@ -1226,8 +1301,8 @@ debajo de la cual un servicio digital de nivel básico se considera
 asequible \parencite{broadband2018}.
 
 \begin{quote}
-\textbf{Tabla 13.} \emph{Costo de una suscripción de IA como proporción
-del ingreso per cápita mensual, por quintil de ingreso (Ecuador, 2025).}\addcontentsline{lot}{table}{\protect\numberline{13}Costo de una suscripción de IA como proporción del ingreso per cápita mensual, por quintil de ingreso (Ecuador, 2025)}
+\textbf{Tabla 14.} \emph{Costo de una suscripción de IA como proporción
+del ingreso per cápita mensual, por quintil de ingreso (Ecuador, 2025).}\addcontentsline{lot}{table}{\protect\numberline{14}Costo de una suscripción de IA como proporción del ingreso per cápita mensual, por quintil de ingreso (Ecuador, 2025)}
 \end{quote}
 
 {\def\LTcaptype{none} % do not increment counter
