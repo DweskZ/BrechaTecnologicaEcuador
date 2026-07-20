@@ -112,9 +112,30 @@ class AnalysisService:
 
         return results
 
+    @staticmethod
+    def _periodo_mas_reciente(periodos) -> str | None:
+        """
+        Devuelve el período más reciente de una serie con formato 'mmm-YY'
+        (p. ej. 'jul-25'), seleccionando por año. Si el formato no puede
+        interpretarse, cae al orden alfabético como respaldo.
+        """
+        valores = list(periodos.dropna().unique())
+        if not valores:
+            return None
+
+        def anio(periodo) -> int:
+            try:
+                yy = int(str(periodo).split("-")[-1])
+                return 2000 + yy if yy < 100 else yy
+            except (ValueError, TypeError):
+                return -1
+
+        return max(valores, key=lambda p: (anio(p), str(p)))
+
     def brecha_por_quintil(self) -> list[dict]:
         """
-        Calcula la brecha entre el quintil más rico (Q5) y el más pobre (Q1).
+        Calcula la brecha entre el quintil más rico (Q5) y el más pobre (Q1)
+        para el período más reciente disponible de cada indicador.
         Demuestra la relación directa entre ingreso y acceso tecnológico.
         """
         quintiles = self._repo.tic_porcentajes[self._repo.tic_porcentajes["categoria_tipo"] == "Quintil"]
@@ -122,11 +143,14 @@ class AnalysisService:
 
         for ind in quintiles["indicador"].unique():
             sub = quintiles[quintiles["indicador"] == ind]
+            periodo = self._periodo_mas_reciente(sub["periodo"]) if "periodo" in sub.columns else None
+            if periodo is not None:
+                sub = sub[sub["periodo"] == periodo]
+
             q1 = sub[sub["categoria_valor"] == "Quintil 1"]["valor"].values
             q5 = sub[sub["categoria_valor"] == "Quintil 5"]["valor"].values
 
             if len(q1) > 0 and len(q5) > 0:
-                periodo = sub["periodo"].iloc[0] if "periodo" in sub.columns and len(sub["periodo"]) else None
                 results.append({
                     "indicador": ind,
                     "periodo": periodo,
