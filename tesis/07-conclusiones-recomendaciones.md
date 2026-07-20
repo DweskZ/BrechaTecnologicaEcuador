@@ -93,11 +93,11 @@ y Morona Santiago). Dado que el nivel educativo es el principal eje de desiguald
 políticas de conectividad deben acompañarse de programas de alfabetización y competencias
 digitales, abordando así no solo el primer nivel de la brecha, sino también el segundo. La
 tipología territorial de §4.6 permite traducir esta recomendación en una **estrategia de
-focalización diferenciada por perfil**, que se sintetiza en la Tabla 14: no todas las provincias
+focalización diferenciada por perfil**, que se sintetiza en la Tabla 15: no todas las provincias
 enfrentan el mismo problema, por lo que el mismo presupuesto rinde más si se asigna según el
 perfil de cada territorio.
 
-> **Tabla 14.** *Estrategia de focalización de política sugerida según el perfil territorial
+> **Tabla 15.** *Estrategia de focalización de política sugerida según el perfil territorial
 > identificado (§4.6).*
 
 | Perfil territorial | Provincias (n) | Diagnóstico dominante | Prioridad de intervención sugerida |
