@@ -95,7 +95,8 @@ aquellas partes que se encuentran debidamente citadas.
 - Tabla 10. Principales determinantes del acceso a internet del hogar según ambos modelos (§4.5.2).
 - Tabla 11. Probabilidad de acceso a internet predicha por el modelo para perfiles de hogar contrastantes (§4.5.2).
 - Tabla 12. Perfiles territoriales de brecha digital identificados por K-means (§4.6).
-- Tabla 13. Estrategia de focalización de política según el perfil territorial (Recomendaciones).
+- Tabla 13. Costo de una suscripción de IA como proporción del ingreso per cápita por quintil (§4.7).
+- Tabla 14. Estrategia de focalización de política según el perfil territorial (Recomendaciones).
 
 ## Índice de figuras
 
@@ -158,7 +159,7 @@ técnicas de aprendizaje automático (clasificación supervisada sobre 34 766 ho
 microdatos ENEMDU-TIC 2022–2025 y agrupamiento K-means de las 24 provincias). Los
 resultados muestran que el acceso a internet de los hogares creció de 32,4 % (2014) a 71,3 %
 (2025) y el uso individual de 45,6 % a 80,1 %, aunque persisten desigualdades pronunciadas: una
-brecha urbano-rural de 17,9 puntos porcentuales, una brecha por quintil de ingreso de 39,9
+brecha urbano-rural de 17,9 puntos porcentuales, una brecha por quintil de ingreso de 33,5
 puntos y una brecha territorial de 66,0 puntos entre la provincia más y la menos conectada. El
 uso de internet se asocia de forma muy fuerte con el PIB per cápita (r = 0,93) y negativa con
 la pobreza (r = −0,71); el modelo de regresión múltiple resultó significativo (R² = 0,86;
@@ -168,7 +169,7 @@ ingreso per cápita, la instrucción del jefe de hogar y la composición del hog
 principales determinantes, y el agrupamiento territorial identifica tres perfiles provinciales
 de brecha digital; las proyecciones propias resultan consistentes con el pronóstico del FMI y
 con las metas de conectividad 2030 de la UIT. Se concluye que los factores socioeconómicos
-—en especial el ingreso, la educación y el territorio— influyen significativamente en el
+—en especial el ingreso, la educación y el territorio— se asocian significativamente con el
 acceso tecnológico, y que el cierre de la brecha urbano-rural requiere políticas focalizadas,
 pues no se produciría por la sola continuación de las tendencias actuales.
 
@@ -192,7 +193,7 @@ machine learning techniques (supervised classification on 34,766 households from
 2022–2025 ENEMDU-ICT microdata and K-means clustering of the 24 provinces). The results show
 that household internet access grew from 32.4 % (2014) to 71.3 % (2025) and
 individual use from 45.6 % to 80.1 %, although pronounced inequalities persist: an urban-rural
-gap of 17.9 percentage points, an income-quintile gap of 39.9 points, and a territorial gap of
+gap of 17.9 percentage points, an income-quintile gap of 33.5 points, and a territorial gap of
 66.0 points between the most and least connected provinces. Internet use is very strongly
 associated with GDP per capita (r = 0.93) and negatively with poverty (r = −0.71); the multiple
 regression model was significant (R² = 0.86; p < 0.001), so the null hypothesis was rejected.
@@ -201,7 +202,7 @@ to 0.80 —with per capita income, the household head's education, and household
 the main determinants— and territorial clustering identifies three provincial profiles of the
 digital divide; the study's own projections are consistent with the IMF forecast and with the
 ITU 2030 connectivity targets. It is concluded that socioeconomic factors —especially income,
-education, and territory— significantly influence technological access, and that closing the
+education, and territory— are significantly associated with technological access, and that closing the
 urban-rural gap requires targeted policies, since it would not occur through the mere
 continuation of current trends.
 

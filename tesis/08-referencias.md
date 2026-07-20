@@ -11,6 +11,8 @@ Botello-Peñaloza, H. A. (2015). Determinantes del acceso al internet: Evidencia
 
 Breiman, L. (2001). Random forests. *Machine Learning, 45*(1), 5–32. https://doi.org/10.1023/A:1010933404324
 
+Broadband Commission for Sustainable Development. (2018). *Advocacy target 2: Asequibilidad — servicios de banda ancha de nivel básico a menos del 2 % del ingreso nacional bruto per cápita mensual*. International Telecommunication Union & UNESCO. https://www.broadbandcommission.org/advocacy-targets/2-affordability/
+
 Chinn, M. D., & Fairlie, R. W. (2007). The determinants of the global digital divide: A cross-country analysis of computer and internet penetration. *Oxford Economic Papers, 59*(1), 16–44. https://doi.org/10.1093/oep/gpl024
 
 Comisión Económica para América Latina y el Caribe. (2018). *Estado de la banda ancha en América Latina y el Caribe 2017* (LC/TS.2018/11). Naciones Unidas. https://www.cepal.org/es/publicaciones/43365-estado-la-banda-ancha-america-latina-caribe-2017
@@ -62,6 +64,8 @@ Montalbán Román, E. O. (2025). *La brecha digital y su impacto en la desiguald
 Muñoz Olvera, E. Y., Jácome Bastidas, E. G., & Medina Espinoza, G. J. (2024). Análisis de la brecha digital y el acceso a recursos tecnológicos en las instituciones de educación secundaria en Ecuador. *Ciencia Latina Revista Científica Multidisciplinar, 8*(2), 6698–6719. https://doi.org/10.37811/cl_rcm.v8i2.11086
 
 Norris, P. (2001). *Digital divide: Civic engagement, information poverty, and the Internet worldwide*. Cambridge University Press. https://doi.org/10.1017/CBO9781139164887
+
+OpenAI. (2026). *ChatGPT — Pricing* [plan Plus, 20 USD al mes]. Recuperado el 19 de julio de 2026, de https://openai.com/chatgpt/pricing/
 
 Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830. https://jmlr.org/papers/v12/pedregosa11a.html
 
