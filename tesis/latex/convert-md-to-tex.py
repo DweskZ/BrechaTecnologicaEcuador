@@ -91,6 +91,19 @@ def convert(md, out):
         return m.group(0) + r"\addcontentsline{lot}{table}{\protect\numberline{%s}%s}" % (n, t)
     tex = re.sub(r"\\textbf\{Tabla\s*(\d+)\.?\}\s*\\emph\{([^}]*)\}", _lot, tex)
 
+    # figuras: quitar el caption duplicado de pandoc, fijar posición [H] y registrar en el LOF
+    tex = tex.replace(r"\begin{figure}", r"\begin{figure}[H]")
+    tex = re.sub(r"\n?\\caption\{Figura\s*\d+\.[^}]*\}", "", tex)
+    # figuras de anexos (caption 'Anexo GN. título'): sin número LaTeX + registro en LOF
+    def _anexo(m):
+        label, t = m.group(1), re.sub(r"\s+", " ", m.group(2)).strip()
+        return r"\caption*{%s. %s}\addcontentsline{lof}{figure}{%s. %s}" % (label, t, label, t)
+    tex = re.sub(r"\\caption\{(Anexo\s*G\d+)\.\s*([^}]*)\}", _anexo, tex)
+    def _lof(m):
+        n, t = m.group(1), re.sub(r"\s+", " ", m.group(2)).strip().rstrip(".")
+        return m.group(0) + r"\addcontentsline{lof}{figure}{\protect\numberline{%s}%s}" % (n, t)
+    tex = re.sub(r"\\textbf\{Figura\s*(\d+)\.?\}\s*\\emph\{([^}]*)\}", _lof, tex)
+
     tex = re.sub(r"\bINEC\s*\(2025\)", lambda m: r"\textcite{%s}" % inec_key(tex[max(0, m.start()-70):m.start()]), tex)
     tex = re.sub(r"\bINEC,\s*2025", lambda m: "⟦%s⟧" % inec_key(tex[max(0, m.start()-70):m.start()]), tex)
 

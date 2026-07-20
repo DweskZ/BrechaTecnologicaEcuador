@@ -22,12 +22,21 @@
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{caption}
+\usepackage{float}
 \usepackage{ragged2e}
 \usepackage{calc}
 % Macros que pandoc espera al usar fragmentos:
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \providecommand{\passthrough}[1]{#1}
-\providecommand{\pandocbounded}[1]{#1}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% escala la imagen para que quepa en el ancho/alto de texto
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa\textheight{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb\linewidth{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi%
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}\else\usebox\pandoc@box\fi}
+\makeatother
 \providecommand{\real}[1]{#1}
 \newcounter{none} % pandoc usa \def\LTcaptype{none} en longtables sin título
 \usepackage{csquotes}
