@@ -5,7 +5,7 @@ import {
   Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote, SegmentedControl,
 } from "../components/ui";
 import { axisProps, dotShapes, gridProps, legendProps } from "../components/chartUtils";
-import { colors, series } from "../theme";
+import { colors, series, chart as chartPalette } from "../theme";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
   LineChart, Line,
@@ -16,11 +16,13 @@ export default function Brechas() {
   const brecha = useApi(() => api.brechaUrbanoRural());
   const quintil = useApi(() => api.brechaQuintil());
   const etnia = useApi(() => api.brechaEtnia());
+  const usoInternet = useApi(() => api.ticUsoInternet());
 
   const tabs = [
     { id: "urbano-rural", label: "Urbano vs Rural" },
     { id: "quintil", label: "Por quintil de ingreso" },
     { id: "etnia", label: "Por etnia" },
+    { id: "uso", label: "Uso de internet" },
   ];
 
   return (
@@ -37,6 +39,7 @@ export default function Brechas() {
       {tab === "urbano-rural" && <BrechaUrbanoRural data={brecha} />}
       {tab === "quintil" && <BrechaQuintil data={quintil} />}
       {tab === "etnia" && <BrechaEtnia data={etnia} />}
+      {tab === "uso" && <UsoInternet data={usoInternet} />}
     </div>
   );
 }
@@ -170,6 +173,83 @@ function BrechaEtnia({ data }) {
       <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodo} unidad="%" extra="n muestral: no disponible en tabulado porcentual" />
     </Card>
   );
+}
+
+function UsoInternet({ data }) {
+  if (data.loading) return <Loading />;
+  if (data.error) return <ErrorMsg message={data.error} />;
+
+  const rows = data.data || [];
+  const periodos = [...new Set(rows.map((d) => d.periodo))].sort(
+    (a, b) => periodYear(a) - periodYear(b)
+  );
+  const ultimo = periodos[periodos.length - 1] || "";
+  const categorias = [...new Set(rows.map((d) => d.categoria))];
+
+  const distribucion = rows
+    .filter((d) => d.periodo === ultimo)
+    .sort((a, b) => b.valor - a.valor)
+    .map((d) => ({ name: d.categoria, Participacion: d.valor }));
+
+  const evolucion = periodos.map((p) => {
+    const fila = { periodo: p };
+    rows.filter((d) => d.periodo === p).forEach((d) => { fila[d.categoria] = d.valor; });
+    return fila;
+  });
+
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", maxWidth: 1240, gap: 20 }}>
+      <Card title={`Razon principal de uso de internet (${ultimo})`}>
+        <ChartNote>
+          Distribucion porcentual de la primera opcion de uso declarada por la poblacion de 5
+          anios y mas que utilizo internet. Aproxima la dimension de aprovechamiento (segundo
+          nivel de la brecha digital).
+        </ChartNote>
+        <ResponsiveContainer width="100%" height={300}>
+          <BarChart data={distribucion} layout="vertical">
+            <CartesianGrid {...gridProps} />
+            <XAxis type="number" {...axisProps} domain={[0, 100]} unit="%" />
+            <YAxis type="category" dataKey="name" {...axisProps} width={190} />
+            <Tooltip formatter={(v) => `${v}%`} />
+            <Bar dataKey="Participacion" fill={series.acceso} radius={[0, 4, 4, 0]} name="Participacion" />
+          </BarChart>
+        </ResponsiveContainer>
+        <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={ultimo} unidad="%" extra="Solo registra la primera opcion de uso; no excluye usos secundarios" />
+      </Card>
+
+      <Card title="Evolucion de la razon principal de uso">
+        <ChartNote>
+          Cambio en la participacion de cada uso entre los periodos disponibles; educacion cayo
+          tras la pandemia mientras el entretenimiento crecio.
+        </ChartNote>
+        <ResponsiveContainer width="100%" height={300}>
+          <LineChart data={evolucion}>
+            <CartesianGrid {...gridProps} />
+            <XAxis dataKey="periodo" {...axisProps} />
+            <YAxis {...axisProps} unit="%" />
+            <Tooltip formatter={(v) => `${v}%`} />
+            <Legend {...legendProps} />
+            {categorias.map((cat, i) => (
+              <Line
+                key={cat}
+                type="monotone"
+                dataKey={cat}
+                stroke={chartPalette[i % chartPalette.length]}
+                strokeWidth={2.25}
+                dot={dotShapes[i % dotShapes.length]}
+              />
+            ))}
+          </LineChart>
+        </ResponsiveContainer>
+        <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodos.join(", ")} unidad="%" />
+      </Card>
+    </div>
+  );
+}
+
+function periodYear(periodo) {
+  const match = /(\d{2})$/.exec(String(periodo || ""));
+  return match ? Number(match[1]) : 0;
 }
 
 function cleanIndicator(value) {

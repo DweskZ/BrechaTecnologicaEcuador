@@ -27,6 +27,10 @@ export const api = {
     const q = new URLSearchParams(params).toString();
     return fetchJson(`/tic/porcentajes${q ? "?" + q : ""}`);
   },
+  ticUsoInternet: (params = {}) => {
+    const q = new URLSearchParams(params).toString();
+    return fetchJson(`/tic/uso-internet${q ? "?" + q : ""}`);
+  },
 
   empleo: (params = {}) => {
     const q = new URLSearchParams(params).toString();

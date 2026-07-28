@@ -150,6 +150,16 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
             df = df[df["categoria_tipo"] == categoria_tipo]
         return df.to_dict(orient="records")
 
+    @router.get("/tic/uso-internet")
+    def get_tic_uso_internet(
+        periodo: Optional[str] = Query(None, description="Ej.: jul-25"),
+    ):
+        """Distribución porcentual de la razón (primera opción) de uso de internet."""
+        df = service._repo.tic_uso_internet.copy()
+        if periodo:
+            df = df[df["periodo"] == periodo]
+        return df.to_dict(orient="records")
+
     # ── Empleo ──────────────────────────────────────────────────
 
     @router.get("/empleo")

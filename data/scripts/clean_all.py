@@ -293,6 +293,51 @@ def clean_inec_tic_percentages() -> tuple[pd.DataFrame | None, dict]:
     return out, {"estado": "OK", "archivo_fuente": str(source), "salida": file_info}
 
 
+def clean_inec_tic_uso_internet() -> tuple[pd.DataFrame | None, dict]:
+    print("\n" + "=" * 70)
+    print("3b. INEC TIC - USO DE INTERNET (SERVICIOS/ACTIVIDADES)")
+    print("=" * 70)
+
+    candidates = list((RAW_DIR / "inec_tic").glob("*/**/4. Uso de internet.csv"))
+    source = latest_path(candidates)
+    if source is None:
+        return None, {"estado": "FALTA_ARCHIVO", "candidatos": [str(p) for p in candidates]}
+
+    df = read_csv_no_header(source)
+    if df is None:
+        return None, {"estado": "ERROR_LECTURA", "archivo": str(source)}
+
+    periods: list[tuple[int, str]] = []
+    rows = []
+    for _, row in df.iterrows():
+        vals = [str(v).strip() if pd.notna(v) else "" for v in row]
+        if not periods:
+            parsed_cols = [(idx, val) for idx, val in enumerate(vals) if parse_period(val)]
+            if parsed_cols:
+                periods = parsed_cols
+            continue
+        categoria = vals[1] if len(vals) > 1 else ""
+        if not categoria:
+            continue
+        for col_idx, periodo in periods:
+            val = to_float(vals[col_idx]) if col_idx < len(vals) else None
+            if val is not None:
+                rows.append(
+                    {
+                        "periodo": periodo,
+                        "categoria": categoria,
+                        "valor": round(val, 2),
+                        "fuente": "INEC-ENEMDU-TIC",
+                    }
+                )
+
+    if not rows:
+        return None, {"estado": "SIN_FILAS", "archivo": str(source)}
+    out = pd.DataFrame(rows).sort_values(["periodo", "categoria"]).reset_index(drop=True)
+    file_info = save_csv(out, PROC_DIR / "inec_tic_uso_internet.csv")
+    return out, {"estado": "OK", "archivo_fuente": str(source), "salida": file_info}
+
+
 def latest_employment_table() -> tuple[Path | None, str | None]:
     csv_candidates = list((RAW_DIR / "inec_socioeconomico").glob("empleo_*/**/2. Tasas.csv"))
     excel_candidates = list((RAW_DIR / "inec_socioeconomico").glob("empleo_*/**/*Tabulados_Mercado_Laboral_EXCEL*"))
@@ -461,6 +506,7 @@ def main():
     datasets["banco_mundial"], details["banco_mundial"] = clean_banco_mundial()
     datasets["inec_tic_series"], details["inec_tic_series"] = clean_inec_tic_series()
     datasets["inec_tic_porcentajes"], details["inec_tic_porcentajes"] = clean_inec_tic_percentages()
+    datasets["inec_tic_uso_internet"], details["inec_tic_uso_internet"] = clean_inec_tic_uso_internet()
     datasets["inec_empleo"], details["inec_empleo"] = clean_inec_empleo()
     datasets["inec_pobreza"], details["inec_pobreza"] = clean_inec_pobreza()
 

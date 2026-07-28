@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { colors, font } from "../theme";
 
 // Encabezado de página — título + bajada. Unifica la jerarquía superior.
@@ -32,13 +33,15 @@ export function SectionTitle({ children, hint }) {
   );
 }
 
-export function KpiCard({ title, value, unit, subtitle, color = colors.brand }) {
-  return (
-    <div style={{
-      background: colors.surface, borderRadius: 12, padding: "18px 22px",
-      border: `1px solid ${colors.border}`, boxShadow: "0 1px 2px rgba(16,24,40,0.04)",
-      flex: "1 1 200px", minWidth: 180, borderTop: `3px solid ${color}`,
-    }}>
+// KpiCard: si recibe `to`, la tarjeta completa es un enlace de navegación interna.
+export function KpiCard({ title, value, unit, subtitle, color = colors.brand, to }) {
+  const cardStyle = {
+    background: colors.surface, borderRadius: 12, padding: "18px 22px",
+    border: `1px solid ${colors.border}`, boxShadow: "0 1px 2px rgba(16,24,40,0.04)",
+    flex: "1 1 200px", minWidth: 180, borderTop: `3px solid ${color}`,
+  };
+  const inner = (
+    <>
       <p style={{ fontSize: font.caption, color: colors.muted, margin: 0, textTransform: "uppercase", letterSpacing: "0.04em", fontWeight: 600 }}>
         {title}
       </p>
@@ -47,8 +50,22 @@ export function KpiCard({ title, value, unit, subtitle, color = colors.brand }) 
         {unit && <span style={{ fontSize: 15, color: colors.muted, fontWeight: 600 }}>{unit}</span>}
       </div>
       {subtitle && <p style={{ fontSize: font.caption, color: colors.faint, margin: "6px 0 0" }}>{subtitle}</p>}
-    </div>
+    </>
   );
+  if (to) {
+    return (
+      <Link
+        to={to}
+        className="kpi-card-link"
+        aria-label={`${title}: ver detalle`}
+        title="Ver detalle"
+        style={{ ...cardStyle, textDecoration: "none", display: "block", cursor: "pointer" }}
+      >
+        {inner}
+      </Link>
+    );
+  }
+  return <div style={cardStyle}>{inner}</div>;
 }
 
 // Nota descriptiva bajo un gráfico — explica en una línea qué muestra y cómo leerlo.

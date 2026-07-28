@@ -12,15 +12,20 @@ Métodos empleados:
   predicción al 80% y 95% (fórmula clásica de Draper & Smith).
 - Suavizado exponencial doble de Holt (statsmodels), adecuado para
   series cortas con tendencia.
+- ARIMA (statsmodels), con selección del orden (p,d,q) por AIC entre
+  un conjunto de candidatos aptos para series anuales cortas.
 - Backtesting (entrenar con todos los datos menos los últimos 2 años,
   evaluar MAE/MAPE) para elegir el método recomendado por serie.
 - Regresión lineal múltiple (OLS) para el modelo explicativo
   internet ~ PIB per cápita + pobreza + gasto en educación.
 """
 
+import warnings
+
 import numpy as np
 import pandas as pd
 from scipy import stats
+from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.holtwinters import Holt
 from statsmodels.api import OLS, add_constant
 from statsmodels.stats.outliers_influence import variance_inflation_factor
@@ -119,9 +124,9 @@ class ForecastService:
 
     def proyectar(self, serie_id: str, horizonte: int = 5) -> dict:
         """
-        Proyecta una serie hacia el futuro con dos métodos (regresión lineal
-        y Holt), valida ambos con backtesting y construye escenarios
-        optimista/tendencial/pesimista.
+        Proyecta una serie hacia el futuro con tres métodos (regresión
+        lineal, Holt y ARIMA), valida los tres con backtesting y construye
+        escenarios optimista/tendencial/pesimista.
         """
         horizonte = max(1, min(int(horizonte), 15))
         info = self._resolver_serie(serie_id)
@@ -137,16 +142,16 @@ class ForecastService:
 
         regresion = self._proyeccion_lineal(anios, valores, horizonte)
         holt = self._proyeccion_holt(valores, anios, horizonte)
+        arima = self._proyeccion_arima(valores, anios, horizonte)
 
         bt_lineal = self._backtest_lineal(anios, valores)
         bt_holt = self._backtest_holt(valores)
+        bt_arima = self._backtest_arima(valores)
 
-        if bt_holt and bt_lineal and bt_holt["mape"] is not None and bt_lineal["mape"] is not None:
-            recomendado = "holt" if bt_holt["mape"] < bt_lineal["mape"] else "regresion_lineal"
-        elif bt_holt and bt_holt["mape"] is not None:
-            recomendado = "holt"
-        else:
-            recomendado = "regresion_lineal"
+        # Método recomendado: el de menor MAPE en backtesting.
+        candidatos = {"regresion_lineal": bt_lineal, "holt": bt_holt, "arima": bt_arima}
+        validos = {k: v for k, v in candidatos.items() if v is not None and v.get("mape") is not None}
+        recomendado = min(validos, key=lambda k: validos[k]["mape"]) if validos else "regresion_lineal"
 
         return {
             "serie_id": serie_id,
@@ -155,12 +160,14 @@ class ForecastService:
             "historico": [{"anio": int(a), "valor": round(float(v), 3)} for a, v in zip(anios, valores)],
             "regresion_lineal": regresion,
             "holt": holt,
+            "arima": arima,
             "validacion": {
                 "regresion_lineal": bt_lineal,
                 "holt": bt_holt,
+                "arima": bt_arima,
                 "metodo_recomendado": recomendado,
             },
-            "escenarios": self._construir_escenarios(regresion, holt, recomendado),
+            "escenarios": self._construir_escenarios(regresion, holt, arima, recomendado),
         }
 
     # ── Regresión lineal con intervalos de predicción ────────────────
@@ -216,6 +223,49 @@ class ForecastService:
             "proyeccion": proyeccion,
         }
 
+    # ── ARIMA ────────────────────────────────────────────────────────
+
+    # Órdenes candidatos (p, d, q) aptos para series anuales cortas con
+    # tendencia; se elige el de menor AIC entre los que convergen.
+    ORDENES_ARIMA = ((1, 1, 1), (0, 1, 1), (1, 1, 0), (0, 2, 1))
+
+    @classmethod
+    def _ajustar_arima(cls, valores: np.ndarray):
+        """Ajusta ARIMA probando los órdenes candidatos; devuelve el de menor AIC o None."""
+        mejor = None
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            for orden in cls.ORDENES_ARIMA:
+                try:
+                    ajuste = ARIMA(valores, order=orden).fit()
+                except Exception:
+                    continue
+                if not np.isfinite(ajuste.aic):
+                    continue
+                if mejor is None or ajuste.aic < mejor.aic:
+                    mejor = ajuste
+        return mejor
+
+    @classmethod
+    def _proyeccion_arima(cls, valores: np.ndarray, anios: np.ndarray, horizonte: int) -> dict:
+        ajuste = cls._ajustar_arima(valores)
+        if ajuste is None:
+            return {"error": "No se pudo ajustar ningún modelo ARIMA a la serie"}
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            pred = ajuste.forecast(horizonte)
+
+        proyeccion = [
+            {"anio": int(a), "valor": round(float(max(v, 0)), 3)}
+            for a, v in zip(np.arange(anios[-1] + 1, anios[-1] + 1 + horizonte), np.asarray(pred))
+        ]
+        return {
+            "orden": list(ajuste.model.order),
+            "aic": round(float(ajuste.aic), 2),
+            "proyeccion": proyeccion,
+        }
+
     # ── Backtesting (validación) ─────────────────────────────────────
 
     @staticmethod
@@ -248,18 +298,33 @@ class ForecastService:
             return None
         return self._metricas_error(valores[-n_test:], pred)
 
+    def _backtest_arima(self, valores: np.ndarray, n_test: int = 2) -> dict | None:
+        n = len(valores)
+        if n - n_test < 5:
+            return None
+        ajuste = self._ajustar_arima(valores[:-n_test])
+        if ajuste is None:
+            return None
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            pred = np.asarray(ajuste.forecast(n_test))
+        return self._metricas_error(valores[-n_test:], pred)
+
     # ── Escenarios optimista / tendencial / pesimista ────────────────
 
     @staticmethod
-    def _construir_escenarios(regresion: dict, holt: dict, recomendado: str) -> dict:
-        holt_por_anio = {}
-        if "proyeccion" in holt:
-            holt_por_anio = {p["anio"]: p["valor"] for p in holt["proyeccion"]}
+    def _construir_escenarios(regresion: dict, holt: dict, arima: dict, recomendado: str) -> dict:
+        # Proyección por año del método recomendado (la lineal es el respaldo).
+        por_metodo = {"holt": holt, "arima": arima}
+        central_por_anio = {}
+        modelo = por_metodo.get(recomendado, {})
+        if "proyeccion" in modelo:
+            central_por_anio = {p["anio"]: p["valor"] for p in modelo["proyeccion"]}
 
         escenarios = {"tendencial": [], "optimista": [], "pesimista": []}
         for p in regresion["proyeccion"]:
             anio = p["anio"]
-            central = holt_por_anio.get(anio, p["valor"]) if recomendado == "holt" else p["valor"]
+            central = central_por_anio.get(anio, p["valor"])
             escenarios["tendencial"].append({"anio": anio, "valor": round(float(central), 3)})
             escenarios["optimista"].append({"anio": anio, "valor": p["ic_80"][1]})
             escenarios["pesimista"].append({"anio": anio, "valor": p["ic_80"][0]})
