@@ -42,8 +42,26 @@ def test_proyectar_serie_valida(forecast):
     ):
         assert pes["valor"] <= opt["valor"]
 
-    assert resultado["validacion"]["metodo_recomendado"] in {"holt", "regresion_lineal"}
+    assert resultado["validacion"]["metodo_recomendado"] in {"holt", "regresion_lineal", "arima"}
     assert 0.0 <= resultado["regresion_lineal"]["r2"] <= 1.0
+
+
+def test_proyectar_incluye_tres_modelos(forecast):
+    resultado = forecast.proyectar("hogares_internet", horizonte=5)
+
+    # Los tres modelos deben proyectar el mismo horizonte.
+    assert len(resultado["regresion_lineal"]["proyeccion"]) == 5
+    assert "error" not in resultado["holt"]
+    assert len(resultado["holt"]["proyeccion"]) == 5
+    assert "error" not in resultado["arima"]
+    assert len(resultado["arima"]["proyeccion"]) == 5
+
+    # ARIMA reporta el orden seleccionado y su AIC.
+    assert len(resultado["arima"]["orden"]) == 3
+    assert isinstance(resultado["arima"]["aic"], float)
+
+    # El backtesting cubre los tres métodos.
+    assert set(resultado["validacion"]) == {"regresion_lineal", "holt", "arima", "metodo_recomendado"}
 
 
 def test_proyectar_serie_inexistente(forecast):

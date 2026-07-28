@@ -99,7 +99,7 @@ dato para 2021.
 **Fuente de datos:** `/api/analisis/brecha-quintil`, `/brecha-etnia`,
 `/brecha-urbano-rural`, `/perfil-brecha`, `/analisis/brecha-provincia`,
 `/banco-mundial/comparacion-regional`; `inec_tic_porcentajes_2025.csv`,
-`inec_tic_provincias.csv`.
+`inec_tic_provincias.csv`, `inec_tic_uso_internet.csv`.
 
 El diagnóstico se realiza sobre los datos más recientes (ENEMDU-TIC, julio de 2025). En 2025
 el 71,3 % de los hogares disponía de acceso a internet y el 80,1 % de las personas lo
@@ -237,6 +237,32 @@ de la región en el acceso individual a internet.
 > Elaboración propia a partir de INEC (2025) y Banco Mundial (2026).*
 
 ![Figura 2. Brecha digital por provincia y comparación regional](figuras/figura2_brechas.png)
+
+### 4.2.7 Uso de internet por tipo de servicio o actividad
+
+El diagnóstico se completa con la finalidad declarada del uso de internet, que aproxima la
+dimensión de aprovechamiento de la tecnología —el *segundo nivel* de la brecha digital
+(van Dijk, 2020)— más allá del acceso material. Según el tabulado ENEMDU-TIC de julio de
+2025, entre la población de 5 años y más que utilizó internet, la primera opción de uso
+declarada se concentra en las comunicaciones y redes sociales (76,8 %), seguida de las
+actividades de entretenimiento (13,0 %); en conjunto, casi nueve de cada diez usuarios
+emplean internet principalmente con fines comunicativos o recreativos. Los usos con mayor
+potencial de generación de capacidades —la educación y el aprendizaje (6,9 %), el trabajo
+(1,9 %) y la obtención de información (1,1 %)— apenas alcanzan, sumados, una décima parte de
+las respuestas.
+
+La evolución reciente refuerza esta lectura. Entre julio de 2022 y julio de 2025, la
+participación de la educación y el aprendizaje como primera razón de uso se redujo de 12,3 %
+a 6,9 %, descenso coherente con el retorno a la presencialidad educativa tras la pandemia de
+COVID-19, mientras que el entretenimiento aumentó de 9,2 % a 13,0 % y las comunicaciones se
+mantuvieron por encima del 73 %. Este patrón indica que la expansión del acceso documentada
+en §4.1 y §4.2 no se ha traducido, en la misma medida, en usos orientados a la formación o
+a la productividad: el cierre de la brecha de acceso material coexiste con una brecha de
+aprovechamiento, lo que confirma para el caso ecuatoriano la advertencia teórica de que el
+acceso es condición necesaria pero no suficiente (Scheerder et al., 2017; van Dijk, 2020).
+Cabe precisar que este indicador registra únicamente la primera opción de uso declarada por
+el informante, por lo que no excluye usos secundarios educativos o laborales; aun así, la
+distribución resulta ilustrativa de la jerarquía de usos predominante.
 
 ## 4.3 Relación entre factores socioeconómicos y acceso a internet (OE3 — Contraste de hipótesis)
 

@@ -28,6 +28,7 @@ class DataRepository:
         self.banco_mundial_regional = pd.DataFrame()
         self.tic_series = pd.DataFrame()
         self.tic_porcentajes = pd.DataFrame()
+        self.tic_uso_internet = pd.DataFrame()
         self.tic_provincias = pd.DataFrame()
         self.empleo = pd.DataFrame()
         self.pobreza = pd.DataFrame()
@@ -46,6 +47,7 @@ class DataRepository:
         self.banco_mundial_regional = pd.read_csv(self._data_dir / "banco_mundial_regional.csv")
         self.tic_series = pd.read_csv(self._data_dir / "inec_tic_series.csv")
         self.tic_porcentajes = pd.read_csv(self._data_dir / "inec_tic_porcentajes_2025.csv")
+        self.tic_uso_internet = pd.read_csv(self._data_dir / "inec_tic_uso_internet.csv")
         self.tic_provincias = pd.read_csv(
             self._data_dir / "inec_tic_provincias.csv", dtype={"provincia_codigo": str}
         )
@@ -94,6 +96,7 @@ class DataRepository:
             "banco_mundial_regional": {"registros": len(self.banco_mundial_regional), "rango": _range(self.banco_mundial_regional)},
             "tic_series": {"registros": len(self.tic_series), "rango": _range(self.tic_series)},
             "tic_porcentajes": {"registros": len(self.tic_porcentajes)},
+            "tic_uso_internet": {"registros": len(self.tic_uso_internet)},
             "tic_provincias": {"registros": len(self.tic_provincias), "rango": _range(self.tic_provincias)},
             "empleo": {"registros": len(self.empleo), "rango": _range(self.empleo)},
             "pobreza": {"registros": len(self.pobreza), "rango": _range(self.pobreza)},

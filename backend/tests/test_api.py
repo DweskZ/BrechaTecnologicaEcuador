@@ -92,6 +92,24 @@ def test_prediccion_cierre_brecha(client):
     assert "resultados" in resp.json()
 
 
+def test_tic_uso_internet(client):
+    resp = client.get("/api/tic/uso-internet")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert len(data) > 0
+    assert {"periodo", "categoria", "valor"} <= set(data[0].keys())
+
+
+def test_tic_uso_internet_filtrado_por_periodo(client):
+    resp = client.get("/api/tic/uso-internet?periodo=jul-25")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert len(data) == 6
+    assert all(row["periodo"] == "jul-25" for row in data)
+    # La distribucion de primera opcion de uso debe sumar ~100 %
+    assert abs(sum(row["valor"] for row in data) - 100) < 1
+
+
 def test_microdatos_resumen(client):
     resp = client.get("/api/microdatos/resumen")
     assert resp.status_code == 200

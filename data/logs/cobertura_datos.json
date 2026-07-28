@@ -111,6 +111,17 @@
       "Personas que utilizan internet (%)"
     ]
   },
+  "inec_tic_uso_internet": {
+    "estado": "OK",
+    "filas": 24,
+    "columnas": [
+      "periodo",
+      "categoria",
+      "valor",
+      "fuente"
+    ],
+    "nulos_totales": 0
+  },
   "inec_empleo": {
     "estado": "OK",
     "filas": 7349,

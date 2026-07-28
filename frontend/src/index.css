@@ -46,6 +46,15 @@ p  { margin: 0; }
   background: #eef1f6;
 }
 
+/* Tarjeta KPI clicable — feedback visual al pasar el cursor */
+.kpi-card-link {
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.kpi-card-link:hover {
+  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.12);
+  transform: translateY(-2px);
+}
+
 @media (max-width: 860px) {
   .app-shell {
     flex-direction: column;

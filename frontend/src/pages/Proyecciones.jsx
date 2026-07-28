@@ -3,7 +3,7 @@ import { useApi } from "../services/useApi";
 import { api } from "../services/api";
 import { Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote } from "../components/ui";
 import { axisProps, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
-import { series } from "../theme";
+import { series, chart as chartPalette } from "../theme";
 import {
   ComposedChart, Area, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
   ReferenceLine,
@@ -27,7 +27,7 @@ export default function Proyecciones() {
     <div>
       <PageHeader
         title="Proyecciones al Futuro"
-        subtitle="Estimaciones del comportamiento futuro de los indicadores tecnológicos y socioeconómicos, validadas mediante backtesting (regresión lineal con intervalos de confianza vs. suavizado de Holt)"
+        subtitle="Estimaciones del comportamiento futuro de los indicadores tecnológicos y socioeconómicos con tres modelos (regresión lineal con intervalos de confianza, suavizado de Holt y ARIMA), validados mediante backtesting"
       />
 
       <div style={{ display: "flex", gap: 12, marginBottom: 20, flexWrap: "wrap", alignItems: "flex-end" }}>
@@ -59,14 +59,21 @@ export default function Proyecciones() {
             const ultimoAnio = pred.data.historico[pred.data.historico.length - 1].anio;
             const chartData = buildChartData(pred.data);
             const unidad = extractUnit(pred.data.nombre);
+            const recomendado = pred.data.validacion.metodo_recomendado;
+            const modelos = [
+              { key: "lineal", id: "regresion_lineal", nombre: "Regresión lineal", color: chartPalette[0] },
+              { key: "holt", id: "holt", nombre: "Holt", color: chartPalette[2] },
+              { key: "arima", id: "arima", nombre: "ARIMA", color: chartPalette[3] },
+            ].filter((m) => chartData.some((row) => row[m.key] != null));
             return (
               <Card title={`Proyección: ${pred.data.nombre} (al ${ultimoAnio + horizonte})`}>
                 <ChartNote>
-                  Línea sólida: datos históricos · línea punteada: proyección tendencial ·
-                  banda sombreada: intervalo de confianza 80%
+                  Línea sólida: datos históricos · líneas punteadas: proyección de cada modelo
+                  (regresión lineal, Holt y ARIMA) · banda sombreada: intervalo de confianza 80%
+                  de la regresión lineal · el modelo recomendado por backtesting se marca en la leyenda.
                 </ChartNote>
                 <ResponsiveContainer width="100%" height={360}>
-                  <ComposedChart data={chartData} margin={{ top: 8, right: 48, bottom: 0, left: 0 }}>
+                  <ComposedChart data={chartData} margin={{ top: 8, right: 64, bottom: 0, left: 0 }}>
                     <CartesianGrid {...gridProps} />
                     <XAxis dataKey="anio" {...axisProps} />
                     <YAxis {...axisProps} />
@@ -77,8 +84,12 @@ export default function Proyecciones() {
                     <Area dataKey="pesimista" stackId="banda" stroke="none" fill="transparent" name="IC 80% inferior" legendType="none" />
                     <Area dataKey="rango" stackId="banda" stroke="none" fill={series.intervalo} fillOpacity={0.15} name="Intervalo de confianza 80%" />
                     <Line dataKey="historico" stroke={series.historico} strokeWidth={2.5} dot={{ r: 3 }} name="Histórico" connectNulls />
-                    <Line dataKey="tendencial" stroke={series.proyeccion} strokeWidth={2.5} strokeDasharray="6 4" dot={{ r: 3 }} name="Proyección (tendencial)"
-                      connectNulls label={lastPointLabel(chartData, "tendencial", series.proyeccion, unidad)} />
+                    {modelos.map((m) => (
+                      <Line key={m.key} dataKey={m.key} stroke={m.color} strokeWidth={m.id === recomendado ? 2.75 : 1.75}
+                        strokeDasharray="6 4" dot={{ r: m.id === recomendado ? 3 : 2 }}
+                        name={m.id === recomendado ? `${m.nombre} (recomendado)` : m.nombre} connectNulls
+                        label={m.id === recomendado ? lastPointLabel(chartData, m.key, m.color, unidad) : undefined} />
+                    ))}
                   </ComposedChart>
                 </ResponsiveContainer>
                 <FuenteNote fuente={pred.data.fuente || "Serie historica del backend"} periodo={periodFromHistorico(pred.data.historico)} unidad={unidad || "valor"} />
@@ -128,7 +139,7 @@ function PibVsFmiPanel({ data }) {
   return (
     <div>
       <p style={{ fontSize: 12, color: "#475569", margin: "0 0 12px", lineHeight: 1.5 }}>
-        Proyección propia (método: {data.metodo_sistema === "holt" ? "Holt" : "regresión lineal"})
+        Proyección propia (método: {formatMetodo(data.metodo_sistema)})
         contrastada contra el <strong>{data.fuente_externa}</strong> del FMI.
         Diferencia absoluta promedio: <strong>{data.diferencia_absoluta_pct_promedio}%</strong>.
       </p>
@@ -189,6 +200,7 @@ function MetaUitPanel({ data }) {
 function MetodologiaPanel({ data }) {
   const reg = data.regresion_lineal;
   const holt = data.holt;
+  const arima = data.arima;
   const val = data.validacion;
   const recomendado = val.metodo_recomendado;
 
@@ -196,7 +208,7 @@ function MetodologiaPanel({ data }) {
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       <div style={{ padding: "12px 14px", background: "#eef0ff", borderRadius: 8, border: "1px solid #d9ddff" }}>
         <p style={{ fontSize: 13, margin: 0, color: "#1f2937", lineHeight: 1.5 }}>
-          <strong style={{ color: "#5b62e8" }}>Método recomendado:</strong> {recomendado === "holt" ? "Suavizado exponencial de Holt" : "Regresión lineal"}
+          <strong style={{ color: "#5b62e8" }}>Método recomendado:</strong> {formatMetodo(recomendado)}
           {" "}(menor error en backtesting)
         </p>
       </div>
@@ -224,10 +236,24 @@ function MetodologiaPanel({ data }) {
         )}
       </div>
 
+      <div>
+        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "#374151" }}>ARIMA</p>
+        {!arima || arima.error ? <p style={{ fontSize: 12, color: "#c33" }}>{arima?.error ?? "No disponible"}</p> : (
+          <>
+            <Stat label="Orden (p, d, q)" value={`(${arima.orden.join(", ")})`} />
+            <Stat label="AIC" value={arima.aic} />
+            {val.arima && (
+              <Stat label="Backtest (MAE / MAPE)" value={`${val.arima.mae} / ${val.arima.mape ?? "N/D"}%`} />
+            )}
+          </>
+        )}
+      </div>
+
       <p style={{ fontSize: 12, color: "#6b7280", margin: 0 }}>
         Backtesting: se entrena con todos los datos excepto los últimos 2 años
         y se compara la predicción contra el valor real (MAE = error absoluto medio,
-        MAPE = error porcentual absoluto medio).
+        MAPE = error porcentual absoluto medio). El orden ARIMA se selecciona por AIC
+        entre candidatos aptos para series anuales cortas.
       </p>
     </div>
   );
@@ -341,27 +367,48 @@ function buildChartData(pred) {
   const historico = pred.historico.map((p) => ({ anio: p.anio, historico: p.valor }));
   const ultimo = historico[historico.length - 1];
 
-  const tendencial = pred.escenarios.tendencial;
-  const optimista = pred.escenarios.optimista;
-  const pesimista = pred.escenarios.pesimista;
+  // Una fila por año futuro con la proyección de cada modelo disponible.
+  const porAnio = {};
+  const agregar = (proyeccion, clave) => {
+    (proyeccion || []).forEach((p) => {
+      if (!porAnio[p.anio]) porAnio[p.anio] = { anio: p.anio };
+      porAnio[p.anio][clave] = p.valor;
+    });
+  };
+  agregar(pred.regresion_lineal?.proyeccion, "lineal");
+  agregar(pred.holt?.proyeccion, "holt");
+  agregar(pred.arima?.proyeccion, "arima");
 
-  const futuro = tendencial.map((p, i) => ({
-    anio: p.anio,
-    tendencial: p.valor,
-    optimista: optimista[i].valor,
-    pesimista: pesimista[i].valor,
-    rango: round2(optimista[i].valor - pesimista[i].valor),
-  }));
+  // Banda de confianza 80% de la regresión lineal.
+  (pred.regresion_lineal?.proyeccion || []).forEach((p) => {
+    porAnio[p.anio].pesimista = p.ic_80[0];
+    porAnio[p.anio].rango = round2(p.ic_80[1] - p.ic_80[0]);
+  });
 
+  const futuro = Object.values(porAnio).sort((a, b) => a.anio - b.anio);
+
+  // Punto puente: conecta el último dato histórico con las tres proyecciones.
   const puente = {
     anio: ultimo.anio,
     historico: ultimo.historico,
-    tendencial: ultimo.historico,
+    lineal: ultimo.historico,
+    holt: pred.holt?.proyeccion ? ultimo.historico : undefined,
+    arima: pred.arima?.proyeccion ? ultimo.historico : undefined,
     pesimista: ultimo.historico,
     rango: 0,
   };
 
   return [...historico.slice(0, -1), puente, ...futuro];
+}
+
+const NOMBRES_METODO = {
+  holt: "Suavizado exponencial de Holt",
+  regresion_lineal: "Regresión lineal",
+  arima: "ARIMA",
+};
+
+function formatMetodo(metodo) {
+  return NOMBRES_METODO[metodo] || metodo;
 }
 
 function round2(n) {

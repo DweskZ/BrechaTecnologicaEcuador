@@ -25,12 +25,12 @@ export default function Dashboard() {
 
   const kpiData = kpis.data;
   const kpiCards = [
-    { title: "Hogares con Internet", kpi: findKpi(kpiData, "hogares", "internet"), unit: "%", color: series.acceso },
-    { title: "Usan Internet", kpi: findKpi(kpiData, "utilizan", "internet"), unit: "%", color: series.acceso },
-    { title: "Smartphone", kpi: findKpi(kpiData, "inteligente"), unit: "%", color: series.acceso },
-    { title: "Analfabetismo Digital", kpi: findKpi(kpiData, "analfabetismo"), unit: "%", color: series.brecha },
-    { title: "Pobreza", kpi: kpiData?.pobreza, unit: "%", color: series.pobreza },
-    { title: "Desempleo", kpi: kpiData?.desempleo, unit: "%", color: series.empleo },
+    { title: "Hogares con Internet", kpi: findKpi(kpiData, "hogares", "internet"), unit: "%", color: series.acceso, to: "/tendencias" },
+    { title: "Usan Internet", kpi: findKpi(kpiData, "utilizan", "internet"), unit: "%", color: series.acceso, to: "/tendencias" },
+    { title: "Smartphone", kpi: findKpi(kpiData, "inteligente"), unit: "%", color: series.acceso, to: "/tendencias#smartphone" },
+    { title: "Analfabetismo Digital", kpi: findKpi(kpiData, "analfabetismo"), unit: "%", color: series.brecha, to: "/brechas" },
+    { title: "Pobreza", kpi: kpiData?.pobreza, unit: "%", color: series.pobreza, to: "/correlaciones" },
+    { title: "Desempleo", kpi: kpiData?.desempleo, unit: "%", color: series.empleo, to: "/correlaciones" },
   ];
 
   const seriesChart = buildSeriesChart(ticSeries.data);
@@ -46,7 +46,7 @@ export default function Dashboard() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginBottom: 28 }}>
         {kpiCards.map((k) => (
           <KpiCard key={k.title} title={k.title} value={k.kpi?.valor ?? "N/D"} unit={k.unit} color={k.color}
-            subtitle={k.kpi?.anio ? `Año ${k.kpi.anio}` : "Sin dato"} />
+            subtitle={k.kpi?.anio ? `Año ${k.kpi.anio}` : "Sin dato"} to={k.to} />
         ))}
       </div>
 

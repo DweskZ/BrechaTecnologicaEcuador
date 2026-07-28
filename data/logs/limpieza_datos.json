@@ -1,5 +1,5 @@
 {
-  "fecha_ejecucion": "2026-06-22 14:06:59",
+  "fecha_ejecucion": "2026-07-23 15:02:44",
   "resultados": {
     "banco_mundial": {
       "estado": "OK",
@@ -101,6 +101,16 @@
         "filas": 432,
         "columnas": 5,
         "md5": "8c4ac81e1af3f0023a042910b9e2d5b2"
+      }
+    },
+    "inec_tic_uso_internet": {
+      "estado": "OK",
+      "archivo_fuente": "data\\raw\\inec_tic\\2025\\202507_Tabulados_TICs_CSV\\4. Uso de internet.csv",
+      "salida": {
+        "archivo": "data\\processed\\inec_tic_uso_internet.csv",
+        "filas": 24,
+        "columnas": 4,
+        "md5": "2057d6977ba1595c219c8cae04c1c3c0"
       }
     },
     "inec_empleo": {
@@ -264,6 +274,17 @@
         "Personas que utilizan internet (%)"
       ]
     },
+    "inec_tic_uso_internet": {
+      "estado": "OK",
+      "filas": 24,
+      "columnas": [
+        "periodo",
+        "categoria",
+        "valor",
+        "fuente"
+      ],
+      "nulos_totales": 0
+    },
     "inec_empleo": {
       "estado": "OK",
       "filas": 7349,
@@ -365,10 +386,17 @@
     "data\\processed\\banco_mundial_indicadores.csv",
     "data\\processed\\banco_mundial_pivot.csv",
     "data\\processed\\banco_mundial_regional.csv",
+    "data\\processed\\fmi_weo_ecuador.csv",
+    "data\\processed\\inec_empleo_micro_agregados.csv",
     "data\\processed\\inec_empleo_tasas.csv",
     "data\\processed\\inec_pobreza.csv",
+    "data\\processed\\inec_tic_micro_agregados.csv",
     "data\\processed\\inec_tic_porcentajes.csv",
     "data\\processed\\inec_tic_porcentajes_2025.csv",
-    "data\\processed\\inec_tic_series.csv"
+    "data\\processed\\inec_tic_provincias.csv",
+    "data\\processed\\inec_tic_series.csv",
+    "data\\processed\\inec_tic_uso_internet.csv",
+    "data\\processed\\inventario_microdatos.csv",
+    "data\\processed\\ml_hogares_tic.csv"
   ]
 }

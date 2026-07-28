@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
 import {
@@ -14,6 +15,15 @@ export default function Tendencias() {
   const empleoInternet = useApi(() => api.empleoVsInternet());
   const pobreza = useApi(() => api.pobreza({ tipo: "Pobreza" }));
   const corrPobrezaInternet = useApi(() => api.correlacion("SI.POV.DDAY", "IT.NET.USER.ZS"));
+  const smartphone = useApi(() => api.ticSeries({ indicador: "inteligente" }));
+
+  // Si se llega con ancla (p. ej. desde la tarjeta KPI del Dashboard),
+  // desplaza la vista hasta el gráfico correspondiente una vez cargado.
+  useEffect(() => {
+    if (!smartphone.loading && window.location.hash) {
+      document.querySelector(window.location.hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [smartphone.loading]);
 
   return (
     <div>
@@ -21,6 +31,33 @@ export default function Tendencias() {
         title="Tendencias temporales"
         subtitle="Evolucion de indicadores socioeconomicos y tecnologicos a lo largo del tiempo"
       />
+
+      <div id="smartphone" style={{ marginBottom: 20, scrollMarginTop: 16 }}>
+        <Card title="Tenencia de teléfono inteligente por área">
+          {smartphone.loading ? <Loading /> : smartphone.error ? <ErrorMsg message={smartphone.error} /> : (
+            <div>
+              <ChartNote>
+                Porcentaje de personas de 5 años y más con teléfono inteligente; la distancia entre
+                la línea urbana y la rural muestra la brecha territorial en la tenencia del dispositivo.
+              </ChartNote>
+              <ResponsiveContainer width="100%" height={320}>
+                <LineChart data={buildTicByArea(smartphone.data)}>
+                  <CartesianGrid {...gridProps} />
+                  <XAxis dataKey="anio" {...axisProps} />
+                  <YAxis {...axisProps} domain={[0, 100]} unit="%" />
+                  <Tooltip formatter={(v) => `${v}%`} />
+                  <Legend {...legendProps} />
+                  <Line type="monotone" dataKey="Total" stroke={series.nacional} strokeWidth={2.5} dot={dotShapes[0]} legendType="circle"
+                    label={lastPointLabel(buildTicByArea(smartphone.data), "Total", series.nacional, "%")} />
+                  <Line type="monotone" dataKey="Urbana" stroke={series.urbano} strokeWidth={2} dot={dotShapes[2]} legendType="triangle" />
+                  <Line type="monotone" dataKey="Rural" stroke={series.rural} strokeWidth={2} dot={dotShapes[1]} legendType="square" />
+                </LineChart>
+              </ResponsiveContainer>
+              <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodFromYears(buildTicByArea(smartphone.data))} unidad="%" />
+            </div>
+          )}
+        </Card>
+      </div>
 
       <div style={{ ...responsiveTwoCol, marginBottom: 20 }}>
         <Card title="Pobreza vs acceso a internet">
@@ -98,6 +135,16 @@ export default function Tendencias() {
       </Card>
     </div>
   );
+}
+
+function buildTicByArea(data) {
+  if (!data) return [];
+  const byYear = {};
+  data.forEach((d) => {
+    if (!byYear[d.anio]) byYear[d.anio] = { anio: d.anio };
+    byYear[d.anio][d.area] = d.valor;
+  });
+  return Object.values(byYear).sort((a, b) => a.anio - b.anio);
 }
 
 function buildPobrezaByArea(data) {
