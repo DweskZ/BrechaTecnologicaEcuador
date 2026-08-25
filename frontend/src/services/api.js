@@ -63,6 +63,9 @@ export const api = {
     fetchJson(`/analisis/brecha-urbano-rural${indicador ? "?indicador=" + indicador : ""}`),
   brechaQuintil: () => fetchJson("/analisis/brecha-quintil"),
   brechaEtnia: () => fetchJson("/analisis/brecha-etnia"),
+  brechaDesagregaciones: (periodo) =>
+    fetchJson(`/analisis/brecha-desagregaciones${periodo ? "?periodo=" + periodo : ""}`),
+  resumenTic: () => fetchJson("/analisis/resumen-tic"),
   pobrezaVsInternet: () => fetchJson("/analisis/pobreza-vs-internet"),
   empleoVsInternet: () => fetchJson("/analisis/empleo-vs-internet"),
 

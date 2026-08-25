@@ -1,16 +1,18 @@
 import { Link } from "react-router-dom";
 import { colors, font } from "../theme";
+import { useTranslation } from "../i18n/useTranslation";
 
 // Encabezado de página — título + bajada. Unifica la jerarquía superior.
 export function PageHeader({ title, subtitle }) {
+  const { text } = useTranslation();
   return (
     <header style={{ margin: "0 0 24px" }}>
       <h1 style={{ fontSize: font.h1, fontWeight: 700, margin: 0, color: colors.ink, letterSpacing: "-0.01em" }}>
-        {title}
+        {text(title)}
       </h1>
       {subtitle && (
         <p style={{ fontSize: font.label, color: colors.muted, margin: "6px 0 0", maxWidth: 720, lineHeight: 1.5 }}>
-          {subtitle}
+          {text(subtitle)}
         </p>
       )}
     </header>
@@ -19,15 +21,16 @@ export function PageHeader({ title, subtitle }) {
 
 // Título de sección — separador de segundo nivel entre bloques de gráficos.
 export function SectionTitle({ children, hint }) {
+  const { text } = useTranslation();
   return (
     <div style={{ margin: "8px 0 14px", display: "flex", alignItems: "baseline", gap: 10 }}>
       <h2 style={{
         fontSize: 13, fontWeight: 700, margin: 0, color: colors.faint,
         textTransform: "uppercase", letterSpacing: "0.06em",
       }}>
-        {children}
+        {text(children)}
       </h2>
-      {hint && <span style={{ fontSize: font.caption, color: colors.faint }}>{hint}</span>}
+      {hint && <span style={{ fontSize: font.caption, color: colors.faint }}>{text(hint)}</span>}
       <span style={{ flex: 1, height: 1, background: colors.border, alignSelf: "center" }} />
     </div>
   );
@@ -35,6 +38,7 @@ export function SectionTitle({ children, hint }) {
 
 // KpiCard: si recibe `to`, la tarjeta completa es un enlace de navegación interna.
 export function KpiCard({ title, value, unit, subtitle, color = colors.brand, to }) {
+  const { text, t } = useTranslation();
   const cardStyle = {
     background: colors.surface, borderRadius: 12, padding: "18px 22px",
     border: `1px solid ${colors.border}`, boxShadow: "0 1px 2px rgba(16,24,40,0.04)",
@@ -43,13 +47,13 @@ export function KpiCard({ title, value, unit, subtitle, color = colors.brand, to
   const inner = (
     <>
       <p style={{ fontSize: font.caption, color: colors.muted, margin: 0, textTransform: "uppercase", letterSpacing: "0.04em", fontWeight: 600 }}>
-        {title}
+        {text(title)}
       </p>
       <div style={{ display: "flex", alignItems: "baseline", gap: 5, marginTop: 8 }}>
         <span style={{ fontSize: 34, fontWeight: 700, color: colors.ink, letterSpacing: "-0.02em" }}>{value}</span>
         {unit && <span style={{ fontSize: 15, color: colors.muted, fontWeight: 600 }}>{unit}</span>}
       </div>
-      {subtitle && <p style={{ fontSize: font.caption, color: colors.faint, margin: "6px 0 0" }}>{subtitle}</p>}
+      {subtitle && <p style={{ fontSize: font.caption, color: colors.faint, margin: "6px 0 0" }}>{text(subtitle)}</p>}
     </>
   );
   if (to) {
@@ -57,8 +61,8 @@ export function KpiCard({ title, value, unit, subtitle, color = colors.brand, to
       <Link
         to={to}
         className="kpi-card-link"
-        aria-label={`${title}: ver detalle`}
-        title="Ver detalle"
+        aria-label={`${text(title)}: ${t("detail")}`}
+        title={t("detail")}
         style={{ ...cardStyle, textDecoration: "none", display: "block", cursor: "pointer" }}
       >
         {inner}
@@ -70,19 +74,21 @@ export function KpiCard({ title, value, unit, subtitle, color = colors.brand, to
 
 // Nota descriptiva bajo un gráfico — explica en una línea qué muestra y cómo leerlo.
 export function ChartNote({ children }) {
+  const { text } = useTranslation();
   return (
     <p style={{ fontSize: font.caption, color: colors.muted, margin: "0 0 12px", lineHeight: 1.5 }}>
-      {children}
+      {text(children)}
     </p>
   );
 }
 
 export function FuenteNote({ fuente, periodo, unidad, extra }) {
+  const { t, text } = useTranslation();
   const parts = [
-    fuente && `Fuente: ${fuente}`,
-    periodo && `Periodo: ${periodo}`,
-    unidad && `Unidad: ${unidad}`,
-    extra,
+    fuente && `${t("source")}: ${text(fuente)}`,
+    periodo && `${t("period")}: ${periodo}`,
+    unidad && `${t("unit")}: ${text(unidad)}`,
+    extra && text(extra),
   ].filter(Boolean);
   if (parts.length === 0) return null;
   return (
@@ -93,13 +99,14 @@ export function FuenteNote({ fuente, periodo, unidad, extra }) {
 }
 
 export function EmptyState({ message = "Sin datos para este filtro." }) {
+  const { text } = useTranslation();
   return (
     <div style={{
       minHeight: 160, display: "flex", alignItems: "center", justifyContent: "center",
       color: colors.muted, fontSize: font.label, border: `1px dashed ${colors.border}`,
       borderRadius: 8, background: "#fafbfe",
     }}>
-      {message}
+      {text(message)}
     </div>
   );
 }
@@ -126,10 +133,11 @@ export function SegmentedControl({ items, value, onChange, ariaLabel }) {
 }
 
 export function SelectControl({ label, value, onChange, children, style = {} }) {
+  const { text } = useTranslation();
   return (
     <label style={{ display: "grid", gap: 7, fontSize: font.body, color: colors.text, ...style }}>
       <span style={{ fontSize: font.caption, color: colors.faint, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em" }}>
-        {label}
+        {text(label)}
       </span>
       <select value={value} onChange={(event) => onChange(event.target.value)} style={selectStyle}>
         {children}
@@ -139,32 +147,35 @@ export function SelectControl({ label, value, onChange, children, style = {} }) 
 }
 
 export function Card({ title, children, style = {} }) {
+  const { text } = useTranslation();
   return (
     <div style={{
       background: colors.surface, borderRadius: 12, padding: 24,
       border: `1px solid ${colors.border}`, boxShadow: "0 1px 2px rgba(16,24,40,0.04)", ...style,
     }}>
-      {title && <h3 style={{ fontSize: font.title, fontWeight: 600, margin: "0 0 16px", color: colors.text }}>{title}</h3>}
+      {title && <h3 style={{ fontSize: font.title, fontWeight: 600, margin: "0 0 16px", color: colors.text }}>{text(title)}</h3>}
       {children}
     </div>
   );
 }
 
 export function Loading() {
+  const { t } = useTranslation();
   return (
     <div style={{ display: "flex", justifyContent: "center", padding: 40, color: colors.muted, fontSize: font.label }}>
-      Cargando datos...
+      {t("loading")}
     </div>
   );
 }
 
 export function ErrorMsg({ message }) {
+  const { t } = useTranslation();
   return (
     <div style={{
       background: "#fdecef", color: colors.danger, padding: 16, borderRadius: 8,
       border: "1px solid #f6c2cd", fontSize: font.label, fontWeight: 500,
     }}>
-      Error: {message}
+      {t("error")}: {message}
     </div>
   );
 }
