@@ -112,6 +112,7 @@ export function EmptyState({ message = "Sin datos para este filtro." }) {
 }
 
 export function SegmentedControl({ items, value, onChange, ariaLabel }) {
+  const { text } = useTranslation();
   return (
     <div role="group" aria-label={ariaLabel} style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
       {items.map((item) => {
@@ -124,7 +125,7 @@ export function SegmentedControl({ items, value, onChange, ariaLabel }) {
             aria-pressed={active}
             style={segmentedButtonStyle(active)}
           >
-            {item.label}
+            {text(item.label)}
           </button>
         );
       })}
