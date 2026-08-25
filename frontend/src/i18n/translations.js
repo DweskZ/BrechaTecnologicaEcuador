@@ -210,6 +210,32 @@ const textTranslations = {
   "Participacion": "Share",
 };
 
+const genericWordTranslations = [
+  ["Urbano vs Rural", "Urban vs. rural"], ["Por quintil de ingreso", "By income quintile"],
+  ["Por etnia", "By ethnicity"], ["Sexo y educación", "Sex and education"],
+  ["Resumen 2025", "2025 summary"], ["Uso de internet", "Internet use"],
+  ["según", "according to"], ["segun", "according to"], ["más", "more"], ["menos", "less"],
+  ["hogares", "households"], ["Hogares", "Households"], ["personas", "people"], ["Personas", "People"],
+  ["población", "population"], ["Población", "Population"], ["tecnológico", "technology"], ["tecnologico", "technology"],
+  ["tecnológicos", "technology"], ["tecnologicos", "technology"], ["acceso", "access"], ["Acceso", "Access"],
+  ["brecha", "gap"], ["Brecha", "Gap"], ["internet", "internet"], ["Internet", "Internet"],
+  ["teléfono inteligente", "smartphone"], ["teléfono", "phone"], ["área", "area"], ["Área", "Area"],
+  ["urbana", "urban"], ["Urbana", "Urban"], ["rural", "rural"], ["Rural", "Rural"],
+  ["año", "year"], ["Año", "Year"], ["años", "years"], ["más pobre", "poorest"], ["más rico", "wealthiest"],
+  ["indicador", "indicator"], ["Indicador", "Indicator"], ["indicadores", "indicators"], ["Indicadores", "Indicators"],
+  ["evolución", "evolution"], ["Evolución", "Evolution"], ["evolucion", "evolution"],
+  ["pobreza", "poverty"], ["Pobreza", "Poverty"], ["desempleo", "unemployment"], ["Desempleo", "Unemployment"],
+  ["empleo adecuado", "adequate employment"], ["provincia", "province"], ["Provincia", "Province"],
+  ["promedio", "average"], ["Promedio", "Average"], ["total", "total"], ["Total", "Total"],
+  ["metodología", "methodology"], ["metodologia", "methodology"], ["validación", "validation"], ["validacion", "validation"],
+  ["fuentes", "sources"], ["fuente", "source"], ["Fuente", "Source"], ["periodo", "period"], ["Periodo", "Period"],
+  ["unidad", "unit"], ["Unidad", "Unit"], ["datos", "data"], ["dato", "data"], ["Sin dato", "No data"],
+  ["línea", "line"], ["linea", "line"], ["punteada", "dotted"], ["muestra", "sample"], ["filtrada", "filtered"],
+  ["Cuántas", "How many"], ["cuántas", "how many"], ["Cómo", "How"], ["cómo", "how"], ["Qué", "What"], ["qué", "what"],
+  ["Quién", "Who"], ["quién", "who"], ["Dónde", "Where"], ["dónde", "where"], ["frente a", "versus"],
+  ["para", "to"], ["con", "with"], ["sin", "without"], ["por", "by"], ["del", "of the"], ["del país", "of the country"],
+];
+
 export function translate(language, key, values = {}) {
   const template = translations[language]?.[key] ?? translations.es[key] ?? key;
   return template.replace(/\{(\w+)\}/g, (_, name) => values[name] ?? `{${name}}`);
@@ -228,5 +254,6 @@ export function translateText(language, value) {
   if (periodMatch) return `Period: ${periodMatch[1]}`;
   const unitMatch = value.match(/^Unidad:\s*(.*)$/i);
   if (unitMatch) return `Unit: ${translateText(language, unitMatch[1])}`;
-  return value;
+  return genericWordTranslations.reduce((result, [from, to]) =>
+    result.replace(new RegExp(`\\b${from}\\b`, "gi"), to), value);
 }
