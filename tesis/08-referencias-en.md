@@ -1,0 +1,88 @@
+# References
+
+> APA 7, alphabetical order by personal or institutional author, hanging indentation. **Only
+> effectively cited in the text**; and everything mentioned should be here.
+
+World Bank. (2024). *Digital economy for Latin America and the Caribbean: Country diagnosis, Ecuador*. https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099028101262416449
+
+World Bank. (2026). *World Development Indicators* [Data set]. https://data.worldbank.org/indicator
+
+Botello-Peñaloza, H. A. (2015). Determinants of internet access: Evidence from households in Ecuador. *Lattice, 11*(2), 12–19. https://doi.org/10.18041/entramado.2015v11n2.22205
+
+Breiman, L. (2001). Random forests. *Machine Learning, 45*(1), 5–32. https://doi.org/10.1023/A:1010933404324
+
+Broadband Commission for Sustainable Development. (2018). *Advocacy target 2: Affordability — entry-level broadband services at less than 2% of monthly gross national income per capita*. International Telecommunication Union & UNESCO. https://www.broadbandcommission.org/advocacy-targets/2-affordability/
+
+Chinn, M. D., & Fairlie, R. W. (2007). The determinants of the global digital divide: A cross-country analysis of computer and internet penetration. *Oxford Economic Papers, 59*(1), 16–44. https://doi.org/10.1093/oep/gpl024
+
+Economic Commission for Latin America and the Caribbean. (2018). *State of broadband in Latin America and the Caribbean 2017* (LC/TS.2018/11). United Nations. https://www.cepal.org/es/publicaciones/43365-estado-la-banda-ancha-america-latina-caribe-2017
+
+Economic Commission for Latin America and the Caribbean. (2025). *Overcoming the development traps of Latin America and the Caribbean in the digital era: The transformative potential of digital technologies and artificial intelligence* (LC/CMSI.9/3/Rev.1). United Nations. https://www.cepal.org/es/publicaciones/80841-superar-trampas-desarrollo-america-latina-caribe-la-era-digital-potential
+
+Constitution of the Republic of Ecuador. (2008). Official Registry 449 of October 20, 2008.
+
+Cruz-Jesus, F., Vicente, M. R., Bacao, F., & Oliveira, T. (2016). The education-related digital divide: An analysis for the EU-28. *Computers in Human Behavior, 56*, 72–82. https://doi.org/10.1016/j.chb.2015.11.027
+
+Draper, N. R., & Smith, H. (1998). *Applied regression analysis* (3rd ed.). Wiley.
+
+International Monetary Fund. (2026). *World Economic Outlook database: April 2026* [Dataset]. International Monetary Fund. https://www.imf.org/en/Publications/WEO
+
+Gujarati, D. N., & Porter, D. C. (2009). *Basic econometrics* (5th ed.). McGraw-Hill.
+
+Hargittai, E. (2002). Second-level digital divide: Differences in people's online skills. *First Monday, 7*(4). https://doi.org/10.5210/fm.v7i4.942
+
+Hilbert, M. (2011). The end justifies the definition: The manifold outlooks on the digital divide and their practical usefulness for policy-making. *Telecommunications Policy, 35*(8), 715–736. https://doi.org/10.1016/j.telpol.2011.06.012
+
+Holt, C.C. (2004). Forecasting seasonals and trends by exponentially weighted moving averages. *International Journal of Forecasting, 20*(1), 5–10. https://doi.org/10.1016/j.ijforecast.2003.09.015
+
+Hosmer, D. W., Lemeshow, S., & Sturdivant, R. X. (2013). *Applied logistic regression* (3rd ed.). Wiley. https://doi.org/10.1002/9781118548387
+
+Hyndman, R. J., & Athanasopoulos, G. (2021). *Forecasting: Principles and practice* (3rd ed.). OTexts. https://otexts.com/fpp3/
+
+National Institute of Statistics and Censuses. (2025). *Income poverty: December 2025 results* [Data set]. https://www.ecuadorencifras.gob.ec/pobreza-por-ingresos/
+
+National Institute of Statistics and Censuses. (2025). *Information and Communication Technologies (ICT): Results July 2025* [Data set]. https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic
+
+International Telecommunication Union. (2023). *Measuring digital development: Facts and figures 2023*. https://www.itu.int/en/ITU-D/Statistics/Pages/facts/default.aspx
+
+International Telecommunication Union & Office of the Secretary-General's Envoy on Technology. (2022). *Achieving universal and meaningful digital connectivity: Setting a baseline and targets for 2030*. UTI. https://www.itu.int/itu-d/meetings/statistics/umc2030/
+
+James, G., Witten, D., Hastie, T., & Tibshirani, R. (2021). *An introduction to statistical learning: With applications in R* (2nd ed.). Springer. https://doi.org/10.1007/978-1-0716-1418-1
+
+Organic Telecommunications Law. (2015). Official Registry Supplement No. 439 of February 18, 2015. https://www.telecomunicaciones.gob.ec/wp-content/uploads/downloads/2016/05/Ley-Org%C3%A1nica-de-Telecomunicaciones.pdf
+
+MacQueen, J. (1967). Some methods for classification and analysis of multivariate observations. In L. M. Le Cam & J. Neyman (Eds.), *Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability* (Vol. 1, pp. 281–297). University of California Press.
+
+Martin, R. C. (2017). *Clean architecture: A craftsman's guide to software structure and design*. Prentice Hall.
+
+Ministry of Telecommunications and the Information Society. (2022). *Digital Transformation Agenda of Ecuador 2022-2025* (Agreement No. MINTEL-MINTEL-2022-022). https://www.telecomunicaciones.gob.ec/wp-content/uploads/2022/08/Atrabajo-Nro.-MINTEL-MINTEL-2022-022-Agenda-de-Transformacion-Digital.pdf
+
+Mocnik, D., & Sirec, K. (2010). The determinants of Internet use controlling for income level: Cross-country empirical evidence. *Information Economics and Policy, 22*(3), 243–256. https://doi.org/10.1016/j.infoecopol.2010.01.002
+
+Montalbán Román, E. O. (2025). *The digital divide and its impact on social inequality* [Academic essay, Universidad Laica Eloy Alfaro de Manabí]. ULEAM Digital Repository. https://repositorio.uleam.edu.ec/handle/123456789/8611
+
+Muñoz Olvera, E. Y., Jácome Bastidas, E. G., & Medina Espinoza, G. J. (2024). Analysis of the digital divide and access to technological resources in secondary education institutions in Ecuador. *Ciencia Latina Multidisciplinary Scientific Magazine, 8*(2), 6698–6719. https://doi.org/10.37811/cl_rcm.v8i2.11086
+
+Norris, P. (2001). *Digital divide: Civic engagement, information poverty, and the Internet worldwide*. Cambridge University Press. https://doi.org/10.1017/CBO9781139164887
+
+OpenAI. (2026). *ChatGPT — Pricing* [Plus plan, 20 USD per month]. Retrieved July 19, 2026, from https://openai.com/chatgpt/pricing/
+
+Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830. https://jmlr.org/papers/v12/pedregosa11a.html
+
+Pressman, R. S., & Maxim, B. R. (2015). *Software engineering: A practitioner's approach* (8th ed.). McGraw-Hill Education.
+
+Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. *Journal of Computational and Applied Mathematics, 20*, 53–65. https://doi.org/10.1016/0377-0427(87)90125-7
+
+Runfola, D., Anderson, A., Baier, H., Crittenden, M., Dowker, E., Fuhrig, S., Goodman, S., Grimsley, G., Layko, R., Melville, G., Mulder, M., Oberman, R., Panganiban, J., Peck, A., Seitz, L., Shea, S., Slevin, H., Youngerman, R., & Hobbs, L. (2020). geoBoundaries: A global database of political administrative boundaries. *PLOS ONE, 15*(4), Article e0231866. https://doi.org/10.1371/journal.pone.0231866
+
+Scheerder, A., van Deursen, A. J. A. M., & van Dijk, J. A. G. M. (2017). Determinants of Internet skills, uses and outcomes. A systematic review of the second- and third-level digital divide. *Telematics and Informatics, 34*(8), 1607–1624. https://doi.org/10.1016/j.tele.2017.07.007
+
+"Eloy Alfaro" Secular University of Manabí. (s.f.). *Systems Engineering* [Institutional repository collection]. ULEAM Digital Repository. https://repositorio.uleam.edu.ec/handle/123456789/17
+
+van Dijk, J. A. G. M. (2020). *The digital divide*. Polity Press.
+
+Veintimilla Rojas, C. M. (2025). *Analysis of electronic government and the technological gap in Ecuador* [Degree thesis, Private Technical University of Loja]. UTPL Institutional Repository. https://dspace.utpl.edu.ec/handle/29.500.19856/73447
+
+Vicente, M. R., & López, A. J. (2011). Assessing the regional digital divide across the European Union-27. *Telecommunications Policy, 35*(3), 220–237. https://doi.org/10.1016/j.telpol.2010.12.013
+
+Wickham, H. (2014). Tidy date. *Journal of Statistical Software, 59*(10), 1–23. https://doi.org/10.18637/jss.v059.i10
