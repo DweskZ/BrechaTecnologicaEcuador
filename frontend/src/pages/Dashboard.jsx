@@ -92,9 +92,9 @@ export default function Dashboard() {
                 <YAxis {...axisProps} unit="%" />
                 <Tooltip formatter={(v, n) => [`${v}${n === "Brecha" ? " pp" : "%"}`, n]} />
                 <Legend {...legendProps} />
-                <Line type="monotone" dataKey="Urbana" stroke={series.urbano} strokeWidth={2.25} dot={dotShapes[0]} legendType="circle" />
-                <Line type="monotone" dataKey="Rural" stroke={series.rural} strokeWidth={2.25} dot={dotShapes[1]} legendType="square" />
-                <Line type="monotone" dataKey="Brecha" stroke={series.brecha} strokeWidth={2.25} strokeDasharray="5 5" dot={dotShapes[2]} legendType="triangle"
+                <Line type="monotone" dataKey="Urbana" name={t("Urbana")} stroke={series.urbano} strokeWidth={2.25} dot={dotShapes[0]} legendType="circle" />
+                <Line type="monotone" dataKey="Rural" name={t("Rural")} stroke={series.rural} strokeWidth={2.25} dot={dotShapes[1]} legendType="square" />
+                <Line type="monotone" dataKey="Brecha" name={t("Brecha")} stroke={series.brecha} strokeWidth={2.25} strokeDasharray="5 5" dot={dotShapes[2]} legendType="triangle"
                   label={lastPointLabel(brechaChart, "Brecha", series.brecha, " pp")} />
               </LineChart>
             </ResponsiveContainer>
