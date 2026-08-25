@@ -174,6 +174,7 @@ function BrechaSexoEducacion({ data }) {
 }
 
 function BrechaUrbanoRural({ data }) {
+  const { text } = useTranslation();
   if (data.loading) return <Loading />;
   if (data.error) return <ErrorMsg message={data.error} />;
 
@@ -204,9 +205,9 @@ function BrechaUrbanoRural({ data }) {
                 <YAxis {...axisProps} unit="%" />
                 <Tooltip formatter={(v, n) => [`${v}${n === "Brecha" ? " pp" : "%"}`, n]} />
                 <Legend {...legendProps} />
-                <Line type="monotone" dataKey="urbana" stroke={series.urbano} strokeWidth={2.25} name="Urbana" dot={dotShapes[0]} legendType="circle" />
-                <Line type="monotone" dataKey="rural" stroke={series.rural} strokeWidth={2.25} name="Rural" dot={dotShapes[1]} legendType="square" />
-                <Line type="monotone" dataKey="brecha" stroke={series.brecha} strokeWidth={2.25} name="Brecha" strokeDasharray="5 5" dot={dotShapes[2]} legendType="triangle" />
+                <Line type="monotone" dataKey="urbana" stroke={series.urbano} strokeWidth={2.25} name={text("Urbana")} dot={dotShapes[0]} legendType="circle" />
+                <Line type="monotone" dataKey="rural" stroke={series.rural} strokeWidth={2.25} name={text("Rural")} dot={dotShapes[1]} legendType="square" />
+                <Line type="monotone" dataKey="brecha" stroke={series.brecha} strokeWidth={2.25} name={text("Brecha")} strokeDasharray="5 5" dot={dotShapes[2]} legendType="triangle" />
               </LineChart>
             </ResponsiveContainer>
             <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodFromYears(chartData)} unidad="% y puntos porcentuales" />
