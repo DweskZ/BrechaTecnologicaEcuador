@@ -61,7 +61,9 @@ def test_proyectar_incluye_tres_modelos(forecast):
     assert isinstance(resultado["arima"]["aic"], float)
 
     # El backtesting cubre los tres métodos.
-    assert set(resultado["validacion"]) == {"regresion_lineal", "holt", "arima", "metodo_recomendado"}
+    assert set(resultado["validacion"]) == {"regresion_lineal", "holt", "arima", "media_movil", "metodo_recomendado"}
+    assert "rmse" in resultado["validacion"]["media_movil"]
+    assert "smape" in resultado["validacion"]["media_movil"]
 
 
 def test_proyectar_serie_inexistente(forecast):

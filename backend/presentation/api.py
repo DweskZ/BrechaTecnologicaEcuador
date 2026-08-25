@@ -335,6 +335,14 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
     def get_brecha_etnia():
         return service.brecha_por_etnia()
 
+    @router.get("/analisis/brecha-desagregaciones")
+    def get_brecha_desagregaciones(periodo: Optional[str] = Query(None)):
+        return service.desagregaciones_tic(periodo)
+
+    @router.get("/analisis/resumen-tic")
+    def get_resumen_tic():
+        return service.resumen_tic()
+
     @router.get("/analisis/pobreza-vs-internet")
     def get_pobreza_vs_internet():
         return service.evolucion_pobreza_vs_internet()

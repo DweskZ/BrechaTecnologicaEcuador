@@ -143,13 +143,20 @@ class ForecastService:
         regresion = self._proyeccion_lineal(anios, valores, horizonte)
         holt = self._proyeccion_holt(valores, anios, horizonte)
         arima = self._proyeccion_arima(valores, anios, horizonte)
+        media_movil = self._proyeccion_media_movil(valores, anios, horizonte)
 
         bt_lineal = self._backtest_lineal(anios, valores)
         bt_holt = self._backtest_holt(valores)
         bt_arima = self._backtest_arima(valores)
+        bt_media_movil = self._backtest_media_movil(valores)
 
         # Método recomendado: el de menor MAPE en backtesting.
-        candidatos = {"regresion_lineal": bt_lineal, "holt": bt_holt, "arima": bt_arima}
+        candidatos = {
+            "regresion_lineal": bt_lineal,
+            "holt": bt_holt,
+            "arima": bt_arima,
+            "media_movil": bt_media_movil,
+        }
         validos = {k: v for k, v in candidatos.items() if v is not None and v.get("mape") is not None}
         recomendado = min(validos, key=lambda k: validos[k]["mape"]) if validos else "regresion_lineal"
 
@@ -161,13 +168,15 @@ class ForecastService:
             "regresion_lineal": regresion,
             "holt": holt,
             "arima": arima,
+            "media_movil": media_movil,
             "validacion": {
                 "regresion_lineal": bt_lineal,
                 "holt": bt_holt,
                 "arima": bt_arima,
+                "media_movil": bt_media_movil,
                 "metodo_recomendado": recomendado,
             },
-            "escenarios": self._construir_escenarios(regresion, holt, arima, recomendado),
+            "escenarios": self._construir_escenarios(regresion, holt, arima, recomendado, media_movil),
         }
 
     # ── Regresión lineal con intervalos de predicción ────────────────
@@ -266,6 +275,18 @@ class ForecastService:
             "proyeccion": proyeccion,
         }
 
+    @staticmethod
+    def _proyeccion_media_movil(valores: np.ndarray, anios: np.ndarray, horizonte: int, ventana: int = 3) -> dict:
+        """Proyección base con el promedio de las últimas tres observaciones."""
+        nivel = float(np.mean(valores[-ventana:]))
+        return {
+            "ventana": ventana,
+            "proyeccion": [
+                {"anio": int(a), "valor": round(max(nivel, 0), 3)}
+                for a in np.arange(anios[-1] + 1, anios[-1] + 1 + horizonte)
+            ],
+        }
+
     # ── Backtesting (validación) ─────────────────────────────────────
 
     @staticmethod
@@ -277,7 +298,13 @@ class ForecastService:
             pct = np.abs((real - pred) / real)
         pct = pct[np.isfinite(pct)]
         mape = round(float(np.mean(pct)) * 100, 2) if len(pct) > 0 else None
-        return {"mae": round(mae, 4), "mape": mape, "n_test": len(real)}
+        rmse = float(np.sqrt(np.mean((real - pred) ** 2)))
+        denominator = (np.abs(real) + np.abs(pred)) / 2
+        with np.errstate(divide="ignore", invalid="ignore"):
+            smape_values = np.abs(real - pred) / denominator
+        smape_values = smape_values[np.isfinite(smape_values)]
+        smape = round(float(np.mean(smape_values)) * 100, 2) if len(smape_values) > 0 else None
+        return {"mae": round(mae, 4), "rmse": round(rmse, 4), "mape": mape, "smape": smape, "n_test": len(real)}
 
     def _backtest_lineal(self, anios: np.ndarray, valores: np.ndarray, n_test: int = 2) -> dict | None:
         n = len(anios)
@@ -310,12 +337,19 @@ class ForecastService:
             pred = np.asarray(ajuste.forecast(n_test))
         return self._metricas_error(valores[-n_test:], pred)
 
+    def _backtest_media_movil(self, valores: np.ndarray, n_test: int = 2, ventana: int = 3) -> dict | None:
+        if len(valores) - n_test < ventana:
+            return None
+        train = valores[:-n_test]
+        pred = np.repeat(np.mean(train[-ventana:]), n_test)
+        return self._metricas_error(valores[-n_test:], pred)
+
     # ── Escenarios optimista / tendencial / pesimista ────────────────
 
     @staticmethod
-    def _construir_escenarios(regresion: dict, holt: dict, arima: dict, recomendado: str) -> dict:
+    def _construir_escenarios(regresion: dict, holt: dict, arima: dict, recomendado: str, media_movil: dict | None = None) -> dict:
         # Proyección por año del método recomendado (la lineal es el respaldo).
-        por_metodo = {"holt": holt, "arima": arima}
+        por_metodo = {"holt": holt, "arima": arima, "media_movil": media_movil or {}}
         central_por_anio = {}
         modelo = por_metodo.get(recomendado, {})
         if "proyeccion" in modelo:
