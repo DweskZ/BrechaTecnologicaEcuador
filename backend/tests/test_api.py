@@ -69,6 +69,26 @@ def test_brecha_provincia_por_anio(client):
     assert resp.json()["anio"] == 2022
 
 
+def test_brecha_desagregaciones_tic(client):
+    resp = client.get("/api/analisis/brecha-desagregaciones")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["periodo"] == "jul-25"
+    assert {"sexo", "educacion"} <= set(data["dimensiones"])
+    assert data["indicadores"]
+    assert {"categoria", "valor"} <= set(data["sexo"][0].keys())
+
+
+def test_resumen_tic(client):
+    resp = client.get("/api/analisis/resumen-tic")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["periodo"] == "jul-25"
+    assert data["hogares"]["total"] == 5256715
+    assert data["referencias_poblacion"]["uso_internet_5_mas"] == 17400000
+    assert any(row["indicador"] == "Hogares con acceso a internet (%)" for row in data["indicadores"])
+
+
 def test_prediccion_catalogo(client):
     resp = client.get("/api/prediccion/catalogo")
     assert resp.status_code == 200

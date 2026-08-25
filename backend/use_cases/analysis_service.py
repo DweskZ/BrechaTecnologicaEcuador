@@ -177,6 +177,61 @@ class AnalysisService:
 
         return results
 
+    def desagregaciones_tic(self, periodo: str | None = None) -> dict:
+        """Devuelve los indicadores TIC desagregados por sexo y educación."""
+        df = self._repo.tic_porcentajes
+        periodo = periodo or self._periodo_mas_reciente(df["periodo"])
+        sub = df[(df["periodo"] == periodo) & df["categoria_tipo"].isin(["Sexo", "Educacion"])]
+
+        def rows(tipo):
+            data = sub[sub["categoria_tipo"] == tipo]
+            return [
+                {
+                    "indicador": row["indicador"],
+                    "categoria": row["categoria_valor"],
+                    "valor": round(float(row["valor"]), 2),
+                }
+                for _, row in data.iterrows()
+            ]
+
+        return {
+            "periodo": periodo,
+            "dimensiones": ["sexo", "educacion"],
+            "indicadores": sorted(sub["indicador"].dropna().unique().tolist()),
+            "sexo": rows("Sexo"),
+            "educacion": rows("Educacion"),
+        }
+
+    def resumen_tic(self) -> dict:
+        """Resumen 2025 de los indicadores TIC y referencias del informe INEC."""
+        periodo = "jul-25"
+        latest = self._repo.tic_series[self._repo.tic_series["anio"] == 2025]
+        total = latest[latest["area"] == "Total"]
+        indicadores = [
+            {"indicador": row["indicador"], "valor": round(float(row["valor"]), 2), "unidad": "%"}
+            for _, row in total.iterrows()
+        ]
+        return {
+            "periodo": periodo,
+            "fuente": "INEC, ENEMDU-TIC, julio 2025",
+            "hogares": {
+                "total": 5256715,
+                "con_acceso_internet": 3750273,
+                "sin_acceso_internet": 1506422,
+            },
+            "referencias_poblacion": {
+                "uso_internet_5_mas": 17400000,
+                "analfabetismo_15_49": 9000000,
+            },
+            "indicadores": indicadores,
+            "definiciones": [
+                {"clave": "equipamiento", "titulo": "Equipamiento tecnológico", "texto": "Hogares que disponen de computadora de escritorio, laptop o tablet."},
+                {"clave": "uso_internet", "titulo": "Uso de internet", "texto": "Personas de 5 años y más que utilizaron internet."},
+                {"clave": "smartphone", "titulo": "Teléfono inteligente", "texto": "Personas de 5 años y más con teléfono celular inteligente activado."},
+                {"clave": "analfabetismo", "titulo": "Analfabetismo digital", "texto": "Personas de 15 a 49 años sin celular activado, sin uso de computadora y sin uso de internet durante los últimos 12 meses."},
+            ],
+        }
+
     # ── Comparaciones temporales ────────────────────────────────────
 
     def evolucion_pobreza_vs_internet(self) -> list[dict]:
