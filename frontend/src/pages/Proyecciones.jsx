@@ -64,12 +64,13 @@ export default function Proyecciones() {
               { key: "lineal", id: "regresion_lineal", nombre: "Regresión lineal", color: chartPalette[0] },
               { key: "holt", id: "holt", nombre: "Holt", color: chartPalette[2] },
               { key: "arima", id: "arima", nombre: "ARIMA", color: chartPalette[3] },
+              { key: "media_movil", id: "media_movil", nombre: "Media móvil (3 años)", color: chartPalette[4] },
             ].filter((m) => chartData.some((row) => row[m.key] != null));
             return (
               <Card title={`Proyección: ${pred.data.nombre} (al ${ultimoAnio + horizonte})`}>
                 <ChartNote>
                   Línea sólida: datos históricos · líneas punteadas: proyección de cada modelo
-                  (regresión lineal, Holt y ARIMA) · banda sombreada: intervalo de confianza 80%
+                  (regresión lineal, Holt, ARIMA y media móvil) · banda sombreada: intervalo de confianza 80%
                   de la regresión lineal · el modelo recomendado por backtesting se marca en la leyenda.
                 </ChartNote>
                 <ResponsiveContainer width="100%" height={360}>
@@ -92,6 +93,7 @@ export default function Proyecciones() {
                     ))}
                   </ComposedChart>
                 </ResponsiveContainer>
+                <MetricasModelos validacion={pred.data.validacion} recomendado={recomendado} />
                 <FuenteNote fuente={pred.data.fuente || "Serie historica del backend"} periodo={periodFromHistorico(pred.data.historico)} unidad={unidad || "valor"} />
               </Card>
             );
@@ -132,6 +134,58 @@ export default function Proyecciones() {
       </div>
     </div>
   );
+}
+
+function MetricasModelos({ validacion, recomendado }) {
+  const filas = [
+    ["regresion_lineal", "Regresión lineal"],
+    ["holt", "Holt"],
+    ["arima", "ARIMA"],
+    ["media_movil", "Media móvil (3 años)"],
+  ].filter(([key]) => validacion?.[key]);
+
+  return (
+    <div style={{ marginTop: 18 }}>
+      <p style={{ fontSize: 12, fontWeight: 700, color: "#374151", margin: "0 0 8px" }}>
+        Comparativo de modelos — backtesting
+      </p>
+      <div style={{ overflowX: "auto" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 11.5 }}>
+          <thead>
+            <tr style={{ textAlign: "right", color: "#5a6473", borderBottom: "1px solid #e6eaf2" }}>
+              <th style={{ padding: "7px 8px", textAlign: "left" }}>Modelo</th>
+              <th style={{ padding: "7px 8px" }}>MAE</th>
+              <th style={{ padding: "7px 8px" }}>RMSE</th>
+              <th style={{ padding: "7px 8px" }}>sMAPE (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filas.map(([key, nombre]) => {
+              const metricas = validacion[key];
+              const isRecommended = key === recomendado;
+              return (
+                <tr key={key} style={{ background: isRecommended ? "#eef0ff" : "transparent", borderBottom: "1px solid #f1f3f7" }}>
+                  <td style={{ padding: "7px 8px", fontWeight: isRecommended ? 700 : 500, textAlign: "left" }}>
+                    {nombre}{isRecommended ? " · recomendado" : ""}
+                  </td>
+                  <td style={{ padding: "7px 8px", textAlign: "right" }}>{formatMetric(metricas.mae)}</td>
+                  <td style={{ padding: "7px 8px", textAlign: "right" }}>{formatMetric(metricas.rmse)}</td>
+                  <td style={{ padding: "7px 8px", textAlign: "right" }}>{formatMetric(metricas.smape)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p style={{ fontSize: 11, color: "#6b7280", margin: "8px 0 0" }}>
+        Menor valor = menor error. La validación usa los últimos dos años disponibles como prueba.
+      </p>
+    </div>
+  );
+}
+
+function formatMetric(value) {
+  return value == null ? "N/D" : Number(value).toLocaleString("es-EC", { maximumFractionDigits: 3 });
 }
 
 function PibVsFmiPanel({ data }) {
@@ -378,6 +432,7 @@ function buildChartData(pred) {
   agregar(pred.regresion_lineal?.proyeccion, "lineal");
   agregar(pred.holt?.proyeccion, "holt");
   agregar(pred.arima?.proyeccion, "arima");
+  agregar(pred.media_movil?.proyeccion, "media_movil");
 
   // Banda de confianza 80% de la regresión lineal.
   (pred.regresion_lineal?.proyeccion || []).forEach((p) => {
@@ -394,6 +449,7 @@ function buildChartData(pred) {
     lineal: ultimo.historico,
     holt: pred.holt?.proyeccion ? ultimo.historico : undefined,
     arima: pred.arima?.proyeccion ? ultimo.historico : undefined,
+    media_movil: pred.media_movil?.proyeccion ? ultimo.historico : undefined,
     pesimista: ultimo.historico,
     rango: 0,
   };
@@ -405,6 +461,7 @@ const NOMBRES_METODO = {
   holt: "Suavizado exponencial de Holt",
   regresion_lineal: "Regresión lineal",
   arima: "ARIMA",
+  media_movil: "Media móvil (3 años)",
 };
 
 function formatMetodo(metodo) {

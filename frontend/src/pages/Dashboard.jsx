@@ -5,6 +5,7 @@ import {
 } from "../components/ui";
 import { axisProps, dotShapes, gridProps, lastPointLabel, legendProps, lineTypes, responsiveTwoCol } from "../components/chartUtils";
 import { chart as COLORS, series } from "../theme";
+import { useTranslation } from "../i18n/useTranslation";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
   BarChart, Bar, Cell,
@@ -13,6 +14,7 @@ import {
 const PAISES_NOMBRE = { ECU: "Ecuador", COL: "Colombia", PER: "Perú", BOL: "Bolivia", CHL: "Chile", LAC: "Am. Latina y Caribe" };
 
 export default function Dashboard() {
+  const { t } = useTranslation();
   const kpis = useApi(() => api.kpis());
   const ticSeries = useApi(() => api.ticSeries({ area: "Total" }));
   const brecha = useApi(() => api.brechaUrbanoRural());
@@ -33,7 +35,7 @@ export default function Dashboard() {
     { title: "Desempleo", kpi: kpiData?.desempleo, unit: "%", color: series.empleo, to: "/correlaciones" },
   ];
 
-  const seriesChart = buildSeriesChart(ticSeries.data);
+  const seriesChart = buildSeriesChart(ticSeries.data, (value) => t(value));
   const brechaChart = buildBrechaChart(brecha.data);
 
   return (
@@ -42,6 +44,9 @@ export default function Dashboard() {
         title="Brecha Digital en el Ecuador"
         subtitle="Factores socioeconómicos y acceso a recursos tecnológicos · Datos INEC y Banco Mundial"
       />
+      <p style={{ margin: "-16px 0 24px", fontSize: 12, color: "#667085", fontStyle: "italic" }}>
+        {t("authorship")}
+      </p>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginBottom: 28 }}>
         {kpiCards.map((k) => (
@@ -105,14 +110,14 @@ export default function Dashboard() {
         </ChartNote>
         {quintil.loading ? <Loading /> : (
           <ResponsiveContainer width="100%" height={340}>
-            <BarChart data={formatQuintil(quintil.data)} layout="vertical">
+            <BarChart data={formatQuintil(quintil.data, (value) => t(value))} layout="vertical">
               <CartesianGrid {...gridProps} />
               <XAxis type="number" {...axisProps} domain={[0, 100]} unit="%" />
               <YAxis type="category" dataKey="name" {...axisProps} width={180} />
               <Tooltip formatter={(v) => `${v}%`} />
               <Legend {...legendProps} />
-              <Bar dataKey="Quintil 1" fill={series.quintilBajo} radius={[0, 4, 4, 0]} />
-              <Bar dataKey="Quintil 5" fill={series.quintilAlto} radius={[0, 4, 4, 0]} />
+              <Bar dataKey="Quintil 1" name={t("Quintil 1")} fill={series.quintilBajo} radius={[0, 4, 4, 0]} />
+              <Bar dataKey="Quintil 5" name={t("Quintil 5")} fill={series.quintilAlto} radius={[0, 4, 4, 0]} />
             </BarChart>
           </ResponsiveContainer>
         )}
@@ -259,13 +264,14 @@ function buildRankingChart(data) {
   }));
 }
 
-function buildSeriesChart(data) {
+function buildSeriesChart(data, translate = (value) => value) {
   if (!data) return [];
   const byYear = {};
   data.forEach((d) => {
     if (!byYear[d.anio]) byYear[d.anio] = { anio: d.anio };
     const label = d.indicador.replace(/interneta/gi, "internet").replace(/ \(.*/, "").trim();
-    byYear[d.anio][label.length > 30 ? label.slice(0, 28) + "…" : label] = d.valor;
+    const displayLabel = label.length > 30 ? label.slice(0, 28) + "…" : label;
+    byYear[d.anio][translate(displayLabel)] = d.valor;
   });
   return Object.values(byYear).sort((a, b) => a.anio - b.anio);
 }
@@ -283,12 +289,12 @@ function buildBrechaChart(data) {
   return Object.values(byYear).sort((a, b) => a.anio - b.anio);
 }
 
-function formatQuintil(data) {
+function formatQuintil(data, translate = (value) => value) {
   if (!data) return [];
   return data
     .filter((d) => !d.indicador.toLowerCase().includes("analfab"))
     .map((d) => ({
-      name: d.indicador.replace(/ \(.*/, "").replace(/[a-c]$/, "").trim(),
+      name: translate(d.indicador.replace(/ \(.*/, "").replace(/[a-c]$/, "").trim()),
       "Quintil 1": d.quintil_1,
       "Quintil 5": d.quintil_5,
     }));

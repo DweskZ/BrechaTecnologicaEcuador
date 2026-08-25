@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
+import { useTranslation } from "../i18n/useTranslation";
 import {
   Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote, SegmentedControl,
 } from "../components/ui";
@@ -16,12 +17,16 @@ export default function Brechas() {
   const brecha = useApi(() => api.brechaUrbanoRural());
   const quintil = useApi(() => api.brechaQuintil());
   const etnia = useApi(() => api.brechaEtnia());
+  const desagregaciones = useApi(() => api.brechaDesagregaciones());
+  const resumen = useApi(() => api.resumenTic());
   const usoInternet = useApi(() => api.ticUsoInternet());
 
   const tabs = [
     { id: "urbano-rural", label: "Urbano vs Rural" },
     { id: "quintil", label: "Por quintil de ingreso" },
     { id: "etnia", label: "Por etnia" },
+    { id: "sexo-educacion", label: "Sexo y educación" },
+    { id: "resumen", label: "Resumen 2025" },
     { id: "uso", label: "Uso de internet" },
   ];
 
@@ -39,7 +44,131 @@ export default function Brechas() {
       {tab === "urbano-rural" && <BrechaUrbanoRural data={brecha} />}
       {tab === "quintil" && <BrechaQuintil data={quintil} />}
       {tab === "etnia" && <BrechaEtnia data={etnia} />}
+      {tab === "sexo-educacion" && <BrechaSexoEducacion data={desagregaciones} />}
+      {tab === "resumen" && <ResumenTic data={resumen} />}
       {tab === "uso" && <UsoInternet data={usoInternet} />}
+    </div>
+  );
+}
+
+function ResumenTic({ data }) {
+  if (data.loading) return <Loading />;
+  if (data.error) return <ErrorMsg message={data.error} />;
+  return (
+    <div style={{ display: "grid", gap: 20 }}>
+      <Card title={`Resumen de indicadores TIC (${data.data.periodo})`}>
+        <ChartNote>
+          Síntesis de los indicadores incluidos en el informe TIC del INEC, con los conteos de referencia publicados para hogares y población.
+        </ChartNote>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12, marginBottom: 20 }}>
+          <SummaryStat label="Total de hogares" value={formatInteger(data.data.hogares.total)} />
+          <SummaryStat label="Hogares con internet" value={formatInteger(data.data.hogares.con_acceso_internet)} />
+          <SummaryStat label="Hogares sin internet" value={formatInteger(data.data.hogares.sin_acceso_internet)} />
+          <SummaryStat label="Población 5+" value={formatInteger(data.data.referencias_poblacion.uso_internet_5_mas)} />
+          <SummaryStat label="Población 15–49" value={formatInteger(data.data.referencias_poblacion.analfabetismo_15_49)} />
+        </div>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+          <thead>
+            <tr style={{ textAlign: "left", color: colors.muted, borderBottom: `2px solid ${colors.border}` }}>
+              <th style={{ padding: "9px 12px" }}>Indicador</th>
+              <th style={{ padding: "9px 12px", textAlign: "right" }}>Nacional</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.data.indicadores.map((row) => (
+              <tr key={row.indicador} style={{ borderBottom: `1px solid ${colors.border}` }}>
+                <td style={{ padding: "10px 12px" }}>{cleanIndicator(row.indicador)}</td>
+                <td style={{ padding: "10px 12px", textAlign: "right", fontWeight: 700 }}>{row.valor}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <FuenteNote fuente={data.data.fuente} periodo={data.data.periodo} unidad="%" />
+      </Card>
+      <Card title="Definiciones metodológicas">
+        <div style={{ display: "grid", gap: 12 }}>
+          {data.data.definiciones.map((item) => (
+            <div key={item.clave} style={{ padding: "11px 14px", background: "#f8f8fc", borderRadius: 8 }}>
+              <strong style={{ color: colors.text }}>{item.titulo}</strong>
+              <p style={{ margin: "4px 0 0", color: colors.muted, fontSize: 13, lineHeight: 1.5 }}>{item.texto}</p>
+            </div>
+          ))}
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+function SummaryStat({ label, value }) {
+  return (
+    <div style={{ padding: "13px 14px", background: "#f8f8fc", borderRadius: 8 }}>
+      <div style={{ color: colors.muted, fontSize: 11, textTransform: "uppercase", letterSpacing: 0.4 }}>{label}</div>
+      <div style={{ color: colors.text, fontSize: 20, fontWeight: 700, marginTop: 5 }}>{value}</div>
+    </div>
+  );
+}
+
+function formatInteger(value) {
+  return Number(value).toLocaleString("es-EC");
+}
+
+function BrechaSexoEducacion({ data }) {
+  const [indicador, setIndicador] = useState("");
+  if (data.loading) return <Loading />;
+  if (data.error) return <ErrorMsg message={data.error} />;
+
+  const selected = indicador || data.data.indicadores[0];
+  const sex = data.data.sexo.filter((row) => row.indicador === selected);
+  const education = data.data.educacion.filter((row) => row.indicador === selected);
+  const chart = (rows) => rows.map((row) => ({ name: row.categoria, valor: row.valor }));
+
+  return (
+    <div>
+      <Card title={`Desagregación por sexo y nivel educativo (${data.data.periodo})`} style={{ marginBottom: 20 }}>
+        <ChartNote>
+          Complemento del informe TIC de julio de 2025: compara cada indicador según sexo del jefe del hogar y nivel educativo.
+          Las cifras corresponden al porcentaje de cada grupo.
+        </ChartNote>
+        <label style={{ display: "grid", gap: 7, maxWidth: 440, fontSize: 13, marginBottom: 20 }}>
+          <span style={{ fontSize: 11, color: colors.muted, fontWeight: 700, textTransform: "uppercase" }}>Indicador</span>
+          <select value={selected} onChange={(event) => setIndicador(event.target.value)} style={{ height: 38, border: `1px solid ${colors.border}`, borderRadius: 8, padding: "0 10px", fontSize: 13 }}>
+            {data.data.indicadores.map((item) => <option key={item} value={item}>{cleanIndicator(item)}</option>)}
+          </select>
+        </label>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 20 }}>
+          <Card title="Por sexo del jefe del hogar">
+            <ResponsiveContainer width="100%" height={280}>
+              <BarChart data={chart(sex)}>
+                <CartesianGrid {...gridProps} />
+                <XAxis dataKey="name" {...axisProps} />
+                <YAxis {...axisProps} domain={[0, 100]} unit="%" />
+                <Tooltip formatter={(value) => [`${value}%`, "Porcentaje"]} />
+                <Bar dataKey="valor" fill={series.urbano} radius={[4, 4, 0, 0]} name="Porcentaje" />
+              </BarChart>
+            </ResponsiveContainer>
+          </Card>
+          <Card title="Por nivel educativo">
+            <ResponsiveContainer width="100%" height={280}>
+              <BarChart data={chart(education)}>
+                <CartesianGrid {...gridProps} />
+                <XAxis dataKey="name" {...axisProps} angle={-18} textAnchor="end" height={70} />
+                <YAxis {...axisProps} domain={[0, 100]} unit="%" />
+                <Tooltip formatter={(value) => [`${value}%`, "Porcentaje"]} />
+                <Bar dataKey="valor" fill={series.quintilAlto} radius={[4, 4, 0, 0]} name="Porcentaje" />
+              </BarChart>
+            </ResponsiveContainer>
+          </Card>
+        </div>
+        <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={data.data.periodo} unidad="%" extra="Población y hogares según el indicador" />
+      </Card>
+      <Card title="Notas metodológicas del informe TIC">
+        <ul style={{ margin: 0, paddingLeft: 20, color: colors.muted, fontSize: 13, lineHeight: 1.7 }}>
+          <li>Los indicadores de uso y telefonía corresponden a población de 5 años y más.</li>
+          <li>El analfabetismo digital corresponde a población de 15 a 49 años.</li>
+          <li>Las series 2016–2017 y 2022–2025 provienen de ENEMDU; 2018–2020 corresponden a MULTIPROPÓSITO.</li>
+          <li>Los porcentajes se interpretan respecto del total de cada grupo.</li>
+        </ul>
+      </Card>
     </div>
   );
 }
@@ -89,11 +218,12 @@ function BrechaUrbanoRural({ data }) {
 }
 
 function BrechaQuintil({ data }) {
+  const { text } = useTranslation();
   if (data.loading) return <Loading />;
   if (data.error) return <ErrorMsg message={data.error} />;
 
   const chart = data.data.map((d) => ({
-    name: cleanIndicator(d.indicador),
+    name: text(cleanIndicator(d.indicador)),
     "Q1 (mas pobre)": d.quintil_1,
     "Q5 (mas rico)": d.quintil_5,
     Brecha: d.brecha_absoluta,
@@ -114,8 +244,8 @@ function BrechaQuintil({ data }) {
             <YAxis type="category" dataKey="name" {...axisProps} width={160} />
             <Tooltip formatter={(v) => `${v}%`} />
             <Legend {...legendProps} />
-            <Bar dataKey="Q1 (mas pobre)" fill={series.quintilBajo} radius={[0, 4, 4, 0]} />
-            <Bar dataKey="Q5 (mas rico)" fill={series.quintilAlto} radius={[0, 4, 4, 0]} />
+            <Bar dataKey="Q1 (mas pobre)" name={text("Q1 (mas pobre)")} fill={series.quintilBajo} radius={[0, 4, 4, 0]} />
+            <Bar dataKey="Q5 (mas rico)" name={text("Q5 (mas rico)")} fill={series.quintilAlto} radius={[0, 4, 4, 0]} />
           </BarChart>
         </ResponsiveContainer>
         <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodo} unidad="%" extra="n muestral: no disponible en tabulado porcentual" />
@@ -138,13 +268,14 @@ function BrechaQuintil({ data }) {
 }
 
 function BrechaEtnia({ data }) {
+  const { text } = useTranslation();
   if (data.loading) return <Loading />;
   if (data.error) return <ErrorMsg message={data.error} />;
 
   const chart = data.data
     .filter((d) => !d.indicador.toLowerCase().includes("analfab"))
     .map((d) => ({
-      name: cleanIndicator(d.indicador),
+      name: text(cleanIndicator(d.indicador)),
       Mestizo: d.mestizo,
       Indigena: d.indigena,
       Afroecuatoriano: d.afroecuatoriano,
