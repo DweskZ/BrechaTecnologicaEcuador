@@ -137,6 +137,53 @@ p  { margin: 0; }
 .chart-data-table td { padding: 7px 9px; border-bottom: 1px solid var(--ec-border); text-align: left; white-space: nowrap; }
 .chart-data-table th { color: #465365; background: #f3f7fa; }
 
+.analysis-two-column {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 20px;
+}
+
+.projection-layout { margin-bottom: 20px; }
+
+.correlation-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.correlation-controls label,
+.projection-layout label {
+  min-width: 0;
+}
+
+.correlation-controls select {
+  max-width: 100%;
+}
+
+.microdata-results-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 20px;
+}
+
+.microdata-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.confusion-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.projection-layout select {
+  max-width: 100%;
+}
+
 /* Tarjeta KPI clicable — feedback visual al pasar el cursor */
 .kpi-card-link {
   transition: box-shadow 0.15s ease, transform 0.15s ease;
@@ -189,5 +236,39 @@ p  { margin: 0; }
 
   .app-shell main {
     padding: 20px 14px !important;
+  }
+
+  .analysis-two-column,
+  .microdata-results-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .microdata-controls-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .microdata-controls-grid,
+  .confusion-matrix-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .correlation-controls,
+  .projection-layout {
+    align-items: stretch;
+  }
+
+  .correlation-controls label,
+  .projection-layout label {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .correlation-controls select,
+  .projection-layout select {
+    width: 100%;
+    min-width: 0 !important;
   }
 }
