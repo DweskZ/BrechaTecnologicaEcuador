@@ -1,6 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { BarChart3, BrainCircuit, GitCompare, TrendingUp, Home, Rocket, MapPin } from "lucide-react";
-import { chart, colors } from "../theme";
+import { colors } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
 
 const links = [
@@ -18,32 +18,47 @@ export default function Layout() {
   return (
     <div className="app-shell">
       <nav style={{
-        width: 240, background: "#1a1a2e", color: "#fff", padding: "24px 0",
+        width: 248, background: colors.navBg, color: colors.navText, padding: "24px 0",
         display: "flex", flexDirection: "column", flexShrink: 0,
+        boxShadow: "8px 0 28px rgba(6, 43, 82, 0.12)", zIndex: 1,
       }}>
-        <div style={{ padding: "0 20px 24px", borderBottom: "1px solid #2c2c44" }}>
+        <div style={{ padding: "0 20px 20px", borderBottom: `1px solid ${colors.navBorder}` }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
-            <img
-              src="/analitica-ecuador-logo.png"
-              alt=""
-              width="42"
-              height="42"
-              style={{ objectFit: "contain", flexShrink: 0 }}
-            />
-            <h2 style={{ fontSize: 17, margin: 0, fontWeight: 700, color: "#aab0ff", letterSpacing: "-0.01em" }}>
+            <span style={{
+              width: 48, height: 48, display: "grid", placeItems: "center", flexShrink: 0,
+              background: "rgba(255,255,255,0.96)", borderRadius: 12,
+              boxShadow: `0 0 0 2px ${colors.accent}, 0 6px 16px rgba(0,0,0,0.18)`,
+            }}>
+              <img
+                src="/analitica-ecuador-logo.png"
+                alt=""
+                width="42"
+                height="42"
+                style={{ objectFit: "contain" }}
+              />
+            </span>
+            <h2 style={{ fontSize: 17, margin: 0, fontWeight: 750, color: colors.navText, letterSpacing: "-0.01em", lineHeight: 1.15 }}>
               {t("brand")}
             </h2>
           </div>
-          <p style={{ fontSize: 12, margin: "5px 0 0", color: "#a8adc4" }}>
+          <p style={{ fontSize: 12, margin: "5px 0 0", color: colors.navMuted, lineHeight: 1.45 }}>
             {t("brand_subtitle")}
           </p>
+          <div className="brand-signature" aria-hidden="true" />
         </div>
         <div style={{ padding: "16px 20px 0", display: "flex", alignItems: "center", gap: 6 }}>
-          <span style={{ fontSize: 11, color: "#a8adc4", textTransform: "uppercase" }}>{t("language_label")}</span>
+          <span style={{ fontSize: 11, color: colors.navMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginRight: 2 }}>{t("language_label")}</span>
           {["es", "en"].map((value) => (
             <button key={value} type="button" onClick={() => setLanguage(value)}
+              className="language-button"
               aria-pressed={language === value}
-              style={{ border: 0, borderRadius: 5, padding: "4px 7px", cursor: "pointer", color: "#fff", background: language === value ? chart[0] : "#2c2c44", fontSize: 11, fontWeight: 700 }}>
+              style={{
+                border: `1px solid ${language === value ? colors.accent : colors.navBorder}`,
+                borderRadius: 6, padding: "4px 8px", cursor: "pointer",
+                color: language === value ? colors.navBg : colors.navText,
+                background: language === value ? colors.accent : colors.navSurface,
+                fontSize: 11, fontWeight: 800,
+              }}>
               {value.toUpperCase()}
             </button>
           ))}
@@ -54,23 +69,23 @@ export default function Layout() {
               key={to}
               to={to}
               end={to === "/"}
+              className="nav-link"
               style={({ isActive }) => ({
                 display: "flex", alignItems: "center", gap: 10,
                 padding: "11px 20px", textDecoration: "none", fontSize: 14.5,
                 fontWeight: isActive ? 600 : 500,
-                color: isActive ? "#fff" : "#c4c8da",
-                background: isActive ? `${chart[0]}2e` : "transparent",
-                boxShadow: isActive ? `inset 3px 0 0 ${chart[0]}` : "none",
-                transition: "all 0.15s",
+                color: isActive ? colors.navText : colors.navMuted,
+                background: isActive ? colors.navSurface : "transparent",
+                boxShadow: isActive ? `inset 4px 0 0 ${colors.accent}` : "none",
               })}
             >
-              <Icon size={18} />
+              <Icon size={18} aria-hidden="true" />
               {t(key)}
             </NavLink>
           ))}
         </div>
       </nav>
-      <main style={{ flex: 1, padding: 28, overflow: "auto", background: colors.bg }}>
+      <main style={{ flex: 1, padding: 28, overflow: "auto", background: "transparent" }}>
         <Outlet />
       </main>
     </div>
