@@ -90,7 +90,7 @@ export default function Dashboard() {
                 <CartesianGrid {...gridProps} />
                 <XAxis dataKey="anio" {...axisProps} />
                 <YAxis {...axisProps} unit="%" />
-                <Tooltip formatter={(v, n) => [`${v}${n === "Brecha" ? " pp" : "%"}`, n]} />
+                <Tooltip formatter={(v, n) => [`${v}${n === "Brecha" || n === "Gap" ? " pp" : "%"}`, n]} />
                 <Legend {...legendProps} />
                 <Line type="monotone" dataKey="Urbana" name={t("Urbana")} stroke={series.urbano} strokeWidth={2.25} dot={dotShapes[0]} legendType="circle" />
                 <Line type="monotone" dataKey="Rural" name={t("Rural")} stroke={series.rural} strokeWidth={2.25} dot={dotShapes[1]} legendType="square" />
@@ -134,13 +134,13 @@ export default function Dashboard() {
             <ErrorMsg message={regional.error || regional.data.error} />
           ) : (
             <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={buildRankingChart(regional.data)} layout="vertical">
+              <BarChart data={buildRankingChart(regional.data, text)} layout="vertical">
                 <CartesianGrid {...gridProps} />
                 <XAxis type="number" {...axisProps} domain={[0, 100]} unit="%" />
                 <YAxis type="category" dataKey="pais" {...axisProps} width={110} />
                 <Tooltip formatter={(v) => `${v}%`} />
                 <Bar dataKey="valor" radius={[0, 4, 4, 0]}>
-                  {buildRankingChart(regional.data).map((entry, i) => (
+                  {buildRankingChart(regional.data, text).map((entry, i) => (
                     <Cell key={i} fill={entry.pais_codigo === "ECU" ? series.ecuador : series.comparador} />
                   ))}
                 </Bar>
@@ -164,7 +164,7 @@ export default function Dashboard() {
                 <Tooltip formatter={(v) => `${v}%`} />
                 <Legend {...legendProps} />
                 {Object.keys(PAISES_NOMBRE).map((codigo, i) => (
-                  <Line key={codigo} type="monotone" dataKey={codigo} name={PAISES_NOMBRE[codigo]}
+                  <Line key={codigo} type="monotone" dataKey={codigo} name={text(PAISES_NOMBRE[codigo])}
                     stroke={resolveCountryColor(codigo, i)}
                     strokeWidth={codigo === "ECU" ? 3 : 1.5}
                     dot={codigo === "ECU" ? dotShapes[0] : false} legendType={lineTypes[i % lineTypes.length]} connectNulls />
@@ -195,10 +195,10 @@ export default function Dashboard() {
                 <tbody>
                   {comparativo.data.metadatos.map((row) => (
                     <tr key={row.fuente} style={{ borderBottom: "1px solid #eef2f7" }}>
-                      <td style={{ ...td, fontWeight: 700 }}>{row.fuente}</td>
-                      <td style={td}>{row.cobertura}</td>
+                      <td style={{ ...td, fontWeight: 700 }}>{text(row.fuente)}</td>
+                      <td style={td}>{text(row.cobertura)}</td>
                       <td style={td}>{row.indicadores}</td>
-                      <td style={td}>{row.granularidad}</td>
+                      <td style={td}>{text(row.granularidad)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -215,11 +215,11 @@ export default function Dashboard() {
                 <CartesianGrid {...gridProps} />
                 <XAxis dataKey="anio" {...axisProps} />
                 <YAxis {...axisProps} />
-                <Tooltip formatter={(v) => v == null ? "Sin dato" : `${v}%`} />
+                <Tooltip formatter={(v) => v == null ? text("Sin dato") : `${v}%`} />
                 <Legend {...legendProps} />
-                <Line type="monotone" dataKey="Banco Mundial" stroke={series.bancoMundial} strokeWidth={2.5}
+                <Line type="monotone" dataKey="Banco Mundial" name={text("Banco Mundial")} stroke={series.bancoMundial} strokeWidth={2.5}
                   dot={dotShapes[0]} legendType="circle" connectNulls />
-                <Line type="monotone" dataKey="INEC" stroke={series.inec} strokeWidth={2.5}
+                <Line type="monotone" dataKey="INEC" name={text("INEC")} stroke={series.inec} strokeWidth={2.5}
                   dot={dotShapes[2]} legendType="triangle" connectNulls />
               </LineChart>
             </ResponsiveContainer>
@@ -253,12 +253,12 @@ function findKpi(kpiData, ...keywords) {
   return entry?.[1];
 }
 
-function buildRankingChart(data) {
+function buildRankingChart(data, translate = (value) => value) {
   if (!data?.ranking_actual?.length) return [];
   const internet = data.ranking_actual.find((r) => r.indicador_codigo === "IT.NET.USER.ZS");
   if (!internet) return [];
   return internet.paises.map((p) => ({
-    pais: PAISES_NOMBRE[p.pais_codigo] || p.pais,
+    pais: translate(PAISES_NOMBRE[p.pais_codigo] || p.pais),
     pais_codigo: p.pais_codigo,
     valor: p.valor,
   }));
@@ -270,8 +270,7 @@ function buildSeriesChart(data, translate = (value) => value) {
   data.forEach((d) => {
     if (!byYear[d.anio]) byYear[d.anio] = { anio: d.anio };
     const label = d.indicador.replace(/interneta/gi, "internet").replace(/ \(.*/, "").trim();
-    const displayLabel = label.length > 30 ? label.slice(0, 28) + "…" : label;
-    byYear[d.anio][translate(displayLabel)] = d.valor;
+    byYear[d.anio][translate(label)] = d.valor;
   });
   return Object.values(byYear).sort((a, b) => a.anio - b.anio);
 }

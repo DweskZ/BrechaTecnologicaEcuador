@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import geo from "../assets/ecuador_provincias.json";
 import { colors } from "../theme";
+import { useTranslation } from "../i18n/useTranslation";
 
 // Mapa coroplético de Ecuador por provincia (SVG, proyección equirrectangular).
 // Galápagos se dibuja en un recuadro aparte para no comprimir el continente.
@@ -56,6 +57,7 @@ function toPath(geometry, project) {
 
 export default function EcuadorMap({ valueByCode, colorFor, labelFor }) {
   const [hover, setHover] = useState(null);
+  const { text } = useTranslation();
 
   const { mainlandPaths, galapagosPaths } = useMemo(() => {
     const mainland = geo.features.filter((f) => f.properties.provincia_codigo !== GALAPAGOS);
@@ -90,20 +92,20 @@ export default function EcuadorMap({ valueByCode, colorFor, labelFor }) {
         onMouseEnter={() => setHover(p.code)}
         onMouseLeave={() => setHover(null)}
       >
-        <title>{labelFor(p.name, datos)}</title>
+        <title>{labelFor(text(p.name), datos)}</title>
       </path>
     );
   };
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Mapa de Ecuador por provincia"
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={text("Mapa de Ecuador por provincia")}
       style={{ width: "100%", height: "auto", display: "block" }}>
       {mainlandPaths.map((p) => renderProvince(p))}
       <g>
         <rect x={INSET.x} y={INSET.y} width={INSET.w} height={INSET.h} rx={8}
           fill="#fafbfe" stroke={colors.border} />
         <text x={INSET.x + 10} y={INSET.y + 18} fontSize={11} fontWeight={700} fill={colors.faint}>
-          GALÁPAGOS
+          {text("GALÁPAGOS")}
         </text>
         <g transform={`translate(${INSET.x}, ${INSET.y + 8})`}>
           {galapagosPaths.map((p) => renderProvince(p, "inset-"))}

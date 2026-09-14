@@ -51,7 +51,7 @@ function Contenido({ data, setAnio }) {
   const valores = provincias.map((p) => p.total);
   const min = Math.min(...valores);
   const max = Math.max(...valores);
-  const chartData = provincias.map((p) => ({ name: p.provincia, valor: p.total }));
+  const chartData = provincias.map((p) => ({ name: text(p.provincia), valor: p.total }));
 
   return (
     <div>
@@ -60,16 +60,16 @@ function Contenido({ data, setAnio }) {
           fontSize: 12, fontWeight: 700, color: colors.faint, margin: "0 0 8px",
           textTransform: "uppercase", letterSpacing: "0.04em",
         }}>
-          Año de la encuesta
+          {text("Año de la encuesta")}
         </p>
         <SegmentedControl
           items={anios_disponibles.map((y) => ({ id: y, label: String(y) }))}
           value={anioActual}
           onChange={setAnio}
-          ariaLabel="Año de la encuesta"
+          ariaLabel={text("Año de la encuesta")}
         />
         <p style={{ fontSize: 12, color: colors.muted, margin: "8px 0 0", lineHeight: 1.5 }}>
-          Corte anual de la ENEMDU-TIC (INEC). Indicador: {indicador ? indicador.toLowerCase() : "hogares con acceso a internet"}.
+          {text("Corte anual de la ENEMDU-TIC (INEC). Indicador:")} {text(indicador ? indicador.toLowerCase() : "hogares con acceso a internet")}.
         </p>
       </div>
 
@@ -126,6 +126,7 @@ function Contenido({ data, setAnio }) {
 }
 
 function MapaAcceso({ provincias, min, max, nacional, anio }) {
+  const { text } = useTranslation();
   const valueByCode = {};
   provincias.forEach((p) => {
     valueByCode[String(p.provincia_codigo).padStart(2, "0")] = p;
@@ -137,8 +138,8 @@ function MapaAcceso({ provincias, min, max, nacional, anio }) {
         valueByCode={valueByCode}
         colorFor={(p) => scaleColor(p.total, min, max, nacional)}
         labelFor={(nombre, p) => p
-          ? `${nombre} — ${p.total}% de hogares con internet (${anio})${p.brecha_urbano_rural != null ? ` · brecha U-R ${p.brecha_urbano_rural} pp` : ""}`
-          : `${nombre} — sin datos`}
+          ? `${nombre} — ${p.total}% ${text("de hogares con internet")} (${anio})${p.brecha_urbano_rural != null ? ` · ${text("brecha U-R")} ${p.brecha_urbano_rural} pp` : ""}`
+          : `${nombre} — ${text("sin datos")}`}
       />
       <div style={{ display: "flex", alignItems: "center", gap: 4, marginTop: 10, justifyContent: "center" }}>
         <span style={{ fontSize: 12, color: colors.muted, marginRight: 4 }}>{min}%</span>
@@ -148,7 +149,7 @@ function MapaAcceso({ provincias, min, max, nacional, anio }) {
         <span style={{ fontSize: 12, color: colors.muted, marginLeft: 4 }}>{max}%</span>
       </div>
       <p style={{ fontSize: 11, color: colors.muted, textAlign: "center", margin: "6px 0 0" }}>
-        Tonos cálidos: por debajo del promedio nacional ({nacional}%) · tonos fríos: por encima.
+        {text("Tonos cálidos: por debajo del promedio nacional")} ({nacional}%) · {text("tonos fríos: por encima.")}
       </p>
     </div>
   );
@@ -187,7 +188,7 @@ function TablaProvincias({ provincias, min, max, nacional }) {
                   display: "inline-block", width: 10, height: 10, borderRadius: 3, marginRight: 8,
                   background: scaleColor(p.total, min, max, nacional),
                 }} />
-                {p.provincia}
+                {text(p.provincia)}
               </td>
               <td style={{ ...num, fontWeight: 700, color: colors.ink }}>{p.total}%</td>
               <td style={num}>{p.urbana ?? "-"}{p.urbana != null ? "%" : ""}</td>
