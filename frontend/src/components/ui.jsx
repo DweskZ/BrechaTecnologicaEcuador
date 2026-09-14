@@ -51,8 +51,8 @@ export function KpiCard({ title, value, unit, subtitle, color = colors.brand, to
         {text(title)}
       </p>
       <div style={{ display: "flex", alignItems: "baseline", gap: 5, marginTop: 8 }}>
-        <span style={{ fontSize: 34, fontWeight: 700, color: colors.ink, letterSpacing: "-0.02em" }}>{value}</span>
-        {unit && <span style={{ fontSize: 15, color: colors.muted, fontWeight: 600 }}>{unit}</span>}
+        <span style={{ fontSize: 34, fontWeight: 700, color: colors.ink, letterSpacing: "-0.02em" }}>{typeof value === "string" ? text(value) : value}</span>
+        {unit && <span style={{ fontSize: 15, color: colors.muted, fontWeight: 600 }}>{text(unit)}</span>}
       </div>
       {subtitle && <p style={{ fontSize: font.caption, color: colors.faint, margin: "6px 0 0" }}>{text(subtitle)}</p>}
     </>
@@ -87,7 +87,7 @@ export function FuenteNote({ fuente, periodo, unidad, extra }) {
   const { t, text } = useTranslation();
   const parts = [
     fuente && `${t("source")}: ${text(fuente)}`,
-    periodo && `${t("period")}: ${periodo}`,
+    periodo && `${t("period")}: ${text(periodo)}`,
     unidad && `${t("unit")}: ${text(unidad)}`,
     extra && text(extra),
   ].filter(Boolean);
@@ -175,13 +175,13 @@ export function Loading() {
 }
 
 export function ErrorMsg({ message }) {
-  const { t } = useTranslation();
+  const { t, text } = useTranslation();
   return (
     <div role="alert" aria-live="assertive" style={{
       background: "#fdecef", color: colors.danger, padding: 16, borderRadius: 8,
       border: "1px solid #f6c2cd", fontSize: font.label, fontWeight: 500,
     }}>
-      {t("error")}: {message}
+      {t("error")}: {text(message)}
     </div>
   );
 }
@@ -241,11 +241,18 @@ function ChartDataTable({ data, caption }) {
           <thead><tr>{columns.map((column) => <th key={column} scope="col">{text(column)}</th>)}</tr></thead>
           <tbody>
             {data.map((row, rowIndex) => (
-              <tr key={rowIndex}>{columns.map((column) => <td key={column}>{row[column] == null ? "—" : String(row[column])}</td>)}</tr>
+              <tr key={rowIndex}>{columns.map((column) => (
+                <td key={column}>{row[column] == null ? "—" : formatChartCell(row[column], text)}</td>
+              ))}</tr>
             ))}
           </tbody>
         </table>
       </div>
     </details>
   );
+}
+
+function formatChartCell(value, text) {
+  if (typeof value === "number") return String(value);
+  return text(String(value));
 }

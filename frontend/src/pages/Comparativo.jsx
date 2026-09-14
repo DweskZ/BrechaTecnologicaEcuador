@@ -9,7 +9,7 @@ import {
 } from "recharts";
 
 export default function Comparativo() {
-  const { text } = useTranslation();
+  const { text, formatNumber } = useTranslation();
   const comp = useApi(() => api.comparacionFuentes());
 
   return (
@@ -24,8 +24,7 @@ export default function Comparativo() {
           <SectionTitle hint="Qué mide cada una y cómo">Las dos fuentes de datos</SectionTitle>
           <Card style={{ marginBottom: 28 }}>
             <p style={{ fontSize: 13, color: colors.muted, margin: "0 0 16px", lineHeight: 1.5 }}>
-              Ambas fuentes describen Ecuador, pero difieren en granularidad, cobertura temporal y
-              metodología de medición. Por eso sus cifras no siempre coinciden.
+              {text("Ambas fuentes describen Ecuador, pero difieren en granularidad, cobertura temporal y metodología de medición. Por eso sus cifras no siempre coinciden.")}
             </p>
             <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
@@ -42,9 +41,9 @@ export default function Comparativo() {
                 <tbody>
                   {comp.data.metadatos.map((m) => (
                     <tr key={m.fuente} style={{ borderBottom: `1px solid ${colors.border}` }}>
-                      <td style={{ ...td, fontWeight: 700, color: colors.ink }}>{m.fuente}</td>
-                      <td style={td}>{m.cobertura}</td>
-                      <td style={td}>{m.registros.toLocaleString()}</td>
+                      <td style={{ ...td, fontWeight: 700, color: colors.ink }}>{text(m.fuente)}</td>
+                      <td style={td}>{text(m.cobertura)}</td>
+                      <td style={td}>{formatNumber(m.registros)}</td>
                       <td style={td}>{m.indicadores}</td>
                       <td style={td}>{text(m.granularidad)}</td>
                       <td style={{ ...td, color: colors.muted }}>{text(m.metodologia)}</td>
@@ -67,12 +66,12 @@ export default function Comparativo() {
                     <CartesianGrid {...gridProps} />
                     <XAxis dataKey="anio" {...axisProps} />
                     <YAxis {...axisProps} />
-                    <Tooltip formatter={(v) => v == null ? "Sin dato" : `${v}${c.unidad === "%" ? "%" : ""}`} />
+                    <Tooltip formatter={(v) => v == null ? text("Sin dato") : `${v}${c.unidad === "%" ? "%" : ""}`} />
                     <Legend {...legendProps} />
                     <Line type="monotone" dataKey="banco_mundial" stroke={chart[0]} strokeWidth={2.5}
-                      name="Banco Mundial" dot={dotShapes[0]} legendType="circle" connectNulls />
+                      name={text("Banco Mundial")} dot={dotShapes[0]} legendType="circle" connectNulls />
                     <Line type="monotone" dataKey="inec" stroke={chart[2]} strokeWidth={2.5}
-                      name="INEC" dot={dotShapes[2]} legendType="triangle" connectNulls />
+                      name={text("INEC")} dot={dotShapes[2]} legendType="triangle" connectNulls />
                   </LineChart>
                 </ResponsiveContainer>
                 <FuenteNote fuente="Banco Mundial WDI e INEC" periodo={periodFromSerie(c.serie)} unidad={c.unidad} />

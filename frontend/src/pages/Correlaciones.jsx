@@ -57,16 +57,16 @@ export default function Correlaciones() {
         ))}
       </div>
 
-      <div style={{ display: "flex", gap: 12, marginBottom: 20 }}>
+      <div className="correlation-controls">
         <label style={{ fontSize: 13 }}>
-          Variable X:{" "}
+          {text("Variable X")}:{" "}
           <select value={varX} onChange={(e) => setVarX(e.target.value)}
             style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #cbd2e0", fontSize: 13 }}>
             {indicators.map((k) => <option key={k} value={k}>{text(INDICATOR_LABELS[k])}</option>)}
           </select>
         </label>
         <label style={{ fontSize: 13 }}>
-          Variable Y:{" "}
+          {text("Variable Y")}:{" "}
           <select value={varY} onChange={(e) => setVarY(e.target.value)}
             style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #cbd2e0", fontSize: 13 }}>
             {indicators.map((k) => <option key={k} value={k}>{text(INDICATOR_LABELS[k])}</option>)}
@@ -75,7 +75,7 @@ export default function Correlaciones() {
       </div>
 
       {corr.loading ? <Loading /> : corr.error ? <ErrorMsg message={corr.error} /> : (
-        <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 20 }}>
+        <div className="analysis-two-column">
           <Card title={`${text(INDICATOR_LABELS[varX])} vs ${text(INDICATOR_LABELS[varY])}`}>
             <ChartNote>
               Cada punto es un año (su tamaño indica cuál); si los puntos se alinean en diagonal, las dos variables se relacionan. Mira el panel derecho para la fuerza y significancia.
@@ -103,7 +103,7 @@ export default function Correlaciones() {
                   {text("Interpretación")}
                 </p>
                 <p style={{ fontSize: 14, fontWeight: 600, margin: 0, color: "#1f2937", lineHeight: 1.5 }}>
-                  {corr.data?.interpretacion}
+                  {text(corr.data?.interpretacion)}
                 </p>
               </div>
 
@@ -116,7 +116,7 @@ export default function Correlaciones() {
 
               <div style={{ padding: 12, background: "#f8f8f8", borderRadius: 8 }}>
                 <p style={{ fontSize: 12, color: "#475569", margin: 0 }}>
-                  <strong>N =</strong> {corr.data?.n_observaciones} observaciones
+                  {text(`N = ${corr.data?.n_observaciones} observaciones`)}
                 </p>
               </div>
             </div>
@@ -134,14 +134,15 @@ function periodFromDatos(rows) {
 }
 
 function StatBox({ label, value, pValue, desc }) {
+  const { text } = useTranslation();
   const sig = pValue < 0.001 ? "***" : pValue < 0.01 ? "**" : pValue < 0.05 ? "*" : "ns";
   return (
     <div style={{ padding: 14, background: "#fafafa", borderRadius: 8 }}>
-      <div style={{ fontSize: 12, color: "#5a6473" }}>{label}</div>
+      <div style={{ fontSize: 12, color: "#5a6473" }}>{text(label)}</div>
       <div style={{ fontSize: 28, fontWeight: 700, color: "#16182b" }}>
         {value?.toFixed(4)} <span style={{ fontSize: 15, fontWeight: 700, color: sig === "ns" ? colors.neutral : colors.positive }}>{sig}</span>
       </div>
-      <div style={{ fontSize: 12, color: "#6b7280" }}>p = {pValue?.toFixed(6)} · {desc}</div>
+      <div style={{ fontSize: 12, color: "#6b7280" }}>p = {pValue?.toFixed(6)} · {text(desc)}</div>
     </div>
   );
 }

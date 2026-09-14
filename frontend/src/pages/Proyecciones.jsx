@@ -34,18 +34,18 @@ export default function Proyecciones() {
 
       <div style={{ display: "flex", gap: 12, marginBottom: 20, flexWrap: "wrap", alignItems: "flex-end" }}>
         <label style={{ fontSize: 13 }}>
-          Indicador:{" "}
+          {text("Indicador")}:{" "}
           <select value={serieId} onChange={(e) => setSerieId(e.target.value)}
             style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #cbd2e0", fontSize: 13, minWidth: 280 }}>
             {Object.entries(grupos).map(([fuente, items]) => (
-              <optgroup key={fuente} label={fuente}>
+              <optgroup key={fuente} label={text(fuente)}>
                 {items.map((it) => <option key={it.id} value={it.id}>{text(it.nombre)}</option>)}
               </optgroup>
             ))}
           </select>
         </label>
         <label style={{ fontSize: 13 }}>
-          Horizonte:{" "}
+          {text("Horizonte")}:{" "}
           <select value={horizonte} onChange={(e) => setHorizonte(Number(e.target.value))}
             style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #cbd2e0", fontSize: 13 }}>
             {HORIZONTES.map((h) => <option key={h} value={h}>{h} {text("años")}</option>)}
@@ -56,7 +56,7 @@ export default function Proyecciones() {
       {pred.loading ? <Loading /> : pred.error ? <ErrorMsg message={pred.error} /> : pred.data?.error ? (
         <ErrorMsg message={pred.data.error} />
       ) : (
-        <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 20, marginBottom: 20 }}>
+        <div className="analysis-two-column projection-layout">
           {(() => {
             const ultimoAnio = pred.data.historico[pred.data.historico.length - 1].anio;
             const chartData = buildChartData(pred.data);
@@ -69,7 +69,7 @@ export default function Proyecciones() {
               { key: "media_movil", id: "media_movil", nombre: "Media móvil (3 años)", color: chartPalette[4] },
             ].filter((m) => chartData.some((row) => row[m.key] != null));
             return (
-              <Card title={`Proyección: ${text(pred.data.nombre)} (al ${ultimoAnio + horizonte})`}>
+              <Card title={`Proyección: ${pred.data.nombre} (al ${ultimoAnio + horizonte})`}>
                 <ChartNote>
                   Línea sólida: datos históricos · líneas punteadas: proyección de cada modelo
                   (regresión lineal, Holt, ARIMA y media móvil) · banda sombreada: intervalo de confianza 80%
@@ -83,10 +83,10 @@ export default function Proyecciones() {
                     <Tooltip formatter={(value, name) => [`${value}${unidad}`, name]} />
                     <Legend {...legendProps} />
                     <ReferenceLine x={ultimoAnio} stroke="#9aa0ad" strokeDasharray="3 3"
-                      label={{ value: "Proyección →", position: "insideTopRight", fontSize: 11, fill: "#9aa0ad" }} />
-                    <Area dataKey="pesimista" stackId="banda" stroke="none" fill="transparent" name="IC 80% inferior" legendType="none" />
-                    <Area dataKey="rango" stackId="banda" stroke="none" fill={series.intervalo} fillOpacity={0.15} name="Intervalo de confianza 80%" />
-                    <Line dataKey="historico" stroke={series.historico} strokeWidth={2.5} dot={{ r: 3 }} name="Histórico" connectNulls />
+                      label={{ value: text("Proyección →"), position: "insideTopRight", fontSize: 11, fill: "#9aa0ad" }} />
+                    <Area dataKey="pesimista" stackId="banda" stroke="none" fill="transparent" name={text("IC 80% inferior")} legendType="none" />
+                    <Area dataKey="rango" stackId="banda" stroke="none" fill={series.intervalo} fillOpacity={0.15} name={text("Intervalo de confianza 80%")} />
+                    <Line dataKey="historico" stroke={series.historico} strokeWidth={2.5} dot={{ r: 3 }} name={text("Histórico")} connectNulls />
                     {modelos.map((m) => (
                       <Line key={m.key} dataKey={m.key} stroke={m.color} strokeWidth={m.id === recomendado ? 2.75 : 1.75}
                         strokeDasharray="6 4" dot={{ r: m.id === recomendado ? 3 : 2 }}
@@ -139,6 +139,7 @@ export default function Proyecciones() {
 }
 
 function MetricasModelos({ validacion, recomendado }) {
+  const { text, formatNumber } = useTranslation();
   const filas = [
     ["regresion_lineal", "Regresión lineal"],
     ["holt", "Holt"],
@@ -149,13 +150,13 @@ function MetricasModelos({ validacion, recomendado }) {
   return (
     <div style={{ marginTop: 18 }}>
       <p style={{ fontSize: 12, fontWeight: 700, color: "#374151", margin: "0 0 8px" }}>
-        Comparativo de modelos — backtesting
+        {text("Comparativo de modelos — backtesting")}
       </p>
       <div style={{ overflowX: "auto" }}>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 11.5 }}>
           <thead>
             <tr style={{ textAlign: "right", color: "#5a6473", borderBottom: "1px solid #e6eaf2" }}>
-              <th style={{ padding: "7px 8px", textAlign: "left" }}>Modelo</th>
+              <th style={{ padding: "7px 8px", textAlign: "left" }}>{text("Modelo")}</th>
               <th style={{ padding: "7px 8px" }}>MAE</th>
               <th style={{ padding: "7px 8px" }}>RMSE</th>
               <th style={{ padding: "7px 8px" }}>sMAPE (%)</th>
@@ -168,11 +169,11 @@ function MetricasModelos({ validacion, recomendado }) {
               return (
                 <tr key={key} style={{ background: isRecommended ? colors.accentSoftBg : "transparent", borderBottom: `1px solid ${colors.border}` }}>
                   <td style={{ padding: "7px 8px", fontWeight: isRecommended ? 700 : 500, textAlign: "left" }}>
-                    {nombre}{isRecommended ? " · recomendado" : ""}
+                    {text(nombre)}{isRecommended ? ` · ${text("recomendado")}` : ""}
                   </td>
-                  <td style={{ padding: "7px 8px", textAlign: "right" }}>{formatMetric(metricas.mae)}</td>
-                  <td style={{ padding: "7px 8px", textAlign: "right" }}>{formatMetric(metricas.rmse)}</td>
-                  <td style={{ padding: "7px 8px", textAlign: "right" }}>{formatMetric(metricas.smape)}</td>
+                  <td style={{ padding: "7px 8px", textAlign: "right" }}>{formatNumber(metricas.mae, { maximumFractionDigits: 3 })}</td>
+                  <td style={{ padding: "7px 8px", textAlign: "right" }}>{formatNumber(metricas.rmse, { maximumFractionDigits: 3 })}</td>
+                  <td style={{ padding: "7px 8px", textAlign: "right" }}>{formatNumber(metricas.smape, { maximumFractionDigits: 3 })}</td>
                 </tr>
               );
             })}
@@ -180,40 +181,37 @@ function MetricasModelos({ validacion, recomendado }) {
         </table>
       </div>
       <p style={{ fontSize: 11, color: "#6b7280", margin: "8px 0 0" }}>
-        Menor valor = menor error. La validación usa los últimos dos años disponibles como prueba.
+        {text("Menor valor = menor error. La validación usa los últimos dos años disponibles como prueba.")}
       </p>
     </div>
   );
 }
 
-function formatMetric(value) {
-  return value == null ? "N/D" : Number(value).toLocaleString("es-EC", { maximumFractionDigits: 3 });
-}
-
 function PibVsFmiPanel({ data }) {
+  const { text, formatNumber } = useTranslation();
   if (data?.error) return <ErrorMsg message={data.error} />;
   return (
     <div>
       <p style={{ fontSize: 12, color: "#475569", margin: "0 0 12px", lineHeight: 1.5 }}>
-        Proyección propia (método: {formatMetodo(data.metodo_sistema)})
-        contrastada contra el <strong>{data.fuente_externa}</strong> del FMI.
-        Diferencia absoluta promedio: <strong>{data.diferencia_absoluta_pct_promedio}%</strong>.
+        {text("Proyección propia (método:")} {text(formatMetodo(data.metodo_sistema))}
+        {") "}{text("contrastada contra el")} <strong>{text(data.fuente_externa)}</strong> {text("del FMI.")}
+        {" "}{text("Diferencia absoluta promedio:")} <strong>{data.diferencia_absoluta_pct_promedio}%</strong>.
       </p>
       <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
         <thead>
           <tr style={{ textAlign: "left", color: "#5a6473", borderBottom: "1px solid #eee" }}>
-            <th style={{ padding: "6px 4px" }}>Año</th>
-            <th style={{ padding: "6px 4px", textAlign: "right" }}>Sistema (USD)</th>
-            <th style={{ padding: "6px 4px", textAlign: "right" }}>FMI WEO (USD)</th>
-            <th style={{ padding: "6px 4px", textAlign: "right" }}>Dif. %</th>
+            <th style={{ padding: "6px 4px" }}>{text("Año")}</th>
+            <th style={{ padding: "6px 4px", textAlign: "right" }}>{text("Sistema (USD)")}</th>
+            <th style={{ padding: "6px 4px", textAlign: "right" }}>{text("FMI WEO (USD)")}</th>
+            <th style={{ padding: "6px 4px", textAlign: "right" }}>{text("Dif. %")}</th>
           </tr>
         </thead>
         <tbody>
           {data.comparacion.map((f) => (
             <tr key={f.anio} style={{ borderBottom: "1px solid #f5f5f5" }}>
               <td style={{ padding: "6px 4px", fontWeight: 600 }}>{f.anio}</td>
-              <td style={{ padding: "6px 4px", textAlign: "right" }}>{f.sistema.toLocaleString("es-EC")}</td>
-              <td style={{ padding: "6px 4px", textAlign: "right" }}>{f.fmi_weo.toLocaleString("es-EC")}</td>
+              <td style={{ padding: "6px 4px", textAlign: "right" }}>{formatNumber(f.sistema)}</td>
+              <td style={{ padding: "6px 4px", textAlign: "right" }}>{formatNumber(f.fmi_weo)}</td>
               <td style={{ padding: "6px 4px", textAlign: "right", fontWeight: 600, color: Math.abs(f.diferencia_pct) <= 5 ? colors.positive : colors.warning }}>
                 {f.diferencia_pct > 0 ? "+" : ""}{f.diferencia_pct}%
               </td>
@@ -222,24 +220,24 @@ function PibVsFmiPanel({ data }) {
         </tbody>
       </table>
       <p style={{ fontSize: 12, color: "#6b7280", margin: "10px 0 0", lineHeight: 1.5 }}>
-        La cercanía con un pronóstico institucional independiente respalda la plausibilidad
-        de la extrapolación propia; no implica que ambas vayan a cumplirse.
+        {text("La cercanía con un pronóstico institucional independiente respalda la plausibilidad de la extrapolación propia; no implica que ambas vayan a cumplirse.")}
       </p>
     </div>
   );
 }
 
 function MetaUitPanel({ data }) {
+  const { text } = useTranslation();
   if (data?.error) return <ErrorMsg message={data.error} />;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       {data.resultados.map((r) => (
         <div key={r.serie_id} style={{ padding: "12px 14px", background: "#f8f8fc", borderRadius: 8 }}>
           <div style={{ fontSize: 12, fontWeight: 600, color: "#333", marginBottom: 6 }}>
-            {r.indicador.replace(/ \(.*/, "")}
+            {text(r.indicador.replace(/ \(.*/, ""))}
           </div>
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-            <MiniStat label={`Último dato (${r.ultimo_observado.anio})`} value={`${r.ultimo_observado.valor}%`} />
+            <MiniStat label={`${text("Último dato")} (${r.ultimo_observado.anio})`} value={`${r.ultimo_observado.valor}%`} />
             <MiniStat label="Proyección 2030" value={`${r.proyeccion_2030_tendencial}%`} />
             <MiniStat label="Meta UIT (≥95%)" value={r.cumpliria_meta_2030 ? "Alcanzaría la meta" : "No la alcanzaría"} />
             <MiniStat label="Año estimado de alcance" value={r.anio_estimado_alcance_meta ?? "Fuera de horizonte"} />
@@ -247,13 +245,14 @@ function MetaUitPanel({ data }) {
         </div>
       ))}
       <p style={{ fontSize: 12, color: "#6b7280", margin: 0, lineHeight: 1.5 }}>
-        {data.referencia} La meta es un referente normativo, no un pronóstico.
+        {text(data.referencia)} {text("La meta es un referente normativo, no un pronóstico.")}
       </p>
     </div>
   );
 }
 
 function MetodologiaPanel({ data }) {
+  const { text } = useTranslation();
   const reg = data.regresion_lineal;
   const holt = data.holt;
   const arima = data.arima;
@@ -264,13 +263,13 @@ function MetodologiaPanel({ data }) {
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       <div style={{ padding: "12px 14px", background: colors.accentSoftBg, borderRadius: 8, border: `1px solid ${colors.accent}` }}>
         <p style={{ fontSize: 13, margin: 0, color: "#1f2937", lineHeight: 1.5 }}>
-          <strong style={{ color: colors.warning }}>Método recomendado:</strong> {formatMetodo(recomendado)}
-          {" "}(menor error en backtesting)
+          <strong style={{ color: colors.warning }}>{text("Método recomendado:")}</strong> {text(formatMetodo(recomendado))}
+          {" "}({text("menor error en backtesting")})
         </p>
       </div>
 
       <div>
-        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "#374151" }}>Regresión lineal</p>
+        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "#374151" }}>{text("Regresión lineal")}</p>
         <Stat label="Pendiente anual" value={`${reg.pendiente_anual} pp/año`} />
         <Stat label="R²" value={reg.r2} />
         <Stat label="p-value" value={reg.p_value} />
@@ -280,8 +279,8 @@ function MetodologiaPanel({ data }) {
       </div>
 
       <div>
-        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "#374151" }}>Holt (suavizado exponencial)</p>
-        {holt.error ? <p style={{ fontSize: 12, color: colors.danger }}>{holt.error}</p> : (
+        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "#374151" }}>{text("Holt (suavizado exponencial)")}</p>
+        {holt.error ? <p style={{ fontSize: 12, color: colors.danger }}>{text(holt.error)}</p> : (
           <>
             <Stat label="α (nivel)" value={holt.alpha} />
             <Stat label="β (tendencia)" value={holt.beta} />
@@ -294,7 +293,7 @@ function MetodologiaPanel({ data }) {
 
       <div>
         <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "#374151" }}>ARIMA</p>
-        {!arima || arima.error ? <p style={{ fontSize: 12, color: colors.danger }}>{arima?.error ?? "No disponible"}</p> : (
+        {!arima || arima.error ? <p style={{ fontSize: 12, color: colors.danger }}>{text(arima?.error ?? "No disponible")}</p> : (
           <>
             <Stat label="Orden (p, d, q)" value={`(${arima.orden.join(", ")})`} />
             <Stat label="AIC" value={arima.aic} />
@@ -306,32 +305,31 @@ function MetodologiaPanel({ data }) {
       </div>
 
       <p style={{ fontSize: 12, color: "#6b7280", margin: 0 }}>
-        Backtesting: se entrena con todos los datos excepto los últimos 2 años
-        y se compara la predicción contra el valor real (MAE = error absoluto medio,
-        MAPE = error porcentual absoluto medio). El orden ARIMA se selecciona por AIC
-        entre candidatos aptos para series anuales cortas.
+        {text("Backtesting: se entrena con todos los datos excepto los últimos 2 años y se compara la predicción contra el valor real (MAE = error absoluto medio, MAPE = error porcentual absoluto medio). El orden ARIMA se selecciona por AIC entre candidatos aptos para series anuales cortas.")}
       </p>
     </div>
   );
 }
 
 function Stat({ label, value }) {
+  const { text } = useTranslation();
   return (
     <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", borderBottom: "1px solid #f5f5f5" }}>
-      <span style={{ fontSize: 12, color: "#5a6473" }}>{label}</span>
-      <span style={{ fontSize: 12, fontWeight: 600, color: "#333" }}>{String(value)}</span>
+      <span style={{ fontSize: 12, color: "#5a6473" }}>{text(label)}</span>
+      <span style={{ fontSize: 12, fontWeight: 600, color: "#333" }}>{text(String(value))}</span>
     </div>
   );
 }
 
 function CierreBrechaPanel({ data }) {
+  const { text } = useTranslation();
   if (data?.error) return <ErrorMsg message={data.error} />;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       {data.resultados.map((r) => (
         <div key={r.indicador} style={{ padding: "12px 14px", background: "#f8f8fc", borderRadius: 8 }}>
           <div style={{ fontSize: 12, fontWeight: 600, color: "#333", marginBottom: 6 }}>
-            {r.indicador.replace(/ \(.*/, "")}
+            {text(r.indicador.replace(/ \(.*/, ""))}
           </div>
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
             <MiniStat label="Brecha actual" value={`${r.brecha_actual_pp} pp`} />
@@ -342,8 +340,7 @@ function CierreBrechaPanel({ data }) {
           </div>
           {!r.significativo && (
             <p style={{ fontSize: 12, color: "#6b7280", margin: "8px 0 0" }}>
-              ⚠ La tendencia no es estadísticamente significativa (p = {r.p_value}, R² = {r.r2}),
-              por lo que esta proyección debe interpretarse con cautela.
+              {text(`⚠ La tendencia no es estadísticamente significativa (p = ${r.p_value}, R² = ${r.r2}), por lo que esta proyección debe interpretarse con cautela.`)}
             </p>
           )}
         </div>
@@ -365,35 +362,37 @@ function formatAnioCierre(anio) {
 }
 
 function MiniStat({ label, value }) {
+  const { text } = useTranslation();
   return (
     <div>
-      <div style={{ fontSize: 12, color: "#6b7280", textTransform: "uppercase", letterSpacing: 0.5 }}>{label}</div>
-      <div style={{ fontSize: 14, fontWeight: 700, color: "#1a1a2e" }}>{value}</div>
+      <div style={{ fontSize: 12, color: "#6b7280", textTransform: "uppercase", letterSpacing: 0.5 }}>{text(label)}</div>
+      <div style={{ fontSize: 14, fontWeight: 700, color: "#1a1a2e" }}>{text(String(value))}</div>
     </div>
   );
 }
 
 function RegresionPanel({ data }) {
+  const { text } = useTranslation();
   if (data?.error) return <ErrorMsg message={data.error} />;
   return (
     <div>
       <p style={{ fontSize: 12, color: "#475569", margin: "0 0 12px" }}>
-        Variable dependiente: <strong>{data.variable_dependiente}</strong> ·
+        {text("Variable dependiente:")} <strong>{text(data.variable_dependiente)}</strong> ·
         N = {data.n_observaciones} ({data.anios.min}-{data.anios.max}) ·
-        R² = {data.r2} (ajustado {data.r2_ajustado})
+        R² = {data.r2} ({text("ajustado")} {data.r2_ajustado})
       </p>
       <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
         <thead>
           <tr style={{ textAlign: "left", color: "#5a6473", borderBottom: "1px solid #eee" }}>
-            <th style={{ padding: "6px 4px" }}>Variable</th>
-            <th style={{ padding: "6px 4px", textAlign: "right" }}>Coeficiente</th>
+            <th style={{ padding: "6px 4px" }}>{text("Variable")}</th>
+            <th style={{ padding: "6px 4px", textAlign: "right" }}>{text("Coeficiente")}</th>
             <th style={{ padding: "6px 4px", textAlign: "right" }}>p-value</th>
           </tr>
         </thead>
         <tbody>
           {data.coeficientes.map((c) => (
             <tr key={c.codigo} style={{ borderBottom: "1px solid #f5f5f5" }}>
-              <td style={{ padding: "6px 4px" }}>{c.variable}</td>
+              <td style={{ padding: "6px 4px" }}>{text(c.variable)}</td>
               <td style={{ padding: "6px 4px", textAlign: "right", fontWeight: 600 }}>{c.coeficiente}</td>
               <td style={{ padding: "6px 4px", textAlign: "right", fontWeight: 600, color: c.significativo ? colors.positive : colors.neutral }}>
                 {c.p_value} {c.significativo ? "*" : ""}
@@ -403,7 +402,7 @@ function RegresionPanel({ data }) {
         </tbody>
       </table>
       <p style={{ fontSize: 12, color: "#5a6473", margin: "12px 0 0", lineHeight: 1.5 }}>
-        {data.interpretacion}
+        {text(data.interpretacion)}
       </p>
     </div>
   );

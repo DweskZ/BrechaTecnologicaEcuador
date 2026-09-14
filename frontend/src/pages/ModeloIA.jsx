@@ -53,6 +53,7 @@ export default function ModeloIA() {
 }
 
 function ContenidoModelo({ data, setAnio }) {
+  const { text, formatNumber } = useTranslation();
   const logistica = data.modelos.regresion_logistica;
   const bosque = data.modelos.random_forest;
 
@@ -63,19 +64,19 @@ function ContenidoModelo({ data, setAnio }) {
           fontSize: 12, fontWeight: 700, color: colors.faint, margin: "0 0 8px",
           textTransform: "uppercase", letterSpacing: "0.04em",
         }}>
-          Ola de la encuesta
+          {text("Ola de la encuesta")}
         </p>
         <SegmentedControl
           items={data.anios_disponibles.map((y) => ({ id: y, label: String(y) }))}
           value={data.anio}
           onChange={setAnio}
-          ariaLabel="Ola de la encuesta"
+          ariaLabel={text("Ola de la encuesta")}
         />
       </div>
 
       <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 24 }}>
-        <KpiCard title="Hogares analizados" value={data.datos.hogares.toLocaleString("es-EC")}
-          subtitle={`${data.datos.hogares_entrenamiento.toLocaleString("es-EC")} entrenamiento / ${data.datos.hogares_prueba.toLocaleString("es-EC")} prueba`} />
+        <KpiCard title="Hogares analizados" value={formatNumber(data.datos.hogares)}
+          subtitle={`${formatNumber(data.datos.hogares_entrenamiento)} entrenamiento / ${formatNumber(data.datos.hogares_prueba)} prueba`} />
         <KpiCard title="AUC · Reg. logística" value={logistica.metricas.auc}
           subtitle="Área bajo la curva ROC (prueba)" color={chart[0]} />
         <KpiCard title="AUC · Random Forest" value={bosque.metricas.auc}
@@ -149,7 +150,7 @@ function TablaMetricas({ logistica, bosque }) {
           <tr>
             <th style={th}>{text("Métrica")}</th>
             <th style={{ ...th, textAlign: "right" }}>{text("Regresión logística")}</th>
-            <th style={{ ...th, textAlign: "right" }}>Random Forest</th>
+            <th style={{ ...th, textAlign: "right" }}>{text("Random Forest")}</th>
           </tr>
         </thead>
         <tbody>
@@ -211,6 +212,7 @@ function GraficoImportancias({ importancias }) {
 }
 
 function MatrizConfusion({ matriz }) {
+  const { text, formatNumber } = useTranslation();
   const total = Object.values(matriz).reduce((a, b) => a + b, 0);
   const celdas = [
     { etiqueta: "Verdaderos negativos", valor: matriz.verdaderos_negativos, correcto: true, desc: "Sin internet, predicho sin internet" },
@@ -220,7 +222,7 @@ function MatrizConfusion({ matriz }) {
   ];
   return (
     <div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+      <div className="confusion-matrix-grid">
         {celdas.map((c) => (
           <div key={c.etiqueta} style={{
             padding: "14px 16px", borderRadius: 10,
@@ -228,24 +230,25 @@ function MatrizConfusion({ matriz }) {
             border: `1px solid ${c.correcto ? "#cfe8db" : "#f3d4db"}`,
           }}>
             <p style={{ margin: 0, fontSize: 12, fontWeight: 700, color: c.correcto ? colors.positive : colors.danger, textTransform: "uppercase", letterSpacing: "0.03em" }}>
-              {c.etiqueta}
+              {text(c.etiqueta)}
             </p>
             <p style={{ margin: "6px 0 2px", fontSize: 26, fontWeight: 700, color: colors.ink, fontVariantNumeric: "tabular-nums" }}>
-              {c.valor.toLocaleString("es-EC")}
+              {formatNumber(c.valor)}
               <span style={{ fontSize: 13, fontWeight: 600, color: colors.muted, marginLeft: 6 }}>
                 ({((c.valor / total) * 100).toFixed(1)}%)
               </span>
             </p>
-            <p style={{ margin: 0, fontSize: 12, color: colors.muted }}>{c.desc}</p>
+            <p style={{ margin: 0, fontSize: 12, color: colors.muted }}>{text(c.desc)}</p>
           </div>
         ))}
       </div>
-      <FuenteNote extra={`Hogares de prueba: ${total.toLocaleString("es-EC")} · Umbral de clasificación: 0,5`} />
+      <FuenteNote extra={`Hogares de prueba: ${formatNumber(total)} · Umbral de clasificación: ${formatNumber(0.5, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`} />
     </div>
   );
 }
 
 function EvolucionDeterminantes({ data }) {
+  const { text } = useTranslation();
   const variables = data.variables.slice(0, 6);
   const anios = data.anios.map((a) => a.anio);
   const serie = anios.map((anio) => {
@@ -274,6 +277,7 @@ function EvolucionDeterminantes({ data }) {
           <ReferenceLine y={0} stroke={colors.ink} strokeDasharray="4 4" />
           {variables.map((v, i) => (
             <Line key={v.variable} type="monotone" dataKey={v.variable}
+              name={text(v.variable)}
               stroke={chart[i % chart.length]} strokeWidth={2}
               strokeDasharray={i % 2 === 1 ? "6 3" : undefined}
               dot={{ r: 3.5 }} isAnimationActive={false} />
@@ -290,6 +294,7 @@ function EvolucionDeterminantes({ data }) {
 }
 
 function ClusteringProvincias({ data }) {
+  const { text } = useTranslation();
   const valueByCode = {};
   data.clusters.forEach((cluster) => {
     cluster.provincias.forEach((p) => {
@@ -310,14 +315,14 @@ function ClusteringProvincias({ data }) {
             valueByCode={valueByCode}
             colorFor={(d) => clusterPalette[d.cluster % clusterPalette.length]}
             labelFor={(nombre, d) => d
-              ? `${nombre} — ${d.perfil} · acceso ${d.acceso_total}% · rural ${d.acceso_rural}% · brecha U-R ${d.brecha_urbano_rural} pp`
-              : `${nombre} — sin datos`}
+              ? `${nombre} — ${text(d.perfil)} · ${text("acceso")} ${d.acceso_total}% · ${text("rural")} ${d.acceso_rural}% · ${text("brecha U-R")} ${d.brecha_urbano_rural} pp`
+              : `${nombre} — ${text("sin datos")}`}
           />
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 12 }}>
             {data.clusters.map((c) => (
               <span key={c.cluster} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12.5, color: colors.text }}>
                 <span style={{ width: 12, height: 12, borderRadius: 3, background: clusterPalette[c.cluster % clusterPalette.length], display: "inline-block" }} />
-                {c.perfil} ({c.n_provincias})
+                {text(c.perfil)} ({c.n_provincias})
               </span>
             ))}
           </div>
@@ -332,16 +337,16 @@ function ClusteringProvincias({ data }) {
               borderLeft: `4px solid ${clusterPalette[c.cluster % clusterPalette.length]}`,
             }}>
               <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: colors.ink }}>
-                {c.perfil}
-                <span style={{ fontWeight: 500, color: colors.muted }}> · {c.n_provincias} provincia{c.n_provincias !== 1 ? "s" : ""}</span>
+                {text(c.perfil)}
+                <span style={{ fontWeight: 500, color: colors.muted }}> · {c.n_provincias} {text(c.n_provincias !== 1 ? "provincias" : "provincia")}</span>
               </p>
               <p style={{ margin: "6px 0", fontSize: 12.5, color: colors.muted, lineHeight: 1.5 }}>
-                Acceso total {c.promedios.acceso_total}% · rural {c.promedios.acceso_rural}% ·
-                brecha U-R {c.promedios.brecha_urbano_rural} pp ·
-                variación {c.promedios.variacion_total > 0 ? "+" : ""}{c.promedios.variacion_total} pp
+                {text("Acceso total")} {c.promedios.acceso_total}% · {text("rural")} {c.promedios.acceso_rural}% ·
+                {text("brecha U-R")} {c.promedios.brecha_urbano_rural} pp ·
+                {text("variación")} {c.promedios.variacion_total > 0 ? "+" : ""}{c.promedios.variacion_total} pp
               </p>
               <p style={{ margin: 0, fontSize: 12.5, color: colors.text, lineHeight: 1.5 }}>
-                {c.provincias.map((p) => p.provincia).join(", ")}
+                {c.provincias.map((p) => text(p.provincia)).join(", ")}
               </p>
             </div>
           ))}

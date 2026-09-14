@@ -13,6 +13,7 @@ import {
 } from "recharts";
 
 export default function Brechas() {
+  const { text } = useTranslation();
   const [tab, setTab] = useState("urbano-rural");
   const brecha = useApi(() => api.brechaUrbanoRural());
   const quintil = useApi(() => api.brechaQuintil());
@@ -38,7 +39,7 @@ export default function Brechas() {
       />
 
       <div style={{ marginBottom: 20 }}>
-        <SegmentedControl items={tabs} value={tab} onChange={setTab} ariaLabel="Tipo de brecha" />
+        <SegmentedControl items={tabs} value={tab} onChange={setTab} ariaLabel={text("Tipo de brecha")} />
       </div>
 
       {tab === "urbano-rural" && <BrechaUrbanoRural data={brecha} />}
@@ -52,7 +53,7 @@ export default function Brechas() {
 }
 
 function ResumenTic({ data }) {
-  const { text } = useTranslation();
+  const { text, formatNumber } = useTranslation();
   if (data.loading) return <Loading />;
   if (data.error) return <ErrorMsg message={data.error} />;
   return (
@@ -62,11 +63,11 @@ function ResumenTic({ data }) {
           Síntesis de los indicadores incluidos en el informe TIC del INEC, con los conteos de referencia publicados para hogares y población.
         </ChartNote>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12, marginBottom: 20 }}>
-          <SummaryStat label="Total de hogares" value={formatInteger(data.data.hogares.total)} />
-          <SummaryStat label="Hogares con internet" value={formatInteger(data.data.hogares.con_acceso_internet)} />
-          <SummaryStat label="Hogares sin internet" value={formatInteger(data.data.hogares.sin_acceso_internet)} />
-          <SummaryStat label="Población 5+" value={formatInteger(data.data.referencias_poblacion.uso_internet_5_mas)} />
-          <SummaryStat label="Población 15–49" value={formatInteger(data.data.referencias_poblacion.analfabetismo_15_49)} />
+          <SummaryStat label="Total de hogares" value={formatNumber(data.data.hogares.total)} />
+          <SummaryStat label="Hogares con internet" value={formatNumber(data.data.hogares.con_acceso_internet)} />
+          <SummaryStat label="Hogares sin internet" value={formatNumber(data.data.hogares.sin_acceso_internet)} />
+          <SummaryStat label="Población 5+" value={formatNumber(data.data.referencias_poblacion.uso_internet_5_mas)} />
+          <SummaryStat label="Población 15–49" value={formatNumber(data.data.referencias_poblacion.analfabetismo_15_49)} />
         </div>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
           <thead>
@@ -101,16 +102,13 @@ function ResumenTic({ data }) {
 }
 
 function SummaryStat({ label, value }) {
+  const { text } = useTranslation();
   return (
     <div style={{ padding: "13px 14px", background: "#f8f8fc", borderRadius: 8 }}>
-      <div style={{ color: colors.muted, fontSize: 11, textTransform: "uppercase", letterSpacing: 0.4 }}>{label}</div>
+      <div style={{ color: colors.muted, fontSize: 11, textTransform: "uppercase", letterSpacing: 0.4 }}>{text(label)}</div>
       <div style={{ color: colors.text, fontSize: 20, fontWeight: 700, marginTop: 5 }}>{value}</div>
     </div>
   );
-}
-
-function formatInteger(value) {
-  return Number(value).toLocaleString("es-EC");
 }
 
 function BrechaSexoEducacion({ data }) {
@@ -165,10 +163,10 @@ function BrechaSexoEducacion({ data }) {
       </Card>
       <Card title="Notas metodológicas del informe TIC">
         <ul style={{ margin: 0, paddingLeft: 20, color: colors.muted, fontSize: 13, lineHeight: 1.7 }}>
-          <li>Los indicadores de uso y telefonía corresponden a población de 5 años y más.</li>
-          <li>El analfabetismo digital corresponde a población de 15 a 49 años.</li>
-          <li>Las series 2016–2017 y 2022–2025 provienen de ENEMDU; 2018–2020 corresponden a MULTIPROPÓSITO.</li>
-          <li>Los porcentajes se interpretan respecto del total de cada grupo.</li>
+          <li>{text("Los indicadores de uso y telefonía corresponden a población de 5 años y más.")}</li>
+          <li>{text("El analfabetismo digital corresponde a población de 15 a 49 años.")}</li>
+          <li>{text("Las series 2016–2017 y 2022–2025 provienen de ENEMDU; 2018–2020 corresponden a MULTIPROPÓSITO.")}</li>
+          <li>{text("Los porcentajes se interpretan respecto del total de cada grupo.")}</li>
         </ul>
       </Card>
     </div>
@@ -205,7 +203,7 @@ function BrechaUrbanoRural({ data }) {
                 <CartesianGrid {...gridProps} />
                 <XAxis dataKey="anio" {...axisProps} />
                 <YAxis {...axisProps} unit="%" />
-                <Tooltip formatter={(v, n) => [`${v}${n === "Brecha" ? " pp" : "%"}`, n]} />
+                <Tooltip formatter={(v, n) => [`${v}${n === "Brecha" || n === "Gap" ? " pp" : "%"}`, n]} />
                 <Legend {...legendProps} />
                 <Line type="monotone" dataKey="urbana" stroke={series.urbano} strokeWidth={2.25} name={text("Urbana")} dot={dotShapes[0]} legendType="circle" />
                 <Line type="monotone" dataKey="rural" stroke={series.rural} strokeWidth={2.25} name={text("Rural")} dot={dotShapes[1]} legendType="square" />
@@ -256,13 +254,13 @@ function BrechaQuintil({ data }) {
 
       <Card title="Ratio Q5/Q1">
         <p style={{ fontSize: 12, color: colors.muted, marginBottom: 12 }}>
-          Cuantas veces mas acceso tiene el quintil mas rico respecto al mas pobre.
+          {text("Cuantas veces mas acceso tiene el quintil mas rico respecto al mas pobre.")}
         </p>
         {chart.filter((d) => d["Ratio Q5/Q1"] > 0).map((d) => (
           <div key={d.name} style={{ marginBottom: 12, padding: "10px 14px", background: "#f8f8fc", borderRadius: 8 }}>
             <div style={{ fontSize: 12, color: colors.text }}>{d.name}</div>
             <div style={{ fontSize: 24, fontWeight: 700, color: series.quintilAlto }}>{d["Ratio Q5/Q1"]}x</div>
-            <div style={{ fontSize: 12, color: colors.muted }}>Brecha: {d.Brecha} pp</div>
+            <div style={{ fontSize: 12, color: colors.muted }}>{text("Brecha")}: {d.Brecha} pp</div>
           </div>
         ))}
       </Card>
@@ -298,10 +296,10 @@ function BrechaEtnia({ data }) {
           <YAxis type="category" dataKey="name" {...axisProps} width={170} />
           <Tooltip formatter={(v) => `${v}%`} />
           <Legend {...legendProps} />
-          <Bar dataKey="Mestizo" fill={series.mestizo} radius={[0, 3, 3, 0]} />
-          <Bar dataKey="Indigena" fill={series.indigena} radius={[0, 3, 3, 0]} />
-          <Bar dataKey="Afroecuatoriano" fill={series.afroecuatoriano} radius={[0, 3, 3, 0]} />
-          <Bar dataKey="Montubio" fill={series.montubio} radius={[0, 3, 3, 0]} />
+          <Bar dataKey="Mestizo" name={text("Mestizo")} fill={series.mestizo} radius={[0, 3, 3, 0]} />
+          <Bar dataKey="Indigena" name={text("Indigena")} fill={series.indigena} radius={[0, 3, 3, 0]} />
+          <Bar dataKey="Afroecuatoriano" name={text("Afroecuatoriano")} fill={series.afroecuatoriano} radius={[0, 3, 3, 0]} />
+          <Bar dataKey="Montubio" name={text("Montubio")} fill={series.montubio} radius={[0, 3, 3, 0]} />
         </BarChart>
       </ResponsiveContainer>
       <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodo} unidad="%" extra="n muestral: no disponible en tabulado porcentual" />

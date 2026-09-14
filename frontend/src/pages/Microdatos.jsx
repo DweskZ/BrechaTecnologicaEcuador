@@ -19,7 +19,7 @@ const sourceOptions = [
 const dimensionOptions = ["total", "area", "provincia", "sexo", "edad_grupo", "area_sexo", "area_edad"];
 
 export default function Microdatos() {
-  const { text } = useTranslation();
+  const { text, formatNumber } = useTranslation();
   const [source, setSource] = useState("tic");
   const [anio, setAnio] = useState("2025");
   const [dimension, setDimension] = useState("area");
@@ -57,7 +57,10 @@ export default function Microdatos() {
 
   const inventario = useApi(() => api.microdatosInventario({ limit: 80 }));
 
-  const chartData = useMemo(() => buildChartData(microdata.data, dimension), [microdata.data, dimension]);
+  const chartData = useMemo(
+    () => buildChartData(microdata.data, dimension).map((row) => ({ ...row, name: text(row.name) })),
+    [microdata.data, dimension, text],
+  );
 
   return (
     <div>
@@ -76,7 +79,7 @@ export default function Microdatos() {
 
       <SectionTitle hint="Filtros enviados directamente a /api/microdatos">Explorador</SectionTitle>
       <Card style={{ marginBottom: 20 }}>
-        <div style={controlsGrid}>
+        <div className="microdata-controls-grid">
           <Control label="Fuente">
             <SegmentedControl
               items={sourceOptions}
@@ -86,7 +89,7 @@ export default function Microdatos() {
                 setVariable("");
                 setAnio(next === "tic" ? "2025" : "2026");
               }}
-              ariaLabel="Fuente de microdatos"
+              ariaLabel={text("Fuente de microdatos")}
             />
           </Control>
 
@@ -113,7 +116,7 @@ export default function Microdatos() {
       {catalogo.loading || microdata.loading ? <Loading /> : catalogo.error || microdata.error ? (
         <ErrorMsg message={catalogo.error || microdata.error} />
       ) : (
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.15fr) minmax(360px, 0.85fr)", gap: 20 }}>
+        <div className="microdata-results-grid">
           <Card title="Valores ponderados">
             <ChartNote>
               Valores ponderados con factor de expansión para la variable y dimensión seleccionadas, ordenados de mayor a menor; refleja el cálculo directo sobre los microdatos.
@@ -148,7 +151,7 @@ export default function Microdatos() {
                       <td style={td}>{text(shortText(row.indicador, 34))}</td>
                       <td style={td}>{text(row.categoria)}</td>
                       <td style={td}>{text(rowLabel(row, row.dimension))}</td>
-                      <td style={{ ...td, fontWeight: 700, color: colors.ink }}>{formatPercent(row.valor)}</td>
+                      <td style={{ ...td, fontWeight: 700, color: colors.ink }}>{text(formatPercent(row.valor))}</td>
                       <td style={td}>{formatNumber(row.n_muestra)}</td>
                     </tr>
                   ))}
@@ -177,10 +180,10 @@ export default function Microdatos() {
               <tbody>
                 {asRows(inventario.data).map((row) => (
                   <tr key={row.archivo} style={{ borderBottom: `1px solid ${colors.border}` }}>
-                    <td style={td}>{row.tipo}</td>
+                    <td style={td}>{text(row.tipo)}</td>
                     <td style={td}>{row.periodo}</td>
                     <td style={td}>{formatNumber(row.filas)}</td>
-                    <td style={td}>{row.factor_col || "sin factor"}</td>
+                    <td style={td}>{text(row.factor_col || "sin factor")}</td>
                     <td style={td}>{row.variables_utiles_count}</td>
                     <td style={{ ...td, color: colors.muted }}>{shortText(row.archivo, 76)}</td>
                   </tr>
@@ -195,10 +198,11 @@ export default function Microdatos() {
 }
 
 function Control({ label, children }) {
+  const { text } = useTranslation();
   return (
     <label style={{ display: "grid", gap: 7 }}>
       <span style={{ fontSize: font.caption, color: colors.faint, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em" }}>
-        {label}
+        {text(label)}
       </span>
       {children}
     </label>
@@ -220,11 +224,6 @@ function buildChartData(rows, dimension) {
     .filter((row) => Number.isFinite(row.valor))
     .sort((a, b) => b.valor - a.valor)
     .slice(0, 16);
-}
-
-function formatNumber(value) {
-  const number = Number(value);
-  return Number.isFinite(number) ? number.toLocaleString() : "0";
 }
 
 function formatPercent(value) {
@@ -260,13 +259,6 @@ function shortText(value, max) {
   const text = String(value ?? "");
   return text.length > max ? `${text.slice(0, max - 1)}...` : text;
 }
-
-const controlsGrid = {
-  display: "grid",
-  gridTemplateColumns: "repeat(4, minmax(160px, 1fr))",
-  gap: 14,
-  alignItems: "end",
-};
 
 const selectStyle = {
   height: 38,
