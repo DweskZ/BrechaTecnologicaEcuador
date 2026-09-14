@@ -14,9 +14,10 @@ const links = [
 ];
 
 export default function Layout() {
-  const { t, language, setLanguage } = useTranslation();
+  const { t, text, language, setLanguage } = useTranslation();
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main-content">{text("Saltar al contenido")}</a>
       <nav style={{
         width: 248, background: colors.navBg, color: colors.navText, padding: "24px 0",
         display: "flex", flexDirection: "column", flexShrink: 0,
@@ -54,7 +55,7 @@ export default function Layout() {
               aria-pressed={language === value}
               style={{
                 border: `1px solid ${language === value ? colors.accent : colors.navBorder}`,
-                borderRadius: 6, padding: "4px 8px", cursor: "pointer",
+                width: 44, minHeight: 44, borderRadius: 8, padding: "4px 8px", cursor: "pointer",
                 color: language === value ? colors.navBg : colors.navText,
                 background: language === value ? colors.accent : colors.navSurface,
                 fontSize: 11, fontWeight: 800,
@@ -85,7 +86,7 @@ export default function Layout() {
           ))}
         </div>
       </nav>
-      <main style={{ flex: 1, padding: 28, overflow: "auto", background: "transparent" }}>
+      <main id="main-content" tabIndex="-1" style={{ flex: 1, padding: 28, overflow: "auto", background: "transparent" }}>
         <Outlet />
       </main>
     </div>

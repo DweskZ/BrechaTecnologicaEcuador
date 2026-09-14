@@ -5,14 +5,12 @@ import {
   Card, KpiCard, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote, SegmentedControl,
 } from "../components/ui";
 import { axisProps, gridProps } from "../components/chartUtils";
-import { colors } from "../theme";
+import { aboveAverageScale, belowAverageScale, colors } from "../theme";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, ReferenceLine,
 } from "recharts";
 import EcuadorMap from "../components/EcuadorMap";
-
-const aboveAverageScale = ["#d7e8f8", "#9fc3e6", "#5b95cb", "#2f6da8", "#0f4f8a"];
-const belowAverageScale = ["#fde6db", "#f7c7ae", "#ef9a73", "#d96c43", "#b64a2a"];
+import { useTranslation } from "../i18n/useTranslation";
 
 function scaleColor(value, min, max, pivot) {
   if (max === min) return aboveAverageScale[2];
@@ -48,6 +46,7 @@ export default function Provincias() {
 }
 
 function Contenido({ data, setAnio }) {
+  const { text } = useTranslation();
   const { provincias, resumen, nacional, anios_disponibles, anio: anioActual, indicador } = data;
   const valores = provincias.map((p) => p.total);
   const min = Math.min(...valores);
@@ -78,7 +77,7 @@ function Contenido({ data, setAnio }) {
         <KpiCard title="Promedio nacional" value={nacional} unit="%" subtitle={`Hogares con internet, ${anioActual}`} />
         <KpiCard title="Mayor acceso" value={resumen.valor_mayor} unit="%" subtitle={resumen.provincia_mayor_acceso} color={colors.positive} />
         <KpiCard title="Menor acceso" value={resumen.valor_menor} unit="%" subtitle={resumen.provincia_menor_acceso} color={colors.danger} />
-        <KpiCard title="Brecha territorial" value={resumen.brecha_territorial_pp} unit="pp" subtitle="Entre la mejor y la peor provincia" color="#b36b00" />
+        <KpiCard title="Brecha territorial" value={resumen.brecha_territorial_pp} unit="pp" subtitle="Entre la mejor y la peor provincia" color={colors.danger} />
       </div>
 
       <SectionTitle hint={`${provincias.length} provincias, ${anioActual}`}>
@@ -105,9 +104,9 @@ function Contenido({ data, setAnio }) {
             <CartesianGrid {...gridProps} horizontal={false} />
             <XAxis type="number" domain={[0, 100]} {...axisProps} unit="%" />
             <YAxis type="category" dataKey="name" {...axisProps} width={185} />
-            <Tooltip formatter={(v) => [`${v}%`, "Hogares con internet"]} />
+            <Tooltip formatter={(v) => [`${v}%`, text("Hogares con internet")]} />
             <ReferenceLine x={nacional} stroke={colors.ink} strokeDasharray="4 4"
-              label={{ value: `Nacional ${nacional}%`, position: "top", fontSize: 12, fill: colors.ink }} />
+              label={{ value: `${text("Nacional")} ${nacional}%`, position: "top", fontSize: 12, fill: colors.ink }} />
               <Bar dataKey="valor" radius={[0, 4, 4, 0]} isAnimationActive={false}>
               {chartData.map((d) => (
                 <Cell key={d.name} fill={scaleColor(d.valor, min, max, nacional)} />
@@ -156,6 +155,7 @@ function MapaAcceso({ provincias, min, max, nacional, anio }) {
 }
 
 function TablaProvincias({ provincias, min, max, nacional }) {
+  const { text } = useTranslation();
   const th = {
     textAlign: "left", padding: "10px 12px", fontSize: 12, fontWeight: 700,
     color: colors.faint, textTransform: "uppercase", letterSpacing: "0.04em",
@@ -170,11 +170,11 @@ function TablaProvincias({ provincias, min, max, nacional }) {
         <thead>
           <tr>
             <th style={th}>#</th>
-            <th style={th}>Provincia</th>
-            <th style={{ ...th, textAlign: "right" }}>Total</th>
-            <th style={{ ...th, textAlign: "right" }}>Urbana</th>
-            <th style={{ ...th, textAlign: "right" }}>Rural</th>
-            <th style={{ ...th, textAlign: "right" }}>Brecha U-R</th>
+            <th style={th}>{text("Provincia")}</th>
+            <th style={{ ...th, textAlign: "right" }}>{text("Total")}</th>
+            <th style={{ ...th, textAlign: "right" }}>{text("Urbana")}</th>
+            <th style={{ ...th, textAlign: "right" }}>{text("Rural")}</th>
+            <th style={{ ...th, textAlign: "right" }}>{text("Brecha U-R")}</th>
             <th style={{ ...th, textAlign: "right" }}>n</th>
           </tr>
         </thead>

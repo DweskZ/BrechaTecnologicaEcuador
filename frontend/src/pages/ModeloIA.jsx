@@ -5,15 +5,13 @@ import {
   Card, KpiCard, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote, SegmentedControl,
 } from "../components/ui";
 import { axisProps, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
-import { colors, chart } from "../theme";
+import { colors, chart, clusterPalette } from "../theme";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell,
   LineChart, Line, Legend, ReferenceLine,
 } from "recharts";
 import EcuadorMap from "../components/EcuadorMap";
-
-// Colores de clúster: distinguibles en daltonismo y en escala de grises.
-const CLUSTER_COLORS = ["#2464a4", "#82acd8", "#d63b61", "#b36b00", "#7b4cc2", "#0f8a67"];
+import { useTranslation } from "../i18n/useTranslation";
 
 export default function ModeloIA() {
   const [anio, setAnio] = useState(null);
@@ -101,8 +99,9 @@ function ContenidoModelo({ data, setAnio }) {
       <div style={{ ...responsiveTwoCol, marginBottom: 24 }}>
         <Card title="Determinantes del acceso — regresión logística">
           <ChartNote>
-            Coeficientes estandarizados: barras a la derecha aumentan la probabilidad de que el hogar
-            tenga internet; a la izquierda la reducen. Magnitudes comparables entre variables.
+            Coeficientes estandarizados: barras a la derecha indican asociación con la clase «con
+            internet»; a la izquierda, asociación negativa. El odds ratio se interpreta respecto a
+            la categoría de referencia cuando corresponde y no equivale a puntos porcentuales de probabilidad.
           </ChartNote>
           <GraficoCoeficientes coeficientes={logistica.coeficientes} />
         </Card>
@@ -128,6 +127,7 @@ function ContenidoModelo({ data, setAnio }) {
 }
 
 function TablaMetricas({ logistica, bosque }) {
+  const { text } = useTranslation();
   const th = {
     textAlign: "left", padding: "10px 12px", fontSize: 12, fontWeight: 700,
     color: colors.faint, textTransform: "uppercase", letterSpacing: "0.04em",
@@ -147,8 +147,8 @@ function TablaMetricas({ logistica, bosque }) {
       <table style={{ width: "100%", borderCollapse: "collapse" }}>
         <thead>
           <tr>
-            <th style={th}>Métrica</th>
-            <th style={{ ...th, textAlign: "right" }}>Regresión logística</th>
+            <th style={th}>{text("Métrica")}</th>
+            <th style={{ ...th, textAlign: "right" }}>{text("Regresión logística")}</th>
             <th style={{ ...th, textAlign: "right" }}>Random Forest</th>
           </tr>
         </thead>
@@ -159,7 +159,7 @@ function TablaMetricas({ logistica, bosque }) {
             const mejorA = a >= b;
             return (
               <tr key={clave}>
-                <td style={{ ...td, fontWeight: 600 }}>{nombre}</td>
+                <td style={{ ...td, fontWeight: 600 }}>{text(nombre)}</td>
                 <td style={{ ...num, fontWeight: mejorA ? 700 : 400, color: mejorA ? colors.ink : colors.text }}>{a}</td>
                 <td style={{ ...num, fontWeight: mejorA ? 400 : 700, color: mejorA ? colors.text : colors.ink }}>{b}</td>
               </tr>
@@ -172,8 +172,9 @@ function TablaMetricas({ logistica, bosque }) {
 }
 
 function GraficoCoeficientes({ coeficientes }) {
+  const { text } = useTranslation();
   const top = coeficientes.slice(0, 12).map((c) => ({
-    name: c.variable, valor: c.coeficiente, odds: c.odds_ratio,
+    name: text(c.variable), valor: c.coeficiente, odds: c.odds_ratio,
   }));
   return (
     <ResponsiveContainer width="100%" height={Math.max(320, top.length * 30)}>
@@ -181,7 +182,7 @@ function GraficoCoeficientes({ coeficientes }) {
         <CartesianGrid {...gridProps} horizontal={false} />
         <XAxis type="number" {...axisProps} />
         <YAxis type="category" dataKey="name" {...axisProps} width={210} />
-        <Tooltip formatter={(v, _n, item) => [`coef ${v} · OR ${item.payload.odds}`, "Efecto"]} />
+        <Tooltip formatter={(v, _n, item) => [`coef ${v} · OR ${item.payload.odds}`, text("Efecto")]} />
         <ReferenceLine x={0} stroke={colors.ink} />
         <Bar dataKey="valor" radius={[0, 4, 4, 0]} isAnimationActive={false}>
           {top.map((d) => (
@@ -194,14 +195,15 @@ function GraficoCoeficientes({ coeficientes }) {
 }
 
 function GraficoImportancias({ importancias }) {
-  const top = importancias.slice(0, 12).map((i) => ({ name: i.variable, valor: i.importancia }));
+  const { text } = useTranslation();
+  const top = importancias.slice(0, 12).map((i) => ({ name: text(i.variable), valor: i.importancia }));
   return (
     <ResponsiveContainer width="100%" height={Math.max(320, top.length * 30)}>
       <BarChart data={top} layout="vertical" margin={{ left: 10, right: 30 }}>
         <CartesianGrid {...gridProps} horizontal={false} />
         <XAxis type="number" {...axisProps} />
         <YAxis type="category" dataKey="name" {...axisProps} width={210} />
-        <Tooltip formatter={(v) => [v, "Importancia"]} />
+        <Tooltip formatter={(v) => [v, text("Importancia")]} />
         <Bar dataKey="valor" fill={chart[2]} radius={[0, 4, 4, 0]} isAnimationActive={false} />
       </BarChart>
     </ResponsiveContainer>
@@ -260,7 +262,7 @@ function EvolucionDeterminantes({ data }) {
       <ChartNote>
         Coeficientes estandarizados de la regresión logística reentrenada de forma independiente
         para cada ola anual. Un coeficiente que se acerca a cero pierde peso como determinante;
-        uno que se aleja, lo gana. AUC por año: {data.anios.map((a) => `${a.anio}: ${a.auc}`).join(" · ")}.
+        uno que se aleja, lo gana. El signo indica asociación con la clase "con internet"; no representa causalidad. AUC por año: {data.anios.map((a) => `${a.anio}: ${a.auc}`).join(" · ")}.
       </ChartNote>
       <ResponsiveContainer width="100%" height={380}>
         <LineChart data={serie} margin={{ left: 0, right: 30 }}>
@@ -306,7 +308,7 @@ function ClusteringProvincias({ data }) {
           </ChartNote>
           <EcuadorMap
             valueByCode={valueByCode}
-            colorFor={(d) => CLUSTER_COLORS[d.cluster % CLUSTER_COLORS.length]}
+            colorFor={(d) => clusterPalette[d.cluster % clusterPalette.length]}
             labelFor={(nombre, d) => d
               ? `${nombre} — ${d.perfil} · acceso ${d.acceso_total}% · rural ${d.acceso_rural}% · brecha U-R ${d.brecha_urbano_rural} pp`
               : `${nombre} — sin datos`}
@@ -314,7 +316,7 @@ function ClusteringProvincias({ data }) {
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 12 }}>
             {data.clusters.map((c) => (
               <span key={c.cluster} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12.5, color: colors.text }}>
-                <span style={{ width: 12, height: 12, borderRadius: 3, background: CLUSTER_COLORS[c.cluster % CLUSTER_COLORS.length], display: "inline-block" }} />
+                <span style={{ width: 12, height: 12, borderRadius: 3, background: clusterPalette[c.cluster % clusterPalette.length], display: "inline-block" }} />
                 {c.perfil} ({c.n_provincias})
               </span>
             ))}
@@ -327,7 +329,7 @@ function ClusteringProvincias({ data }) {
             <div key={c.cluster} style={{
               padding: "12px 14px", borderRadius: 10, marginBottom: 10,
               border: `1px solid ${colors.border}`,
-              borderLeft: `4px solid ${CLUSTER_COLORS[c.cluster % CLUSTER_COLORS.length]}`,
+              borderLeft: `4px solid ${clusterPalette[c.cluster % clusterPalette.length]}`,
             }}>
               <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: colors.ink }}>
                 {c.perfil}

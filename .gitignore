@@ -9,3 +9,9 @@ tesis/TESIS.docx
 # Archivos temporales de herramientas locales
 .superpowers/
 .atl/
+
+# Estado y evidencias locales de herramientas; no forman parte del proyecto.
+.agents/
+.playwright-cli/
+tmp/
+backend/*.log

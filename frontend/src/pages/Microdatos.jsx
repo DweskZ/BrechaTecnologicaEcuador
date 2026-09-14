@@ -6,6 +6,7 @@ import {
 } from "../components/ui";
 import { axisProps, gridProps } from "../components/chartUtils";
 import { chart, colors, font } from "../theme";
+import { useTranslation } from "../i18n/useTranslation";
 import {
   BarChart, Bar, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
@@ -18,6 +19,7 @@ const sourceOptions = [
 const dimensionOptions = ["total", "area", "provincia", "sexo", "edad_grupo", "area_sexo", "area_edad"];
 
 export default function Microdatos() {
+  const { text } = useTranslation();
   const [source, setSource] = useState("tic");
   const [anio, setAnio] = useState("2025");
   const [dimension, setDimension] = useState("area");
@@ -96,13 +98,13 @@ export default function Microdatos() {
 
           <Control label="Dimensión">
             <select value={dimension} onChange={(event) => setDimension(event.target.value)} style={selectStyle}>
-              {dimensionOptions.map((item) => <option key={item} value={item}>{labelFor(item)}</option>)}
+              {dimensionOptions.map((item) => <option key={item} value={item}>{text(labelFor(item))}</option>)}
             </select>
           </Control>
 
           <Control label="Variable">
             <select value={selectedVariable} onChange={(event) => setVariable(event.target.value)} style={selectStyle}>
-              {availableVariables.map((item) => <option key={item} value={item}>{item}</option>)}
+              {availableVariables.map((item) => <option key={item} value={item}>{text(item)}</option>)}
             </select>
           </Control>
         </div>
@@ -121,7 +123,7 @@ export default function Microdatos() {
                 <CartesianGrid {...gridProps} />
                 <XAxis type="number" {...axisProps} unit="%" />
                 <YAxis type="category" dataKey="name" {...axisProps} width={170} />
-                <Tooltip formatter={(value) => [`${Number(value).toFixed(2)}%`, "Valor"]} />
+                <Tooltip formatter={(value) => [`${Number(value).toFixed(2)}%`, text("Valor")]} />
                 <Bar dataKey="valor" fill={source === "tic" ? chart[0] : chart[2]} radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -133,19 +135,19 @@ export default function Microdatos() {
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
                 <thead>
                   <tr style={{ borderBottom: `2px solid ${colors.border}`, color: colors.faint, textAlign: "left" }}>
-                    <th style={th}>Indicador</th>
-                    <th style={th}>Categoría</th>
-                    <th style={th}>Corte</th>
-                    <th style={th}>Valor</th>
+                    <th style={th}>{text("Indicador")}</th>
+                    <th style={th}>{text("Categoría")}</th>
+                    <th style={th}>{text("Corte")}</th>
+                    <th style={th}>{text("Valor")}</th>
                     <th style={th}>n</th>
                   </tr>
                 </thead>
                 <tbody>
                 {asRows(microdata.data).slice(0, 80).map((row) => (
                     <tr key={`${row.fuente_archivo}-${row.variable}-${row.dimension}-${row.categoria}-${row.area}-${row.sexo}-${row.edad_grupo}`} style={{ borderBottom: `1px solid ${colors.border}` }}>
-                      <td style={td}>{shortText(row.indicador, 34)}</td>
-                      <td style={td}>{row.categoria}</td>
-                      <td style={td}>{rowLabel(row, row.dimension)}</td>
+                      <td style={td}>{text(shortText(row.indicador, 34))}</td>
+                      <td style={td}>{text(row.categoria)}</td>
+                      <td style={td}>{text(rowLabel(row, row.dimension))}</td>
                       <td style={{ ...td, fontWeight: 700, color: colors.ink }}>{formatPercent(row.valor)}</td>
                       <td style={td}>{formatNumber(row.n_muestra)}</td>
                     </tr>
@@ -164,12 +166,12 @@ export default function Microdatos() {
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
               <thead>
                 <tr style={{ borderBottom: `2px solid ${colors.border}`, color: colors.faint, textAlign: "left" }}>
-                  <th style={th}>Tipo</th>
-                  <th style={th}>Período</th>
-                  <th style={th}>Filas</th>
-                  <th style={th}>Factor</th>
-                  <th style={th}>Variables</th>
-                  <th style={th}>Archivo</th>
+                  <th style={th}>{text("Tipo")}</th>
+                  <th style={th}>{text("Período")}</th>
+                  <th style={th}>{text("Filas")}</th>
+                  <th style={th}>{text("Factor")}</th>
+                  <th style={th}>{text("Variables")}</th>
+                  <th style={th}>{text("Archivo")}</th>
                 </tr>
               </thead>
               <tbody>

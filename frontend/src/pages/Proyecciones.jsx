@@ -3,7 +3,8 @@ import { useApi } from "../services/useApi";
 import { api } from "../services/api";
 import { Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote } from "../components/ui";
 import { axisProps, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
-import { series, chart as chartPalette } from "../theme";
+import { colors, series, chart as chartPalette } from "../theme";
+import { useTranslation } from "../i18n/useTranslation";
 import {
   ComposedChart, Area, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
   ReferenceLine,
@@ -12,6 +13,7 @@ import {
 const HORIZONTES = [3, 5, 7, 10];
 
 export default function Proyecciones() {
+  const { text } = useTranslation();
   const [serieId, setSerieId] = useState("hogares_internet");
   const [horizonte, setHorizonte] = useState(5);
 
@@ -37,7 +39,7 @@ export default function Proyecciones() {
             style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #cbd2e0", fontSize: 13, minWidth: 280 }}>
             {Object.entries(grupos).map(([fuente, items]) => (
               <optgroup key={fuente} label={fuente}>
-                {items.map((it) => <option key={it.id} value={it.id}>{it.nombre}</option>)}
+                {items.map((it) => <option key={it.id} value={it.id}>{text(it.nombre)}</option>)}
               </optgroup>
             ))}
           </select>
@@ -46,7 +48,7 @@ export default function Proyecciones() {
           Horizonte:{" "}
           <select value={horizonte} onChange={(e) => setHorizonte(Number(e.target.value))}
             style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #cbd2e0", fontSize: 13 }}>
-            {HORIZONTES.map((h) => <option key={h} value={h}>{h} años</option>)}
+            {HORIZONTES.map((h) => <option key={h} value={h}>{h} {text("años")}</option>)}
           </select>
         </label>
       </div>
@@ -67,7 +69,7 @@ export default function Proyecciones() {
               { key: "media_movil", id: "media_movil", nombre: "Media móvil (3 años)", color: chartPalette[4] },
             ].filter((m) => chartData.some((row) => row[m.key] != null));
             return (
-              <Card title={`Proyección: ${pred.data.nombre} (al ${ultimoAnio + horizonte})`}>
+              <Card title={`Proyección: ${text(pred.data.nombre)} (al ${ultimoAnio + horizonte})`}>
                 <ChartNote>
                   Línea sólida: datos históricos · líneas punteadas: proyección de cada modelo
                   (regresión lineal, Holt, ARIMA y media móvil) · banda sombreada: intervalo de confianza 80%
@@ -88,7 +90,7 @@ export default function Proyecciones() {
                     {modelos.map((m) => (
                       <Line key={m.key} dataKey={m.key} stroke={m.color} strokeWidth={m.id === recomendado ? 2.75 : 1.75}
                         strokeDasharray="6 4" dot={{ r: m.id === recomendado ? 3 : 2 }}
-                        name={m.id === recomendado ? `${m.nombre} (recomendado)` : m.nombre} connectNulls
+                        name={m.id === recomendado ? `${text(m.nombre)} (${text("recomendado")})` : text(m.nombre)} connectNulls
                         label={m.id === recomendado ? lastPointLabel(chartData, m.key, m.color, unidad) : undefined} />
                     ))}
                   </ComposedChart>
@@ -164,7 +166,7 @@ function MetricasModelos({ validacion, recomendado }) {
               const metricas = validacion[key];
               const isRecommended = key === recomendado;
               return (
-                <tr key={key} style={{ background: isRecommended ? "#eef0ff" : "transparent", borderBottom: "1px solid #f1f3f7" }}>
+                <tr key={key} style={{ background: isRecommended ? colors.accentSoftBg : "transparent", borderBottom: `1px solid ${colors.border}` }}>
                   <td style={{ padding: "7px 8px", fontWeight: isRecommended ? 700 : 500, textAlign: "left" }}>
                     {nombre}{isRecommended ? " · recomendado" : ""}
                   </td>
@@ -212,7 +214,7 @@ function PibVsFmiPanel({ data }) {
               <td style={{ padding: "6px 4px", fontWeight: 600 }}>{f.anio}</td>
               <td style={{ padding: "6px 4px", textAlign: "right" }}>{f.sistema.toLocaleString("es-EC")}</td>
               <td style={{ padding: "6px 4px", textAlign: "right" }}>{f.fmi_weo.toLocaleString("es-EC")}</td>
-              <td style={{ padding: "6px 4px", textAlign: "right", fontWeight: 600, color: Math.abs(f.diferencia_pct) <= 5 ? "#059669" : "#b36b00" }}>
+              <td style={{ padding: "6px 4px", textAlign: "right", fontWeight: 600, color: Math.abs(f.diferencia_pct) <= 5 ? colors.positive : colors.warning }}>
                 {f.diferencia_pct > 0 ? "+" : ""}{f.diferencia_pct}%
               </td>
             </tr>
@@ -260,9 +262,9 @@ function MetodologiaPanel({ data }) {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-      <div style={{ padding: "12px 14px", background: "#eef0ff", borderRadius: 8, border: "1px solid #d9ddff" }}>
+      <div style={{ padding: "12px 14px", background: colors.accentSoftBg, borderRadius: 8, border: `1px solid ${colors.accent}` }}>
         <p style={{ fontSize: 13, margin: 0, color: "#1f2937", lineHeight: 1.5 }}>
-          <strong style={{ color: "#5b62e8" }}>Método recomendado:</strong> {formatMetodo(recomendado)}
+          <strong style={{ color: colors.warning }}>Método recomendado:</strong> {formatMetodo(recomendado)}
           {" "}(menor error en backtesting)
         </p>
       </div>
@@ -279,7 +281,7 @@ function MetodologiaPanel({ data }) {
 
       <div>
         <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "#374151" }}>Holt (suavizado exponencial)</p>
-        {holt.error ? <p style={{ fontSize: 12, color: "#c33" }}>{holt.error}</p> : (
+        {holt.error ? <p style={{ fontSize: 12, color: colors.danger }}>{holt.error}</p> : (
           <>
             <Stat label="α (nivel)" value={holt.alpha} />
             <Stat label="β (tendencia)" value={holt.beta} />
@@ -292,7 +294,7 @@ function MetodologiaPanel({ data }) {
 
       <div>
         <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "#374151" }}>ARIMA</p>
-        {!arima || arima.error ? <p style={{ fontSize: 12, color: "#c33" }}>{arima?.error ?? "No disponible"}</p> : (
+        {!arima || arima.error ? <p style={{ fontSize: 12, color: colors.danger }}>{arima?.error ?? "No disponible"}</p> : (
           <>
             <Stat label="Orden (p, d, q)" value={`(${arima.orden.join(", ")})`} />
             <Stat label="AIC" value={arima.aic} />
@@ -393,7 +395,7 @@ function RegresionPanel({ data }) {
             <tr key={c.codigo} style={{ borderBottom: "1px solid #f5f5f5" }}>
               <td style={{ padding: "6px 4px" }}>{c.variable}</td>
               <td style={{ padding: "6px 4px", textAlign: "right", fontWeight: 600 }}>{c.coeficiente}</td>
-              <td style={{ padding: "6px 4px", textAlign: "right", fontWeight: 600, color: c.significativo ? "#059669" : "#9aa0ad" }}>
+              <td style={{ padding: "6px 4px", textAlign: "right", fontWeight: 600, color: c.significativo ? colors.positive : colors.neutral }}>
                 {c.p_value} {c.significativo ? "*" : ""}
               </td>
             </tr>

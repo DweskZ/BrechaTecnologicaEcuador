@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Children, isValidElement } from "react";
 import { colors, font } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
 
@@ -149,6 +150,7 @@ export function SelectControl({ label, value, onChange, children, style = {} }) 
 
 export function Card({ title, children, style = {} }) {
   const { text } = useTranslation();
+  const chartDataSets = collectChartData(children);
   return (
     <div style={{
       background: colors.surface, borderRadius: 12, padding: 24,
@@ -156,6 +158,9 @@ export function Card({ title, children, style = {} }) {
     }}>
       {title && <h3 style={{ fontSize: font.title, fontWeight: 600, margin: "0 0 16px", color: colors.text }}>{text(title)}</h3>}
       {children}
+      {chartDataSets.map((data, index) => (
+        <ChartDataTable key={index} data={data} caption={title ? `${text("Datos de")}: ${text(title)}` : text("Datos del gráfico")} />
+      ))}
     </div>
   );
 }
@@ -163,7 +168,7 @@ export function Card({ title, children, style = {} }) {
 export function Loading() {
   const { t } = useTranslation();
   return (
-    <div style={{ display: "flex", justifyContent: "center", padding: 40, color: colors.muted, fontSize: font.label }}>
+    <div role="status" aria-live="polite" style={{ display: "flex", justifyContent: "center", padding: 40, color: colors.muted, fontSize: font.label }}>
       {t("loading")}
     </div>
   );
@@ -172,7 +177,7 @@ export function Loading() {
 export function ErrorMsg({ message }) {
   const { t } = useTranslation();
   return (
-    <div style={{
+    <div role="alert" aria-live="assertive" style={{
       background: "#fdecef", color: colors.danger, padding: 16, borderRadius: 8,
       border: "1px solid #f6c2cd", fontSize: font.label, fontWeight: 500,
     }}>
@@ -194,7 +199,7 @@ const selectStyle = {
 
 function segmentedButtonStyle(active) {
   return {
-    minHeight: 38,
+    minHeight: 44,
     padding: "0 15px",
     borderRadius: 8,
     border: `1px solid ${active ? colors.brand : colors.border}`,
@@ -204,4 +209,43 @@ function segmentedButtonStyle(active) {
     fontWeight: 700,
     cursor: "pointer",
   };
+}
+
+function collectChartData(children) {
+  const found = [];
+  const seen = new Set();
+  function visit(nodes) {
+    Children.forEach(nodes, (child) => {
+      if (!isValidElement(child)) return;
+      const data = child.props?.data;
+      if (Array.isArray(data) && data.length && typeof data[0] === "object" && !seen.has(data)) {
+        seen.add(data);
+        found.push(data);
+      }
+      if (child.props?.children) visit(child.props.children);
+    });
+  }
+  visit(children);
+  return found;
+}
+
+function ChartDataTable({ data, caption }) {
+  const { text } = useTranslation();
+  const columns = [...new Set(data.flatMap((row) => Object.keys(row)))];
+  return (
+    <details className="chart-data-details">
+      <summary>{text("Ver datos tabulares")}</summary>
+      <div className="chart-data-table-wrap">
+        <table className="chart-data-table">
+          <caption>{caption}</caption>
+          <thead><tr>{columns.map((column) => <th key={column} scope="col">{text(column)}</th>)}</tr></thead>
+          <tbody>
+            {data.map((row, rowIndex) => (
+              <tr key={rowIndex}>{columns.map((column) => <td key={column}>{row[column] == null ? "—" : String(row[column])}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  );
 }
