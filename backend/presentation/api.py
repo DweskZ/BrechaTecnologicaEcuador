@@ -9,7 +9,7 @@ Define los endpoints HTTP del sistema. Esta capa solo se encarga de:
 No contiene lógica de negocio ni acceso directo a datos.
 """
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, HTTPException
 from typing import Optional
 import pandas as pd
 
@@ -57,9 +57,17 @@ def filter_microdata(
     if periodo and "periodo" in data.columns:
         data = data[data["periodo"].astype(str) == str(periodo)]
     if variable and "variable" in data.columns:
-        data = data[data["variable"].astype(str).str.contains(variable, case=False, na=False)]
+        data = data[
+            data["variable"].astype(str).str.contains(
+                variable, case=False, na=False, regex=False
+            )
+        ]
     if indicador and "indicador" in data.columns:
-        data = data[data["indicador"].astype(str).str.contains(indicador, case=False, na=False)]
+        data = data[
+            data["indicador"].astype(str).str.contains(
+                indicador, case=False, na=False, regex=False
+            )
+        ]
     if dimension and "dimension" in data.columns:
         data = data[data["dimension"] == dimension]
     if area and "area" in data.columns:
@@ -259,8 +267,8 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         fuente_tipo: Optional[str] = Query(None, description="tic_persona o tic_hogar"),
         anio: Optional[int] = Query(None),
         periodo: Optional[str] = Query(None),
-        variable: Optional[str] = Query(None),
-        indicador: Optional[str] = Query(None),
+        variable: Optional[str] = Query(None, max_length=100),
+        indicador: Optional[str] = Query(None, max_length=100),
         dimension: Optional[str] = Query(None),
         area: Optional[str] = Query(None),
         provincia_codigo: Optional[str] = Query(None),
@@ -289,8 +297,8 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         fuente_tipo: Optional[str] = Query(None, description="empleo_persona"),
         anio: Optional[int] = Query(None),
         periodo: Optional[str] = Query(None),
-        variable: Optional[str] = Query(None),
-        indicador: Optional[str] = Query(None),
+        variable: Optional[str] = Query(None, max_length=100),
+        indicador: Optional[str] = Query(None, max_length=100),
         dimension: Optional[str] = Query(None),
         area: Optional[str] = Query(None),
         provincia_codigo: Optional[str] = Query(None),
@@ -395,7 +403,10 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
     def get_ml_modelo_acceso(
         anio: Optional[int] = Query(None, description="Ola ENEMDU-TIC (por defecto, la más reciente)"),
     ):
-        return ml.modelo_acceso(anio)
+        resultado = ml.modelo_acceso(anio)
+        if "error" in resultado:
+            raise HTTPException(status_code=400, detail=resultado["error"])
+        return resultado
 
     @router.get("/ml/evolucion-determinantes")
     def get_ml_evolucion_determinantes():
@@ -405,6 +416,9 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
     def get_ml_clustering_provincias(
         k: Optional[int] = Query(None, ge=2, le=6, description="Número de clústeres (por defecto, el de mayor silueta)"),
     ):
-        return ml.clustering_provincias(k)
+        resultado = ml.clustering_provincias(k)
+        if "error" in resultado:
+            raise HTTPException(status_code=400, detail=resultado["error"])
+        return resultado
 
     return router

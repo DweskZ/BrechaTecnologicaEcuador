@@ -6,7 +6,7 @@ export const colors = {
   ink: "#16182b",     // títulos / cifras grandes
   text: "#1f2937",    // cuerpo
   muted: "#5a6473",   // texto secundario  (~5.9:1 sobre blanco)
-  faint: "#6b7280",   // texto terciario / captions (~5.0:1)
+  faint: "#566273",   // texto terciario / captions (AA sobre blanco y fondo general)
 
   // Marca — derivados del logo de Analítica Ecuador
   brand: "#1262b3",       // azul tecnológico: interacción y datos principales
@@ -27,6 +27,7 @@ export const colors = {
   // Acentos para texto (versiones oscuras de los colores de gráfico)
   positive: "#1f7a5c",  // verde legible como texto (~3.8:1, grande/medio)
   danger: "#b42335",
+  warning: "#8a6100",
   neutral: "#9aa0ad",   // marcadores apagados (ej. "ns")
 
   // Superficies
@@ -38,13 +39,13 @@ export const colors = {
 };
 
 // Paleta de series para gráficos (sobre blanco)
-export const chart = ["#1262b3", "#d92d3f", "#1f7a5c", "#c48600", "#53708c", "#4b5563"];
+export const chart = ["#1262b3", "#d92d3f", "#1f7a5c", "#8a6100", "#465f78", "#4b5563"];
 
 // Escala secuencial para mapas/rankings: un solo tono, robusta en daltonismo y B/N.
 export const series = {
   ecuador: "#1262b3",
   comparador: "#b8c1cc",
-  region: "#7d8da3",
+  region: "#52657b",
   bancoMundial: "#1262b3",
   inec: "#1f7a5c",
   urbano: "#1262b3",
@@ -66,6 +67,15 @@ export const series = {
 };
 
 export const sequentialBlue = ["#dcecf8", "#b8d6ec", "#82b8dd", "#4a93c8", "#1262b3"];
+
+// Paletas categóricas institucionales: diferentes en tono y luminosidad,
+// sin introducir el violeta genérico de la interfaz anterior.
+export const clusterPalette = ["#1262b3", "#d92d3f", "#1f7a5c", "#c48600", "#168aad", "#53708c"];
+export const countryPalette = ["#465f78", "#0b6b8a", "#496c43", "#76530d"];
+
+// Escala divergente territorial: azul = sobre el promedio; rojo = bajo el promedio.
+export const aboveAverageScale = ["#dcecf8", "#b8d6ec", "#82b8dd", "#4a93c8", "#0b4f91"];
+export const belowAverageScale = ["#fde7ea", "#f8c7cf", "#ef929f", "#df596b", "#b42335"];
 
 export const font = {
   caption: 12,

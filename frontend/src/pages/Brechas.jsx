@@ -52,6 +52,7 @@ export default function Brechas() {
 }
 
 function ResumenTic({ data }) {
+  const { text } = useTranslation();
   if (data.loading) return <Loading />;
   if (data.error) return <ErrorMsg message={data.error} />;
   return (
@@ -70,14 +71,14 @@ function ResumenTic({ data }) {
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
           <thead>
             <tr style={{ textAlign: "left", color: colors.muted, borderBottom: `2px solid ${colors.border}` }}>
-              <th style={{ padding: "9px 12px" }}>Indicador</th>
-              <th style={{ padding: "9px 12px", textAlign: "right" }}>Nacional</th>
+              <th style={{ padding: "9px 12px" }}>{text("Indicador")}</th>
+              <th style={{ padding: "9px 12px", textAlign: "right" }}>{text("Nacional")}</th>
             </tr>
           </thead>
           <tbody>
             {data.data.indicadores.map((row) => (
               <tr key={row.indicador} style={{ borderBottom: `1px solid ${colors.border}` }}>
-                <td style={{ padding: "10px 12px" }}>{cleanIndicator(row.indicador)}</td>
+                <td style={{ padding: "10px 12px" }}>{text(cleanIndicator(row.indicador))}</td>
                 <td style={{ padding: "10px 12px", textAlign: "right", fontWeight: 700 }}>{row.valor}%</td>
               </tr>
             ))}
@@ -89,8 +90,8 @@ function ResumenTic({ data }) {
         <div style={{ display: "grid", gap: 12 }}>
           {data.data.definiciones.map((item) => (
             <div key={item.clave} style={{ padding: "11px 14px", background: "#f8f8fc", borderRadius: 8 }}>
-              <strong style={{ color: colors.text }}>{item.titulo}</strong>
-              <p style={{ margin: "4px 0 0", color: colors.muted, fontSize: 13, lineHeight: 1.5 }}>{item.texto}</p>
+              <strong style={{ color: colors.text }}>{text(item.titulo)}</strong>
+              <p style={{ margin: "4px 0 0", color: colors.muted, fontSize: 13, lineHeight: 1.5 }}>{text(item.texto)}</p>
             </div>
           ))}
         </div>
@@ -113,6 +114,7 @@ function formatInteger(value) {
 }
 
 function BrechaSexoEducacion({ data }) {
+  const { text } = useTranslation();
   const [indicador, setIndicador] = useState("");
   if (data.loading) return <Loading />;
   if (data.error) return <ErrorMsg message={data.error} />;
@@ -120,7 +122,7 @@ function BrechaSexoEducacion({ data }) {
   const selected = indicador || data.data.indicadores[0];
   const sex = data.data.sexo.filter((row) => row.indicador === selected);
   const education = data.data.educacion.filter((row) => row.indicador === selected);
-  const chart = (rows) => rows.map((row) => ({ name: row.categoria, valor: row.valor }));
+  const chart = (rows) => rows.map((row) => ({ name: text(row.categoria), valor: row.valor }));
 
   return (
     <div>
@@ -130,9 +132,9 @@ function BrechaSexoEducacion({ data }) {
           Las cifras corresponden al porcentaje de cada grupo.
         </ChartNote>
         <label style={{ display: "grid", gap: 7, maxWidth: 440, fontSize: 13, marginBottom: 20 }}>
-          <span style={{ fontSize: 11, color: colors.muted, fontWeight: 700, textTransform: "uppercase" }}>Indicador</span>
+          <span style={{ fontSize: 11, color: colors.muted, fontWeight: 700, textTransform: "uppercase" }}>{text("Indicador")}</span>
           <select value={selected} onChange={(event) => setIndicador(event.target.value)} style={{ height: 38, border: `1px solid ${colors.border}`, borderRadius: 8, padding: "0 10px", fontSize: 13 }}>
-            {data.data.indicadores.map((item) => <option key={item} value={item}>{cleanIndicator(item)}</option>)}
+            {data.data.indicadores.map((item) => <option key={item} value={item}>{text(cleanIndicator(item))}</option>)}
           </select>
         </label>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 20 }}>
@@ -142,8 +144,8 @@ function BrechaSexoEducacion({ data }) {
                 <CartesianGrid {...gridProps} />
                 <XAxis dataKey="name" {...axisProps} />
                 <YAxis {...axisProps} domain={[0, 100]} unit="%" />
-                <Tooltip formatter={(value) => [`${value}%`, "Porcentaje"]} />
-                <Bar dataKey="valor" fill={series.urbano} radius={[4, 4, 0, 0]} name="Porcentaje" />
+                <Tooltip formatter={(value) => [`${value}%`, text("Porcentaje")]} />
+                <Bar dataKey="valor" fill={series.urbano} radius={[4, 4, 0, 0]} name={text("Porcentaje")} />
               </BarChart>
             </ResponsiveContainer>
           </Card>
@@ -153,8 +155,8 @@ function BrechaSexoEducacion({ data }) {
                 <CartesianGrid {...gridProps} />
                 <XAxis dataKey="name" {...axisProps} angle={-18} textAnchor="end" height={70} />
                 <YAxis {...axisProps} domain={[0, 100]} unit="%" />
-                <Tooltip formatter={(value) => [`${value}%`, "Porcentaje"]} />
-                <Bar dataKey="valor" fill={series.quintilAlto} radius={[4, 4, 0, 0]} name="Porcentaje" />
+                <Tooltip formatter={(value) => [`${value}%`, text("Porcentaje")]} />
+                <Bar dataKey="valor" fill={series.quintilAlto} radius={[4, 4, 0, 0]} name={text("Porcentaje")} />
               </BarChart>
             </ResponsiveContainer>
           </Card>
@@ -308,6 +310,7 @@ function BrechaEtnia({ data }) {
 }
 
 function UsoInternet({ data }) {
+  const { text } = useTranslation();
   if (data.loading) return <Loading />;
   if (data.error) return <ErrorMsg message={data.error} />;
 
@@ -321,7 +324,7 @@ function UsoInternet({ data }) {
   const distribucion = rows
     .filter((d) => d.periodo === ultimo)
     .sort((a, b) => b.valor - a.valor)
-    .map((d) => ({ name: d.categoria, Participacion: d.valor }));
+    .map((d) => ({ name: text(d.categoria), Participacion: d.valor }));
 
   const evolucion = periodos.map((p) => {
     const fila = { periodo: p };
@@ -343,7 +346,7 @@ function UsoInternet({ data }) {
             <XAxis type="number" {...axisProps} domain={[0, 100]} unit="%" />
             <YAxis type="category" dataKey="name" {...axisProps} width={190} />
             <Tooltip formatter={(v) => `${v}%`} />
-            <Bar dataKey="Participacion" fill={series.acceso} radius={[0, 4, 4, 0]} name="Participacion" />
+            <Bar dataKey="Participacion" fill={series.acceso} radius={[0, 4, 4, 0]} name={text("Participacion")} />
           </BarChart>
         </ResponsiveContainer>
         <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={ultimo} unidad="%" extra="Solo registra la primera opcion de uso; no excluye usos secundarios" />
@@ -366,6 +369,7 @@ function UsoInternet({ data }) {
                 key={cat}
                 type="monotone"
                 dataKey={cat}
+                name={text(cat)}
                 stroke={chartPalette[i % chartPalette.length]}
                 strokeWidth={2.25}
                 dot={dotShapes[i % dotShapes.length]}

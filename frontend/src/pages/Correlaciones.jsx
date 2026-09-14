@@ -4,6 +4,7 @@ import { api } from "../services/api";
 import { Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote } from "../components/ui";
 import { axisProps, gridProps } from "../components/chartUtils";
 import { colors, series } from "../theme";
+import { useTranslation } from "../i18n/useTranslation";
 import {
   ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   ZAxis,
@@ -29,6 +30,7 @@ const DEFAULT_PAIRS = [
 ];
 
 export default function Correlaciones() {
+  const { text } = useTranslation();
   const [varX, setVarX] = useState("NY.GDP.PCAP.CD");
   const [varY, setVarY] = useState("IT.NET.USER.ZS");
   const corr = useApi(() => api.correlacion(varX, varY), [varX, varY]);
@@ -50,7 +52,7 @@ export default function Correlaciones() {
             background: varX === p.x && varY === p.y ? colors.brand : "#e7e9f2",
             color: varX === p.x && varY === p.y ? "#fff" : "#374151",
           }}>
-            {p.label}
+            {text(p.label)}
           </button>
         ))}
       </div>
@@ -60,32 +62,32 @@ export default function Correlaciones() {
           Variable X:{" "}
           <select value={varX} onChange={(e) => setVarX(e.target.value)}
             style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #cbd2e0", fontSize: 13 }}>
-            {indicators.map((k) => <option key={k} value={k}>{INDICATOR_LABELS[k]}</option>)}
+            {indicators.map((k) => <option key={k} value={k}>{text(INDICATOR_LABELS[k])}</option>)}
           </select>
         </label>
         <label style={{ fontSize: 13 }}>
           Variable Y:{" "}
           <select value={varY} onChange={(e) => setVarY(e.target.value)}
             style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #cbd2e0", fontSize: 13 }}>
-            {indicators.map((k) => <option key={k} value={k}>{INDICATOR_LABELS[k]}</option>)}
+            {indicators.map((k) => <option key={k} value={k}>{text(INDICATOR_LABELS[k])}</option>)}
           </select>
         </label>
       </div>
 
       {corr.loading ? <Loading /> : corr.error ? <ErrorMsg message={corr.error} /> : (
         <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 20 }}>
-          <Card title={`${INDICATOR_LABELS[varX]} vs ${INDICATOR_LABELS[varY]}`}>
+          <Card title={`${text(INDICATOR_LABELS[varX])} vs ${text(INDICATOR_LABELS[varY])}`}>
             <ChartNote>
               Cada punto es un año (su tamaño indica cuál); si los puntos se alinean en diagonal, las dos variables se relacionan. Mira el panel derecho para la fuerza y significancia.
             </ChartNote>
             <ResponsiveContainer width="100%" height={400}>
               <ScatterChart>
                 <CartesianGrid {...gridProps} />
-                <XAxis dataKey={varX} name={INDICATOR_LABELS[varX]} {...axisProps}
-                  label={{ value: INDICATOR_LABELS[varX], position: "bottom", offset: -5, fontSize: 13 }} />
-                <YAxis dataKey={varY} name={INDICATOR_LABELS[varY]} {...axisProps}
-                  label={{ value: INDICATOR_LABELS[varY], angle: -90, position: "insideLeft", offset: 10, fontSize: 13 }} />
-                <ZAxis dataKey="anio" range={[40, 200]} name="Año" />
+                <XAxis dataKey={varX} name={text(INDICATOR_LABELS[varX])} {...axisProps}
+                  label={{ value: text(INDICATOR_LABELS[varX]), position: "bottom", offset: -5, fontSize: 13 }} />
+                <YAxis dataKey={varY} name={text(INDICATOR_LABELS[varY])} {...axisProps}
+                  label={{ value: text(INDICATOR_LABELS[varY]), angle: -90, position: "insideLeft", offset: 10, fontSize: 13 }} />
+                <ZAxis dataKey="anio" range={[40, 200]} name={text("Año")} />
                 <Tooltip cursor={{ strokeDasharray: "3 3" }}
                   formatter={(val, name) => [typeof val === "number" ? val.toFixed(2) : val, name]} />
                 <Scatter data={corr.data?.datos || []} fill={series.ecuador} fillOpacity={0.7} />
@@ -96,9 +98,9 @@ export default function Correlaciones() {
 
           <Card title="Resultado del Análisis">
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              <div style={{ padding: "14px 16px", background: "#eef0ff", borderRadius: 10, border: "1px solid #d9ddff" }}>
-                <p style={{ fontSize: 11, fontWeight: 700, margin: "0 0 6px", color: "#5b62e8", textTransform: "uppercase", letterSpacing: "0.05em" }}>
-                  Interpretación
+              <div style={{ padding: "14px 16px", background: colors.brandSoftBg, borderRadius: 10, border: `1px solid ${colors.border}` }}>
+                <p style={{ fontSize: 11, fontWeight: 700, margin: "0 0 6px", color: colors.brandStrong, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                  {text("Interpretación")}
                 </p>
                 <p style={{ fontSize: 14, fontWeight: 600, margin: 0, color: "#1f2937", lineHeight: 1.5 }}>
                   {corr.data?.interpretacion}
@@ -137,7 +139,7 @@ function StatBox({ label, value, pValue, desc }) {
     <div style={{ padding: 14, background: "#fafafa", borderRadius: 8 }}>
       <div style={{ fontSize: 12, color: "#5a6473" }}>{label}</div>
       <div style={{ fontSize: 28, fontWeight: 700, color: "#16182b" }}>
-        {value?.toFixed(4)} <span style={{ fontSize: 15, fontWeight: 700, color: sig === "ns" ? "#9aa0ad" : "#059669" }}>{sig}</span>
+        {value?.toFixed(4)} <span style={{ fontSize: 15, fontWeight: 700, color: sig === "ns" ? colors.neutral : colors.positive }}>{sig}</span>
       </div>
       <div style={{ fontSize: 12, color: "#6b7280" }}>p = {pValue?.toFixed(6)} · {desc}</div>
     </div>

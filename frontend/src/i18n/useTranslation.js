@@ -9,7 +9,10 @@ export function useTranslation() {
   return {
     language,
     setLanguage,
-    t: (key, values) => translate(language, key, values),
+    t: (key, values) => {
+      const translated = translate(language, key, values);
+      return translated === key ? translateText(language, key) : translated;
+    },
     text: (value) => translateText(language, value),
   };
 }

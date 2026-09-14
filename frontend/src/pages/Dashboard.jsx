@@ -4,7 +4,7 @@ import {
   KpiCard, Card, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote,
 } from "../components/ui";
 import { axisProps, dotShapes, gridProps, lastPointLabel, legendProps, lineTypes, responsiveTwoCol } from "../components/chartUtils";
-import { chart as COLORS, series } from "../theme";
+import { chart as COLORS, colors, countryPalette, series } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
@@ -14,7 +14,7 @@ import {
 const PAISES_NOMBRE = { ECU: "Ecuador", COL: "Colombia", PER: "Perú", BOL: "Bolivia", CHL: "Chile", LAC: "Am. Latina y Caribe" };
 
 export default function Dashboard() {
-  const { t } = useTranslation();
+  const { t, text } = useTranslation();
   const kpis = useApi(() => api.kpis());
   const ticSeries = useApi(() => api.ticSeries({ area: "Total" }));
   const brecha = useApi(() => api.brechaUrbanoRural());
@@ -44,7 +44,7 @@ export default function Dashboard() {
         title="Brecha Digital en el Ecuador"
         subtitle="Factores socioeconómicos y acceso a recursos tecnológicos · Datos INEC y Banco Mundial"
       />
-      <p style={{ margin: "-16px 0 24px", fontSize: 12, color: "#667085", fontStyle: "italic" }}>
+      <p style={{ margin: "-16px 0 24px", fontSize: 12, color: colors.muted, fontStyle: "italic" }}>
         {t("authorship")}
       </p>
 
@@ -72,7 +72,7 @@ export default function Dashboard() {
                 {Object.keys(seriesChart[0] || {}).filter(k => k !== "anio").map((k, i) => (
                   <Line key={k} type="monotone" dataKey={k} stroke={COLORS[i % COLORS.length]}
                     strokeWidth={2.25} dot={dotShapes[i % dotShapes.length]} legendType={lineTypes[i % lineTypes.length]}
-                    name={k} label={lastPointLabel(seriesChart, k, COLORS[i % COLORS.length], "%")} />
+                    name={text(k)} label={lastPointLabel(seriesChart, k, COLORS[i % COLORS.length], "%")} />
                 ))}
               </LineChart>
             </ResponsiveContainer>
@@ -186,10 +186,10 @@ export default function Dashboard() {
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
                 <thead>
                   <tr style={{ textAlign: "left", color: "#5a6473", borderBottom: "2px solid #e6eaf2" }}>
-                    <th style={th}>Fuente</th>
-                    <th style={th}>Cobertura</th>
-                    <th style={th}>Indicadores</th>
-                    <th style={th}>Granularidad</th>
+                    <th style={th}>{text("Fuente")}</th>
+                    <th style={th}>{text("Cobertura")}</th>
+                    <th style={th}>{text("Indicadores")}</th>
+                    <th style={th}>{text("Granularidad")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -313,8 +313,7 @@ function buildComparativoChart(data) {
 function resolveCountryColor(codigo, index) {
   if (codigo === "ECU") return series.ecuador;
   if (codigo === "LAC") return series.region;
-  const palette = ["#7e8fa6", "#a86f8a", "#6f8f7a", "#9b844f"];
-  return palette[index % palette.length];
+  return countryPalette[index % countryPalette.length];
 }
 
 const th = { padding: "9px 12px", fontWeight: 700, whiteSpace: "nowrap", fontSize: 12, textTransform: "uppercase", letterSpacing: "0.04em" };

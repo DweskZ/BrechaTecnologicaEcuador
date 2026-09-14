@@ -61,10 +61,14 @@ procesamiento de cada dataset.
 
 ### Ejecutar los tests
 
+Desde la raíz del repositorio (el directorio que contiene `backend/` y `data/`):
+
 ```bash
-cd backend
-pytest -v
+pytest -v backend/tests
 ```
+
+Ejecutar `pytest` dentro de `backend/` no es equivalente, porque algunas pruebas
+verifican los scripts de datos mediante el paquete raíz `data`.
 
 Los tests cargan los datasets reales desde `data/processed/` (vía
 fixtures definidas en `backend/conftest.py`) y cubren los servicios de

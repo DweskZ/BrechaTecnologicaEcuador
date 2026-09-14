@@ -3,11 +3,13 @@ import { api } from "../services/api";
 import { Card, Loading, ErrorMsg, PageHeader, SectionTitle, FuenteNote } from "../components/ui";
 import { axisProps, dotShapes, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
 import { colors, chart } from "../theme";
+import { useTranslation } from "../i18n/useTranslation";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
 
 export default function Comparativo() {
+  const { text } = useTranslation();
   const comp = useApi(() => api.comparacionFuentes());
 
   return (
@@ -29,12 +31,12 @@ export default function Comparativo() {
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
                 <thead>
                   <tr style={{ textAlign: "left", color: colors.faint, borderBottom: `2px solid ${colors.border}` }}>
-                    <th style={th}>Fuente</th>
-                    <th style={th}>Cobertura</th>
-                    <th style={th}>Registros</th>
-                    <th style={th}>Indicadores</th>
-                    <th style={th}>Granularidad</th>
-                    <th style={th}>Metodología</th>
+                    <th style={th}>{text("Fuente")}</th>
+                    <th style={th}>{text("Cobertura")}</th>
+                    <th style={th}>{text("Registros")}</th>
+                    <th style={th}>{text("Indicadores")}</th>
+                    <th style={th}>{text("Granularidad")}</th>
+                    <th style={th}>{text("Metodología")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -44,8 +46,8 @@ export default function Comparativo() {
                       <td style={td}>{m.cobertura}</td>
                       <td style={td}>{m.registros.toLocaleString()}</td>
                       <td style={td}>{m.indicadores}</td>
-                      <td style={td}>{m.granularidad}</td>
-                      <td style={{ ...td, color: colors.muted }}>{m.metodologia}</td>
+                      <td style={td}>{text(m.granularidad)}</td>
+                      <td style={{ ...td, color: colors.muted }}>{text(m.metodologia)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -56,9 +58,9 @@ export default function Comparativo() {
           <SectionTitle hint="Misma realidad, dos mediciones superpuestas">Indicadores en común</SectionTitle>
           <div style={responsiveTwoCol}>
             {comp.data.comparaciones.map((c) => (
-              <Card key={c.clave} title={`${c.titulo} (${c.unidad})`}>
+              <Card key={c.clave} title={`${text(c.titulo)} (${text(c.unidad)})`}>
                 <p style={{ fontSize: 12, color: colors.muted, margin: "0 0 12px", lineHeight: 1.5 }}>
-                  {c.descripcion}
+                  {text(c.descripcion)}
                 </p>
                 <ResponsiveContainer width="100%" height={300}>
                   <LineChart data={c.serie}>

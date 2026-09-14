@@ -1,7 +1,10 @@
 import pytest
+import pandas as pd
 from fastapi.testclient import TestClient
 
+import main
 from main import app
+from presentation.api import filter_microdata
 
 
 @pytest.fixture(scope="module")
@@ -14,6 +17,50 @@ def test_status(client):
     resp = client.get("/api/status")
     assert resp.status_code == 200
     assert resp.json()["status"] == "ok"
+
+
+def test_cors_permite_frontend_local(client):
+    resp = client.options(
+        "/api/status",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+    assert resp.status_code == 200
+    assert resp.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+
+def test_cors_rechaza_origen_no_configurado(client):
+    resp = client.options(
+        "/api/status",
+        headers={
+            "Origin": "https://sitio-malicioso.example",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+    assert "access-control-allow-origin" not in resp.headers
+
+
+def test_cors_lee_origenes_desde_entorno(monkeypatch):
+    monkeypatch.setenv(
+        "ALLOWED_ORIGINS",
+        "https://dashboard.example, https://admin.example ",
+    )
+    get_allowed_origins = getattr(main, "get_allowed_origins", None)
+    assert get_allowed_origins is not None
+    assert get_allowed_origins() == [
+        "https://dashboard.example",
+        "https://admin.example",
+    ]
+
+
+def test_cors_rechaza_comodin(monkeypatch):
+    monkeypatch.setenv("ALLOWED_ORIGINS", "*")
+    get_allowed_origins = getattr(main, "get_allowed_origins", None)
+    assert get_allowed_origins is not None
+    with pytest.raises(ValueError, match="ALLOWED_ORIGINS"):
+        get_allowed_origins()
 
 
 def test_kpis(client):
@@ -153,3 +200,23 @@ def test_microdatos_empleo_filtrado(client):
     data = resp.json()
     assert len(data) > 0
     assert all(row["dimension"] == "sexo" for row in data)
+
+
+def test_filtro_microdatos_trata_regex_como_texto_literal():
+    df = pd.DataFrame(
+        {
+            "variable": ["uso [internet]", "desempleo"],
+            "indicador": ["acceso (hogar)", "tasa"],
+        }
+    )
+
+    resultado_variable = filter_microdata(df, variable="[")
+    resultado_indicador = filter_microdata(df, indicador="(")
+
+    assert resultado_variable["variable"].tolist() == ["uso [internet]"]
+    assert resultado_indicador["indicador"].tolist() == ["acceso (hogar)"]
+
+
+def test_filtro_microdatos_rechaza_texto_demasiado_largo(client):
+    resp = client.get("/api/microdatos/empleo", params={"variable": "x" * 101})
+    assert resp.status_code == 422

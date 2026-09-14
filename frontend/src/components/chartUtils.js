@@ -3,7 +3,7 @@ import { colors, font } from "../theme";
 
 export const axisProps = { fontSize: font.axis, tick: { fill: colors.muted } };
 export const legendProps = { wrapperStyle: { fontSize: font.legend, color: colors.text } };
-export const gridProps = { strokeDasharray: "3 3", stroke: "#e8ebf2" };
+export const gridProps = { strokeDasharray: "3 3", stroke: colors.border };
 
 export const dotShapes = [
   { r: 3.5, strokeWidth: 1 },
