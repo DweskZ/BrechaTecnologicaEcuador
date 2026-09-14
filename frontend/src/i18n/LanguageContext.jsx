@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { LanguageContext } from "./language-context";
+import { translate } from "./translations";
 
 const STORAGE_KEY = "brecha-language";
 
@@ -14,6 +15,7 @@ export function LanguageProvider({ children }) {
   useEffect(() => {
     window.localStorage.setItem(STORAGE_KEY, language);
     document.documentElement.lang = language;
+    document.title = translate(language, "document_title");
   }, [language]);
 
   const value = useMemo(() => ({
