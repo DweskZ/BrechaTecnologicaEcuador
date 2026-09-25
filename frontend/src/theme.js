@@ -3,39 +3,39 @@
 
 export const colors = {
   // Texto (todos AA sobre fondo claro)
-  ink: "#16182b",     // títulos / cifras grandes
-  text: "#1f2937",    // cuerpo
-  muted: "#5a6473",   // texto secundario  (~5.9:1 sobre blanco)
-  faint: "#566273",   // texto terciario / captions (AA sobre blanco y fondo general)
+  ink: "var(--ec-ink)",
+  text: "var(--ec-text)",
+  muted: "var(--ec-muted)",
+  faint: "var(--ec-faint)",
 
   // Marca — derivados del logo de Analítica Ecuador
-  brand: "#1262b3",       // azul tecnológico: interacción y datos principales
-  brandStrong: "#0b4f91", // hover / énfasis
-  brandLine: "#1262b3",   // líneas/relleno de gráficos sobre blanco
-  brandSoftBg: "#eaf3fb", // fondos suaves de marca
+  brand: "var(--ec-blue)",
+  brandStrong: "var(--ec-blue-strong)",
+  brandLine: "var(--ec-blue)",
+  brandSoftBg: "var(--ec-brand-soft)",
   accent: "#f4c430",      // amarillo ecuatoriano: progreso y selección
-  accentSoftBg: "#fff8dc",
+  accentSoftBg: "var(--ec-accent-soft)",
   ecuadorRed: "#d92d3f",  // brechas, alertas y resultados negativos
 
   // Navegación institucional
-  navBg: "#062b52",
-  navSurface: "#0b3b6b",
-  navBorder: "#244e75",
+  navBg: "var(--ec-navy)",
+  navSurface: "var(--ec-navy-raised)",
+  navBorder: "var(--ec-nav-border)",
   navText: "#f7fbff",
-  navMuted: "#b9cee1",
+  navMuted: "var(--ec-nav-muted)",
 
   // Acentos para texto (versiones oscuras de los colores de gráfico)
-  positive: "#1f7a5c",  // verde legible como texto (~3.8:1, grande/medio)
-  danger: "#b42335",
-  warning: "#8a6100",
+  positive: "var(--ec-positive)",
+  danger: "var(--ec-danger)",
+  warning: "var(--ec-warning)",
   neutral: "#9aa0ad",   // marcadores apagados (ej. "ns")
 
   // Superficies
-  bg: "#edf3f8",
-  surface: "#ffffff",
-  border: "#d8e3ec",
-  control: "#e2ebf2",
-  controlText: "#374151",
+  bg: "var(--ec-bg)",
+  surface: "var(--ec-surface)",
+  border: "var(--ec-border)",
+  control: "var(--ec-control)",
+  controlText: "var(--ec-control-text)",
 };
 
 // Paleta de series para gráficos (sobre blanco)

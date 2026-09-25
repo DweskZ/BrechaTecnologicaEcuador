@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { BarChart3, BrainCircuit, GitCompare, TrendingUp, Home, Rocket, MapPin } from "lucide-react";
+import { BarChart3, BrainCircuit, GitCompare, TrendingUp, Home, Rocket, MapPin, Sun, Moon } from "lucide-react";
+import { useEffect, useState } from "react";
 import { colors } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
 
@@ -15,6 +16,15 @@ const links = [
 
 export default function Layout() {
   const { t, text, language, setLanguage } = useTranslation();
+  const [dark, setDark] = useState(() => {
+    const saved = localStorage.getItem("theme");
+    return saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  }, [dark]);
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">{text("Saltar al contenido")}</a>
@@ -64,6 +74,15 @@ export default function Layout() {
             </button>
           ))}
         </div>
+        <button type="button" className="theme-button" onClick={() => setDark((value) => !value)}
+          aria-label={dark ? (language === "es" ? "Activar modo claro" : "Switch to light mode") : (language === "es" ? "Activar modo oscuro" : "Switch to dark mode")}
+          aria-pressed={dark}
+          style={{ margin: "12px 20px 0", padding: "8px 12px", display: "flex", alignItems: "center", gap: 8,
+            border: `1px solid ${colors.navBorder}`, borderRadius: 8, background: colors.navSurface,
+            color: colors.navText, cursor: "pointer", fontSize: 13 }}>
+          {dark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+          {dark ? (language === "es" ? "Modo claro" : "Light mode") : (language === "es" ? "Modo oscuro" : "Dark mode")}
+        </button>
         <div style={{ marginTop: 16, display: "flex", flexDirection: "column", gap: 2 }}>
           {links.map(({ to, icon: Icon, key }) => (
             <NavLink

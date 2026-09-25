@@ -185,7 +185,7 @@ export default function Dashboard() {
             <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
                 <thead>
-                  <tr style={{ textAlign: "left", color: "#5a6473", borderBottom: "2px solid #e6eaf2" }}>
+                  <tr style={{ textAlign: "left", color: "var(--ec-muted)", borderBottom: "2px solid var(--ec-border)" }}>
                     <th style={th}>{text("Fuente")}</th>
                     <th style={th}>{text("Cobertura")}</th>
                     <th style={th}>{text("Indicadores")}</th>
@@ -194,7 +194,7 @@ export default function Dashboard() {
                 </thead>
                 <tbody>
                   {comparativo.data.metadatos.map((row) => (
-                    <tr key={row.fuente} style={{ borderBottom: "1px solid #eef2f7" }}>
+                    <tr key={row.fuente} style={{ borderBottom: "1px solid var(--ec-border)" }}>
                       <td style={{ ...td, fontWeight: 700 }}>{text(row.fuente)}</td>
                       <td style={td}>{text(row.cobertura)}</td>
                       <td style={td}>{row.indicadores}</td>
@@ -316,4 +316,4 @@ function resolveCountryColor(codigo, index) {
 }
 
 const th = { padding: "9px 12px", fontWeight: 700, whiteSpace: "nowrap", fontSize: 12, textTransform: "uppercase", letterSpacing: "0.04em" };
-const td = { padding: "11px 12px", verticalAlign: "top", color: "#374151" };
+const td = { padding: "11px 12px", verticalAlign: "top", color: "var(--ec-control-text)" };

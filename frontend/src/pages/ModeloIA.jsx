@@ -226,8 +226,8 @@ function MatrizConfusion({ matriz }) {
         {celdas.map((c) => (
           <div key={c.etiqueta} style={{
             padding: "14px 16px", borderRadius: 10,
-            background: c.correcto ? "#eef7f2" : "#fdf1f3",
-            border: `1px solid ${c.correcto ? "#cfe8db" : "#f3d4db"}`,
+            background: c.correcto ? "var(--ec-success-bg)" : "var(--ec-error-bg)",
+            border: `1px solid ${c.correcto ? "var(--ec-success-border)" : "var(--ec-error-border)"}`,
           }}>
             <p style={{ margin: 0, fontSize: 12, fontWeight: 700, color: c.correcto ? colors.positive : colors.danger, textTransform: "uppercase", letterSpacing: "0.03em" }}>
               {text(c.etiqueta)}

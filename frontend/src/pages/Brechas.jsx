@@ -90,7 +90,7 @@ function ResumenTic({ data }) {
       <Card title="Definiciones metodológicas">
         <div style={{ display: "grid", gap: 12 }}>
           {data.data.definiciones.map((item) => (
-            <div key={item.clave} style={{ padding: "11px 14px", background: "#f8f8fc", borderRadius: 8 }}>
+            <div key={item.clave} style={{ padding: "11px 14px", background: "var(--ec-control)", borderRadius: 8 }}>
               <strong style={{ color: colors.text }}>{text(item.titulo)}</strong>
               <p style={{ margin: "4px 0 0", color: colors.muted, fontSize: 13, lineHeight: 1.5 }}>{text(item.texto)}</p>
             </div>
@@ -104,7 +104,7 @@ function ResumenTic({ data }) {
 function SummaryStat({ label, value }) {
   const { text } = useTranslation();
   return (
-    <div style={{ padding: "13px 14px", background: "#f8f8fc", borderRadius: 8 }}>
+    <div style={{ padding: "13px 14px", background: "var(--ec-control)", borderRadius: 8 }}>
       <div style={{ color: colors.muted, fontSize: 11, textTransform: "uppercase", letterSpacing: 0.4 }}>{text(label)}</div>
       <div style={{ color: colors.text, fontSize: 20, fontWeight: 700, marginTop: 5 }}>{value}</div>
     </div>
@@ -257,7 +257,7 @@ function BrechaQuintil({ data }) {
           {text("Cuantas veces mas acceso tiene el quintil mas rico respecto al mas pobre.")}
         </p>
         {chart.filter((d) => d["Ratio Q5/Q1"] > 0).map((d) => (
-          <div key={d.name} style={{ marginBottom: 12, padding: "10px 14px", background: "#f8f8fc", borderRadius: 8 }}>
+          <div key={d.name} style={{ marginBottom: 12, padding: "10px 14px", background: "var(--ec-control)", borderRadius: 8 }}>
             <div style={{ fontSize: 12, color: colors.text }}>{d.name}</div>
             <div style={{ fontSize: 24, fontWeight: 700, color: series.quintilAlto }}>{d["Ratio Q5/Q1"]}x</div>
             <div style={{ fontSize: 12, color: colors.muted }}>{text("Brecha")}: {d.Brecha} pp</div>
