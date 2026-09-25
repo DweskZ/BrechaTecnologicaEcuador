@@ -45,7 +45,7 @@ from sklearn.metrics import (
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
-from infrastructure.data_repository import DataRepository
+from use_cases.data_port import DataPort
 
 RANDOM_STATE = 42
 TEST_SIZE = 0.25
@@ -85,7 +85,7 @@ def _etiqueta(col: str) -> str:
 class MLService:
     """Servicio de modelos de aprendizaje automático."""
 
-    def __init__(self, repo: DataRepository):
+    def __init__(self, repo: DataPort):
         self._repo = repo
         self._cache: dict = {}
 

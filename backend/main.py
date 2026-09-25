@@ -1,14 +1,14 @@
 """
 Punto de entrada del sistema.
 
-Ensambla las capas de Clean Architecture:
-  Infrastructure (DataRepository) → Use Cases (AnalysisService) → Presentation (API)
+Ensambla las capas de infraestructura, análisis y presentación.
 
-Este archivo es el único lugar donde se instancian las dependencias concretas.
-El resto de las capas dependen de abstracciones, no de implementaciones.
+Los servicios reciben un puerto de lectura y la composición conecta su
+implementación CSV concreta.
 """
 
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -45,6 +45,13 @@ service = AnalysisService(repo=repo)
 forecast_service = ForecastService(repo=repo)
 ml_service = MLService(repo=repo)
 
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    repo.load()
+    yield
+
+
 app = FastAPI(
     title="Sistema de Analítica - Brecha Digital Ecuador",
     description=(
@@ -53,6 +60,7 @@ app = FastAPI(
         "Trabajo de Integración Curricular - ULEAM."
     ),
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 app.add_middleware(
@@ -63,9 +71,4 @@ app.add_middleware(
     allow_headers=["Accept", "Content-Type"],
 )
 
-app.include_router(create_router(service, forecast_service, ml_service))
-
-
-@app.on_event("startup")
-def startup():
-    repo.load()
+app.include_router(create_router(service, forecast_service, ml_service, repo))
