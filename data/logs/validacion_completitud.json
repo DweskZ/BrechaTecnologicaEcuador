@@ -1,5 +1,5 @@
 {
-  "fecha_ejecucion": "2026-06-22 15:12:55",
+  "fecha_ejecucion": "2026-09-23 19:58:36",
   "banco_mundial": {
     "estado": "OK",
     "esperados": [
@@ -28,7 +28,7 @@
     "faltan_procesados": [],
     "procesado": {
       "estado": "OK",
-      "archivo": "data\\processed\\banco_mundial_indicadores.csv",
+      "archivo": "data/processed/banco_mundial_indicadores.csv",
       "filas": 207,
       "columnas": [
         "anio",
@@ -75,7 +75,7 @@
     "nota": "2021 puede no estar publicado/comparable para TIC.",
     "series": {
       "estado": "OK",
-      "archivo": "data\\processed\\inec_tic_series.csv",
+      "archivo": "data/processed/inec_tic_series.csv",
       "filas": 198,
       "columnas": [
         "indicador",
@@ -94,7 +94,7 @@
     },
     "porcentajes": {
       "estado": "OK",
-      "archivo": "data\\processed\\inec_tic_porcentajes_2025.csv",
+      "archivo": "data/processed/inec_tic_porcentajes_2025.csv",
       "filas": 432,
       "columnas": [
         "periodo",
@@ -120,7 +120,7 @@
     "periodo_procesado_mas_reciente": "202605",
     "empleo": {
       "estado": "OK",
-      "archivo": "data\\processed\\inec_empleo_tasas.csv",
+      "archivo": "data/processed/inec_empleo_tasas.csv",
       "filas": 7349,
       "columnas": [
         "anio",
@@ -140,7 +140,7 @@
     },
     "pobreza": {
       "estado": "OK",
-      "archivo": "data\\processed\\inec_pobreza.csv",
+      "archivo": "data/processed/inec_pobreza.csv",
       "filas": 214,
       "columnas": [
         "anio",
@@ -163,7 +163,7 @@
     "estado": "OK",
     "inventario": {
       "estado": "OK",
-      "archivo": "data\\processed\\inventario_microdatos.csv",
+      "archivo": "data/processed/inventario_microdatos.csv",
       "filas": 26,
       "columnas": [
         "archivo",
@@ -191,7 +191,7 @@
     },
     "tic_micro_agregados": {
       "estado": "OK",
-      "archivo": "data\\processed\\inec_tic_micro_agregados.csv",
+      "archivo": "data/processed/inec_tic_micro_agregados.csv",
       "filas": 12630,
       "columnas": [
         "fuente_archivo",
@@ -221,7 +221,7 @@
     },
     "empleo_micro_agregados": {
       "estado": "OK",
-      "archivo": "data\\processed\\inec_empleo_micro_agregados.csv",
+      "archivo": "data/processed/inec_empleo_micro_agregados.csv",
       "filas": 12767,
       "columnas": [
         "fuente_archivo",
@@ -250,5 +250,11 @@
       "indicadores_count": 6
     },
     "valores_finitos": true
-  }
+  },
+  "api_datasets": {
+    "estado": "OK",
+    "esperados": 14,
+    "faltan_o_vacios": []
+  },
+  "estado_general": "OK"
 }

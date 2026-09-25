@@ -10,9 +10,20 @@ from pathlib import Path
 
 import pandas as pd
 
-RAW_DIR = Path("data/raw")
-PROC_DIR = Path("data/processed")
-LOG_DIR = Path("data/logs")
+PROJECT_DIR = Path(__file__).resolve().parents[2]
+RAW_DIR = PROJECT_DIR / "data/raw"
+PROC_DIR = PROJECT_DIR / "data/processed"
+LOG_DIR = PROJECT_DIR / "data/logs"
+
+REQUIRED_API_DATASETS = (
+    "banco_mundial_indicadores.csv", "banco_mundial_pivot.csv",
+    "banco_mundial_regional.csv", "inec_tic_series.csv",
+    "inec_tic_porcentajes_2025.csv", "inec_tic_uso_internet.csv",
+    "inec_tic_provincias.csv", "inec_empleo_tasas.csv",
+    "inec_pobreza.csv", "inventario_microdatos.csv",
+    "inec_tic_micro_agregados.csv", "inec_empleo_micro_agregados.csv",
+    "ml_hogares_tic.csv", "fmi_weo_ecuador.csv",
+)
 
 EXPECTED_WB = {
     "IT.NET.USER.ZS",
@@ -51,13 +62,18 @@ def read_csv(path: Path) -> pd.DataFrame | None:
     return pd.read_csv(path)
 
 
+def display_path(path: Path) -> str:
+    """Mantiene rutas portables en el reporte versionado."""
+    return path.relative_to(PROJECT_DIR).as_posix()
+
+
 def dataset_summary(path: Path) -> dict:
     df = read_csv(path)
     if df is None:
-        return {"estado": "FALTA_ARCHIVO", "archivo": str(path)}
+        return {"estado": "FALTA_ARCHIVO", "archivo": display_path(path)}
     out = {
         "estado": "OK",
-        "archivo": str(path),
+        "archivo": display_path(path),
         "filas": int(len(df)),
         "columnas": list(df.columns),
         "nulos_totales": int(df.isna().sum().sum()),
@@ -82,7 +98,7 @@ def validate_banco_mundial() -> dict:
     if processed.get("estado") == "OK":
         missing_processed = sorted(EXPECTED_WB - set(processed.get("indicadores", [])))
     return {
-        "estado": "OK" if not missing_raw and not missing_processed else "INCOMPLETO",
+        "estado": "OK" if processed.get("estado") == "OK" and not missing_raw and not missing_processed else "INCOMPLETO",
         "esperados": sorted(EXPECTED_WB),
         "raw_disponibles": sorted(raw_codes),
         "faltan_raw": missing_raw,
@@ -94,13 +110,16 @@ def validate_banco_mundial() -> dict:
 def validate_inec_tic() -> dict:
     years = sorted(int(p.name) for p in (RAW_DIR / "inec_tic").iterdir() if p.is_dir() and p.name.isdigit())
     missing_expected = sorted(set(range(2017, 2026)) - set(years))
+    series = dataset_summary(PROC_DIR / "inec_tic_series.csv")
+    porcentajes = dataset_summary(PROC_DIR / "inec_tic_porcentajes_2025.csv")
     return {
-        "estado": "OK" if set(years) >= {2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025} else "REVISAR",
+        "estado": "OK" if (set(years) >= {2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025}
+                           and series.get("estado") == "OK" and porcentajes.get("estado") == "OK") else "REVISAR",
         "anios_raw": years,
         "faltan_2017_2025": missing_expected,
         "nota": "2021 puede no estar publicado/comparable para TIC.",
-        "series": dataset_summary(PROC_DIR / "inec_tic_series.csv"),
-        "porcentajes": dataset_summary(PROC_DIR / "inec_tic_porcentajes_2025.csv"),
+        "series": series,
+        "porcentajes": porcentajes,
     }
 
 
@@ -129,7 +148,9 @@ def validate_inec_socio() -> dict:
         latest_row = df_emp.sort_values(["anio", "mes"]).iloc[-1]
         latest_processed = f"{int(latest_row['anio']):04d}{int(latest_row['mes']):02d}"
     return {
-        "estado": "OK" if latest_raw_period is None or latest_processed is None or latest_processed >= latest_raw_period else "REVISAR",
+        "estado": "OK" if (empleo.get("estado") == "OK" and pobreza.get("estado") == "OK"
+                           and (latest_raw_period is None or (latest_processed is not None
+                                and latest_processed >= latest_raw_period))) else "REVISAR",
         "empleo_dirs_raw": empleo_dirs,
         "periodo_raw_mas_reciente": latest_raw_period,
         "periodo_procesado_mas_reciente": latest_processed,
@@ -158,6 +179,20 @@ def validate_microdata() -> dict:
     }
 
 
+def validate_api_datasets() -> dict:
+    """Comprueba los archivos que DataRepository necesita para iniciar la API."""
+    missing_or_empty = []
+    for name in REQUIRED_API_DATASETS:
+        path = PROC_DIR / name
+        if not path.is_file() or path.stat().st_size == 0:
+            missing_or_empty.append(name)
+    return {
+        "estado": "OK" if not missing_or_empty else "INCOMPLETO",
+        "esperados": len(REQUIRED_API_DATASETS),
+        "faltan_o_vacios": missing_or_empty,
+    }
+
+
 def main():
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     report = {
@@ -166,12 +201,18 @@ def main():
         "inec_tic": validate_inec_tic(),
         "inec_socioeconomico": validate_inec_socio(),
         "microdatos": validate_microdata(),
+        "api_datasets": validate_api_datasets(),
     }
+    report["estado_general"] = "OK" if all(
+        item["estado"] == "OK" for item in report.values() if isinstance(item, dict) and "estado" in item
+    ) else "REVISAR"
     path = LOG_DIR / "validacion_completitud.json"
     with open(path, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     print(f"\nReporte guardado en: {path}")
+    if report["estado_general"] != "OK":
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
