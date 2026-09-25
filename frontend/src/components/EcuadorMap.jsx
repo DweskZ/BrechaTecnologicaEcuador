@@ -103,7 +103,7 @@ export default function EcuadorMap({ valueByCode, colorFor, labelFor }) {
       {mainlandPaths.map((p) => renderProvince(p))}
       <g>
         <rect x={INSET.x} y={INSET.y} width={INSET.w} height={INSET.h} rx={8}
-          fill="#fafbfe" stroke={colors.border} />
+          fill="var(--ec-control)" stroke={colors.border} />
         <text x={INSET.x + 10} y={INSET.y + 18} fontSize={11} fontWeight={700} fill={colors.faint}>
           {text("GALÁPAGOS")}
         </text>

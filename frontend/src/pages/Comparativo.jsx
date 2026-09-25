@@ -85,7 +85,7 @@ export default function Comparativo() {
 }
 
 const th = { padding: "9px 12px", fontWeight: 700, whiteSpace: "nowrap", fontSize: 12, textTransform: "uppercase", letterSpacing: "0.04em" };
-const td = { padding: "11px 12px", verticalAlign: "top", color: "#374151" };
+const td = { padding: "11px 12px", verticalAlign: "top", color: "var(--ec-control-text)" };
 
 function periodFromSerie(rows) {
   const years = (rows || []).map((row) => row.anio).filter(Boolean);

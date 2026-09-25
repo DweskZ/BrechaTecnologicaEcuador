@@ -49,8 +49,8 @@ export default function Correlaciones() {
           <button key={p.label} onClick={() => { setVarX(p.x); setVarY(p.y); }} style={{
             padding: "7px 14px", borderRadius: 6, border: "none", cursor: "pointer",
             fontSize: 12.5, fontWeight: 600,
-            background: varX === p.x && varY === p.y ? colors.brand : "#e7e9f2",
-            color: varX === p.x && varY === p.y ? "#fff" : "#374151",
+            background: varX === p.x && varY === p.y ? colors.brand : "var(--ec-control)",
+            color: varX === p.x && varY === p.y ? "var(--ec-active-text)" : "var(--ec-control-text)",
           }}>
             {text(p.label)}
           </button>
@@ -61,14 +61,14 @@ export default function Correlaciones() {
         <label style={{ fontSize: 13 }}>
           {text("Variable X")}:{" "}
           <select value={varX} onChange={(e) => setVarX(e.target.value)}
-            style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #cbd2e0", fontSize: 13 }}>
+            style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid var(--ec-border)", fontSize: 13 }}>
             {indicators.map((k) => <option key={k} value={k}>{text(INDICATOR_LABELS[k])}</option>)}
           </select>
         </label>
         <label style={{ fontSize: 13 }}>
           {text("Variable Y")}:{" "}
           <select value={varY} onChange={(e) => setVarY(e.target.value)}
-            style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #cbd2e0", fontSize: 13 }}>
+            style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid var(--ec-border)", fontSize: 13 }}>
             {indicators.map((k) => <option key={k} value={k}>{text(INDICATOR_LABELS[k])}</option>)}
           </select>
         </label>
@@ -102,7 +102,7 @@ export default function Correlaciones() {
                 <p style={{ fontSize: 11, fontWeight: 700, margin: "0 0 6px", color: colors.brandStrong, textTransform: "uppercase", letterSpacing: "0.05em" }}>
                   {text("Interpretación")}
                 </p>
-                <p style={{ fontSize: 14, fontWeight: 600, margin: 0, color: "#1f2937", lineHeight: 1.5 }}>
+                <p style={{ fontSize: 14, fontWeight: 600, margin: 0, color: "var(--ec-text)", lineHeight: 1.5 }}>
                   {text(corr.data?.interpretacion)}
                 </p>
               </div>
@@ -114,8 +114,8 @@ export default function Correlaciones() {
                 pValue={corr.data?.spearman?.p_value}
                 desc="Mide la relación monotónica (no requiere linealidad)" />
 
-              <div style={{ padding: 12, background: "#f8f8f8", borderRadius: 8 }}>
-                <p style={{ fontSize: 12, color: "#475569", margin: 0 }}>
+              <div style={{ padding: 12, background: "var(--ec-control)", borderRadius: 8 }}>
+                <p style={{ fontSize: 12, color: "var(--ec-faint)", margin: 0 }}>
                   {text(`N = ${corr.data?.n_observaciones} observaciones`)}
                 </p>
               </div>
@@ -137,12 +137,12 @@ function StatBox({ label, value, pValue, desc }) {
   const { text } = useTranslation();
   const sig = pValue < 0.001 ? "***" : pValue < 0.01 ? "**" : pValue < 0.05 ? "*" : "ns";
   return (
-    <div style={{ padding: 14, background: "#fafafa", borderRadius: 8 }}>
-      <div style={{ fontSize: 12, color: "#5a6473" }}>{text(label)}</div>
-      <div style={{ fontSize: 28, fontWeight: 700, color: "#16182b" }}>
+    <div style={{ padding: 14, background: "var(--ec-control)", borderRadius: 8 }}>
+      <div style={{ fontSize: 12, color: "var(--ec-muted)" }}>{text(label)}</div>
+      <div style={{ fontSize: 28, fontWeight: 700, color: "var(--ec-ink)" }}>
         {value?.toFixed(4)} <span style={{ fontSize: 15, fontWeight: 700, color: sig === "ns" ? colors.neutral : colors.positive }}>{sig}</span>
       </div>
-      <div style={{ fontSize: 12, color: "#6b7280" }}>p = {pValue?.toFixed(6)} · {text(desc)}</div>
+      <div style={{ fontSize: 12, color: "var(--ec-muted)" }}>p = {pValue?.toFixed(6)} · {text(desc)}</div>
     </div>
   );
 }

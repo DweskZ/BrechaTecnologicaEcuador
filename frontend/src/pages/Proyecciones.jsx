@@ -36,7 +36,7 @@ export default function Proyecciones() {
         <label style={{ fontSize: 13 }}>
           {text("Indicador")}:{" "}
           <select value={serieId} onChange={(e) => setSerieId(e.target.value)}
-            style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #cbd2e0", fontSize: 13, minWidth: 280 }}>
+            style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid var(--ec-border)", fontSize: 13, minWidth: 280 }}>
             {Object.entries(grupos).map(([fuente, items]) => (
               <optgroup key={fuente} label={text(fuente)}>
                 {items.map((it) => <option key={it.id} value={it.id}>{text(it.nombre)}</option>)}
@@ -47,7 +47,7 @@ export default function Proyecciones() {
         <label style={{ fontSize: 13 }}>
           {text("Horizonte")}:{" "}
           <select value={horizonte} onChange={(e) => setHorizonte(Number(e.target.value))}
-            style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #cbd2e0", fontSize: 13 }}>
+            style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid var(--ec-border)", fontSize: 13 }}>
             {HORIZONTES.map((h) => <option key={h} value={h}>{h} {text("años")}</option>)}
           </select>
         </label>
@@ -149,13 +149,13 @@ function MetricasModelos({ validacion, recomendado }) {
 
   return (
     <div style={{ marginTop: 18 }}>
-      <p style={{ fontSize: 12, fontWeight: 700, color: "#374151", margin: "0 0 8px" }}>
+      <p style={{ fontSize: 12, fontWeight: 700, color: "var(--ec-control-text)", margin: "0 0 8px" }}>
         {text("Comparativo de modelos — backtesting")}
       </p>
       <div style={{ overflowX: "auto" }}>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 11.5 }}>
           <thead>
-            <tr style={{ textAlign: "right", color: "#5a6473", borderBottom: "1px solid #e6eaf2" }}>
+            <tr style={{ textAlign: "right", color: "var(--ec-muted)", borderBottom: "1px solid var(--ec-border)" }}>
               <th style={{ padding: "7px 8px", textAlign: "left" }}>{text("Modelo")}</th>
               <th style={{ padding: "7px 8px" }}>MAE</th>
               <th style={{ padding: "7px 8px" }}>RMSE</th>
@@ -180,7 +180,7 @@ function MetricasModelos({ validacion, recomendado }) {
           </tbody>
         </table>
       </div>
-      <p style={{ fontSize: 11, color: "#6b7280", margin: "8px 0 0" }}>
+      <p style={{ fontSize: 11, color: "var(--ec-muted)", margin: "8px 0 0" }}>
         {text("Menor valor = menor error. La validación usa los últimos dos años disponibles como prueba.")}
       </p>
     </div>
@@ -192,14 +192,14 @@ function PibVsFmiPanel({ data }) {
   if (data?.error) return <ErrorMsg message={data.error} />;
   return (
     <div>
-      <p style={{ fontSize: 12, color: "#475569", margin: "0 0 12px", lineHeight: 1.5 }}>
+      <p style={{ fontSize: 12, color: "var(--ec-faint)", margin: "0 0 12px", lineHeight: 1.5 }}>
         {text("Proyección propia (método:")} {text(formatMetodo(data.metodo_sistema))}
         {") "}{text("contrastada contra el")} <strong>{text(data.fuente_externa)}</strong> {text("del FMI.")}
         {" "}{text("Diferencia absoluta promedio:")} <strong>{data.diferencia_absoluta_pct_promedio}%</strong>.
       </p>
       <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
         <thead>
-          <tr style={{ textAlign: "left", color: "#5a6473", borderBottom: "1px solid #eee" }}>
+          <tr style={{ textAlign: "left", color: "var(--ec-muted)", borderBottom: "1px solid var(--ec-border)" }}>
             <th style={{ padding: "6px 4px" }}>{text("Año")}</th>
             <th style={{ padding: "6px 4px", textAlign: "right" }}>{text("Sistema (USD)")}</th>
             <th style={{ padding: "6px 4px", textAlign: "right" }}>{text("FMI WEO (USD)")}</th>
@@ -208,7 +208,7 @@ function PibVsFmiPanel({ data }) {
         </thead>
         <tbody>
           {data.comparacion.map((f) => (
-            <tr key={f.anio} style={{ borderBottom: "1px solid #f5f5f5" }}>
+            <tr key={f.anio} style={{ borderBottom: "1px solid var(--ec-border)" }}>
               <td style={{ padding: "6px 4px", fontWeight: 600 }}>{f.anio}</td>
               <td style={{ padding: "6px 4px", textAlign: "right" }}>{formatNumber(f.sistema)}</td>
               <td style={{ padding: "6px 4px", textAlign: "right" }}>{formatNumber(f.fmi_weo)}</td>
@@ -219,7 +219,7 @@ function PibVsFmiPanel({ data }) {
           ))}
         </tbody>
       </table>
-      <p style={{ fontSize: 12, color: "#6b7280", margin: "10px 0 0", lineHeight: 1.5 }}>
+      <p style={{ fontSize: 12, color: "var(--ec-muted)", margin: "10px 0 0", lineHeight: 1.5 }}>
         {text("La cercanía con un pronóstico institucional independiente respalda la plausibilidad de la extrapolación propia; no implica que ambas vayan a cumplirse.")}
       </p>
     </div>
@@ -232,8 +232,8 @@ function MetaUitPanel({ data }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       {data.resultados.map((r) => (
-        <div key={r.serie_id} style={{ padding: "12px 14px", background: "#f8f8fc", borderRadius: 8 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: "#333", marginBottom: 6 }}>
+        <div key={r.serie_id} style={{ padding: "12px 14px", background: "var(--ec-control)", borderRadius: 8 }}>
+          <div style={{ fontSize: 12, fontWeight: 600, color: "var(--ec-text)", marginBottom: 6 }}>
             {text(r.indicador.replace(/ \(.*/, ""))}
           </div>
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
@@ -244,7 +244,7 @@ function MetaUitPanel({ data }) {
           </div>
         </div>
       ))}
-      <p style={{ fontSize: 12, color: "#6b7280", margin: 0, lineHeight: 1.5 }}>
+      <p style={{ fontSize: 12, color: "var(--ec-muted)", margin: 0, lineHeight: 1.5 }}>
         {text(data.referencia)} {text("La meta es un referente normativo, no un pronóstico.")}
       </p>
     </div>
@@ -262,14 +262,14 @@ function MetodologiaPanel({ data }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       <div style={{ padding: "12px 14px", background: colors.accentSoftBg, borderRadius: 8, border: `1px solid ${colors.accent}` }}>
-        <p style={{ fontSize: 13, margin: 0, color: "#1f2937", lineHeight: 1.5 }}>
+        <p style={{ fontSize: 13, margin: 0, color: "var(--ec-text)", lineHeight: 1.5 }}>
           <strong style={{ color: colors.warning }}>{text("Método recomendado:")}</strong> {text(formatMetodo(recomendado))}
           {" "}({text("menor error en backtesting")})
         </p>
       </div>
 
       <div>
-        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "#374151" }}>{text("Regresión lineal")}</p>
+        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "var(--ec-control-text)" }}>{text("Regresión lineal")}</p>
         <Stat label="Pendiente anual" value={`${reg.pendiente_anual} pp/año`} />
         <Stat label="R²" value={reg.r2} />
         <Stat label="p-value" value={reg.p_value} />
@@ -279,7 +279,7 @@ function MetodologiaPanel({ data }) {
       </div>
 
       <div>
-        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "#374151" }}>{text("Holt (suavizado exponencial)")}</p>
+        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "var(--ec-control-text)" }}>{text("Holt (suavizado exponencial)")}</p>
         {holt.error ? <p style={{ fontSize: 12, color: colors.danger }}>{text(holt.error)}</p> : (
           <>
             <Stat label="α (nivel)" value={holt.alpha} />
@@ -292,7 +292,7 @@ function MetodologiaPanel({ data }) {
       </div>
 
       <div>
-        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "#374151" }}>ARIMA</p>
+        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "var(--ec-control-text)" }}>ARIMA</p>
         {!arima || arima.error ? <p style={{ fontSize: 12, color: colors.danger }}>{text(arima?.error ?? "No disponible")}</p> : (
           <>
             <Stat label="Orden (p, d, q)" value={`(${arima.orden.join(", ")})`} />
@@ -304,7 +304,7 @@ function MetodologiaPanel({ data }) {
         )}
       </div>
 
-      <p style={{ fontSize: 12, color: "#6b7280", margin: 0 }}>
+      <p style={{ fontSize: 12, color: "var(--ec-muted)", margin: 0 }}>
         {text("Backtesting: se entrena con todos los datos excepto los últimos 2 años y se compara la predicción contra el valor real (MAE = error absoluto medio, MAPE = error porcentual absoluto medio). El orden ARIMA se selecciona por AIC entre candidatos aptos para series anuales cortas.")}
       </p>
     </div>
@@ -314,9 +314,9 @@ function MetodologiaPanel({ data }) {
 function Stat({ label, value }) {
   const { text } = useTranslation();
   return (
-    <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", borderBottom: "1px solid #f5f5f5" }}>
-      <span style={{ fontSize: 12, color: "#5a6473" }}>{text(label)}</span>
-      <span style={{ fontSize: 12, fontWeight: 600, color: "#333" }}>{text(String(value))}</span>
+    <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", borderBottom: "1px solid var(--ec-border)" }}>
+      <span style={{ fontSize: 12, color: "var(--ec-muted)" }}>{text(label)}</span>
+      <span style={{ fontSize: 12, fontWeight: 600, color: "var(--ec-text)" }}>{text(String(value))}</span>
     </div>
   );
 }
@@ -327,8 +327,8 @@ function CierreBrechaPanel({ data }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       {data.resultados.map((r) => (
-        <div key={r.indicador} style={{ padding: "12px 14px", background: "#f8f8fc", borderRadius: 8 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: "#333", marginBottom: 6 }}>
+        <div key={r.indicador} style={{ padding: "12px 14px", background: "var(--ec-control)", borderRadius: 8 }}>
+          <div style={{ fontSize: 12, fontWeight: 600, color: "var(--ec-text)", marginBottom: 6 }}>
             {text(r.indicador.replace(/ \(.*/, ""))}
           </div>
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
@@ -339,7 +339,7 @@ function CierreBrechaPanel({ data }) {
             <MiniStat label="Brecha proyectada 2030" value={`${r.brecha_proyectada_2030_pp} pp`} />
           </div>
           {!r.significativo && (
-            <p style={{ fontSize: 12, color: "#6b7280", margin: "8px 0 0" }}>
+            <p style={{ fontSize: 12, color: "var(--ec-muted)", margin: "8px 0 0" }}>
               {text(`⚠ La tendencia no es estadísticamente significativa (p = ${r.p_value}, R² = ${r.r2}), por lo que esta proyección debe interpretarse con cautela.`)}
             </p>
           )}
@@ -365,8 +365,8 @@ function MiniStat({ label, value }) {
   const { text } = useTranslation();
   return (
     <div>
-      <div style={{ fontSize: 12, color: "#6b7280", textTransform: "uppercase", letterSpacing: 0.5 }}>{text(label)}</div>
-      <div style={{ fontSize: 14, fontWeight: 700, color: "#1a1a2e" }}>{text(String(value))}</div>
+      <div style={{ fontSize: 12, color: "var(--ec-muted)", textTransform: "uppercase", letterSpacing: 0.5 }}>{text(label)}</div>
+      <div style={{ fontSize: 14, fontWeight: 700, color: "var(--ec-ink)" }}>{text(String(value))}</div>
     </div>
   );
 }
@@ -376,14 +376,14 @@ function RegresionPanel({ data }) {
   if (data?.error) return <ErrorMsg message={data.error} />;
   return (
     <div>
-      <p style={{ fontSize: 12, color: "#475569", margin: "0 0 12px" }}>
+      <p style={{ fontSize: 12, color: "var(--ec-faint)", margin: "0 0 12px" }}>
         {text("Variable dependiente:")} <strong>{text(data.variable_dependiente)}</strong> ·
         N = {data.n_observaciones} ({data.anios.min}-{data.anios.max}) ·
         R² = {data.r2} ({text("ajustado")} {data.r2_ajustado})
       </p>
       <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
         <thead>
-          <tr style={{ textAlign: "left", color: "#5a6473", borderBottom: "1px solid #eee" }}>
+          <tr style={{ textAlign: "left", color: "var(--ec-muted)", borderBottom: "1px solid var(--ec-border)" }}>
             <th style={{ padding: "6px 4px" }}>{text("Variable")}</th>
             <th style={{ padding: "6px 4px", textAlign: "right" }}>{text("Coeficiente")}</th>
             <th style={{ padding: "6px 4px", textAlign: "right" }}>p-value</th>
@@ -391,7 +391,7 @@ function RegresionPanel({ data }) {
         </thead>
         <tbody>
           {data.coeficientes.map((c) => (
-            <tr key={c.codigo} style={{ borderBottom: "1px solid #f5f5f5" }}>
+            <tr key={c.codigo} style={{ borderBottom: "1px solid var(--ec-border)" }}>
               <td style={{ padding: "6px 4px" }}>{text(c.variable)}</td>
               <td style={{ padding: "6px 4px", textAlign: "right", fontWeight: 600 }}>{c.coeficiente}</td>
               <td style={{ padding: "6px 4px", textAlign: "right", fontWeight: 600, color: c.significativo ? colors.positive : colors.neutral }}>
@@ -401,7 +401,7 @@ function RegresionPanel({ data }) {
           ))}
         </tbody>
       </table>
-      <p style={{ fontSize: 12, color: "#5a6473", margin: "12px 0 0", lineHeight: 1.5 }}>
+      <p style={{ fontSize: 12, color: "var(--ec-muted)", margin: "12px 0 0", lineHeight: 1.5 }}>
         {text(data.interpretacion)}
       </p>
     </div>

@@ -105,7 +105,7 @@ export function EmptyState({ message = "Sin datos para este filtro." }) {
     <div style={{
       minHeight: 160, display: "flex", alignItems: "center", justifyContent: "center",
       color: colors.muted, fontSize: font.label, border: `1px dashed ${colors.border}`,
-      borderRadius: 8, background: "#fafbfe",
+      borderRadius: 8, background: "var(--ec-control)",
     }}>
       {text(message)}
     </div>
@@ -178,8 +178,8 @@ export function ErrorMsg({ message }) {
   const { t, text } = useTranslation();
   return (
     <div role="alert" aria-live="assertive" style={{
-      background: "#fdecef", color: colors.danger, padding: 16, borderRadius: 8,
-      border: "1px solid #f6c2cd", fontSize: font.label, fontWeight: 500,
+      background: "var(--ec-error-bg)", color: colors.danger, padding: 16, borderRadius: 8,
+      border: "1px solid var(--ec-error-border)", fontSize: font.label, fontWeight: 500,
     }}>
       {t("error")}: {text(message)}
     </div>
@@ -204,7 +204,7 @@ function segmentedButtonStyle(active) {
     borderRadius: 8,
     border: `1px solid ${active ? colors.brand : colors.border}`,
     background: active ? colors.brand : colors.surface,
-    color: active ? "#fff" : colors.controlText,
+    color: active ? "var(--ec-active-text)" : colors.controlText,
     fontSize: font.body,
     fontWeight: 700,
     cursor: "pointer",
