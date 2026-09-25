@@ -26,7 +26,7 @@ compartido, y no como una particularidad aislada del país.
 
 En el Ecuador, el acceso a recursos tecnológicos ha crecido de forma sostenida pero desigual.
 Para 2025, el 71,3 % de los hogares disponía de acceso a internet y el 80,1 % de las personas
-lo utilizaba (INEC, 2025), cifras que representan máximos históricos frente al 45,6 % de uso de
+lo utilizaba (Instituto Nacional de Estadística y Censos [INEC], 2025b), cifras que representan máximos históricos frente al 45,6 % de uso de
 internet registrado apenas una década antes, en 2014. Sin embargo, ese promedio nacional convive
 con desigualdades pronunciadas: en el mismo año, el acceso de los hogares urbanos (76,6 %)
 superaba en casi 18 puntos porcentuales al de los hogares rurales (58,7 %), y persisten

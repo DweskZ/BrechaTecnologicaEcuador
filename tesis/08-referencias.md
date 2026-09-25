@@ -1,8 +1,5 @@
 # Referencias
 
-> APA 7, orden alfabético por autor personal o institucional, sangría francesa. **Solo lo
-> efectivamente citado en el texto**; y todo lo citado debe estar aquí.
-
 Banco Mundial. (2024). *Economía digital para América Latina y el Caribe: Diagnóstico de país, Ecuador*. https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099028101262416449
 
 Banco Mundial. (2026). *World Development Indicators* [Conjunto de datos]. https://data.worldbank.org/indicator
@@ -25,7 +22,7 @@ Cruz-Jesus, F., Vicente, M. R., Bacao, F., & Oliveira, T. (2016). The education-
 
 Draper, N. R., & Smith, H. (1998). *Applied regression analysis* (3.ª ed.). Wiley.
 
-Fondo Monetario Internacional. (2026). *World Economic Outlook database: Abril de 2026* [Conjunto de datos]. International Monetary Fund. https://www.imf.org/en/Publications/WEO
+Fondo Monetario Internacional. (2026). *World Economic Outlook database: Abril de 2026* [Conjunto de datos]. https://data.imf.org/Datasets/WEO
 
 Gujarati, D. N., & Porter, D. C. (2009). *Basic econometrics* (5.ª ed.). McGraw-Hill.
 
@@ -39,13 +36,13 @@ Hosmer, D. W., Lemeshow, S., & Sturdivant, R. X. (2013). *Applied logistic regre
 
 Hyndman, R. J., & Athanasopoulos, G. (2021). *Forecasting: Principles and practice* (3.ª ed.). OTexts. https://otexts.com/fpp3/
 
-Instituto Nacional de Estadística y Censos. (2025). *Pobreza por ingresos: Resultados diciembre 2025* [Conjunto de datos]. https://www.ecuadorencifras.gob.ec/pobreza-por-ingresos/
+Instituto Nacional de Estadística y Censos. (2025a). *Pobreza por ingresos: Resultados diciembre 2025* [Conjunto de datos]. https://www.ecuadorencifras.gob.ec/pobreza-por-ingresos/
 
-Instituto Nacional de Estadística y Censos. (2025). *Tecnologías de la Información y Comunicación (TIC): Resultados julio 2025* [Conjunto de datos]. https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic
+Instituto Nacional de Estadística y Censos. (2025b). *Tecnologías de la Información y Comunicación (TIC): Resultados julio 2025* [Conjunto de datos]. https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic
 
 International Telecommunication Union. (2023). *Measuring digital development: Facts and figures 2023*. https://www.itu.int/en/ITU-D/Statistics/Pages/facts/default.aspx
 
-International Telecommunication Union & Office of the Secretary-General's Envoy on Technology. (2022). *Achieving universal and meaningful digital connectivity: Setting a baseline and targets for 2030*. ITU. https://www.itu.int/itu-d/meetings/statistics/umc2030/
+International Telecommunication Union & Office of the Secretary-General's Envoy on Technology. (2022). *Achieving universal and meaningful digital connectivity: Setting a baseline and targets for 2030*. https://www.itu.int/itu-d/meetings/statistics/wp-content/uploads/sites/8/2022/04/UniversalMeaningfulDigitalConnectivityTargets2030.pdf
 
 James, G., Witten, D., Hastie, T., & Tibshirani, R. (2021). *An introduction to statistical learning: With applications in R* (2.ª ed.). Springer. https://doi.org/10.1007/978-1-0716-1418-1
 
@@ -55,7 +52,7 @@ MacQueen, J. (1967). Some methods for classification and analysis of multivariat
 
 Martin, R. C. (2017). *Clean architecture: A craftsman's guide to software structure and design*. Prentice Hall.
 
-Ministerio de Telecomunicaciones y de la Sociedad de la Información. (2022). *Agenda de Transformación Digital del Ecuador 2022-2025* (Acuerdo No. MINTEL-MINTEL-2022-022). https://www.telecomunicaciones.gob.ec/wp-content/uploads/2022/08/Acuerdo-Nro.-MINTEL-MINTEL-2022-022-Agenda-de-Transformacion-Digital.pdf
+Ministerio de Telecomunicaciones y de la Sociedad de la Información. (2022). *Agenda de Transformación Digital del Ecuador 2022–2025*. https://www.telecomunicaciones.gob.ec/wp-content/uploads/2022/08/Agenda-transformacion-digital-2022-2025.pdf
 
 Mocnik, D., & Sirec, K. (2010). The determinants of Internet use controlling for income level: Cross-country empirical evidence. *Information Economics and Policy, 22*(3), 243–256. https://doi.org/10.1016/j.infoecopol.2010.01.002
 
@@ -65,7 +62,7 @@ Muñoz Olvera, E. Y., Jácome Bastidas, E. G., & Medina Espinoza, G. J. (2024). 
 
 Norris, P. (2001). *Digital divide: Civic engagement, information poverty, and the Internet worldwide*. Cambridge University Press. https://doi.org/10.1017/CBO9781139164887
 
-OpenAI. (2026). *ChatGPT — Pricing* [plan Plus, 20 USD al mes]. Recuperado el 19 de julio de 2026, de https://openai.com/chatgpt/pricing/
+OpenAI. (2026). *ChatGPT pricing* [plan Plus, 20 USD al mes]. Recuperado el 24 de septiembre de 2026, de https://openai.com/chatgpt/pricing/
 
 Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830. https://jmlr.org/papers/v12/pedregosa11a.html
 

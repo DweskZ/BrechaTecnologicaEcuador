@@ -23,8 +23,8 @@ problema estructural compartido y no como una anomalía aislada (§2.1.2).
 distribuido de forma desigual entre áreas geográficas, niveles de ingreso y grupos
 étnicos. En 2025, mientras el 76,6 % de los hogares urbanos disponía de acceso a internet,
 en el área rural la cifra descendía al 58,7 %, una diferencia de 17,9 puntos porcentuales
-(INEC, 2025). Simultáneamente, persisten factores socioeconómicos como la pobreza por
-ingresos —cuya incidencia nacional fue del 21,4 % en diciembre de 2025 (INEC, 2025)— y una
+(INEC, 2025b). Simultáneamente, persisten factores socioeconómicos como la pobreza por
+ingresos —cuya incidencia nacional fue del 21,4 % en diciembre de 2025 (INEC, 2025a)— y una
 tasa de desempleo del 2,6 % que convive con niveles altos de subempleo, que limitarían la
 capacidad de los hogares para adquirir dispositivos y contratar servicios de conectividad.
 A esto se suma una dimensión territorial poco explorada: la desagregación por provincia

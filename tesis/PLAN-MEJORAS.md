@@ -1,5 +1,10 @@
 # Plan de mejoras y cierre — Revisión de alineación (1 de julio de 2026)
 
+> **Archivo histórico.** Los puntos B.4–B.7, la ampliación de capítulos, el VIF, el mapa
+> provincial y las URL específicas ya se incorporaron posteriormente. Consultar
+> `README.md` para el estado actual. Permanecen por cerrar los datos personales,
+> firmas y la validación del formato institucional para la entrega.
+
 > **Actualización (5 de julio de 2026) — ampliación con aprendizaje automático.** A partir de
 > la recomendación del tutor ("entrenar un modelo y compararlo con predicciones externas"),
 > se ejecutó una ampliación mayor, ya integrada en el sistema y en el documento:

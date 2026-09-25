@@ -172,9 +172,9 @@ completo en `data/metadata/PROCESO_LIMPIEZA.md`.
   estimada sobre los años en que las cuatro series tienen dato simultáneo; se reporta el
   coeficiente, el error estándar, el valor *p* y el factor de inflación de la varianza (VIF)
   de cada predictor (§2.2.3), además de la significancia global del modelo (*p* < 0,05).
-- **Prospectivo:** dos métodos independientes por serie —regresión lineal con intervalos de
-  predicción al 80 % y 95 % (fórmula de Draper y Smith, 1998) y suavizado exponencial doble
-  de Holt (`statsmodels.tsa.holtwinters.Holt`)—, entre los que se elige el de menor error en
+- **Prospectivo:** cuatro métodos por serie —regresión lineal con intervalos de
+  predicción al 80 % y 95 % (fórmula de Draper y Smith, 1998), suavizado exponencial doble
+  de Holt (`statsmodels.tsa.holtwinters.Holt`), ARIMA y media móvil—, entre los que se elige el de menor error en
   un *backtesting*: se reentrena cada modelo omitiendo los últimos dos años observados, se
   proyectan esos años y se comparan contra el valor real mediante el error absoluto medio
   (MAE) y el error porcentual absoluto medio (MAPE). Sobre el método recomendado se

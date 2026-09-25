@@ -8,9 +8,8 @@ Referencias en APA 7 automáticas vía `biblatex-apa` + `biber`.
 ```
 latex/
 ├── main.tex                     # documento maestro (portada, índices, \input de capítulos, bibliografía)
-├── referencias.bib              # 42 referencias en BibTeX (fuente única de citas)
-├── capitulos/
-│   └── 01-introduccion.tex      # PRUEBA convertida (las demás se agregan al confirmar que compila)
+├── referencias.bib              # referencias en BibTeX
+├── capitulos/                   # capítulos convertidos del texto principal
 └── README.md
 ```
 
@@ -51,8 +50,8 @@ El PDF resultante es `main.pdf`.
 
 - [x] Andamiaje (`main.tex`), preámbulo, portada, índices.
 - [x] `referencias.bib` — 42 referencias.
-- [x] Capítulo de prueba: Introducción.
-- [ ] Capítulos 00 (preliminares/resumen), 02–08 — pendientes de convertir.
+- [x] Preliminares, capítulos 01–09 y bibliografía enlazados en `main.tex`.
+- [ ] Compilación completa y revisión visual del PDF LaTeX aún no verificadas en este equipo.
 
 ## Notas
 
@@ -60,7 +59,7 @@ El PDF resultante es `main.pdf`.
   preliminares de certificación/autoría suelen tener formato institucional oficial).
 - Las siglas institucionales (CEPAL, INEC, ITU, MINTEL, ULEAM, FMI) usan `shortauthor`
   en el `.bib` para que APA muestre la sigla; ajustar si el tutor prefiere el nombre completo.
-- Los datos administrativos de la portada (facultad, carrera, título, tutor) están como
-  `[marcadores]` en `main.tex` — completarlos antes de la entrega.
+- El nombre del tutor, las cédulas, las firmas y la integración del tribunal siguen
+  pendientes de confirmación en los preliminares.
 - Las referencias cruzadas internas (§X.Y) están como texto hasta convertir todos los
   capítulos y colocar sus `\label`.

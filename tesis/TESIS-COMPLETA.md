@@ -1,9 +1,9 @@
-﻿# Documento consolidado de tesis
+# Documento consolidado de tesis
 
-> **TÃ­tulo:** AnalÃ­tica de datos sobre factores socioeconÃ³micos y su impacto en el acceso a recursos tecnolÃ³gicos en el Ecuador  
-> **Autores:** Luis Emilio Figueroa Arteaga Â· Carlos Chile Silva Â· **InstituciÃ³n:** ULEAM
-> **Generado:** 2026-07-23 â€” consolidaciÃ³n automÃ¡tica de los capÃ­tulos en `tesis/`.  
-> Para editar, modifique el archivo de capÃ­tulo correspondiente y vuelva a ejecutar `consolidar.ps1`.
+> **Título:** Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador  
+> **Autores:** Luis Emilio Figueroa Arteaga · Carlos Chile Silva · **Institución:** ULEAM
+> **Generado:** 2026-09-24 — consolidación automática de los capítulos en `tesis/`.  
+> Para editar, modifique el archivo de capítulo correspondiente y vuelva a ejecutar `consolidar.ps1`.
 
 ---
 
@@ -261,7 +261,7 @@ compartido, y no como una particularidad aislada del país.
 
 En el Ecuador, el acceso a recursos tecnológicos ha crecido de forma sostenida pero desigual.
 Para 2025, el 71,3 % de los hogares disponía de acceso a internet y el 80,1 % de las personas
-lo utilizaba (INEC, 2025), cifras que representan máximos históricos frente al 45,6 % de uso de
+lo utilizaba (Instituto Nacional de Estadística y Censos [INEC], 2025b), cifras que representan máximos históricos frente al 45,6 % de uso de
 internet registrado apenas una década antes, en 2014. Sin embargo, ese promedio nacional convive
 con desigualdades pronunciadas: en el mismo año, el acceso de los hogares urbanos (76,6 %)
 superaba en casi 18 puntos porcentuales al de los hogares rurales (58,7 %), y persisten
@@ -359,8 +359,8 @@ problema estructural compartido y no como una anomalía aislada (§2.1.2).
 distribuido de forma desigual entre áreas geográficas, niveles de ingreso y grupos
 étnicos. En 2025, mientras el 76,6 % de los hogares urbanos disponía de acceso a internet,
 en el área rural la cifra descendía al 58,7 %, una diferencia de 17,9 puntos porcentuales
-(INEC, 2025). Simultáneamente, persisten factores socioeconómicos como la pobreza por
-ingresos —cuya incidencia nacional fue del 21,4 % en diciembre de 2025 (INEC, 2025)— y una
+(INEC, 2025b). Simultáneamente, persisten factores socioeconómicos como la pobreza por
+ingresos —cuya incidencia nacional fue del 21,4 % en diciembre de 2025 (INEC, 2025a)— y una
 tasa de desempleo del 2,6 % que convive con niveles altos de subempleo, que limitarían la
 capacidad de los hogares para adquirir dispositivos y contratar servicios de conectividad.
 A esto se suma una dimensión territorial poco explorada: la desagregación por provincia
@@ -1176,9 +1176,9 @@ completo en `data/metadata/PROCESO_LIMPIEZA.md`.
   estimada sobre los años en que las cuatro series tienen dato simultáneo; se reporta el
   coeficiente, el error estándar, el valor *p* y el factor de inflación de la varianza (VIF)
   de cada predictor (§2.2.3), además de la significancia global del modelo (*p* < 0,05).
-- **Prospectivo:** dos métodos independientes por serie —regresión lineal con intervalos de
-  predicción al 80 % y 95 % (fórmula de Draper y Smith, 1998) y suavizado exponencial doble
-  de Holt (`statsmodels.tsa.holtwinters.Holt`)—, entre los que se elige el de menor error en
+- **Prospectivo:** cuatro métodos por serie —regresión lineal con intervalos de
+  predicción al 80 % y 95 % (fórmula de Draper y Smith, 1998), suavizado exponencial doble
+  de Holt (`statsmodels.tsa.holtwinters.Holt`), ARIMA y media móvil—, entre los que se elige el de menor error en
   un *backtesting*: se reentrena cada modelo omitiendo los últimos dos años observados, se
   proyectan esos años y se comparan contra el valor real mediante el error absoluto medio
   (MAE) y el error porcentual absoluto medio (MAPE). Sobre el método recomendado se
@@ -1630,27 +1630,30 @@ mecanismo causal demostrado.
 
 ### 4.4.1 Proyección de los principales indicadores
 
-Se proyectaron los principales indicadores de acceso hacia el año 2030 mediante dos métodos
-—regresión lineal y suavizado exponencial de Holt—, seleccionando para cada serie el método
+Se proyectaron los principales indicadores de acceso hacia el año 2030 mediante cuatro métodos
+—regresión lineal, suavizado exponencial de Holt, ARIMA y media móvil—, seleccionando para cada serie el método
 con menor error en la validación por backtesting (entrenamiento sin los dos últimos años y
 evaluación mediante MAE y MAPE). Para el uso de internet por personas, el método recomendado
 fue la regresión lineal (MAPE = 0,3 %), que proyecta alcanzar el 95,4 % en 2030 en el
 escenario tendencial (intervalo de escenarios entre 90,5 % y 100 %). Para el acceso de los
-hogares, el método recomendado fue Holt (MAPE = 1,2 %), con una proyección tendencial de
-90,8 % en 2030 (entre 83,5 % y 94,5 %). La tenencia de teléfono inteligente se proyecta hacia
-el 82,3 % en 2030 (ver Tabla 7).
+hogares, el método recomendado fue ARIMA (MAPE = 0,76 %), con una proyección tendencial de
+94,5 % en 2030 (entre 83,5 % y 94,5 %). La tenencia de teléfono inteligente se proyecta hacia
+el 68,6 % en 2030 mediante ARIMA (ver Tabla 7).
 
 > **Tabla 7.** *Proyección de los indicadores de acceso al año 2030 (escenarios).*
 
 | Indicador | 2025 (obs.) | 2030 pesimista | 2030 tendencial | 2030 optimista | Método | MAPE (%) |
 |---|---|---|---|---|---|---|
 | Personas que usan internet (%) | 80,1 | 90,5 | 95,4 | 100,0 | Regresión lineal | 0,3 |
-| Hogares con acceso a internet (%) | 71,3 | 83,5 | 90,8 | 94,5 | Holt | 1,2 |
-| Personas con teléfono inteligente (%) | 59,3 | 74,4 | 82,3 | 93,5 | Holt | 8,6 |
+| Hogares con acceso a internet (%) | 71,3 | 83,5 | 94,5 | 94,5 | ARIMA | 0,76 |
+| Personas con teléfono inteligente (%) | 59,3 | 68,6 | 68,6 | 93,5 | ARIMA | 2,75 |
 
 *Nota.* Elaboración propia. Los escenarios optimista y pesimista corresponden a los límites
-del intervalo de predicción al 80 % de la regresión lineal; el escenario tendencial usa el
-método recomendado por backtesting. Los valores se acotan a un máximo de 100 %.
+del intervalo de predicción al 80 % de la regresión lineal y se expanden cuando es necesario
+para contener la proyección del método recomendado por *backtesting*. La coincidencia de
+dos escenarios refleja que la banda lineal queda por completo a un lado de la proyección
+central, por lo que no debe interpretarse como una distribución probabilística calibrada.
+Los porcentajes se interpretan dentro del rango 0–100 %.
 
 El analfabetismo digital, por su parte, tiende a la práctica erradicación hacia finales de la
 década (proyección lineal cercana a 0 % en 2030). Esta proyección, sin embargo, presenta un
@@ -1704,14 +1707,14 @@ Envoy on Technology, 2022).
 
 Para valorar la plausibilidad de las proyecciones propias, estas se contrastaron con dos
 referencias externas independientes. La primera es un contraste contra un **pronóstico
-institucional**: la proyección del PIB per cápita generada por el sistema (método de Holt,
+institucional**: la proyección del PIB per cápita generada por el sistema (método ARIMA,
 seleccionado por backtesting) se comparó con la del *World Economic Outlook* de abril de
 2026 del Fondo Monetario Internacional, que constituye el pronóstico macroeconómico de
 referencia a nivel internacional. Ambas trayectorias resultan consistentes: la diferencia
-absoluta promedio en el período 2025–2030 es de 3,6 %, con una divergencia que crece
-gradualmente desde −1,3 % en 2025 hasta −5,3 % en 2030 (ver Tabla 8). La proyección propia
+absoluta promedio en el período 2025–2030 es de 5,97 %, con una divergencia que crece
+gradualmente desde −2,09 % en 2025 hasta −9,09 % en 2030 (ver Tabla 8). La proyección propia
 es sistemáticamente más conservadora que la del FMI —lo esperable, dado que el método de
-Holt extrapola la tendencia histórica observada sin incorporar los supuestos de política
+ARIMA extrapola la serie histórica observada sin incorporar los supuestos de política
 económica que el FMI sí modela—, pero se mantiene en el mismo orden de magnitud y con la
 misma dirección, lo que respalda que el módulo prospectivo del sistema produce
 extrapolaciones plausibles y no artefactos del método.
@@ -1719,14 +1722,14 @@ extrapolaciones plausibles y no artefactos del método.
 > **Tabla 8.** *Proyección propia del PIB per cápita frente al World Economic Outlook del
 > FMI (USD corrientes).*
 
-| Año | Sistema (Holt) | FMI WEO (abr. 2026) | Diferencia (%) |
+| Año | Sistema (ARIMA) | FMI WEO (abr. 2026) | Diferencia (%) |
 |---|---|---|---|
-| 2025 | 7 103,6 | 7 198,6 | −1,3 |
-| 2026 | 7 332,4 | 7 574,9 | −3,2 |
-| 2027 | 7 561,3 | 7 839,4 | −3,6 |
-| 2028 | 7 790,1 | 8 102,7 | −3,9 |
-| 2029 | 8 019,0 | 8 389,9 | −4,4 |
-| 2030 | 8 247,8 | 8 706,5 | −5,3 |
+| 2025 | 7 048,1 | 7 198,6 | −2,09 |
+| 2026 | 7 221,5 | 7 574,9 | −4,66 |
+| 2027 | 7 394,9 | 7 839,4 | −5,67 |
+| 2028 | 7 568,3 | 8 102,7 | −6,60 |
+| 2029 | 7 741,7 | 8 389,9 | −7,73 |
+| 2030 | 7 915,1 | 8 706,5 | −9,09 |
 
 *Nota.* Elaboración propia a partir de FMI (2026). La proyección propia parte del último
 dato observado del Banco Mundial (2024); la del FMI incorpora estimaciones y supuestos de
@@ -1742,8 +1745,8 @@ cumplida" a partir del 95 % (ITU & Office of the Secretary-General's Envoy on Te
 escenario tendencial del sistema (96,1 % en 2030, serie del Banco Mundial) alcanzaría el
 umbral del 95 % precisamente en 2030, por lo que el Ecuador cumpliría la meta si la
 tendencia se sostiene; en cambio, en el **acceso de los hogares**, el escenario tendencial
-(90,8 % en 2030) quedaría por debajo del umbral, que solo se alcanzaría hacia 2032, y el
-escenario pesimista lo situaría aún más lejos (83,5 % en 2030). Conviene subrayar la
+(94,45 % en 2030) quedaría ligeramente por debajo del umbral, que se alcanzaría hacia 2031, y el
+escenario pesimista lo situaría más lejos (83,47 % en 2030). Conviene subrayar la
 naturaleza distinta de ambos contrastes: la comparación con el FMI valida el método (dos
 pronósticos independientes convergen), mientras que la meta UIT valora la suficiencia del
 ritmo (a dónde debería llegar el país); que el primero sea favorable y el segundo solo
@@ -1851,7 +1854,7 @@ capturar no linealidades, no supera de forma material al modelo lineal.
 | Sensibilidad | 0,926 | 0,934 |
 | F1 | 0,864 | 0,862 |
 
-*Nota.* Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025). Partición
+*Nota.* Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025b). Partición
 75 % entrenamiento / 25 % prueba, estratificada por la variable objetivo; semilla fija para
 reproducibilidad. La sensibilidad elevada y la menor especificidad reflejan que la clase
 mayoritaria es tener acceso (71,4 % ponderado): los modelos aciertan más al identificar
@@ -1863,7 +1866,7 @@ capacidad discriminativa reportada en la Tabla 10 y la práctica equivalencia en
 logística y el bosque aleatorio.
 
 > **Figura 5.** *Curva ROC del modelo de acceso a internet del hogar (2025).* *Nota.
-> Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025).*
+> Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025b).*
 
 ![Figura 5. Curva ROC del modelo de acceso a internet del hogar](figuras/figura4_roc.png)
 
@@ -1937,7 +1940,7 @@ está bien calibrado y no solo ordena correctamente los casos.
 | Urbano · jefe instrucción media · ingreso medio | 87,3 | 85,0 | 85,9 | 1 149 |
 | Urbano · jefe instrucción superior · ingreso alto (Q4) | 90,7 | 91,5 | 88,5 | 1 047 |
 
-*Nota.* Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025), ponderados por el
+*Nota.* Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025b), ponderados por el
 factor de expansión. La probabilidad predicha es el promedio ponderado de la probabilidad que
 cada modelo asigna a los hogares que cumplen el perfil; "ingreso bajo/alto" corresponde al
 primer y al cuarto cuartil del ingreso per cápita del hogar. La cercanía entre la probabilidad
@@ -1945,7 +1948,7 @@ predicha y el acceso observado indica una buena calibración del modelo.
 
 > **Figura 6.** *Determinantes socioeconómicos del acceso a internet del hogar según la
 > regresión logística y el Random Forest (2025).* (Página *Modelo IA* del sistema; ver Anexo
-> G.) *Nota. Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025).*
+> G.) *Nota. Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025b).*
 
 ![Figura 6. Determinantes socioeconómicos del acceso a internet del hogar según ambos modelos](figuras/figura5_modelo_ml.png)
 
@@ -2031,7 +2034,7 @@ directamente accionable que el promedio nacional oculta.
 
 > **Figura 7.** *Mapa de los perfiles territoriales de brecha digital identificados por
 > K-means (2025).* *Nota. Elaboración propia a partir de la re-agregación de microdatos
-> ENEMDU-TIC (INEC, 2025); límites provinciales de geoBoundaries.*
+> ENEMDU-TIC (INEC, 2025b); límites provinciales de geoBoundaries.*
 
 ![Figura 7. Mapa de los perfiles territoriales de brecha digital identificados por K-means](figuras/figura6_clusters.png)
 
@@ -2388,14 +2391,14 @@ observación teórica en una implicación de política concreta.
 
 La validación externa (§4.4.3) fortalece la credibilidad de estas extrapolaciones por dos
 vías complementarias. Por un lado, la proyección propia del PIB per cápita converge con el
-pronóstico independiente del FMI (diferencia absoluta promedio de 3,6 % en 2025–2030), lo que
+pronóstico independiente del FMI (diferencia absoluta promedio de 5,97 % en 2025–2030), lo que
 indica que el módulo prospectivo no produce artefactos del método sino trayectorias del mismo
 orden que las de un organismo especializado; la ligera posición conservadora de la proyección
 propia es coherente con su naturaleza puramente extrapolativa. Por otro lado, el contraste con
 las metas de conectividad universal al 2030 de la UIT y la ONU arroja un resultado dual que
 enriquece la lectura de política: el uso individual de internet alcanzaría el umbral del 95 %
-justo en 2030, pero el acceso de los hogares quedaría por debajo (90,8 %), y no lo alcanzaría
-hasta cerca de 2032. Esta asimetría entre persona y hogar es consistente con el peso de la
+justo en 2030, pero el acceso de los hogares quedaría ligeramente por debajo (94,45 %), y no lo alcanzaría
+hasta cerca de 2031. Esta asimetría entre persona y hogar es consistente con el peso de la
 brecha territorial y rural documentada en §4.2 y §4.6: las personas pueden conectarse por vías
 individuales (datos móviles) antes de que sus hogares dispongan de una conexión fija, de modo
 que la meta más exigente —y la que mejor refleja la infraestructura— sigue requiriendo
@@ -2533,9 +2536,9 @@ acceso tecnológico, sin que ello autorice a inferir causalidad.
 
 **C4 (responde a OE4 — futuro).** De mantenerse las tendencias, los principales indicadores de
 acceso continuarían creciendo hacia 2030 (uso de internet por encima del 95 % y acceso de
-hogares en torno al 91 % en el escenario tendencial). La validación externa respalda la
+hogares en torno al 94,5 % en el escenario tendencial). La validación externa respalda la
 plausibilidad de estas proyecciones —la trayectoria propia del PIB per cápita converge con el
-pronóstico independiente del FMI, con una diferencia promedio de 3,6 %— y, a la vez, califica
+pronóstico independiente del FMI, con una diferencia absoluta promedio de 5,97 %— y, a la vez, califica
 su suficiencia frente a las metas de conectividad universal de la UIT y la ONU: el uso
 individual alcanzaría el umbral del 95 % en 2030, pero el acceso de los hogares quedaría por
 debajo de la meta. Además, el horizonte de cierre de la brecha urbano-rural es lejano e
@@ -2633,9 +2636,6 @@ artefacto académico reproducible a herramienta institucional de consulta y apoy
 
 # Referencias
 
-> APA 7, orden alfabético por autor personal o institucional, sangría francesa. **Solo lo
-> efectivamente citado en el texto**; y todo lo citado debe estar aquí.
-
 Banco Mundial. (2024). *Economía digital para América Latina y el Caribe: Diagnóstico de país, Ecuador*. https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099028101262416449
 
 Banco Mundial. (2026). *World Development Indicators* [Conjunto de datos]. https://data.worldbank.org/indicator
@@ -2658,7 +2658,7 @@ Cruz-Jesus, F., Vicente, M. R., Bacao, F., & Oliveira, T. (2016). The education-
 
 Draper, N. R., & Smith, H. (1998). *Applied regression analysis* (3.ª ed.). Wiley.
 
-Fondo Monetario Internacional. (2026). *World Economic Outlook database: Abril de 2026* [Conjunto de datos]. International Monetary Fund. https://www.imf.org/en/Publications/WEO
+Fondo Monetario Internacional. (2026). *World Economic Outlook database: Abril de 2026* [Conjunto de datos]. https://data.imf.org/Datasets/WEO
 
 Gujarati, D. N., & Porter, D. C. (2009). *Basic econometrics* (5.ª ed.). McGraw-Hill.
 
@@ -2672,13 +2672,13 @@ Hosmer, D. W., Lemeshow, S., & Sturdivant, R. X. (2013). *Applied logistic regre
 
 Hyndman, R. J., & Athanasopoulos, G. (2021). *Forecasting: Principles and practice* (3.ª ed.). OTexts. https://otexts.com/fpp3/
 
-Instituto Nacional de Estadística y Censos. (2025). *Pobreza por ingresos: Resultados diciembre 2025* [Conjunto de datos]. https://www.ecuadorencifras.gob.ec/pobreza-por-ingresos/
+Instituto Nacional de Estadística y Censos. (2025a). *Pobreza por ingresos: Resultados diciembre 2025* [Conjunto de datos]. https://www.ecuadorencifras.gob.ec/pobreza-por-ingresos/
 
-Instituto Nacional de Estadística y Censos. (2025). *Tecnologías de la Información y Comunicación (TIC): Resultados julio 2025* [Conjunto de datos]. https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic
+Instituto Nacional de Estadística y Censos. (2025b). *Tecnologías de la Información y Comunicación (TIC): Resultados julio 2025* [Conjunto de datos]. https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic
 
 International Telecommunication Union. (2023). *Measuring digital development: Facts and figures 2023*. https://www.itu.int/en/ITU-D/Statistics/Pages/facts/default.aspx
 
-International Telecommunication Union & Office of the Secretary-General's Envoy on Technology. (2022). *Achieving universal and meaningful digital connectivity: Setting a baseline and targets for 2030*. ITU. https://www.itu.int/itu-d/meetings/statistics/umc2030/
+International Telecommunication Union & Office of the Secretary-General's Envoy on Technology. (2022). *Achieving universal and meaningful digital connectivity: Setting a baseline and targets for 2030*. https://www.itu.int/itu-d/meetings/statistics/wp-content/uploads/sites/8/2022/04/UniversalMeaningfulDigitalConnectivityTargets2030.pdf
 
 James, G., Witten, D., Hastie, T., & Tibshirani, R. (2021). *An introduction to statistical learning: With applications in R* (2.ª ed.). Springer. https://doi.org/10.1007/978-1-0716-1418-1
 
@@ -2688,7 +2688,7 @@ MacQueen, J. (1967). Some methods for classification and analysis of multivariat
 
 Martin, R. C. (2017). *Clean architecture: A craftsman's guide to software structure and design*. Prentice Hall.
 
-Ministerio de Telecomunicaciones y de la Sociedad de la Información. (2022). *Agenda de Transformación Digital del Ecuador 2022-2025* (Acuerdo No. MINTEL-MINTEL-2022-022). https://www.telecomunicaciones.gob.ec/wp-content/uploads/2022/08/Acuerdo-Nro.-MINTEL-MINTEL-2022-022-Agenda-de-Transformacion-Digital.pdf
+Ministerio de Telecomunicaciones y de la Sociedad de la Información. (2022). *Agenda de Transformación Digital del Ecuador 2022–2025*. https://www.telecomunicaciones.gob.ec/wp-content/uploads/2022/08/Agenda-transformacion-digital-2022-2025.pdf
 
 Mocnik, D., & Sirec, K. (2010). The determinants of Internet use controlling for income level: Cross-country empirical evidence. *Information Economics and Policy, 22*(3), 243–256. https://doi.org/10.1016/j.infoecopol.2010.01.002
 
@@ -2698,7 +2698,7 @@ Muñoz Olvera, E. Y., Jácome Bastidas, E. G., & Medina Espinoza, G. J. (2024). 
 
 Norris, P. (2001). *Digital divide: Civic engagement, information poverty, and the Internet worldwide*. Cambridge University Press. https://doi.org/10.1017/CBO9781139164887
 
-OpenAI. (2026). *ChatGPT — Pricing* [plan Plus, 20 USD al mes]. Recuperado el 19 de julio de 2026, de https://openai.com/chatgpt/pricing/
+OpenAI. (2026). *ChatGPT pricing* [plan Plus, 20 USD al mes]. Recuperado el 24 de septiembre de 2026, de https://openai.com/chatgpt/pricing/
 
 Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830. https://jmlr.org/papers/v12/pedregosa11a.html
 
@@ -2780,7 +2780,7 @@ Wickham, H. (2014). Tidy data. *Journal of Statistical Software, 59*(10), 1–23
 | — | **Nacional** | **71,3** | **76,6** | **58,7** | **17,9** |
 
 *Nota.* Elaboración propia a partir de la re-agregación de los microdatos ENEMDU-TIC de julio
-de 2025 (INEC, 2025), aplicando el factor de expansión (`fexp`). La muestra del módulo
+de 2025 (INEC, 2025b), aplicando el factor de expansión (`fexp`). La muestra del módulo
 comprende 8.607 hogares. Las estimaciones del corte rural en provincias con submuestras
 reducidas conllevan mayor margen de error.
 

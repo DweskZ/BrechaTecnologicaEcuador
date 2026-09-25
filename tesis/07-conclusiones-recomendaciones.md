@@ -49,9 +49,9 @@ acceso tecnológico, sin que ello autorice a inferir causalidad.
 
 **C4 (responde a OE4 — futuro).** De mantenerse las tendencias, los principales indicadores de
 acceso continuarían creciendo hacia 2030 (uso de internet por encima del 95 % y acceso de
-hogares en torno al 91 % en el escenario tendencial). La validación externa respalda la
+hogares en torno al 94,5 % en el escenario tendencial). La validación externa respalda la
 plausibilidad de estas proyecciones —la trayectoria propia del PIB per cápita converge con el
-pronóstico independiente del FMI, con una diferencia promedio de 3,6 %— y, a la vez, califica
+pronóstico independiente del FMI, con una diferencia absoluta promedio de 5,97 %— y, a la vez, califica
 su suficiencia frente a las metas de conectividad universal de la UIT y la ONU: el uso
 individual alcanzaría el umbral del 95 % en 2030, pero el acceso de los hogares quedaría por
 debajo de la meta. Además, el horizonte de cierre de la brecha urbano-rural es lejano e
