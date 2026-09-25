@@ -52,7 +52,7 @@
 | — | **Nacional** | **71,3** | **76,6** | **58,7** | **17,9** |
 
 *Nota.* Elaboración propia a partir de la re-agregación de los microdatos ENEMDU-TIC de julio
-de 2025 (INEC, 2025), aplicando el factor de expansión (`fexp`). La muestra del módulo
+de 2025 (INEC, 2025b), aplicando el factor de expansión (`fexp`). La muestra del módulo
 comprende 8.607 hogares. Las estimaciones del corte rural en provincias con submuestras
 reducidas conllevan mayor margen de error.
 

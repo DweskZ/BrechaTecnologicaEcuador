@@ -367,27 +367,30 @@ mecanismo causal demostrado.
 
 ### 4.4.1 Proyección de los principales indicadores
 
-Se proyectaron los principales indicadores de acceso hacia el año 2030 mediante dos métodos
-—regresión lineal y suavizado exponencial de Holt—, seleccionando para cada serie el método
+Se proyectaron los principales indicadores de acceso hacia el año 2030 mediante cuatro métodos
+—regresión lineal, suavizado exponencial de Holt, ARIMA y media móvil—, seleccionando para cada serie el método
 con menor error en la validación por backtesting (entrenamiento sin los dos últimos años y
 evaluación mediante MAE y MAPE). Para el uso de internet por personas, el método recomendado
 fue la regresión lineal (MAPE = 0,3 %), que proyecta alcanzar el 95,4 % en 2030 en el
 escenario tendencial (intervalo de escenarios entre 90,5 % y 100 %). Para el acceso de los
-hogares, el método recomendado fue Holt (MAPE = 1,2 %), con una proyección tendencial de
-90,8 % en 2030 (entre 83,5 % y 94,5 %). La tenencia de teléfono inteligente se proyecta hacia
-el 82,3 % en 2030 (ver Tabla 7).
+hogares, el método recomendado fue ARIMA (MAPE = 0,76 %), con una proyección tendencial de
+94,5 % en 2030 (entre 83,5 % y 94,5 %). La tenencia de teléfono inteligente se proyecta hacia
+el 68,6 % en 2030 mediante ARIMA (ver Tabla 7).
 
 > **Tabla 7.** *Proyección de los indicadores de acceso al año 2030 (escenarios).*
 
 | Indicador | 2025 (obs.) | 2030 pesimista | 2030 tendencial | 2030 optimista | Método | MAPE (%) |
 |---|---|---|---|---|---|---|
 | Personas que usan internet (%) | 80,1 | 90,5 | 95,4 | 100,0 | Regresión lineal | 0,3 |
-| Hogares con acceso a internet (%) | 71,3 | 83,5 | 90,8 | 94,5 | Holt | 1,2 |
-| Personas con teléfono inteligente (%) | 59,3 | 74,4 | 82,3 | 93,5 | Holt | 8,6 |
+| Hogares con acceso a internet (%) | 71,3 | 83,5 | 94,5 | 94,5 | ARIMA | 0,76 |
+| Personas con teléfono inteligente (%) | 59,3 | 68,6 | 68,6 | 93,5 | ARIMA | 2,75 |
 
 *Nota.* Elaboración propia. Los escenarios optimista y pesimista corresponden a los límites
-del intervalo de predicción al 80 % de la regresión lineal; el escenario tendencial usa el
-método recomendado por backtesting. Los valores se acotan a un máximo de 100 %.
+del intervalo de predicción al 80 % de la regresión lineal y se expanden cuando es necesario
+para contener la proyección del método recomendado por *backtesting*. La coincidencia de
+dos escenarios refleja que la banda lineal queda por completo a un lado de la proyección
+central, por lo que no debe interpretarse como una distribución probabilística calibrada.
+Los porcentajes se interpretan dentro del rango 0–100 %.
 
 El analfabetismo digital, por su parte, tiende a la práctica erradicación hacia finales de la
 década (proyección lineal cercana a 0 % en 2030). Esta proyección, sin embargo, presenta un
@@ -441,14 +444,14 @@ Envoy on Technology, 2022).
 
 Para valorar la plausibilidad de las proyecciones propias, estas se contrastaron con dos
 referencias externas independientes. La primera es un contraste contra un **pronóstico
-institucional**: la proyección del PIB per cápita generada por el sistema (método de Holt,
+institucional**: la proyección del PIB per cápita generada por el sistema (método ARIMA,
 seleccionado por backtesting) se comparó con la del *World Economic Outlook* de abril de
 2026 del Fondo Monetario Internacional, que constituye el pronóstico macroeconómico de
 referencia a nivel internacional. Ambas trayectorias resultan consistentes: la diferencia
-absoluta promedio en el período 2025–2030 es de 3,6 %, con una divergencia que crece
-gradualmente desde −1,3 % en 2025 hasta −5,3 % en 2030 (ver Tabla 8). La proyección propia
+absoluta promedio en el período 2025–2030 es de 5,97 %, con una divergencia que crece
+gradualmente desde −2,09 % en 2025 hasta −9,09 % en 2030 (ver Tabla 8). La proyección propia
 es sistemáticamente más conservadora que la del FMI —lo esperable, dado que el método de
-Holt extrapola la tendencia histórica observada sin incorporar los supuestos de política
+ARIMA extrapola la serie histórica observada sin incorporar los supuestos de política
 económica que el FMI sí modela—, pero se mantiene en el mismo orden de magnitud y con la
 misma dirección, lo que respalda que el módulo prospectivo del sistema produce
 extrapolaciones plausibles y no artefactos del método.
@@ -456,14 +459,14 @@ extrapolaciones plausibles y no artefactos del método.
 > **Tabla 8.** *Proyección propia del PIB per cápita frente al World Economic Outlook del
 > FMI (USD corrientes).*
 
-| Año | Sistema (Holt) | FMI WEO (abr. 2026) | Diferencia (%) |
+| Año | Sistema (ARIMA) | FMI WEO (abr. 2026) | Diferencia (%) |
 |---|---|---|---|
-| 2025 | 7 103,6 | 7 198,6 | −1,3 |
-| 2026 | 7 332,4 | 7 574,9 | −3,2 |
-| 2027 | 7 561,3 | 7 839,4 | −3,6 |
-| 2028 | 7 790,1 | 8 102,7 | −3,9 |
-| 2029 | 8 019,0 | 8 389,9 | −4,4 |
-| 2030 | 8 247,8 | 8 706,5 | −5,3 |
+| 2025 | 7 048,1 | 7 198,6 | −2,09 |
+| 2026 | 7 221,5 | 7 574,9 | −4,66 |
+| 2027 | 7 394,9 | 7 839,4 | −5,67 |
+| 2028 | 7 568,3 | 8 102,7 | −6,60 |
+| 2029 | 7 741,7 | 8 389,9 | −7,73 |
+| 2030 | 7 915,1 | 8 706,5 | −9,09 |
 
 *Nota.* Elaboración propia a partir de FMI (2026). La proyección propia parte del último
 dato observado del Banco Mundial (2024); la del FMI incorpora estimaciones y supuestos de
@@ -479,8 +482,8 @@ cumplida" a partir del 95 % (ITU & Office of the Secretary-General's Envoy on Te
 escenario tendencial del sistema (96,1 % en 2030, serie del Banco Mundial) alcanzaría el
 umbral del 95 % precisamente en 2030, por lo que el Ecuador cumpliría la meta si la
 tendencia se sostiene; en cambio, en el **acceso de los hogares**, el escenario tendencial
-(90,8 % en 2030) quedaría por debajo del umbral, que solo se alcanzaría hacia 2032, y el
-escenario pesimista lo situaría aún más lejos (83,5 % en 2030). Conviene subrayar la
+(94,45 % en 2030) quedaría ligeramente por debajo del umbral, que se alcanzaría hacia 2031, y el
+escenario pesimista lo situaría más lejos (83,47 % en 2030). Conviene subrayar la
 naturaleza distinta de ambos contrastes: la comparación con el FMI valida el método (dos
 pronósticos independientes convergen), mientras que la meta UIT valora la suficiencia del
 ritmo (a dónde debería llegar el país); que el primero sea favorable y el segundo solo
@@ -588,7 +591,7 @@ capturar no linealidades, no supera de forma material al modelo lineal.
 | Sensibilidad | 0,926 | 0,934 |
 | F1 | 0,864 | 0,862 |
 
-*Nota.* Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025). Partición
+*Nota.* Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025b). Partición
 75 % entrenamiento / 25 % prueba, estratificada por la variable objetivo; semilla fija para
 reproducibilidad. La sensibilidad elevada y la menor especificidad reflejan que la clase
 mayoritaria es tener acceso (71,4 % ponderado): los modelos aciertan más al identificar
@@ -600,7 +603,7 @@ capacidad discriminativa reportada en la Tabla 10 y la práctica equivalencia en
 logística y el bosque aleatorio.
 
 > **Figura 5.** *Curva ROC del modelo de acceso a internet del hogar (2025).* *Nota.
-> Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025).*
+> Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025b).*
 
 ![Figura 5. Curva ROC del modelo de acceso a internet del hogar](figuras/figura4_roc.png)
 
@@ -674,7 +677,7 @@ está bien calibrado y no solo ordena correctamente los casos.
 | Urbano · jefe instrucción media · ingreso medio | 87,3 | 85,0 | 85,9 | 1 149 |
 | Urbano · jefe instrucción superior · ingreso alto (Q4) | 90,7 | 91,5 | 88,5 | 1 047 |
 
-*Nota.* Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025), ponderados por el
+*Nota.* Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025b), ponderados por el
 factor de expansión. La probabilidad predicha es el promedio ponderado de la probabilidad que
 cada modelo asigna a los hogares que cumplen el perfil; "ingreso bajo/alto" corresponde al
 primer y al cuarto cuartil del ingreso per cápita del hogar. La cercanía entre la probabilidad
@@ -682,7 +685,7 @@ predicha y el acceso observado indica una buena calibración del modelo.
 
 > **Figura 6.** *Determinantes socioeconómicos del acceso a internet del hogar según la
 > regresión logística y el Random Forest (2025).* (Página *Modelo IA* del sistema; ver Anexo
-> G.) *Nota. Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025).*
+> G.) *Nota. Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025b).*
 
 ![Figura 6. Determinantes socioeconómicos del acceso a internet del hogar según ambos modelos](figuras/figura5_modelo_ml.png)
 
@@ -768,7 +771,7 @@ directamente accionable que el promedio nacional oculta.
 
 > **Figura 7.** *Mapa de los perfiles territoriales de brecha digital identificados por
 > K-means (2025).* *Nota. Elaboración propia a partir de la re-agregación de microdatos
-> ENEMDU-TIC (INEC, 2025); límites provinciales de geoBoundaries.*
+> ENEMDU-TIC (INEC, 2025b); límites provinciales de geoBoundaries.*
 
 ![Figura 7. Mapa de los perfiles territoriales de brecha digital identificados por K-means](figuras/figura6_clusters.png)
 

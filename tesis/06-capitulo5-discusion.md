@@ -111,14 +111,14 @@ observación teórica en una implicación de política concreta.
 
 La validación externa (§4.4.3) fortalece la credibilidad de estas extrapolaciones por dos
 vías complementarias. Por un lado, la proyección propia del PIB per cápita converge con el
-pronóstico independiente del FMI (diferencia absoluta promedio de 3,6 % en 2025–2030), lo que
+pronóstico independiente del FMI (diferencia absoluta promedio de 5,97 % en 2025–2030), lo que
 indica que el módulo prospectivo no produce artefactos del método sino trayectorias del mismo
 orden que las de un organismo especializado; la ligera posición conservadora de la proyección
 propia es coherente con su naturaleza puramente extrapolativa. Por otro lado, el contraste con
 las metas de conectividad universal al 2030 de la UIT y la ONU arroja un resultado dual que
 enriquece la lectura de política: el uso individual de internet alcanzaría el umbral del 95 %
-justo en 2030, pero el acceso de los hogares quedaría por debajo (90,8 %), y no lo alcanzaría
-hasta cerca de 2032. Esta asimetría entre persona y hogar es consistente con el peso de la
+justo en 2030, pero el acceso de los hogares quedaría ligeramente por debajo (94,45 %), y no lo alcanzaría
+hasta cerca de 2031. Esta asimetría entre persona y hogar es consistente con el peso de la
 brecha territorial y rural documentada en §4.2 y §4.6: las personas pueden conectarse por vías
 individuales (datos móviles) antes de que sus hogares dispongan de una conexión fija, de modo
 que la meta más exigente —y la que mejor refleja la infraestructura— sigue requiriendo

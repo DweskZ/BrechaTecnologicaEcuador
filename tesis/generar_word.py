@@ -7,9 +7,11 @@ import os
 import re
 from docx import Document
 from docx.shared import Pt, Cm
+from docx.shared import RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from PIL import Image
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
@@ -42,23 +44,28 @@ ORDEN_ULTRA = [
     "10-version-20paginas.md",
 ]
 
+ORDEN_APA70 = ["TESIS-APA7-70.md"]
+
 FUENTE = "Times New Roman"
-COMPACTO = os.environ.get("TESIS_COMPACTO") == "1"
+# La versión predeterminada usa APA 7 y no supera 70 páginas.
+# TESIS_APA70=0 conserva las versiones históricas completa y compacta.
+COMPACTO = os.environ.get("TESIS_COMPACTO", "1") == "1"
 MINIMO = os.environ.get("TESIS_MINIMO") == "1"
 ULTRA = os.environ.get("TESIS_ULTRA") == "1"
+APA70 = os.environ.get("TESIS_APA70", "1") == "1"
 doc = Document()
 
 normal = doc.styles["Normal"]
 normal.font.name = FUENTE
-normal.font.size = Pt(10 if MINIMO else (11 if COMPACTO else 12))
+normal.font.size = Pt(12 if APA70 else (10 if MINIMO else (11 if COMPACTO else 12)))
 normal._element.rPr.rFonts.set(qn("w:eastAsia"), FUENTE)
 pf = normal.paragraph_format
-pf.line_spacing = 1.0 if MINIMO else (1.15 if COMPACTO else 2.0)
+pf.line_spacing = 2.0 if APA70 else (1.0 if MINIMO else (1.15 if COMPACTO else 2.0))
 pf.space_after = Pt(0)
 pf.space_before = Pt(0)
 
 for sec in doc.sections:
-    margin = Cm(1.7 if MINIMO else (2.0 if COMPACTO else 2.54))
+    margin = Cm(2.54 if APA70 else (1.7 if MINIMO else (2.0 if COMPACTO else 2.54)))
     sec.top_margin = margin
     sec.bottom_margin = margin
     sec.left_margin = margin
@@ -67,6 +74,8 @@ for sec in doc.sections:
 
 def add_run_rich(par, text):
     """Interpreta **bold**, *italic* y _italic_ simplisticamente."""
+    text = re.sub(r"`([^`]+)`", r"\1", text)
+    text = re.sub(r"\[([^]]+)\]\(([^)]+)\)", r"\1 (\2)", text)
     # primero bold
     parts = re.split(r"(\*\*[^*]+\*\*)", text)
     for part in parts:
@@ -103,26 +112,30 @@ def add_paragraph(text, style=None, align=None, first_indent=None, space_after=N
     return p
 
 
-def heading(text, level):
+def heading(text, level, page_break=False):
     # Se asigna el estilo "Heading N" nativo de Word (ademas del formato manual
     # de abajo) para que el campo TOC y el panel de navegacion puedan
     # encontrar los titulos; el formato de caracter explicito sobrescribe la
     # apariencia por defecto del estilo, asi que el aspecto visual no cambia.
     should_page_break = level == 1 and any(p.text.strip() for p in doc.paragraphs)
-    p = doc.add_paragraph(style=f"Heading {level}")
-    p.paragraph_format.space_before = Pt(6 if MINIMO else (10 if COMPACTO else (18 if level == 1 else 12)))
-    p.paragraph_format.space_after = Pt(2 if MINIMO else (3 if COMPACTO else 6))
+    is_body_title = APA70 and text.startswith("Analítica de datos sobre factores socioeconómicos")
+    p = doc.add_paragraph(style="Title" if is_body_title else f"Heading {level}")
+    p.paragraph_format.space_before = Pt(0 if APA70 else (6 if MINIMO else (10 if COMPACTO else (18 if level == 1 else 12))))
+    p.paragraph_format.space_after = Pt(0 if APA70 else (2 if MINIMO else (3 if COMPACTO else 6)))
     p.paragraph_format.keep_with_next = True
-    if level == 1:
-        p.paragraph_format.page_break_before = should_page_break
+    if APA70 and level == 1 and (text == "Referencias" or is_body_title):
+        p.paragraph_format.page_break_before = True
+    elif (level == 1 or page_break) and not APA70:
+        p.paragraph_format.page_break_before = should_page_break or page_break
     run = p.add_run(text)
     run.bold = True
     run.font.name = FUENTE
+    run.font.color.rgb = RGBColor(0, 0, 0)
     if level == 1:
-        run.font.size = Pt(12 if MINIMO else (13 if COMPACTO else 16))
+        run.font.size = Pt(12 if APA70 else (12 if MINIMO else (13 if COMPACTO else 16)))
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     elif level == 2:
-        run.font.size = Pt(10 if MINIMO else (11 if COMPACTO else 14))
+        run.font.size = Pt(12 if APA70 else (10 if MINIMO else (11 if COMPACTO else 14)))
     else:
         run.font.size = Pt(12)
         run.italic = True
@@ -145,7 +158,7 @@ def add_toc(doc):
     fld_begin.set(qn("w:fldCharType"), "begin")
     instr = OxmlElement("w:instrText")
     instr.set(qn("xml:space"), "preserve")
-    instr.text = 'TOC \\o "1-3" \\h \\z \\u'
+    instr.text = 'TOC \\o "1-2" \\h \\z \\u'
     fld_sep = OxmlElement("w:fldChar")
     fld_sep.set(qn("w:fldCharType"), "separate")
     placeholder = OxmlElement("w:t")
@@ -174,13 +187,14 @@ def add_table(rows):
         return
     ncols = len(rows[0])
     table = doc.add_table(rows=len(rows), cols=ncols)
-    table.style = "Light Grid Accent 1"
+    if not APA70:
+        table.style = "Light Grid Accent 1"
     for i, row in enumerate(rows):
         for j, cell_text in enumerate(row):
             cell = table.cell(i, j)
             cell.text = ""
             p = cell.paragraphs[0]
-            p.paragraph_format.line_spacing = 1.0
+            p.paragraph_format.line_spacing = 1.0 if APA70 else 1.0
             if i == 0:
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             add_run_rich(p, cell_text)
@@ -192,8 +206,26 @@ def add_table(rows):
         for cell in row.cells:
             for p in cell.paragraphs:
                 for r in p.runs:
-                    r.font.size = Pt(7 if MINIMO else (7.5 if COMPACTO else 10))
+                    r.font.size = Pt(10 if APA70 else (7 if MINIMO else (7.5 if COMPACTO else 10)))
                     r.font.name = FUENTE
+    if APA70:
+        # APA 7: solo tres reglas horizontales, sin cuadrícula vertical.
+        for row_index, row in enumerate(table.rows):
+            for cell in row.cells:
+                tc_pr = cell._tc.get_or_add_tcPr()
+                borders = OxmlElement("w:tcBorders")
+                if row_index == 0:
+                    for edge in ("top", "bottom"):
+                        el = OxmlElement(f"w:{edge}")
+                        el.set(qn("w:val"), "single")
+                        el.set(qn("w:sz"), "6")
+                        borders.append(el)
+                if row_index == len(table.rows) - 1:
+                    el = OxmlElement("w:bottom")
+                    el.set(qn("w:val"), "single")
+                    el.set(qn("w:sz"), "6")
+                    borders.append(el)
+                tc_pr.append(borders)
 
 
 def parse_table(lines, idx):
@@ -220,8 +252,12 @@ def add_image(rel_path):
     if not os.path.exists(full_path):
         print(f"[AVISO] Imagen no encontrada, se omite: {rel_path}")
         return
-    doc.add_picture(full_path, width=Cm(8.5 if MINIMO else (10.5 if COMPACTO else 15.5))
-    )
+    with Image.open(full_path) as im:
+        aspect = im.width / im.height
+    max_width = 15.5 if APA70 else (8.5 if MINIMO else (10.5 if COMPACTO else 15.5))
+    max_height = 17.5 if "anexo_g" in rel_path.replace("\\", "/") else 20.0
+    width = min(max_width, max_height * aspect)
+    doc.add_picture(full_path, width=Cm(width))
     doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
 
 
@@ -243,6 +279,8 @@ def render_file(path, is_portada=False, is_referencias=False):
 
     i = 0
     in_lista = False
+    in_cover = False
+    pending_figure_note = None
     while i < len(lines):
         line = lines[i]
         stripped = line.strip()
@@ -256,10 +294,13 @@ def render_file(path, is_portada=False, is_referencias=False):
         # imagen markdown -> figura incrustada
         m = IMG_RE.match(stripped)
         if m:
-            if COMPACTO and os.path.basename(path) == "09-anexos.md":
-                i += 1
-                continue
             add_image(m.group(1))
+            if APA70 and pending_figure_note:
+                note = doc.add_paragraph()
+                note.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                note.add_run("Nota.").italic = True
+                note.add_run(" " + pending_figure_note)
+                pending_figure_note = None
             in_lista = False
             i += 1
             continue
@@ -309,10 +350,26 @@ def render_file(path, is_portada=False, is_referencias=False):
                 continue
             # captions de tablas/figuras en cursiva centrado
             if texto.startswith("**Tabla") or texto.startswith("**Figura") or texto.startswith("Tabla") or texto.startswith("Figura"):
+                if APA70:
+                    match = re.match(r"\*\*(Tabla|Figura)\s+(\d+)\.\*\*\s+\*(.*?)\*(.*)", texto)
+                    if match:
+                        kind, number, title, trailing = match.groups()
+                        number_par = doc.add_paragraph()
+                        number_par.paragraph_format.keep_with_next = True
+                        number_par.add_run(f"{kind} {number}").bold = True
+                        title_par = doc.add_paragraph()
+                        title_par.paragraph_format.keep_with_next = True
+                        title_par.add_run(title.rstrip(".")).italic = True
+                        if kind == "Figura" and "Nota." in trailing:
+                            pending_figure_note = re.sub(r"[\*\s]+$", "", trailing.split("Nota.", 1)[1]).strip()
+                        continue
                 p = doc.add_paragraph()
-                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                p.paragraph_format.space_before = Pt(6)
-                p.paragraph_format.space_after = Pt(3)
+                p.alignment = WD_ALIGN_PARAGRAPH.LEFT if APA70 else WD_ALIGN_PARAGRAPH.CENTER
+                p.paragraph_format.keep_with_next = True
+                if texto.startswith(("**Figura G", "Figura G")):
+                    p.paragraph_format.page_break_before = True
+                p.paragraph_format.space_before = Pt(0 if APA70 else 6)
+                p.paragraph_format.space_after = Pt(0 if APA70 else 3)
                 add_run_rich(p, texto)
                 continue
             # resto: nota en cursiva
@@ -328,7 +385,9 @@ def render_file(path, is_portada=False, is_referencias=False):
             m = re.match(r"^(#{1,6})\s+(.*)$", stripped)
             level = len(m.group(1))
             text = m.group(2).strip()
-            heading(text, min(level, 3))
+            if APA70 and text == "Referencias":
+                is_referencias = True
+            heading(text, min(level, 3), page_break=is_portada and text.startswith("Certificación del director"))
             in_lista = False
             i += 1
             continue
@@ -365,11 +424,35 @@ def render_file(path, is_portada=False, is_referencias=False):
             continue
 
         # div align center (portada) - ignorar etiquetas html
-        if stripped.startswith("<div") or stripped.startswith("</div"):
+        if stripped.startswith("<div"):
+            in_cover = is_portada
+            i += 1
+            continue
+        if stripped.startswith("</div"):
+            in_cover = False
             i += 1
             continue
 
-        # párrafo normal
+        if in_cover:
+            p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.paragraph_format.space_after = Pt(7)
+            add_run_rich(p, stripped)
+            i += 1
+            continue
+
+        # Un párrafo Markdown puede ocupar varias líneas de origen. Unirlas
+        # evita saltos artificiales y conserva el formato en línea completo.
+        paragraph_lines = [stripped]
+        i += 1
+        while i < len(lines):
+            next_line = lines[i].strip()
+            if (not next_line or next_line.startswith(("#", ">", "```", "|", "---", "<div", "</div"))
+                    or IMG_RE.match(next_line)
+                    or re.match(r"^(?:[-*]|\d+\.)\s+", next_line)):
+                break
+            paragraph_lines.append(next_line)
+            i += 1
         p = doc.add_paragraph()
         if is_referencias:
             # APA 7: sangria francesa, alineado a la izquierda (sin justificar
@@ -377,18 +460,58 @@ def render_file(path, is_portada=False, is_referencias=False):
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT
             p.paragraph_format.left_indent = Cm(1.27)
             p.paragraph_format.first_line_indent = Cm(-1.27)
-            p.paragraph_format.space_after = Pt(8)
+            p.paragraph_format.space_after = Pt(0 if APA70 else 8)
         else:
-            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-            p.paragraph_format.first_line_indent = Cm(1.25)
-        add_run_rich(p, stripped)
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT if APA70 else WD_ALIGN_PARAGRAPH.JUSTIFY
+            p.paragraph_format.first_line_indent = Cm(1.27 if APA70 else 1.25)
+        paragraph_text = " ".join(paragraph_lines)
+        if APA70 and paragraph_text.startswith("*Nota.*"):
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            p.paragraph_format.first_line_indent = Cm(0)
+            p.add_run("Nota.").italic = True
+            add_run_rich(p, " " + paragraph_text[len("*Nota.*"):].strip())
+        else:
+            add_run_rich(p, paragraph_text)
         in_lista = False
-        i += 1
 
 
-for fname in (ORDEN_ULTRA if ULTRA else (ORDEN_MINIMO if MINIMO else ORDEN)):
+if APA70:
+    title = "Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador"
+    for value, bold in [
+        (title, True),
+        ("Luis Emilio Figueroa Arteaga y Carlos Chile Silva", False),
+        ("Universidad Laica Eloy Alfaro de Manabí", False),
+        ("Facultad de Ciencias de la Vida y Tecnologías", False),
+        ("Carrera de Ingeniería en Software", False),
+        ("Trabajo de Integración Curricular", False),
+        ("2026", False),
+    ]:
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        if bold:
+            p.paragraph_format.space_before = Pt(110)
+        run = p.add_run(value)
+        run.bold = bold
+    header = doc.sections[0].header.paragraphs[0]
+    header.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    field = OxmlElement("w:fldSimple")
+    field.set(qn("w:instr"), "PAGE")
+    header._p.append(field)
+
+    index_heading = doc.add_paragraph()
+    index_heading.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    index_heading.paragraph_format.page_break_before = True
+    index_heading.add_run("Índice").bold = True
+    add_toc(doc)
+
+for fname in (ORDEN_APA70 if APA70 else (ORDEN_ULTRA if ULTRA else (ORDEN_MINIMO if MINIMO else ORDEN))):
     path = os.path.join(BASE, fname)
-    render_file(path, is_referencias=(fname == "08-referencias.md"))
+    render_file(path, is_portada=(fname == "00-portada-preliminares.md"), is_referencias=(fname == "08-referencias.md"))
+
+if APA70:
+    for index, paragraph in enumerate(doc.paragraphs):
+        if paragraph.text == "Resumen" and index + 1 < len(doc.paragraphs):
+            doc.paragraphs[index + 1].paragraph_format.first_line_indent = Cm(0)
 
 enable_update_fields_on_open(doc)
 
