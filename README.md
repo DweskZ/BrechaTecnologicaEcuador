@@ -24,6 +24,9 @@ detalle de la arquitectura del backend y
 [data/metadata/FUENTES.md](data/metadata/FUENTES.md) para el origen y
 procesamiento de cada dataset.
 
+La revisión técnica más reciente, con pruebas y hallazgos priorizados, está en
+[docs/AUDITORIA-CODIGO-2026-09-23.md](docs/AUDITORIA-CODIGO-2026-09-23.md).
+
 ## Requisitos previos
 
 - Python 3.12 o superior
@@ -98,6 +101,11 @@ endpoints de la API.
    ```bash
    npm run build
    ```
+
+   Para un despliegue fuera del equipo local, defina `VITE_API_BASE` antes de
+   compilar (por ejemplo, `https://api.ejemplo.ec/api`). Configure también
+   `ALLOWED_ORIGINS` en el backend con el origen HTTPS exacto del dashboard.
+   El valor por defecto de ambas variables sirve únicamente para desarrollo local.
 
 ## Páginas del dashboard
 
