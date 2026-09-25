@@ -152,7 +152,7 @@ function MetricasModelos({ validacion, recomendado }) {
       <p style={{ fontSize: 12, fontWeight: 700, color: "var(--ec-control-text)", margin: "0 0 8px" }}>
         {text("Comparativo de modelos — backtesting")}
       </p>
-      <div style={{ overflowX: "auto" }}>
+      <div tabIndex={0} role="region" aria-label={text("Tabla desplazable")} style={{ overflowX: "auto" }}>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 11.5 }}>
           <thead>
             <tr style={{ textAlign: "right", color: "var(--ec-muted)", borderBottom: "1px solid var(--ec-border)" }}>

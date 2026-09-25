@@ -144,7 +144,7 @@ function TablaMetricas({ logistica, bosque }) {
     ["F1", "f1"],
   ];
   return (
-    <div style={{ overflowX: "auto" }}>
+    <div tabIndex={0} role="region" aria-label={text("Tabla desplazable")} style={{ overflowX: "auto" }}>
       <table style={{ width: "100%", borderCollapse: "collapse" }}>
         <thead>
           <tr>

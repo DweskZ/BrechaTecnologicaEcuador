@@ -134,7 +134,7 @@ export default function Microdatos() {
           </Card>
 
           <Card title="Muestra filtrada">
-            <div style={{ maxHeight: 360, overflow: "auto" }}>
+            <div tabIndex={0} role="region" aria-label={text("Resultados desplazables")} style={{ maxHeight: 360, overflow: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
                 <thead>
                   <tr style={{ borderBottom: `2px solid ${colors.border}`, color: colors.faint, textAlign: "left" }}>
@@ -165,7 +165,7 @@ export default function Microdatos() {
       <SectionTitle hint="Archivos crudos que alimentan la capa micro">Inventario</SectionTitle>
       {inventario.loading ? <Loading /> : inventario.error ? <ErrorMsg message={inventario.error} /> : (
         <Card>
-          <div style={{ overflowX: "auto" }}>
+          <div tabIndex={0} role="region" aria-label={text("Tabla desplazable")} style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
               <thead>
                 <tr style={{ borderBottom: `2px solid ${colors.border}`, color: colors.faint, textAlign: "left" }}>

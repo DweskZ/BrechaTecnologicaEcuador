@@ -235,7 +235,7 @@ function ChartDataTable({ data, caption }) {
   return (
     <details className="chart-data-details">
       <summary>{text("Ver datos tabulares")}</summary>
-      <div className="chart-data-table-wrap">
+      <div className="chart-data-table-wrap" tabIndex={0} role="region" aria-label={caption}>
         <table className="chart-data-table">
           <caption>{caption}</caption>
           <thead><tr>{columns.map((column) => <th key={column} scope="col">{text(column)}</th>)}</tr></thead>

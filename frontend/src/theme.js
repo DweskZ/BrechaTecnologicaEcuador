@@ -28,7 +28,7 @@ export const colors = {
   positive: "var(--ec-positive)",
   danger: "var(--ec-danger)",
   warning: "var(--ec-warning)",
-  neutral: "#9aa0ad",   // marcadores apagados (ej. "ns")
+  neutral: "var(--ec-neutral)",
 
   // Superficies
   bg: "var(--ec-bg)",
