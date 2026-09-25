@@ -13,13 +13,13 @@ import pandas as pd
 import numpy as np
 from scipy import stats
 
-from infrastructure.data_repository import DataRepository
+from use_cases.data_port import DataPort
 
 
 class AnalysisService:
     """Servicio central de análisis estadístico."""
 
-    def __init__(self, repo: DataRepository):
+    def __init__(self, repo: DataPort):
         self._repo = repo
 
     # ── KPIs ────────────────────────────────────────────────────────
@@ -92,7 +92,7 @@ class AnalysisService:
         """
         df = self._repo.tic_series
         if indicador:
-            df = df[df["indicador"].str.contains(indicador, case=False, na=False)]
+            df = df[df["indicador"].str.contains(indicador, case=False, na=False, regex=False)]
 
         results = []
         for ind in df["indicador"].unique():

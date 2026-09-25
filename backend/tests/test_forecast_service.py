@@ -40,9 +40,9 @@ def test_proyectar_serie_valida(forecast):
         resultado["escenarios"]["tendencial"],
         resultado["escenarios"]["pesimista"],
     ):
-        assert pes["valor"] <= opt["valor"]
+        assert pes["valor"] <= tend["valor"] <= opt["valor"]
 
-    assert resultado["validacion"]["metodo_recomendado"] in {"holt", "regresion_lineal", "arima"}
+    assert resultado["validacion"]["metodo_recomendado"] in {"holt", "regresion_lineal", "arima", "media_movil"}
     assert 0.0 <= resultado["regresion_lineal"]["r2"] <= 1.0
 
 

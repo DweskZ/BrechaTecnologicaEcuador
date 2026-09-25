@@ -30,7 +30,7 @@ from statsmodels.tsa.holtwinters import Holt
 from statsmodels.api import OLS, add_constant
 from statsmodels.stats.outliers_influence import variance_inflation_factor
 
-from infrastructure.data_repository import DataRepository
+from use_cases.data_port import DataPort
 
 
 class ForecastService:
@@ -67,7 +67,7 @@ class ForecastService:
         "pobreza_extrema_nacional": ("Pobreza Extrema", "Nacional"),
     }
 
-    def __init__(self, repo: DataRepository):
+    def __init__(self, repo: DataPort):
         self._repo = repo
 
     # ── Catálogo ────────────────────────────────────────────────────
@@ -360,8 +360,10 @@ class ForecastService:
             anio = p["anio"]
             central = central_por_anio.get(anio, p["valor"])
             escenarios["tendencial"].append({"anio": anio, "valor": round(float(central), 3)})
-            escenarios["optimista"].append({"anio": anio, "valor": p["ic_80"][1]})
-            escenarios["pesimista"].append({"anio": anio, "valor": p["ic_80"][0]})
+            # El método central puede divergir de la regresión usada para la
+            # banda; los escenarios siempre deben envolverlo.
+            escenarios["optimista"].append({"anio": anio, "valor": max(p["ic_80"][1], central)})
+            escenarios["pesimista"].append({"anio": anio, "valor": min(p["ic_80"][0], central)})
         return escenarios
 
     # ── Cierre de la brecha urbano-rural ─────────────────────────────
@@ -374,7 +376,7 @@ class ForecastService:
         actual continúa, además de proyectar la brecha al año 2030.
         """
         df = self._repo.tic_series
-        sub = df[df["indicador"].str.contains(indicador, case=False, na=False)]
+        sub = df[df["indicador"].str.contains(indicador, case=False, na=False, regex=False)]
         if sub.empty:
             return {"error": f"Indicador no encontrado: '{indicador}'"}
 

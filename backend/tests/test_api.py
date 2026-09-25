@@ -220,3 +220,15 @@ def test_filtro_microdatos_trata_regex_como_texto_literal():
 def test_filtro_microdatos_rechaza_texto_demasiado_largo(client):
     resp = client.get("/api/microdatos/empleo", params={"variable": "x" * 101})
     assert resp.status_code == 422
+
+
+@pytest.mark.parametrize("path", [
+    "/api/tic/series",
+    "/api/tic/porcentajes",
+    "/api/empleo",
+    "/api/analisis/brecha-urbano-rural",
+    "/api/prediccion/cierre-brecha",
+])
+def test_filtros_de_indicador_son_literales_y_limitados(client, path):
+    assert client.get(path, params={"indicador": "["}).status_code == 200
+    assert client.get(path, params={"indicador": "x" * 101}).status_code == 422

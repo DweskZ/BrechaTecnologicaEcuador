@@ -16,6 +16,7 @@ import pandas as pd
 from use_cases.analysis_service import AnalysisService
 from use_cases.forecast_service import ForecastService
 from use_cases.ml_service import MLService
+from use_cases.data_port import DataPort
 
 router = APIRouter(prefix="/api")
 
@@ -81,13 +82,13 @@ def filter_microdata(
     return data.head(limit)
 
 
-def create_router(service: AnalysisService, forecast: ForecastService, ml: MLService) -> APIRouter:
+def create_router(service: AnalysisService, forecast: ForecastService, ml: MLService, repo: DataPort) -> APIRouter:
 
     # ── Estado ──────────────────────────────────────────────────
 
     @router.get("/status")
     def status():
-        return {"status": "ok", "datasets": service._repo.summary}
+        return {"status": "ok", "datasets": repo.summary}
 
     @router.get("/kpis")
     def get_kpis():
@@ -101,7 +102,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         anio_min: Optional[int] = Query(None),
         anio_max: Optional[int] = Query(None),
     ):
-        df = service._repo.banco_mundial.copy()
+        df = repo.banco_mundial.copy()
         if indicador:
             df = df[df["indicador_codigo"] == indicador]
         if anio_min:
@@ -120,7 +121,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
 
     @router.get("/banco-mundial/indicadores")
     def list_banco_mundial_indicators():
-        df = service._repo.banco_mundial
+        df = repo.banco_mundial
         return (
             df.groupby(["indicador_codigo", "indicador_nombre", "categoria"])
             .agg(anio_min=("anio", "min"), anio_max=("anio", "max"), registros=("anio", "count"))
@@ -132,28 +133,28 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
 
     @router.get("/tic/series")
     def get_tic_series(
-        indicador: Optional[str] = Query(None),
+        indicador: Optional[str] = Query(None, max_length=100),
         area: Optional[str] = Query(None, description="Total, Urbana o Rural"),
     ):
-        df = service._repo.tic_series.copy()
+        df = repo.tic_series.copy()
         if indicador:
-            df = df[df["indicador"].str.contains(indicador, case=False, na=False)]
+            df = df[df["indicador"].str.contains(indicador, case=False, na=False, regex=False)]
         if area:
             df = df[df["area"] == area]
         return df.to_dict(orient="records")
 
     @router.get("/tic/indicadores")
     def list_tic_indicators():
-        return service._repo.tic_series["indicador"].unique().tolist()
+        return repo.tic_series["indicador"].unique().tolist()
 
     @router.get("/tic/porcentajes")
     def get_tic_porcentajes(
-        indicador: Optional[str] = Query(None),
+        indicador: Optional[str] = Query(None, max_length=100),
         categoria_tipo: Optional[str] = Query(None, description="Nacional, Area, Sexo, Quintil, Educacion, Etnia"),
     ):
-        df = service._repo.tic_porcentajes.copy()
+        df = repo.tic_porcentajes.copy()
         if indicador:
-            df = df[df["indicador"].str.contains(indicador, case=False, na=False)]
+            df = df[df["indicador"].str.contains(indicador, case=False, na=False, regex=False)]
         if categoria_tipo:
             df = df[df["categoria_tipo"] == categoria_tipo]
         return df.to_dict(orient="records")
@@ -163,7 +164,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         periodo: Optional[str] = Query(None, description="Ej.: jul-25"),
     ):
         """Distribución porcentual de la razón (primera opción) de uso de internet."""
-        df = service._repo.tic_uso_internet.copy()
+        df = repo.tic_uso_internet.copy()
         if periodo:
             df = df[df["periodo"] == periodo]
         return df.to_dict(orient="records")
@@ -172,15 +173,15 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
 
     @router.get("/empleo")
     def get_empleo(
-        indicador: Optional[str] = Query(None),
+        indicador: Optional[str] = Query(None, max_length=100),
         desagregacion: Optional[str] = Query(None),
         anio_min: Optional[int] = Query(None),
         anio_max: Optional[int] = Query(None),
         solo_diciembre: bool = Query(False),
     ):
-        df = service._repo.empleo.copy()
+        df = repo.empleo.copy()
         if indicador:
-            df = df[df["indicador"].str.contains(indicador, case=False, na=False)]
+            df = df[df["indicador"].str.contains(indicador, case=False, na=False, regex=False)]
         if desagregacion:
             df = df[df["desagregacion"] == desagregacion]
         if anio_min:
@@ -193,7 +194,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
 
     @router.get("/empleo/indicadores")
     def list_empleo_indicators():
-        return service._repo.empleo["indicador"].unique().tolist()
+        return repo.empleo["indicador"].unique().tolist()
 
     # ── Pobreza ─────────────────────────────────────────────────
 
@@ -202,7 +203,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         tipo: Optional[str] = Query(None, description="Pobreza o Pobreza Extrema"),
         area: Optional[str] = Query(None, description="Nacional, Urbana o Rural"),
     ):
-        df = service._repo.pobreza.copy()
+        df = repo.pobreza.copy()
         if tipo:
             df = df[df["tipo"] == tipo]
         if area:
@@ -213,7 +214,6 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
 
     @router.get("/microdatos/resumen")
     def get_microdatos_resumen():
-        repo = service._repo
         return {
             "inventario": {
                 "registros": int(len(repo.micro_inventario)),
@@ -240,7 +240,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         anio: Optional[int] = Query(None),
         limit: int = Query(200, ge=1, le=1000),
     ):
-        df = service._repo.micro_inventario.copy()
+        df = repo.micro_inventario.copy()
         if tipo:
             df = df[df["tipo"] == tipo]
         if anio is not None:
@@ -258,8 +258,8 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
                 "periodos": unique_values(df, "periodo", str),
             }
         return {
-            "tic": catalog(service._repo.micro_tic),
-            "empleo": catalog(service._repo.micro_empleo),
+            "tic": catalog(repo.micro_tic),
+            "empleo": catalog(repo.micro_empleo),
         }
 
     @router.get("/microdatos/tic")
@@ -277,7 +277,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         limit: int = Query(500, ge=1, le=5000),
     ):
         df = filter_microdata(
-            service._repo.micro_tic,
+            repo.micro_tic,
             fuente_tipo=fuente_tipo,
             anio=anio,
             periodo=periodo,
@@ -307,7 +307,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         limit: int = Query(500, ge=1, le=5000),
     ):
         df = filter_microdata(
-            service._repo.micro_empleo,
+            repo.micro_empleo,
             fuente_tipo=fuente_tipo,
             anio=anio,
             periodo=periodo,
@@ -332,7 +332,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         return service.correlacion_indicadores(var_x, var_y)
 
     @router.get("/analisis/brecha-urbano-rural")
-    def get_brecha_urbano_rural(indicador: Optional[str] = Query(None)):
+    def get_brecha_urbano_rural(indicador: Optional[str] = Query(None, max_length=100)):
         return service.brecha_urbano_rural(indicador)
 
     @router.get("/analisis/brecha-quintil")
@@ -386,7 +386,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         return forecast.catalogo()
 
     @router.get("/prediccion/cierre-brecha")
-    def get_prediccion_cierre_brecha(indicador: str = Query("internet")):
+    def get_prediccion_cierre_brecha(indicador: str = Query("internet", max_length=100)):
         return forecast.cierre_brecha(indicador)
 
     @router.get("/prediccion/validacion-externa")
@@ -422,3 +422,4 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         return resultado
 
     return router
+
