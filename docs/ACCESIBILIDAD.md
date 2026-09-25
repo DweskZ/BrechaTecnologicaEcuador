@@ -15,9 +15,19 @@ Esta revisión del código no constituye una declaración de conformidad ni una 
 - Idioma del documento, etiquetas de los controles, estados de carga y error anunciados, títulos y tablas de datos para los gráficos.
 - Colores semánticos para texto, superficies, bordes, controles y estados en ambos temas.
 
-## Validación pendiente para afirmar conformidad
+## Verificación realizada
 
-1. Medir contraste de texto, controles, mapas y todas las series de gráficos en ambos temas, incluidos estados de selección y error (WCAG 1.4.3 y 1.4.11).
-2. Recorrer todas las rutas a 200 % y 400 % de zoom y en móvil, solo con teclado y con lector de pantalla (WCAG 1.4.10, 2.1.1, 2.4.7, 2.4.11).
-3. Comprobar que cada visualización tiene un resumen útil y que la tabla accesible expone los mismos datos; revisar que el color no sea el único medio para transmitir información (WCAG 1.1.1 y 1.4.1).
-4. Ejecutar una auditoría automática y registrar correcciones; las herramientas automáticas no sustituyen la prueba manual.
+- Navegador real con la API y el frontend locales: siete rutas en temas claro y oscuro, a 1280, 640, 390 y 320 px de ancho (56 combinaciones).
+- Auditoría automática con axe-core para reglas WCAG 2 A/AA, 2.1 A/AA y 2.2 AA. Se corrigieron el contraste de texto secundario en proyecciones y las regiones con desplazamiento inaccesibles por teclado. La pasada final registró **0 infracciones en 56 combinaciones**.
+- Navegación con teclado: Tab enfoca primero «Saltar al contenido» y Enter mueve el foco a `main`. El selector de tema recibe foco con Tab, se activa con Espacio y conserva el tema tras recargar.
+- Comprobación de ausencia de desbordamiento horizontal del documento en los anchos indicados. Las tablas anchas conservan desplazamiento interno y foco de teclado.
+
+## Límites de la verificación
+
+La auditoría automática cubre reglas detectables por código. No equivale a una prueba con personas usuarias de lectores de pantalla ni acredita todos los criterios WCAG o los requisitos de ISO 9241-171:2025. No se emite una declaración formal de conformidad o certificación ISO.
+
+## Validación pendiente para afirmar conformidad formal
+
+1. Probar todas las rutas y estados interactivos con NVDA o VoiceOver y usuarios de tecnologías de asistencia.
+2. Revisar manualmente que cada visualización y su tabla accesible transmiten la misma información y que el color no es el único medio para interpretarla.
+3. Evaluar con el texto completo de ISO 9241-171:2025 y documentar evidencia de cada requisito aplicable, junto con el proceso de ISO/IEC 30071-1:2019.
