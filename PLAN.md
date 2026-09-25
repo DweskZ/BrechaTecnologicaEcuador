@@ -1,5 +1,10 @@
 # Plan de Desarrollo — Análisis de datos socioeconómicos y su impacto en recursos tecnológicos en Ecuador
 
+> **Documento histórico.** El diagnóstico inicial de las secciones siguientes
+> describe el estado anterior a la implementación de tendencias, provincias,
+> proyecciones y aprendizaje automático. Para el estado ejecutable actual, ver
+> `README.md` y las comprobaciones de `tesis/REVISION-ENTREGA.md`.
+
 > Estructura de la tesis: **Pasado** (evolución histórica) · **Presente** (estado actual y brechas) · **Futuro** (proyecciones y escenarios)
 
 ## Diagnóstico del estado actual

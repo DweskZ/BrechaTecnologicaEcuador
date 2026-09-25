@@ -1,5 +1,11 @@
 # Política y guía de seguridad
 
+> **Estado de la revisión (septiembre de 2026):** las tres medidas técnicas de
+> la tabla siguiente ya están implementadas: CORS usa orígenes explícitos sin
+> credenciales; los filtros de microdatos usan búsqueda literal con límite de
+> longitud; la extracción ZIP valida rutas y límites. La tabla conserva el
+> razonamiento y los criterios de aceptación originales.
+
 ## Propósito
 
 Este documento establece las medidas mínimas de seguridad para el Sistema de Analítica de la
