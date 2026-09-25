@@ -50,6 +50,8 @@ export const translations = {
 };
 
 const textTranslations = {
+  "Tabla desplazable": "Scrollable table",
+  "Resultados desplazables": "Scrollable results",
   "Brecha Digital en el Ecuador": "Digital Divide in Ecuador",
   "Factores socioeconómicos y acceso a recursos tecnológicos · Datos INEC y Banco Mundial": "Socioeconomic factors and access to technological resources · National Statistics Institute of Ecuador and World Bank data",
   "Panorama nacional": "National overview",

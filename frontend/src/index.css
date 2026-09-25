@@ -25,6 +25,7 @@
   --ec-warning: #8a6100;
   --ec-control: #e2ebf2;
   --ec-control-text: #374151;
+  --ec-neutral: #566273;
   --ec-active-text: #ffffff;
   --ec-error-bg: #fdecef;
   --ec-error-border: #f6c2cd;
@@ -53,6 +54,7 @@
   --ec-warning: #f4ce78;
   --ec-control: #293b4d;
   --ec-control-text: #e7eef6;
+  --ec-neutral: #c2d0de;
   --ec-active-text: #07182c;
   --ec-error-bg: #492630;
   --ec-error-border: #a95464;

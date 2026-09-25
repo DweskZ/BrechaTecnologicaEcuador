@@ -182,7 +182,7 @@ export default function Dashboard() {
             <ChartNote>
               El INEC aporta el detalle nacional y social del Ecuador; el Banco Mundial aporta comparabilidad internacional y series macroeconómicas de contexto.
             </ChartNote>
-            <div style={{ overflowX: "auto" }}>
+            <div tabIndex={0} role="region" aria-label={text("Tabla desplazable")} style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
                 <thead>
                   <tr style={{ textAlign: "left", color: "var(--ec-muted)", borderBottom: "2px solid var(--ec-border)" }}>

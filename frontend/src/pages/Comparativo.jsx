@@ -26,7 +26,7 @@ export default function Comparativo() {
             <p style={{ fontSize: 13, color: colors.muted, margin: "0 0 16px", lineHeight: 1.5 }}>
               {text("Ambas fuentes describen Ecuador, pero difieren en granularidad, cobertura temporal y metodología de medición. Por eso sus cifras no siempre coinciden.")}
             </p>
-            <div style={{ overflowX: "auto" }}>
+            <div tabIndex={0} role="region" aria-label={text("Tabla desplazable")} style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
                 <thead>
                   <tr style={{ textAlign: "left", color: colors.faint, borderBottom: `2px solid ${colors.border}` }}>
