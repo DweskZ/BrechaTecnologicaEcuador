@@ -20,7 +20,7 @@ export const translations = {
     unit: "Unidad",
     no_data: "Sin datos para este filtro.",
     detail: "Ver detalle",
-    authorship: "Hecho por Luis Figueroa y Carlos Chile",
+    authorship: "Hecho por: Luis Figueroa y Carlos Chile",
     document_title: "Analítica Ecuador · Brecha Digital",
   },
   en: {
@@ -44,7 +44,7 @@ export const translations = {
     unit: "Unit",
     no_data: "No data for this filter.",
     detail: "View details",
-    authorship: "Created by Luis Figueroa and Carlos Chile",
+    authorship: "Created by: Luis Figueroa and Carlos Chile",
     document_title: "Ecuador Analytics · Digital Divide",
   },
 };
@@ -309,8 +309,6 @@ const textTranslations = {
   "Intercepto": "Intercept",
   "Gasto público en educación (% PIB)": "Public education expenditure (% of GDP)",
   "Individuos usando Internet, Banco Mundial (%)": "Individuals using the Internet, World Bank (%)",
-  "Mapa de Ecuador por provincia": "Map of Ecuador by province",
-  "sin datos": "no data",
   "sin factor": "no factor",
   "No disponible": "Not available",
   "Comparativo de modelos — backtesting": "Model comparison — backtesting",
