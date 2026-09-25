@@ -23,8 +23,9 @@ import matplotlib.ticker as mticker
 import pandas as pd
 import requests
 
-PROC_DIR = Path("data/processed")
-OUT_DIR = Path("tesis/figuras")
+PROJECT_DIR = Path(__file__).resolve().parents[2]
+PROC_DIR = PROJECT_DIR / "data/processed"
+OUT_DIR = PROJECT_DIR / "tesis/figuras"
 API = "http://127.0.0.1:8000"
 
 # Paleta categorica (dataviz skill, slots 1/8/2) + ink/gridline.

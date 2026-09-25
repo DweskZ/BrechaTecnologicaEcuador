@@ -1,5 +1,5 @@
 {
-  "fecha_ejecucion": "2026-07-05 22:07:15",
+  "fecha_ejecucion": "2026-09-24 00:18:24",
   "anios": [
     2022,
     2023,
@@ -29,5 +29,5 @@
     "jefe_afiliado_seguro",
     "ingreso_per_capita"
   ],
-  "salida": "data/processed/ml_hogares_tic.csv"
+  "salida": "D:\\Proyectos\\BrechaTecnologicaEcuador\\data\\processed\\ml_hogares_tic.csv"
 }

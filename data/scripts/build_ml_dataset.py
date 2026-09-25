@@ -30,9 +30,10 @@ from pathlib import Path
 
 import pandas as pd
 
-RAW_DIR = Path("data/raw/inec_tic")
-PROC_DIR = Path("data/processed")
-LOG_DIR = Path("data/logs")
+PROJECT_DIR = Path(__file__).resolve().parents[2]
+RAW_DIR = PROJECT_DIR / "data/raw/inec_tic"
+PROC_DIR = PROJECT_DIR / "data/processed"
+LOG_DIR = PROJECT_DIR / "data/logs"
 
 # Años con estructura ENEMDU-TIC homogénea (vi20, ciudad 6 dígitos, fexp).
 ANIOS = [2022, 2023, 2024, 2025]
@@ -77,7 +78,7 @@ def read_micro(path: Path) -> pd.DataFrame:
     best = None
     for sep in (";", "\t", ","):
         try:
-            df = pd.read_csv(path, sep=sep, encoding="latin-1", low_memory=False, on_bad_lines="skip")
+            df = pd.read_csv(path, sep=sep, encoding="latin-1", low_memory=False, on_bad_lines="error")
         except Exception:
             continue
         if best is None or df.shape[1] > best.shape[1]:
@@ -122,14 +123,16 @@ def build_year(anio: int) -> pd.DataFrame | None:
         df["id_hogar"] = clave_hogar(df)
 
     # ── Hogar: objetivo, peso y contexto ────────────────────────────
-    hog["tiene_internet"] = (num(hog["vi20"]) == 1).astype(int)
+    acceso = num(hog["vi20"])
+    hog["tiene_internet"] = acceso.map({1: 1, 2: 0})
     hog["fexp_n"] = num(hog["fexp"]).fillna(0)
     hog["area_label"] = num(hog["area"]).map({1: "Urbana", 2: "Rural"})
     ciudad = hog["ciudad"].astype(str).str.replace(r"\.0$", "", regex=True).str.zfill(6)
     hog["provincia_codigo"] = ciudad.str[:2]
     hog["provincia"] = hog["provincia_codigo"].map(PROVINCIAS)
     # Tenencia de la vivienda: propia (3=la está pagando, 4=totalmente pagada).
-    hog["vivienda_propia"] = num(hog["vi14"]).isin([3, 4]).astype(int)
+    tenencia = num(hog["vi14"])
+    hog["vivienda_propia"] = tenencia.isin([3, 4]).where(tenencia.notna()).astype("Int64")
 
     base = hog[[
         "id_hogar", "tiene_internet", "fexp_n", "area_label",
@@ -152,9 +155,10 @@ def build_year(anio: int) -> pd.DataFrame | None:
     jefes["jefe_edad"] = num(jefes["p03"])
     jefes["jefe_nivel_instruccion"] = num(jefes["nnivins"]).map(NIVEL_INSTRUCCION)
     condact = num(jefes["condact"])
-    jefes["jefe_ocupado"] = condact.between(1, 6).astype(int)
+    jefes["jefe_ocupado"] = condact.between(1, 6).where(condact.notna()).astype("Int64")
     # Seguro social (p05a): 10 = "ninguno"; el resto son afiliaciones.
-    jefes["jefe_afiliado_seguro"] = (num(jefes["p05a"]) != 10).astype(int)
+    afiliacion = num(jefes["p05a"])
+    jefes["jefe_afiliado_seguro"] = afiliacion.ne(10).where(afiliacion.notna()).astype("Int64")
     jefes["ingreso_per_capita"] = num(jefes["ingpc"])
 
     jefes = jefes[[
@@ -167,7 +171,8 @@ def build_year(anio: int) -> pd.DataFrame | None:
 
     # Validación nacional ponderada contra la cifra oficial del INEC.
     w = df["fexp_n"]
-    share = float((w * df["tiene_internet"]).sum() / w.sum() * 100)
+    validos = df["tiene_internet"].notna() & w.gt(0)
+    share = float((w[validos] * df.loc[validos, "tiene_internet"]).sum() / w[validos].sum() * 100)
     oficial = OFICIAL_NACIONAL.get(anio)
     print(f"  {anio}: {len(df):,} hogares | internet ponderado {share:.1f}% (oficial {oficial}%)")
 
@@ -185,11 +190,12 @@ def build() -> None:
 
     out = pd.concat(frames, ignore_index=True)
 
-    # Se descartan las filas sin jefe identificado o sin ingreso per cápita
-    # (< 2% del total); el modelo requiere casos completos.
+    # El modelo requiere casos completos; nunca se imputan respuestas binarias
+    # desconocidas como ausencia de internet o afiliación.
     completas = out.dropna(subset=[
         "jefe_sexo", "jefe_edad", "jefe_nivel_instruccion", "ingreso_per_capita",
-        "area_label", "provincia",
+        "area_label", "provincia", "tiene_internet", "vivienda_propia",
+        "jefe_ocupado", "jefe_afiliado_seguro",
     ])
     descartadas = len(out) - len(completas)
 
