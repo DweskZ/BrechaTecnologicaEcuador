@@ -1,10 +1,10 @@
-# Revisión de entrega — 24 de septiembre de 2026
+# Revisión de entrega — 25 de septiembre de 2026
 
 ## Resultado
 
 El texto académico está consolidado. La versión que cumple el límite de 70 hojas es
 `TESIS-68-PAGINAS.docx` y `TESIS-68-PAGINAS.pdf`, generada desde
-`TESIS-APA7-70.md`. El PDF tiene **68 páginas en total**, incluidas portada,
+`TESIS-APA7-70.md`. El PDF tiene **69 páginas en total**, incluidas portada,
 índice, resumen, 11 tablas, dos figuras y referencias. La versión amplia
 `TESIS-ACTUALIZADA` (124 páginas)
 queda solo como referencia de revisión.
@@ -15,7 +15,10 @@ preliminares institucionales antes de la entrega formal.
 
 - Las dos figuras de la versión APA están incorporadas en Word y PDF. Los anexos
   extensos y las capturas del dashboard están en la versión amplia y el repositorio.
-- El PDF APA tiene 68 páginas, dentro del máximo de 70.
+- El PDF APA tiene 69 páginas, dentro del máximo de 70.
+- Se restauraron de forma breve los antecedentes internacionales y regionales
+  y el apartado de técnicas analíticas; se corrigieron referencias internas
+  defectuosas y se regeneraron Word y PDF.
 - El índice automático incluye introducción, capítulos, conclusiones y
   referencias, con números de página recalculados en Word.
 - Se revisó la portada, páginas de resultados y anexos en la exportación PDF.
@@ -45,11 +48,11 @@ preliminares institucionales antes de la entrega formal.
    varias fuentes institucionales primarias; detalles en `AUDITORIA-APA-7.md`.
 6. Confirmar si las páginas institucionales de certificación, tribunal y
    autoría deben contarse dentro del máximo de 70. La versión APA actual tiene
-   dos páginas de margen; incorporar varias hojas administrativas puede
+   una página de margen; incorporar varias hojas administrativas puede
    requerir reducir más el cuerpo del texto.
 
 Los resultados prospectivos, la Figura 1 y ambas versiones Word/PDF se
-sincronizaron con el código vigente el 24 de septiembre de 2026.
+sincronizaron con el código vigente el 25 de septiembre de 2026.
 
 Los anexos extensos se conservan en la versión amplia. Si ULEAM exige un único
 archivo autocontenido, habrá que seleccionar los anexos imprescindibles e

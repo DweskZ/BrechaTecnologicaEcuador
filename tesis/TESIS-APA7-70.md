@@ -51,7 +51,7 @@ cuatro dimensiones: su evolución histórica (pasado), su estado actual y su des
 y territorial (presente), su relación estadística con los factores socioeconómicos (dimensión
 explicativa) y su proyección futura (dimensión prospectiva). Los resultados pueden explorarse
 mediante una interfaz de programación de aplicaciones (API) y un tablero interactivo con siete
-páginas de visualización— para su exploración por parte de investigadores, estudiantes y
+páginas de visualización para su exploración por parte de investigadores, estudiantes y
 tomadores de decisión. Esta decisión de diseño es consistente con el contexto institucional del
 trabajo de titulación en la Universidad Laica Eloy Alfaro de Manabí (ULEAM): en la colección
 de Ingeniería en Sistemas del repositorio institucional predominan los trabajos orientados a
@@ -98,7 +98,7 @@ que la región mantiene brechas de acceso por ingreso y por área geográfica su
 30 puntos porcentuales, además de un rezago sostenido en habilidades digitales —Ecuador
 figura entre los países con menor penetración de habilidades básicas de la región (24 %,
 frente a un promedio regional de 45 %)—, lo que sitúa el caso ecuatoriano dentro de un
-problema estructural compartido y no como una anomalía aislada (los antecedentes regionales).
+problema estructural compartido y no como una anomalía aislada (§2.1.2).
 
 **Nivel micro (Ecuador).** En el Ecuador, el acceso a recursos tecnológicos está
 distribuido de forma desigual entre áreas geográficas, niveles de ingreso y grupos
@@ -226,9 +226,9 @@ es una manifestación tecnológica de desigualdades socioeconómicas estructural
 tanto, su análisis exige integrar datos sociales y tecnológicos a lo largo del tiempo.
 
 La revisión de antecedentes cubre tres escalas —internacional, regional y nacional— porque cada
-una aporta un tipo distinto de evidencia: los estudios internacionales (los antecedentes internacionales) establecen, con
+una aporta un tipo distinto de evidencia: los estudios internacionales (§2.1.1) establecen, con
 muestras grandes de países, qué factores explican la brecha en general; los estudios regionales
-(los antecedentes regionales) sitúan a América Latina y a Ecuador dentro de un patrón compartido de desigualdad por
+(§2.1.2) sitúan a América Latina y a Ecuador dentro de un patrón compartido de desigualdad por
 ingreso y área geográfica; y los estudios nacionales (§2.1.3) muestran cómo ese patrón se expresa
 en microdatos ecuatorianos, aunque de forma fragmentada por año, sector o metodología. Las bases
 teóricas (§2.2) traducen esa evidencia en un aparato conceptual operacional —niveles de brecha,
@@ -239,6 +239,27 @@ cual se evalúa, en las conclusiones, si la trayectoria observada en Ecuador se 
 de ese estándar.
 
 ## 2.1 Antecedentes / Estado del arte
+
+### 2.1.1 Antecedentes internacionales
+
+Norris (2001) distinguió brechas digitales globales, sociales y democráticas, y situó la
+desigualdad tecnológica en un contexto económico y político. Chinn y Fairlie (2007), al
+comparar países, identificaron el ingreso, la educación y la infraestructura como factores
+asociados con el acceso a computadoras e internet. Estudios posteriores mostraron que estas
+asociaciones también varían entre regiones y a lo largo del tiempo (Cruz-Jesus et al., 2016;
+Vicente & López, 2011). Este conjunto de trabajos orienta la selección de variables del
+presente estudio, sin suponer que las relaciones observadas en otros países se reproduzcan
+con igual magnitud en Ecuador.
+
+### 2.1.2 Antecedentes regionales (América Latina y el Caribe)
+
+La CEPAL (2018) documentó diferencias de acceso por ingreso y territorio en América Latina;
+su informe de 2025 señala que persisten dificultades de calidad de conexión y de habilidades
+digitales. Estos antecedentes justifican examinar conjuntamente las brechas por quintil y
+área en Ecuador. La comparación exige cautela porque las fuentes regionales y nacionales
+pueden medir poblaciones, años e indicadores diferentes. Además, esta tesis mide
+principalmente acceso y uso, por lo que sus resultados no describen por sí solos la calidad
+de la conexión ni los beneficios que produce.
 
 ### 2.1.3 Antecedentes nacionales (Ecuador)
 
@@ -293,7 +314,7 @@ partir de factores socioeconómicos— y no como producto de software desvincula
 científica.
 
 **Síntesis del vacío.** La literatura revisada establece sólidamente *qué* factores se
-asocian con la brecha digital (ingreso, educación, área, etnia, infraestructura) y *que* la
+asocian con la brecha digital (ingreso, educación, área, etnia, infraestructura) y que la
 brecha es expresión de desigualdades estructurales. Sin embargo, para el caso ecuatoriano
 persisten cuatro vacíos: (1) los estudios suelen ser transversales —un año— y no integran la
 trayectoria histórica con la situación actual y su proyección; (2) la información
@@ -368,6 +389,18 @@ La hipótesis de la presente investigación (§1.5) se deriva directamente de es
 ingreso, la pobreza y la educación determinan el acceso a nivel internacional y de hogares,
 debería observarse una asociación análoga en la serie agregada del Ecuador.
 
+### 2.2.3 Técnicas de analítica de datos
+
+El estudio integra análisis descriptivo de series temporales, correlaciones de Pearson y
+Spearman, regresión lineal múltiple y pronósticos con validación retrospectiva (Draper &
+Smith, 1998; Hyndman & Athanasopoulos, 2021). A escala de hogar, la regresión logística y
+el bosque aleatorio permiten estimar probabilidades de acceso y comparar el desempeño
+predictivo en datos separados para prueba (Breiman, 2001; Hosmer et al., 2013; James et al.,
+2021). El agrupamiento K-means resume perfiles provinciales, cuya separación se evalúa con
+el coeficiente de silueta (MacQueen, 1967; Rousseeuw, 1987). Cada técnica responde a una
+pregunta distinta; ninguna asociación o predicción, por sí sola, identifica un efecto causal.
+Las decisiones operativas y los criterios de evaluación se detallan en §3.6.3.
+
 ### 2.2.4 Indicadores y su medición
 
 La validez de los resultados depende de la definición operativa precisa de cada indicador
@@ -412,7 +445,7 @@ disposiciones convierten el cierre de la brecha digital —en particular su prim
 material (§2.2.1)— en una obligación normativa y no solo en un resultado esperado del mercado, lo
 que es especialmente relevante frente a la persistente brecha urbano-rural documentada en el
 Capítulo IV (§4.2.5): la ley provee el fundamento jurídico para que las recomendaciones de este
-estudio (Capítulo de conclusiones) se dirijan a la extensión de infraestructura en las zonas menos
+estudio (Conclusiones y recomendaciones) se dirijan a la extensión de infraestructura en las zonas menos
 conectadas y no únicamente a la sensibilización ciudadana.
 
 En el plano de la planificación de mediano plazo, el MINTEL (2022) formuló la *Agenda de
@@ -430,7 +463,7 @@ nivel de brecha (habilidades y usos) que van Dijk (2020) y Hargittai (2002) sit�
 siguiente frontera una vez ampliado el acceso material. Este marco de política pública es
 pertinente porque convierte el cierre de la brecha digital en un objetivo explícito y medible del
 Estado ecuatoriano —no solo en un fenómeno de mercado— y porque ofrece el horizonte normativo
-frente al cual se formulan las recomendaciones de este estudio (Capítulo de conclusiones): en la
+frente al cual se formulan las recomendaciones de este estudio (Conclusiones y recomendaciones): en la
 medida en que los hallazgos del Capítulo IV muestren qué provincias, quintiles o grupos étnicos
 concentran el rezago de acceso o de habilidades, dichos hallazgos permiten priorizar la ejecución
 territorial de los ejes 1 y 2 de la Agenda.
@@ -441,7 +474,7 @@ territorial de los ejes 1 y 2 de la Agenda.
 
 Cuantitativo. El estudio mide variables numéricas (indicadores socioeconómicos y
 tecnológicos) y analiza sus relaciones mediante técnicas estadísticas, en línea con el marco
-teórico del Capítulo II (la metodología analítica), que fundamenta cada técnica empleada. Se descarta un enfoque
+teórico del Capítulo II (§2.2.3), que fundamenta cada técnica empleada. Se descarta un enfoque
 cualitativo o mixto porque las cuatro preguntas directrices (§1.2) —evolución, estado actual,
 relación estadística y proyección— exigen medir magnitudes, direcciones y significancia, no
 interpretar percepciones o discursos.
@@ -582,7 +615,7 @@ completo en `data/metadata/PROCESO_LIMPIEZA.md`.
   `Uso de internet (% población) = β₀ + β₁·PIB per cápita + β₂·Pobreza + β₃·Gasto en educación`,
   estimada sobre los años en que las cuatro series tienen dato simultáneo; se reporta el
   coeficiente, el error estándar, el valor *p* y el factor de inflación de la varianza (VIF)
-  de cada predictor (la metodología analítica), además de la significancia global del modelo (*p* < 0,05).
+  de cada predictor (§2.2.3), además de la significancia global del modelo (*p* < 0,05).
 - **Prospectivo:** cuatro métodos por serie —regresión lineal con intervalos de
   predicción al 80 % y 95 % (fórmula de Draper y Smith, 1998), suavizado exponencial doble
   de Holt (Holt, 2004; `statsmodels.tsa.holtwinters.Holt`), ARIMA y media móvil—, entre los que se elige el de menor error en
@@ -630,7 +663,7 @@ completo en `data/metadata/PROCESO_LIMPIEZA.md`.
   implica que, en algunos años recientes, la serie más actualizada disponible es la del
   INEC; el Capítulo IV señala explícitamente el año de corte de cada cifra para evitar
   comparaciones entre períodos distintos sin advertencia.
-- La asociación estadística no se interpreta como causalidad (la metodología analítica); los hallazgos del
+- La asociación estadística no se interpreta como causalidad (§2.2.3); los hallazgos del
   Capítulo IV se redactan con expresiones como "se asocia con" o "coincide con".
 - Reproducibilidad: todo el proceso —descarga, limpieza, análisis— es ejecutable de nuevo a
   partir de los scripts versionados en `data/scripts/` y los logs en `data/logs/`, por lo
@@ -877,7 +910,7 @@ no resultó significativa dentro del modelo (*p* = 0,37).
 indican multicolinealidad severa y valores > 5, moderada (Gujarati & Porter, 2009).
 
 El diagnóstico de multicolinealidad mediante el **factor de inflación de la varianza (VIF)**
-—anunciado en la metodología (la metodología analítica, §3.6.3)— confirma la fuente de estas anomalías: la
+—anunciado en la metodología (§3.6.3)— confirma la fuente de estas anomalías: la
 pobreza presenta un VIF de 18,23, muy por encima del umbral de 10 que señala multicolinealidad
 severa, y el PIB per cápita un VIF de 8,46, en la zona de alerta; solo el gasto en educación
 (VIF = 5,58) se mantiene en un nivel moderado. En otras palabras, la pobreza comparte tanta
