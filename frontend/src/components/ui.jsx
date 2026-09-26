@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Children, isValidElement } from "react";
+import { Children, cloneElement, isValidElement } from "react";
+import { ResponsiveContainer as RechartsResponsiveContainer } from "recharts";
 import { colors, font } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
 
@@ -39,7 +40,7 @@ export function SectionTitle({ children, hint }) {
 
 // KpiCard: si recibe `to`, la tarjeta completa es un enlace de navegación interna.
 export function KpiCard({ title, value, unit, subtitle, color = colors.brand, to }) {
-  const { text, t } = useTranslation();
+  const { text } = useTranslation();
   const cardStyle = {
     background: colors.surface, borderRadius: 12, padding: "18px 22px",
     border: `1px solid ${colors.border}`, boxShadow: "0 1px 2px rgba(16,24,40,0.04)",
@@ -62,8 +63,6 @@ export function KpiCard({ title, value, unit, subtitle, color = colors.brand, to
       <Link
         to={to}
         className="kpi-card-link"
-        aria-label={`${text(title)}: ${t("detail")}`}
-        title={t("detail")}
         style={{ ...cardStyle, textDecoration: "none", display: "block", cursor: "pointer" }}
       >
         {inner}
@@ -81,6 +80,12 @@ export function ChartNote({ children }) {
       {text(children)}
     </p>
   );
+}
+
+// The adjacent data table is the screen-reader presentation of each chart.
+export function ResponsiveContainer({ children, ...props }) {
+  const visual = isValidElement(children) ? cloneElement(children, { accessibilityLayer: false }) : children;
+  return <div aria-hidden="true"><RechartsResponsiveContainer {...props}>{visual}</RechartsResponsiveContainer></div>;
 }
 
 export function FuenteNote({ fuente, periodo, unidad, extra }) {
@@ -156,7 +161,7 @@ export function Card({ title, children, style = {} }) {
       background: colors.surface, borderRadius: 12, padding: 24,
       border: `1px solid ${colors.border}`, boxShadow: "0 1px 2px rgba(16,24,40,0.04)", ...style,
     }}>
-      {title && <h3 style={{ fontSize: font.title, fontWeight: 600, margin: "0 0 16px", color: colors.text }}>{text(title)}</h3>}
+      {title && <h2 style={{ fontSize: font.title, fontWeight: 600, margin: "0 0 16px", color: colors.text }}>{text(title)}</h2>}
       {children}
       {chartDataSets.map((data, index) => (
         <ChartDataTable key={index} data={data} caption={title ? `${text("Datos de")}: ${text(title)}` : text("Datos del gráfico")} />
@@ -241,9 +246,12 @@ export function ChartDataTable({ data, caption }) {
           <thead><tr>{columns.map((column) => <th key={column} scope="col">{text(column)}</th>)}</tr></thead>
           <tbody>
             {data.map((row, rowIndex) => (
-              <tr key={rowIndex}>{columns.map((column) => (
-                <td key={column}>{row[column] == null ? "—" : formatChartCell(row[column], text)}</td>
-              ))}</tr>
+              <tr key={rowIndex}>{columns.map((column, columnIndex) => {
+                const value = row[column] == null ? "—" : formatChartCell(row[column], text);
+                return columnIndex === 0
+                  ? <th key={column} scope="row">{value}</th>
+                  : <td key={column}>{value}</td>;
+              })}</tr>
             ))}
           </tbody>
         </table>

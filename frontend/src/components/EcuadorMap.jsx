@@ -88,7 +88,7 @@ export default function EcuadorMap({ valueByCode, colorFor, labelFor }) {
         fill={datos ? colorFor(datos) : colors.control}
         stroke={activo ? colors.ink : colors.surface}
         strokeWidth={activo ? 2 : 0.8}
-        style={{ cursor: "pointer", transition: "stroke 0.1s" }}
+        style={{ transition: "stroke 0.1s" }}
         onMouseEnter={() => setHover(p.code)}
         onMouseLeave={() => setHover(null)}
       >

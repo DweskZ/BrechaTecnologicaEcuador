@@ -215,6 +215,7 @@ p  { margin: 0; }
 .chart-data-table th,
 .chart-data-table td { padding: 7px 9px; border-bottom: 1px solid var(--ec-border); text-align: left; white-space: nowrap; }
 .chart-data-table th { color: #465365; background: #f3f7fa; }
+.chart-data-table tbody th { color: var(--ec-text); background: transparent; }
 
 .analysis-two-column {
   display: grid;
@@ -348,19 +349,22 @@ p  { margin: 0; }
   }
 
   .correlation-controls,
-  .projection-layout {
+  .projection-layout,
+  .projection-controls {
     align-items: stretch;
   }
 
   .correlation-controls label,
-  .projection-layout label {
+  .projection-layout label,
+  .projection-controls label {
     display: grid;
     gap: 6px;
     width: 100%;
   }
 
   .correlation-controls select,
-  .projection-layout select {
+  .projection-layout select,
+  .projection-controls select {
     width: 100%;
     min-width: 0 !important;
   }

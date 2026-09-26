@@ -1,11 +1,11 @@
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { Card, Loading, ErrorMsg, PageHeader, SectionTitle, FuenteNote } from "../components/ui";
+import { ResponsiveContainer, Card, Loading, ErrorMsg, PageHeader, SectionTitle, FuenteNote } from "../components/ui";
 import { axisProps, dotShapes, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
 import { colors, chart } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
+  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
 } from "recharts";
 
 export default function Comparativo() {

@@ -73,6 +73,8 @@ test("translateText flattens multiline chart notes before translating", () => {
 test("translateText covers remaining dashboard, filter and backend labels", () => {
   assert.equal(translateText("en", "Personas que tienen teléfono celular activado"), "People who have an active mobile phone");
   assert.equal(translateText("en", "Educacion Media / Bachillerato"), "Upper secondary / baccalaureate");
+  assert.equal(translateText("en", "Instrucción del jefe: Media/Bachillerato"), "Head's education: Upper secondary / baccalaureate");
+  assert.equal(translateText("en", "Instrucción del jefe: Básica"), "Head's education: Basic education");
   assert.equal(translateText("en", "Comunicaciones y Redes sociales"), "Communications and social networks");
   assert.equal(translateText("en", "jul-25"), "Jul 2025");
   assert.equal(translateText("en", "Banco Mundial"), "World Bank");

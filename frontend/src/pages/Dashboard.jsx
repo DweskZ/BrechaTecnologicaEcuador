@@ -1,13 +1,13 @@
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import {
+import { ResponsiveContainer,
   KpiCard, Card, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote,
 } from "../components/ui";
 import { axisProps, dotShapes, gridProps, lastPointLabel, legendProps, lineTypes, responsiveTwoCol } from "../components/chartUtils";
 import { chart as COLORS, colors, countryPalette, series } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
+  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
   BarChart, Bar, Cell,
 } from "recharts";
 
