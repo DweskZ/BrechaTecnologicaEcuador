@@ -3,7 +3,7 @@ import axe from "axe-core";
 
 const baseUrl = process.env.A11Y_BASE_URL || "http://127.0.0.1:5173";
 const routes = ["/", "/brechas", "/correlaciones", "/tendencias", "/provincias", "/proyecciones", "/modelo-ia", "/ruta-inexistente"];
-const widths = [1280, 390, 320];
+const widths = [1280, 860, 520, 390, 320];
 const failures = [];
 let audited = 0;
 
@@ -39,12 +39,16 @@ async function audit(page, label, language, theme) {
         targets: item.nodes.map((node) => node.target.join(" ")),
       })),
       horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth,
+      mainOverflow: document.querySelector("main").scrollWidth > document.querySelector("main").clientWidth,
       h1Count: document.querySelectorAll("main h1").length,
       language: document.documentElement.lang,
       theme: document.documentElement.dataset.theme,
       title: document.title,
       errors: [...document.querySelectorAll("[role=alert]")].map((node) => node.textContent?.trim()),
-      charts: document.querySelectorAll("[role=application]").length,
+      visualCharts: document.querySelectorAll(".recharts-responsive-container").length,
+      exposedCharts: [...document.querySelectorAll(".recharts-responsive-container")]
+        .filter((node) => !node.closest('[aria-hidden="true"]')).length,
+      focusableHiddenCharts: document.querySelectorAll('[aria-hidden="true"] .recharts-surface[tabindex="0"]').length,
       chartTables: document.querySelectorAll(".chart-data-table").length,
       maps: document.querySelectorAll("svg[aria-label*='provincia'], svg[aria-label*='province']").length,
       mapAlternatives: document.querySelectorAll(".map-data-details").length,
@@ -58,9 +62,9 @@ async function audit(page, label, language, theme) {
     };
   });
   audited += 1;
-  if (result.violations.length || result.horizontalOverflow || result.h1Count !== 1 ||
+  if (result.violations.length || result.horizontalOverflow || result.mainOverflow || result.h1Count !== 1 ||
       result.language !== language || result.theme !== theme || !result.title || result.errors.length ||
-      result.charts > result.chartTables || result.maps > result.mapAlternatives ||
+      result.visualCharts > result.chartTables || result.exposedCharts || result.focusableHiddenCharts || result.maps > result.mapAlternatives ||
       result.smallTargets.length || result.lowContrastSeries.length) {
     failures.push({ label, ...result });
   }
@@ -82,6 +86,11 @@ try {
           console.log(`Checked ${language}/${theme}/${width}${route}`);
 
           if (width === 1280 && language === "es") {
+            const details = page.locator("main details");
+            if (await details.count()) {
+              await details.evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
+              await audit(page, `${language}/${theme}/${width}${route} all data opened`, language, theme);
+            }
             const buttons = page.locator("main button");
             const buttonCount = await buttons.count();
             for (let index = 0; index < buttonCount; index += 1) {
@@ -101,6 +110,9 @@ try {
             }
           }
         }
+        await page.goto(baseUrl, { waitUntil: "networkidle" });
+        await page.locator(".sidebar-toggle").click();
+        await audit(page, `${language}/${theme}/${width}/ collapsed menu`, language, theme);
         await context.close();
       }
     }
