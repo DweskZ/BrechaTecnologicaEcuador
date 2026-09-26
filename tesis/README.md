@@ -28,7 +28,7 @@
 | **`TESIS-COMPLETA.md`** | **Documento consolidado** (todos los capítulos en orden) | 🟢 Generado — ver `consolidar.ps1` |
 
 La versión APA 7 con límite de 70 páginas está en `TESIS-68-PAGINAS.docx` y
-`TESIS-68-PAGINAS.pdf` (**68 páginas**, incluidas portada, resumen, tablas,
+`TESIS-68-PAGINAS.pdf` (**69 páginas**, incluidas portada, resumen, tablas,
 figuras y referencias). Su texto editable es `TESIS-APA7-70.md`. El generador
 de Word usa esta versión por defecto; `TESIS_APA70=0` permite generar el texto
 extenso, y `TESIS_APA70=0` junto con `TESIS_COMPACTO=0` produce su formato amplio.
