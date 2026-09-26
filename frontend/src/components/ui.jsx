@@ -229,7 +229,7 @@ function collectChartData(children) {
   return found;
 }
 
-function ChartDataTable({ data, caption }) {
+export function ChartDataTable({ data, caption }) {
   const { text } = useTranslation();
   const columns = [...new Set(data.flatMap((row) => Object.keys(row)))];
   return (

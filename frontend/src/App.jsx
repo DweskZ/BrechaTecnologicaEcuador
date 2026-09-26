@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import Layout from "./components/Layout";
 import { useTranslation } from "./i18n/useTranslation";
 
@@ -16,6 +16,17 @@ function LoadingPage() {
   return <div role="status">{t("loading")}</div>;
 }
 
+function NotFound() {
+  const { t } = useTranslation();
+  return (
+    <div>
+      <h1>{t("not_found_title")}</h1>
+      <p>{t("not_found_message")}</p>
+      <Link className="not-found-link" to="/">{t("back_home")}</Link>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -29,6 +40,7 @@ export default function App() {
             <Route path="/provincias" element={<Provincias />} />
             <Route path="/proyecciones" element={<Proyecciones />} />
             <Route path="/modelo-ia" element={<ModeloIA />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </Suspense>

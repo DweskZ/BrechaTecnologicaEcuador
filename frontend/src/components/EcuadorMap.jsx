@@ -85,8 +85,8 @@ export default function EcuadorMap({ valueByCode, colorFor, labelFor }) {
       <path
         key={keyPrefix + p.code}
         d={p.d}
-        fill={datos ? colorFor(datos) : "#f0f1f5"}
-        stroke={activo ? colors.ink : "#ffffff"}
+        fill={datos ? colorFor(datos) : colors.control}
+        stroke={activo ? colors.ink : colors.surface}
         strokeWidth={activo ? 2 : 0.8}
         style={{ cursor: "pointer", transition: "stroke 0.1s" }}
         onMouseEnter={() => setHover(p.code)}
@@ -97,20 +97,31 @@ export default function EcuadorMap({ valueByCode, colorFor, labelFor }) {
     );
   };
 
+  const provinces = [...mainlandPaths, ...galapagosPaths];
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={text("Mapa de Ecuador por provincia")}
-      style={{ width: "100%", height: "auto", display: "block" }}>
-      {mainlandPaths.map((p) => renderProvince(p))}
-      <g>
-        <rect x={INSET.x} y={INSET.y} width={INSET.w} height={INSET.h} rx={8}
-          fill="var(--ec-control)" stroke={colors.border} />
-        <text x={INSET.x + 10} y={INSET.y + 18} fontSize={11} fontWeight={700} fill={colors.faint}>
-          {text("GALÁPAGOS")}
-        </text>
-        <g transform={`translate(${INSET.x}, ${INSET.y + 8})`}>
-          {galapagosPaths.map((p) => renderProvince(p, "inset-"))}
+    <div>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={text("Mapa de Ecuador por provincia")}
+        style={{ width: "100%", height: "auto", display: "block" }}>
+        {mainlandPaths.map((p) => renderProvince(p))}
+        <g>
+          <rect x={INSET.x} y={INSET.y} width={INSET.w} height={INSET.h} rx={8}
+            fill="var(--ec-control)" stroke={colors.border} />
+          <text x={INSET.x + 10} y={INSET.y + 18} fontSize={11} fontWeight={700} fill={colors.faint}>
+            {text("GALÁPAGOS")}
+          </text>
+          <g transform={`translate(${INSET.x}, ${INSET.y + 8})`}>
+            {galapagosPaths.map((p) => renderProvince(p, "inset-"))}
+          </g>
         </g>
-      </g>
-    </svg>
+      </svg>
+      <details className="map-data-details">
+        <summary>{text("Ver datos del mapa")}</summary>
+        <ul>
+          {provinces.map((p) => (
+            <li key={p.code}>{labelFor(text(p.name), valueByCode[p.code])}</li>
+          ))}
+        </ul>
+      </details>
+    </div>
   );
 }

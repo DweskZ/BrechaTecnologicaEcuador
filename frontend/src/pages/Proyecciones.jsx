@@ -82,8 +82,8 @@ export default function Proyecciones() {
                     <YAxis {...axisProps} />
                     <Tooltip formatter={(value, name) => [`${value}${unidad}`, name]} />
                     <Legend {...legendProps} />
-                    <ReferenceLine x={ultimoAnio} stroke="#9aa0ad" strokeDasharray="3 3"
-                      label={{ value: text("Proyección →"), position: "insideTopRight", fontSize: 11, fill: "#9aa0ad" }} />
+                    <ReferenceLine x={ultimoAnio} stroke={colors.neutral} strokeDasharray="3 3"
+                      label={{ value: text("Proyección →"), position: "insideTopRight", fontSize: 11, fill: colors.neutral }} />
                     <Area dataKey="pesimista" stackId="banda" stroke="none" fill="transparent" name={text("IC 80% inferior")} legendType="none" />
                     <Area dataKey="rango" stackId="banda" stroke="none" fill={series.intervalo} fillOpacity={0.15} name={text("Intervalo de confianza 80%")} />
                     <Line dataKey="historico" stroke={series.historico} strokeWidth={2.5} dot={{ r: 3 }} name={text("Histórico")} connectNulls />
@@ -156,10 +156,10 @@ function MetricasModelos({ validacion, recomendado }) {
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 11.5 }}>
           <thead>
             <tr style={{ textAlign: "right", color: "var(--ec-muted)", borderBottom: "1px solid var(--ec-border)" }}>
-              <th style={{ padding: "7px 8px", textAlign: "left" }}>{text("Modelo")}</th>
-              <th style={{ padding: "7px 8px" }}>MAE</th>
-              <th style={{ padding: "7px 8px" }}>RMSE</th>
-              <th style={{ padding: "7px 8px" }}>sMAPE (%)</th>
+              <th scope="col" style={{ padding: "7px 8px", textAlign: "left" }}>{text("Modelo")}</th>
+              <th scope="col" style={{ padding: "7px 8px" }}>MAE</th>
+              <th scope="col" style={{ padding: "7px 8px" }}>RMSE</th>
+              <th scope="col" style={{ padding: "7px 8px" }}>sMAPE (%)</th>
             </tr>
           </thead>
           <tbody>
@@ -200,10 +200,10 @@ function PibVsFmiPanel({ data }) {
       <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
         <thead>
           <tr style={{ textAlign: "left", color: "var(--ec-muted)", borderBottom: "1px solid var(--ec-border)" }}>
-            <th style={{ padding: "6px 4px" }}>{text("Año")}</th>
-            <th style={{ padding: "6px 4px", textAlign: "right" }}>{text("Sistema (USD)")}</th>
-            <th style={{ padding: "6px 4px", textAlign: "right" }}>{text("FMI WEO (USD)")}</th>
-            <th style={{ padding: "6px 4px", textAlign: "right" }}>{text("Dif. %")}</th>
+            <th scope="col" style={{ padding: "6px 4px" }}>{text("Año")}</th>
+            <th scope="col" style={{ padding: "6px 4px", textAlign: "right" }}>{text("Sistema (USD)")}</th>
+            <th scope="col" style={{ padding: "6px 4px", textAlign: "right" }}>{text("FMI WEO (USD)")}</th>
+            <th scope="col" style={{ padding: "6px 4px", textAlign: "right" }}>{text("Dif. %")}</th>
           </tr>
         </thead>
         <tbody>
@@ -384,9 +384,9 @@ function RegresionPanel({ data }) {
       <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
         <thead>
           <tr style={{ textAlign: "left", color: "var(--ec-muted)", borderBottom: "1px solid var(--ec-border)" }}>
-            <th style={{ padding: "6px 4px" }}>{text("Variable")}</th>
-            <th style={{ padding: "6px 4px", textAlign: "right" }}>{text("Coeficiente")}</th>
-            <th style={{ padding: "6px 4px", textAlign: "right" }}>p-value</th>
+            <th scope="col" style={{ padding: "6px 4px" }}>{text("Variable")}</th>
+            <th scope="col" style={{ padding: "6px 4px", textAlign: "right" }}>{text("Coeficiente")}</th>
+            <th scope="col" style={{ padding: "6px 4px", textAlign: "right" }}>p-value</th>
           </tr>
         </thead>
         <tbody>

@@ -186,10 +186,10 @@ export default function Dashboard() {
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
                 <thead>
                   <tr style={{ textAlign: "left", color: "var(--ec-muted)", borderBottom: "2px solid var(--ec-border)" }}>
-                    <th style={th}>{text("Fuente")}</th>
-                    <th style={th}>{text("Cobertura")}</th>
-                    <th style={th}>{text("Indicadores")}</th>
-                    <th style={th}>{text("Granularidad")}</th>
+                    <th scope="col" style={th}>{text("Fuente")}</th>
+                    <th scope="col" style={th}>{text("Cobertura")}</th>
+                    <th scope="col" style={th}>{text("Indicadores")}</th>
+                    <th scope="col" style={th}>{text("Granularidad")}</th>
                   </tr>
                 </thead>
                 <tbody>

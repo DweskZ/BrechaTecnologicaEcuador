@@ -30,12 +30,12 @@ export default function Comparativo() {
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
                 <thead>
                   <tr style={{ textAlign: "left", color: colors.faint, borderBottom: `2px solid ${colors.border}` }}>
-                    <th style={th}>{text("Fuente")}</th>
-                    <th style={th}>{text("Cobertura")}</th>
-                    <th style={th}>{text("Registros")}</th>
-                    <th style={th}>{text("Indicadores")}</th>
-                    <th style={th}>{text("Granularidad")}</th>
-                    <th style={th}>{text("Metodología")}</th>
+                    <th scope="col" style={th}>{text("Fuente")}</th>
+                    <th scope="col" style={th}>{text("Cobertura")}</th>
+                    <th scope="col" style={th}>{text("Registros")}</th>
+                    <th scope="col" style={th}>{text("Indicadores")}</th>
+                    <th scope="col" style={th}>{text("Granularidad")}</th>
+                    <th scope="col" style={th}>{text("Metodología")}</th>
                   </tr>
                 </thead>
                 <tbody>

@@ -22,6 +22,9 @@ export const translations = {
     detail: "Ver detalle",
     authorship: "Hecho por: Luis Figueroa y Carlos Chile",
     document_title: "Analítica Ecuador · Brecha Digital",
+    not_found_title: "Página no encontrada",
+    not_found_message: "La dirección solicitada no existe.",
+    back_home: "Volver al inicio",
   },
   en: {
     year: "Year {year}",
@@ -46,12 +49,17 @@ export const translations = {
     detail: "View details",
     authorship: "Created by: Luis Figueroa and Carlos Chile",
     document_title: "Ecuador Analytics · Digital Divide",
+    not_found_title: "Page not found",
+    not_found_message: "The requested address does not exist.",
+    back_home: "Back to home",
   },
 };
 
 const textTranslations = {
   "Tabla desplazable": "Scrollable table",
   "Resultados desplazables": "Scrollable results",
+  "Ver datos del mapa": "View map data",
+  "Coeficientes de los determinantes del acceso": "Access determinant coefficients",
   "Brecha Digital en el Ecuador": "Digital Divide in Ecuador",
   "Factores socioeconómicos y acceso a recursos tecnológicos · Datos INEC y Banco Mundial": "Socioeconomic factors and access to technological resources · National Statistics Institute of Ecuador and World Bank data",
   "Panorama nacional": "National overview",

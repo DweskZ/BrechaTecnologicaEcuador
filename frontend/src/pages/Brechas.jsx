@@ -72,8 +72,8 @@ function ResumenTic({ data }) {
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
           <thead>
             <tr style={{ textAlign: "left", color: colors.muted, borderBottom: `2px solid ${colors.border}` }}>
-              <th style={{ padding: "9px 12px" }}>{text("Indicador")}</th>
-              <th style={{ padding: "9px 12px", textAlign: "right" }}>{text("Nacional")}</th>
+              <th scope="col" style={{ padding: "9px 12px" }}>{text("Indicador")}</th>
+              <th scope="col" style={{ padding: "9px 12px", textAlign: "right" }}>{text("Nacional")}</th>
             </tr>
           </thead>
           <tbody>
