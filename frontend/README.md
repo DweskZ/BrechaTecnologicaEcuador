@@ -1,16 +1,36 @@
-# React + Vite
+# Dashboard de Brecha Digital Ecuador
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación React y Vite. La API local se consulta en `http://127.0.0.1:8000/api`.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Desde la raíz del repositorio, inicia la API con el entorno Python del proyecto:
 
-## React Compiler
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+En otra terminal, desde `frontend/`:
 
-## Expanding the ESLint configuration
+```powershell
+npm ci
+npm run dev -- --host 127.0.0.1
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Verificación
+
+Con los dos servidores activos:
+
+```powershell
+npm run audit:a11y
+```
+
+La auditoría usa Chromium de Playwright o Chrome instalado. Recorre las siete rutas publicadas y la página 404 en español e inglés, temas claro y oscuro y tres anchos de pantalla. También comprueba controles, alternativas tabulares y navegación con teclado. Ejecuta `npx playwright install chromium` si falta el navegador de Playwright.
+
+```powershell
+npm run lint
+npm run build
+node --test src/i18n/translation.test.js
+```
+
+El alcance y los límites de la revisión están en [la evaluación de accesibilidad](../docs/ACCESIBILIDAD.md).

@@ -109,6 +109,8 @@ endpoints de la API.
 
 ## Páginas del dashboard
 
+La evaluación y los pasos para repetir las pruebas de accesibilidad están en [docs/ACCESIBILIDAD.md](docs/ACCESIBILIDAD.md) y [frontend/README.md](frontend/README.md).
+
 | Ruta | Página | Descripción |
 |------|--------|-------------|
 | `/` | Dashboard | KPIs principales, evolución TIC, brechas por quintil, brecha urbano-rural y comparación regional. |
