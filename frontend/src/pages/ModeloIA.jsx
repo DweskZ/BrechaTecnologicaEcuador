@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import {
+import { ResponsiveContainer,
   Card, KpiCard, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote, SegmentedControl, ChartDataTable,
 } from "../components/ui";
 import { axisProps, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
 import { colors, chart, clusterPalette } from "../theme";
 import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell,
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell,
   LineChart, Line, Legend, ReferenceLine,
 } from "recharts";
 import EcuadorMap from "../components/EcuadorMap";

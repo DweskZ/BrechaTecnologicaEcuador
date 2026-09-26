@@ -1,14 +1,14 @@
 import { useMemo, useState } from "react";
 import { api } from "../services/api";
 import { useApi } from "../services/useApi";
-import {
+import { ResponsiveContainer,
   Card, ChartNote, ErrorMsg, KpiCard, Loading, PageHeader, SectionTitle, FuenteNote, SegmentedControl,
 } from "../components/ui";
 import { axisProps, gridProps } from "../components/chartUtils";
 import { chart, colors, font } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
 import {
-  BarChart, Bar, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  BarChart, Bar, CartesianGrid, Tooltip, XAxis, YAxis,
 } from "recharts";
 
 const sourceOptions = [
@@ -80,7 +80,7 @@ export default function Microdatos() {
       <SectionTitle hint="Filtros enviados directamente a /api/microdatos">Explorador</SectionTitle>
       <Card style={{ marginBottom: 20 }}>
         <div className="microdata-controls-grid">
-          <Control label="Fuente">
+          <Control label="Fuente" asLabel={false}>
             <SegmentedControl
               items={sourceOptions}
               value={source}
@@ -197,16 +197,16 @@ export default function Microdatos() {
   );
 }
 
-function Control({ label, children }) {
+function Control({ label, children, asLabel = true }) {
   const { text } = useTranslation();
-  return (
-    <label style={{ display: "grid", gap: 7 }}>
-      <span style={{ fontSize: font.caption, color: colors.faint, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em" }}>
-        {text(label)}
-      </span>
-      {children}
-    </label>
-  );
+  const content = <>
+    <span style={{ fontSize: font.caption, color: colors.faint, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+      {text(label)}
+    </span>
+    {children}
+  </>;
+  const style = { display: "grid", gap: 7 };
+  return asLabel ? <label style={style}>{content}</label> : <div style={style}>{content}</div>;
 }
 
 function compactParams(params) {

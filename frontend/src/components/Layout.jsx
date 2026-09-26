@@ -29,6 +29,7 @@ export default function Layout() {
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#07182c" : "#062b52");
     localStorage.setItem("theme", dark ? "dark" : "light");
   }, [dark]);
   useEffect(() => {
@@ -57,13 +58,13 @@ export default function Layout() {
               }}>
                 <img src="/analitica-ecuador-logo.png" alt="" width="42" height="42" style={{ objectFit: "contain" }} />
               </span>
-              <h2 style={{ fontSize: 17, margin: 0, fontWeight: 750, color: colors.navText, letterSpacing: "-0.01em", lineHeight: 1.15 }}>
+              <span style={{ fontSize: 17, margin: 0, fontWeight: 750, color: colors.navText, letterSpacing: "-0.01em", lineHeight: 1.15 }}>
                 {t("brand")}
-              </h2>
+              </span>
             </>}
             <button type="button" className="sidebar-toggle" onClick={() => setCollapsed((value) => !value)}
               aria-label={collapsed ? (language === "es" ? "Expandir menú" : "Expand menu") : (language === "es" ? "Colapsar menú" : "Collapse menu")}
-              aria-expanded={!collapsed} aria-controls="sidebar-navigation"
+              aria-controls="sidebar-navigation"
               title={collapsed ? (language === "es" ? "Expandir menú" : "Expand menu") : (language === "es" ? "Colapsar menú" : "Collapse menu")}
               style={{ marginLeft: "auto", width: 44, minWidth: 44, height: 44, padding: 0, display: "grid", placeItems: "center", border: `1px solid ${colors.navBorder}`, borderRadius: 8, background: colors.navSurface, color: colors.navText, cursor: "pointer" }}>
               {collapsed ? <PanelLeftOpen size={20} aria-hidden="true" /> : <PanelLeftClose size={20} aria-hidden="true" />}
@@ -94,7 +95,6 @@ export default function Layout() {
           </div>
           <button type="button" className="theme-button" onClick={() => setDark((value) => !value)}
             aria-label={dark ? (language === "es" ? "Activar modo claro" : "Switch to light mode") : (language === "es" ? "Activar modo oscuro" : "Switch to dark mode")}
-            aria-pressed={dark}
             title={dark ? (language === "es" ? "Activar modo claro" : "Switch to light mode") : (language === "es" ? "Activar modo oscuro" : "Switch to dark mode")}
             style={{ marginLeft: "auto", width: 44, minWidth: 44, height: 44, padding: 0, display: "grid", placeItems: "center",
               border: `1px solid ${colors.navBorder}`, borderRadius: 8, background: colors.navSurface,

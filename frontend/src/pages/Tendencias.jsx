@@ -1,14 +1,14 @@
 import { useEffect } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import {
+import { ResponsiveContainer,
   Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote,
 } from "../components/ui";
 import { axisProps, dotShapes, gridProps, lastPointLabel, legendProps, responsiveTwoCol } from "../components/chartUtils";
 import { series } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
+  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
 } from "recharts";
 
 export default function Tendencias() {

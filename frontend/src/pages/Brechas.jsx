@@ -2,13 +2,13 @@ import { useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
 import { useTranslation } from "../i18n/useTranslation";
-import {
+import { ResponsiveContainer,
   Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote, SegmentedControl,
 } from "../components/ui";
 import { axisProps, dotShapes, gridProps, legendProps } from "../components/chartUtils";
 import { colors, series, chart as chartPalette } from "../theme";
 import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
   LineChart, Line,
 } from "recharts";
 
@@ -135,7 +135,7 @@ function BrechaSexoEducacion({ data }) {
             {data.data.indicadores.map((item) => <option key={item} value={item}>{text(cleanIndicator(item))}</option>)}
           </select>
         </label>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 20 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 20 }}>
           <Card title="Por sexo del jefe del hogar">
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={chart(sex)}>

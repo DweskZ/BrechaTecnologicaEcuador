@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote } from "../components/ui";
+import { ResponsiveContainer, Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote } from "../components/ui";
 import { axisProps, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
 import { colors, series, chart as chartPalette } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
 import {
-  ComposedChart, Area, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
+  ComposedChart, Area, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
   ReferenceLine,
 } from "recharts";
 
@@ -32,7 +32,7 @@ export default function Proyecciones() {
         subtitle="Estimaciones del comportamiento futuro de los indicadores tecnológicos y socioeconómicos con tres modelos (regresión lineal con intervalos de confianza, suavizado de Holt y ARIMA), validados mediante backtesting"
       />
 
-      <div style={{ display: "flex", gap: 12, marginBottom: 20, flexWrap: "wrap", alignItems: "flex-end" }}>
+      <div className="projection-controls" style={{ display: "flex", gap: 12, marginBottom: 20, flexWrap: "wrap", alignItems: "flex-end" }}>
         <label style={{ fontSize: 13 }}>
           {text("Indicador")}:{" "}
           <select value={serieId} onChange={(e) => setSerieId(e.target.value)}
