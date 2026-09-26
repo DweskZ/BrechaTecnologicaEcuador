@@ -170,13 +170,13 @@ function TablaProvincias({ provincias, min, max, nacional }) {
       <table style={{ width: "100%", borderCollapse: "collapse" }}>
         <thead>
           <tr>
-            <th style={th}>#</th>
-            <th style={th}>{text("Provincia")}</th>
-            <th style={{ ...th, textAlign: "right" }}>{text("Total")}</th>
-            <th style={{ ...th, textAlign: "right" }}>{text("Urbana")}</th>
-            <th style={{ ...th, textAlign: "right" }}>{text("Rural")}</th>
-            <th style={{ ...th, textAlign: "right" }}>{text("Brecha U-R")}</th>
-            <th style={{ ...th, textAlign: "right" }}>n</th>
+            <th scope="col" style={th}>#</th>
+            <th scope="col" style={th}>{text("Provincia")}</th>
+            <th scope="col" style={{ ...th, textAlign: "right" }}>{text("Total")}</th>
+            <th scope="col" style={{ ...th, textAlign: "right" }}>{text("Urbana")}</th>
+            <th scope="col" style={{ ...th, textAlign: "right" }}>{text("Rural")}</th>
+            <th scope="col" style={{ ...th, textAlign: "right" }}>{text("Brecha U-R")}</th>
+            <th scope="col" style={{ ...th, textAlign: "right" }}>n</th>
           </tr>
         </thead>
         <tbody>

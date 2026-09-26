@@ -25,6 +25,14 @@
   --ec-warning: #8a6100;
   --ec-control: #e2ebf2;
   --ec-control-text: #374151;
+  --ec-chart-blue: #1262b3;
+  --ec-chart-red: #d92d3f;
+  --ec-chart-green: #1f7a5c;
+  --ec-chart-amber: #8a6100;
+  --ec-chart-slate: #465f78;
+  --ec-chart-gray: #4b5563;
+  --ec-chart-cyan: #0b6b8a;
+  --ec-chart-comparator: #52657b;
   --ec-neutral: #566273;
   --ec-active-text: #ffffff;
   --ec-error-bg: #fdecef;
@@ -54,6 +62,14 @@
   --ec-warning: #f4ce78;
   --ec-control: #293b4d;
   --ec-control-text: #e7eef6;
+  --ec-chart-blue: #76b9ff;
+  --ec-chart-red: #ff8997;
+  --ec-chart-green: #78d6b0;
+  --ec-chart-amber: #f4ce78;
+  --ec-chart-slate: #b5c9df;
+  --ec-chart-gray: #d2d9e3;
+  --ec-chart-cyan: #7ad3e8;
+  --ec-chart-comparator: #a8bed3;
   --ec-neutral: #c2d0de;
   --ec-active-text: #07182c;
   --ec-error-bg: #492630;
@@ -107,6 +123,8 @@ a { text-decoration: none; color: inherit; }
   min-height: 44px;
 }
 
+.not-found-link { display: inline-flex; min-height: 44px; align-items: center; color: var(--ec-blue-strong); font-weight: 700; }
+
 /* Jerarquía tipográfica base — tamaños y pesos coherentes en toda la app */
 h1 { font-size: 1.5rem;  font-weight: 700; line-height: 1.25; color: var(--ec-ink); margin: 0; }
 h2 { font-size: 1.15rem; font-weight: 700; line-height: 1.3;  color: var(--ec-ink); margin: 0; }
@@ -152,7 +170,9 @@ p  { margin: 0; }
 }
 
 .language-button,
-.nav-link {
+.nav-link,
+.sidebar-toggle,
+.theme-button {
   transition-property: color, background-color, border-color, box-shadow, transform;
   transition-duration: 150ms;
   transition-timing-function: ease;
@@ -172,6 +192,12 @@ p  { margin: 0; }
   border-top: 1px solid var(--ec-border);
   padding-top: 10px;
 }
+
+.map-data-details { margin-top: 12px; color: var(--ec-text); }
+.map-data-details summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; color: var(--ec-blue-strong); font-weight: 700; }
+.map-data-details ul { margin: 8px 0 0; padding-left: 24px; columns: 2; }
+.map-data-details li { break-inside: avoid; padding: 3px 0; }
+@media (max-width: 640px) { .map-data-details ul { columns: 1; } }
 
 .chart-data-details summary {
   min-height: 44px;
@@ -248,10 +274,11 @@ p  { margin: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kpi-card-link,
-  .language-button,
-  .nav-link {
-    transition-duration: 0.01ms;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 
   .kpi-card-link:hover {
@@ -278,6 +305,19 @@ p  { margin: 0; }
     flex-direction: row !important;
     overflow-x: auto;
     padding: 0 12px 2px;
+  }
+
+  .app-shell nav.sidebar-collapsed .sidebar-navigation {
+    display: none !important;
+  }
+
+  .app-shell nav.sidebar-collapsed .sidebar-header {
+    padding: 0 14px !important;
+    border-bottom: 0 !important;
+  }
+
+  .app-shell nav.sidebar-collapsed .sidebar-header > div {
+    margin-bottom: 0 !important;
   }
 
   .app-shell nav a {

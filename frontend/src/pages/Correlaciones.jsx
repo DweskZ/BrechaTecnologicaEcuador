@@ -60,14 +60,20 @@ export default function Correlaciones() {
       <div className="correlation-controls">
         <label style={{ fontSize: 13 }}>
           {text("Variable X")}:{" "}
-          <select value={varX} onChange={(e) => setVarX(e.target.value)}
+          <select value={varX} onChange={(e) => {
+            if (e.target.value === varY) setVarY(varX);
+            setVarX(e.target.value);
+          }}
             style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid var(--ec-border)", fontSize: 13 }}>
             {indicators.map((k) => <option key={k} value={k}>{text(INDICATOR_LABELS[k])}</option>)}
           </select>
         </label>
         <label style={{ fontSize: 13 }}>
           {text("Variable Y")}:{" "}
-          <select value={varY} onChange={(e) => setVarY(e.target.value)}
+          <select value={varY} onChange={(e) => {
+            if (e.target.value === varX) setVarX(varY);
+            setVarY(e.target.value);
+          }}
             style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid var(--ec-border)", fontSize: 13 }}>
             {indicators.map((k) => <option key={k} value={k}>{text(INDICATOR_LABELS[k])}</option>)}
           </select>

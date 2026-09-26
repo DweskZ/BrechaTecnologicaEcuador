@@ -138,11 +138,11 @@ export default function Microdatos() {
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
                 <thead>
                   <tr style={{ borderBottom: `2px solid ${colors.border}`, color: colors.faint, textAlign: "left" }}>
-                    <th style={th}>{text("Indicador")}</th>
-                    <th style={th}>{text("Categoría")}</th>
-                    <th style={th}>{text("Corte")}</th>
-                    <th style={th}>{text("Valor")}</th>
-                    <th style={th}>n</th>
+                    <th scope="col" style={th}>{text("Indicador")}</th>
+                    <th scope="col" style={th}>{text("Categoría")}</th>
+                    <th scope="col" style={th}>{text("Corte")}</th>
+                    <th scope="col" style={th}>{text("Valor")}</th>
+                    <th scope="col" style={th}>n</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -169,12 +169,12 @@ export default function Microdatos() {
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
               <thead>
                 <tr style={{ borderBottom: `2px solid ${colors.border}`, color: colors.faint, textAlign: "left" }}>
-                  <th style={th}>{text("Tipo")}</th>
-                  <th style={th}>{text("Período")}</th>
-                  <th style={th}>{text("Filas")}</th>
-                  <th style={th}>{text("Factor")}</th>
-                  <th style={th}>{text("Variables")}</th>
-                  <th style={th}>{text("Archivo")}</th>
+                  <th scope="col" style={th}>{text("Tipo")}</th>
+                  <th scope="col" style={th}>{text("Período")}</th>
+                  <th scope="col" style={th}>{text("Filas")}</th>
+                  <th scope="col" style={th}>{text("Factor")}</th>
+                  <th scope="col" style={th}>{text("Variables")}</th>
+                  <th scope="col" style={th}>{text("Archivo")}</th>
                 </tr>
               </thead>
               <tbody>

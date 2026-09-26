@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
 import {
-  Card, KpiCard, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote, SegmentedControl,
+  Card, KpiCard, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote, SegmentedControl, ChartDataTable,
 } from "../components/ui";
 import { axisProps, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
 import { colors, chart, clusterPalette } from "../theme";
@@ -148,9 +148,9 @@ function TablaMetricas({ logistica, bosque }) {
       <table style={{ width: "100%", borderCollapse: "collapse" }}>
         <thead>
           <tr>
-            <th style={th}>{text("Métrica")}</th>
-            <th style={{ ...th, textAlign: "right" }}>{text("Regresión logística")}</th>
-            <th style={{ ...th, textAlign: "right" }}>{text("Random Forest")}</th>
+            <th scope="col" style={th}>{text("Métrica")}</th>
+            <th scope="col" style={{ ...th, textAlign: "right" }}>{text("Regresión logística")}</th>
+            <th scope="col" style={{ ...th, textAlign: "right" }}>{text("Random Forest")}</th>
           </tr>
         </thead>
         <tbody>
@@ -178,6 +178,7 @@ function GraficoCoeficientes({ coeficientes }) {
     name: text(c.variable), valor: c.coeficiente, odds: c.odds_ratio,
   }));
   return (
+    <>
     <ResponsiveContainer width="100%" height={Math.max(320, top.length * 30)}>
       <BarChart data={top} layout="vertical" margin={{ left: 10, right: 30 }}>
         <CartesianGrid {...gridProps} horizontal={false} />
@@ -192,6 +193,8 @@ function GraficoCoeficientes({ coeficientes }) {
         </Bar>
       </BarChart>
     </ResponsiveContainer>
+    <ChartDataTable data={top} caption={text("Coeficientes de los determinantes del acceso")} />
+    </>
   );
 }
 
@@ -199,6 +202,7 @@ function GraficoImportancias({ importancias }) {
   const { text } = useTranslation();
   const top = importancias.slice(0, 12).map((i) => ({ name: text(i.variable), valor: i.importancia }));
   return (
+    <>
     <ResponsiveContainer width="100%" height={Math.max(320, top.length * 30)}>
       <BarChart data={top} layout="vertical" margin={{ left: 10, right: 30 }}>
         <CartesianGrid {...gridProps} horizontal={false} />
@@ -208,6 +212,8 @@ function GraficoImportancias({ importancias }) {
         <Bar dataKey="valor" fill={chart[2]} radius={[0, 4, 4, 0]} isAnimationActive={false} />
       </BarChart>
     </ResponsiveContainer>
+    <ChartDataTable data={top} caption={text("Importancia de variables — Random Forest")} />
+    </>
   );
 }
 
