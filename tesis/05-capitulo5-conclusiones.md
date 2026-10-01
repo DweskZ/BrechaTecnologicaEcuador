@@ -1,8 +1,8 @@
-# Conclusiones y recomendaciones
+# Capítulo V — Conclusiones y recomendaciones
 
-## Conclusiones
+## 5.1 Conclusiones
 
-**C1 (responde a OE1 — evolución histórica).** El acceso a recursos tecnológicos en el
+**C1 (cumplimiento del OE1 — evolución histórica).** El acceso a recursos tecnológicos en el
 Ecuador creció de manera sostenida y estadísticamente significativa durante 2014–2025: el
 acceso a internet de los hogares pasó de 32,4 % a 71,3 % y el uso de internet por personas de
 45,6 % a 80,1 %, con ritmos de crecimiento que sitúan a indicadores como la tenencia de
@@ -13,7 +13,7 @@ lineal estadísticamente robusta. Se concluye que el país ha avanzado decididam
 primer nivel de la brecha digital, sin que ello implique todavía una convergencia territorial
 consolidada.
 
-**C2 (responde a OE2 — diagnóstico actual).** En 2025 la brecha digital ecuatoriana
+**C2 (cumplimiento del OE2 — diagnóstico actual).** En 2025 la brecha digital ecuatoriana
 permanece fuertemente estructurada por condiciones socioeconómicas: el acceso aumenta con el
 quintil de ingreso (brecha de 33,5 pp entre Q1 y Q5), es menor en el área rural (17,9 pp) y
 en la población indígena (28,9 pp respecto a la mestiza), y su eje de mayor desigualdad es el
@@ -30,7 +30,7 @@ Ecuador se ubica rezagado frente a sus pares en uso de internet. Se concluye que
 crecimiento agregado del acceso convive con desigualdades estructurales persistentes y que la
 política pública enfrenta tres problemas territoriales distintos, no un continuo homogéneo.
 
-**C3 (responde a OE3 — relación socioeconómica).** Se rechaza la hipótesis nula: los factores
+**C3 (cumplimiento del OE3 — relación socioeconómica).** Se rechaza la hipótesis nula: los factores
 socioeconómicos se asocian de manera estadísticamente significativa con el acceso a internet.
 El uso de internet correlaciona de forma muy fuerte y positiva con el PIB per cápita
 (*r* = 0,93) y negativa con la pobreza (*r* = −0,71), y el modelo de regresión múltiple es
@@ -47,7 +47,7 @@ aunque su poder de discriminación disminuye a medida que el acceso se masifica.
 los factores socioeconómicos —de manera destacada el ingreso y la educación— se asocian de forma significativa con el
 acceso tecnológico, sin que ello autorice a inferir causalidad.
 
-**C4 (responde a OE4 — futuro).** De mantenerse las tendencias, los principales indicadores de
+**C4 (cumplimiento del OE4 — futuro).** De mantenerse las tendencias, los principales indicadores de
 acceso continuarían creciendo hacia 2030 (uso de internet por encima del 95 % y acceso de
 hogares en torno al 94,5 % en el escenario tendencial). La validación externa respalda la
 plausibilidad de estas proyecciones —la trayectoria propia del PIB per cápita converge con el
@@ -83,7 +83,61 @@ usuarios académicos o técnicos. Se concluye que el artefacto tecnológico no e
 decorativo del documento, sino la implementación que materializa el método de integración,
 análisis y visualización de datos propuesto.
 
-## Recomendaciones
+## 5.2 Limitaciones del estudio
+
+Los hallazgos deben interpretarse considerando las siguientes limitaciones:
+
+- **Series cortas.** La serie TIC del INEC dispone de once observaciones anuales (2014–2025);
+  los coeficientes de tendencia y los modelos de proyección son sensibles a valores atípicos y
+  a la longitud de la serie, lo que amplía la incertidumbre, especialmente en el módulo
+  prospectivo.
+- **Vacío y quiebre metodológico 2020–2021.** No existe dato TIC para 2021 y el período
+  pandémico introduce un quiebre que obliga a interpretar con cautela las comparaciones que lo
+  atraviesan.
+- **Multicolinealidad en el modelo explicativo.** La alta correlación entre los factores
+  socioeconómicos limita la interpretación de los coeficientes individuales de la regresión
+  múltiple, como se discutió en §4.8.3.
+- **Naturaleza observacional y secundaria de los datos.** Tanto el análisis agregado como el
+  modelo de nivel de hogar se basan en datos observacionales oficiales; describen asociaciones,
+  no efectos causales, y se asume el diseño muestral del INEC.
+- **Inferencia sin corrección por el diseño muestral complejo.** Las estimaciones puntuales se
+  ponderan con el factor de expansión de la ENEMDU, pero las pruebas de significancia
+  (correlaciones, regresión múltiple y regresión logística) no ajustan los errores estándar por
+  la estratificación y la conglomeración del diseño muestral. Ello tiende a subestimar la
+  varianza y, por tanto, a sobrestimar la significancia, por lo que los valores *p* deben
+  leerse como indicativos.
+- **Riesgo de correlación espuria en las series temporales.** Varias asociaciones del análisis
+  agregado (§4.3) se calculan entre series anuales que comparten una tendencia común en el
+  tiempo —por ejemplo, el aumento del acceso y la reducción de la pobreza—, lo que expone los
+  coeficientes al riesgo de correlación espuria; no se aplicaron pruebas de estacionariedad ni
+  de diferenciación. Además, la regresión múltiple explicativa se estima con un número reducido
+  de observaciones anuales (n = 17), lo que limita la potencia estadística y la robustez de la
+  inferencia.
+- **Alcance del modelo de aprendizaje automático.** El modelo de hogar es de corte transversal
+  repetido (no sigue a los mismos hogares en el tiempo), su capacidad discriminativa es
+  satisfactoria pero no alta (AUC ≈ 0,80) y acierta más al identificar hogares conectados que
+  excluidos, por el desbalance de clases. La tipología provincial, por su parte, agrupa solo
+  24 unidades con una calidad de agrupamiento moderada (silueta = 0,35), por lo que debe
+  leerse como un instrumento descriptivo de focalización y no como una clasificación
+  definitiva.
+- **Estimaciones provinciales con submuestras pequeñas.** Las cifras por provincia, en especial
+  el corte rural, se basan en muestras reducidas y conllevan mayor margen de error.
+- **Diferencias conceptuales entre fuentes.** La pobreza por línea nacional del INEC no es
+  directamente comparable con la pobreza internacional del Banco Mundial ($2,15/día), y los
+  indicadores del Banco Mundial presentan un rezago de uno a dos años respecto a los del INEC;
+  por ello se usan como perspectivas complementarias y no como una serie única.
+- **Alcance limitado al primer nivel de la brecha.** El estudio mide acceso y uso (primer
+  nivel), pero no las habilidades ni los resultados del uso (segundo y tercer nivel; Hargittai,
+  2002; van Dijk, 2020), que requerirían instrumentos distintos.
+- **Alcance del producto tecnológico.** El dashboard fue desarrollado como artefacto de
+  investigación reproducible, no como sistema institucional en producción. Por ello, su
+  evaluación se limita a la consistencia funcional y analítica de sus vistas, endpoints y datos,
+  sin incluir pruebas de carga, seguridad o adopción por usuarios finales.
+
+Estas limitaciones no invalidan los hallazgos, pero delimitan su alcance y fundamentan las
+líneas de investigación futura propuestas en las conclusiones.
+
+## 5.3 Recomendaciones
 
 **A la política pública (MINTEL y entidades de conectividad).** Focalizar la inversión en
 conectividad en los grupos y territorios identificados como más excluidos: las zonas rurales,
@@ -131,7 +185,7 @@ uso, control de versiones de datos, actualización programada de fuentes y prueb
 amplias (rendimiento, accesibilidad y seguridad básica). Esto permitiría que el sistema pase de
 artefacto académico reproducible a herramienta institucional de consulta y apoyo a decisiones.
 
-## Líneas de investigación futura
+## 5.4 Líneas de investigación futura
 
 - Modelado causal de los determinantes del acceso (más allá de la correlación), aprovechando
   microdatos longitudinales y técnicas de inferencia apropiadas.

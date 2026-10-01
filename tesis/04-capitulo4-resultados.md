@@ -52,7 +52,7 @@ Como consecuencia, el ajuste lineal de la serie de brecha tiene una pendiente ne
 (−0,45 pp/año) pero un poder explicativo bajo y no significativo (R² = 0,15; *p* = 0,236).
 Este resultado debe leerse con cautela: aunque la brecha actual es la menor del período, su
 reducción no constituye una tendencia estadísticamente robusta, sino el resultado de un
-salto reciente cuya persistencia no puede asumirse (este punto se retoma en §4.4.2).
+salto reciente cuya persistencia no puede asumirse (este punto se retoma en §4.4.4).
 
 ### 4.1.3 Otros indicadores TIC y de contexto
 
@@ -89,10 +89,10 @@ indicadores y debe considerarse al interpretar las proyecciones (§4.4).
 R² provienen de una regresión lineal sobre el tiempo. La serie TIC del INEC no dispone de
 dato para 2021.
 
-> **Figura 1.** *Evolución del acceso y uso de internet en el Ecuador, 2014–2025, con la
+> **Figura 2.** *Evolución del acceso y uso de internet en el Ecuador, 2014–2025, con la
 > brecha urbano-rural.* *Nota. Elaboración propia a partir de INEC (2025).*
 
-![Figura 1. Evolución del acceso y uso de internet en Ecuador, 2014-2025, con la brecha urbano-rural](figuras/figura1_tendencia.png)
+![Figura 2. Evolución del acceso y uso de internet en Ecuador, 2014-2025, con la brecha urbano-rural](figuras/figura1_tendencia.png)
 
 ## 4.2 Diagnóstico de la brecha digital actual (OE2 — Presente)
 
@@ -233,10 +233,10 @@ por 100 habitantes), por encima de Colombia, Bolivia y Perú. Esta comparación 
 pese al avance interno, el Ecuador no ha cerrado su distancia respecto a los países líderes
 de la región en el acceso individual a internet.
 
-> **Figura 2.** *Brecha digital por provincia y comparación regional (2024–2025).* *Nota.
+> **Figura 3.** *Brecha digital por provincia y comparación regional (2024–2025).* *Nota.
 > Elaboración propia a partir de INEC (2025) y Banco Mundial (2026).*
 
-![Figura 2. Brecha digital por provincia y comparación regional](figuras/figura2_brechas.png)
+![Figura 3. Brecha digital por provincia y comparación regional](figuras/figura2_brechas.png)
 
 ### 4.2.7 Uso de internet por tipo de servicio o actividad
 
@@ -365,32 +365,123 @@ mecanismo causal demostrado.
 
 **Fuente de datos:** `/api/prediccion/{serie}`, `/api/prediccion/cierre-brecha`.
 
-### 4.4.1 Proyección de los principales indicadores
+### 4.4.1 Método central y contrastes
 
-Se proyectaron los principales indicadores de acceso hacia el año 2030 mediante cuatro métodos
-—regresión lineal, suavizado exponencial de Holt, ARIMA y media móvil—, seleccionando para cada serie el método
-con menor error en la validación por backtesting (entrenamiento sin los dos últimos años y
-evaluación mediante MAE y MAPE). Para el uso de internet por personas, el método recomendado
-fue la regresión lineal (MAPE = 0,3 %), que proyecta alcanzar el 95,4 % en 2030 en el
-escenario tendencial (intervalo de escenarios entre 90,5 % y 100 %). Para el acceso de los
-hogares, el método recomendado fue ARIMA (MAPE = 0,76 %), con una proyección tendencial de
-94,5 % en 2030 (entre 83,5 % y 94,5 %). La tenencia de teléfono inteligente se proyecta hacia
-el 68,6 % en 2030 mediante ARIMA (ver Tabla 7).
+El componente prospectivo se construyó sobre el **suavizado exponencial doble de Holt** como
+método central, por las razones metodológicas expuestas en §2.2.3 y §3.6.3: las series
+disponibles son anuales, cortas y con tendencia pero sin estacionalidad —once observaciones en los
+indicadores TIC del INEC, hasta veintiséis en los del Banco Mundial y diecinueve en las de
+pobreza—, condiciones en las que un modelo de nivel y tendencia con parámetros estimados por
+máxima verosimilitud resulta más estable que alternativas de mayor complejidad paramétrica
+(Chamsukhee, 2020; Li, 2013).
 
-> **Tabla 7.** *Proyección de los indicadores de acceso al año 2030 (escenarios).*
+Para no depender de un único método se incorporaron **dos contrastes independientes**. El primero
+es la **regresión lineal simple (OLS)** del indicador sobre el tiempo, que cumple una doble
+función: provee una extrapolación interpretable —su pendiente es directamente la velocidad de
+cambio anual— y, mediante los intervalos de predicción al 80 % y al 95 % de Draper y Smith (1998),
+aporta la cuantificación de incertidumbre con la que se construyen los escenarios optimista y
+pesimista (§4.4.3). El segundo es un modelo **ARIMA** cuyo orden se selecciona por criterio de
+información de Akaike entre los candidatos (1,1,1), (0,1,1), (1,1,0) y (0,2,1); en las cinco
+series analizadas el orden seleccionado fue (0,2,1) —segunda diferencia con un término de media
+móvil—, coherente con series que crecen de forma sostenida, y el carácter acotado del conjunto de
+candidatos responde a la advertencia de Nalawade y Pawar (2015) sobre la sensibilidad de la
+identificación del orden en series breves. Finalmente, una **media móvil de ventana 3** se calcula
+como verificación de cordura del servicio de pronóstico: por construcción no puede extrapolar una
+tendencia, de modo que opera como referente mínimo y no como contraste metodológico.
 
-| Indicador | 2025 (obs.) | 2030 pesimista | 2030 tendencial | 2030 optimista | Método | MAPE (%) |
-|---|---|---|---|---|---|---|
-| Personas que usan internet (%) | 80,1 | 90,5 | 95,4 | 100,0 | Regresión lineal | 0,3 |
-| Hogares con acceso a internet (%) | 71,3 | 83,5 | 94,5 | 94,5 | ARIMA | 0,76 |
-| Personas con teléfono inteligente (%) | 59,3 | 68,6 | 68,6 | 93,5 | ARIMA | 2,75 |
+Dos modelos habituales en la comparación de pronósticos —SARIMA y Prophet— no se incorporaron por
+adecuación a los datos: SARIMA modela estacionalidad, ausente en una serie anual, y Prophet está
+diseñado para series largas y de alta frecuencia, condiciones que la serie disponible no cumple.
+Esta acotación se retoma en las limitaciones del componente prospectivo (§5.2).
 
-*Nota.* Elaboración propia. Los escenarios optimista y pesimista corresponden a los límites
-del intervalo de predicción al 80 % de la regresión lineal y se expanden cuando es necesario
-para contener la proyección del método recomendado por *backtesting*. La coincidencia de
-dos escenarios refleja que la banda lineal queda por completo a un lado de la proyección
-central, por lo que no debe interpretarse como una distribución probabilística calibrada.
-Los porcentajes se interpretan dentro del rango 0–100 %.
+### 4.4.2 Validación por backtesting
+
+Los cuatro métodos se validaron sobre la misma ventana de evaluación mediante *backtesting* con
+retención de los dos últimos años observados: cada modelo se reentrenó sin ellos, se proyectaron
+esos dos años y las predicciones se compararon contra el valor real mediante el error absoluto
+medio (MAE) y el error porcentual absoluto medio (MAPE). Esta partición común entre métodos es la
+condición que Ferreira et al. (2023) señalan como indispensable para una comparación honesta de
+pronósticos, y la validación empírica por serie recoge la recomendación de Krizanovic Cik et al.
+(2016) de no asumir que un modelo domine en todos los indicadores. La Tabla 7 reporta el resultado
+completo y la Figura 4 contrasta las trayectorias que cada método proyecta sobre una misma serie.
+
+> **Tabla 7.** *Error de validación retrospectiva (hold-out de los dos últimos años) por método y serie.*
+
+| Serie (n) | Holt | OLS | ARIMA | Media móvil | Recomendado |
+|---|---|---|---|---|---|
+| Hogares con internet, INEC (11) | 0,86 / 1,21 | 1,36 / 1,94 | 0,52 / 0,76 | 10,05 / 14,51 | ARIMA |
+| Personas usan internet, INEC (11) | 0,43 / 0,55 | 0,23 / 0,29 | 0,87 / 1,11 | 7,62 / 9,65 | OLS |
+| Teléfono inteligente, INEC (11) | 5,03 / 8,56 | 8,89 / 15,17 | 1,62 / 2,75 | 5,40 / 9,21 | ARIMA |
+| Uso de internet, Banco Mundial (25) | 0,69 / 0,90 | 2,50 / 3,35 | 0,70 / 0,91 | 5,09 / 6,71 | Holt |
+| Pobreza nacional, INEC (19) | 2,97 / 12,43 | 3,02 / 11,11 | 3,08 / 13,08 | 3,31 / 14,56 | OLS |
+
+*Nota.* Elaboración propia; cifras obtenidas del servicio de pronóstico del sistema
+(`GET /api/prediccion/{serie}`, campo `validacion`) sobre los datos de `data/processed/`. Cada
+celda reporta MAE / MAPE; *n* es el número de observaciones anuales de la serie. El MAE se expresa
+en las unidades de cada serie y el MAPE en porcentaje. El método recomendado es el de menor MAPE;
+el orden ARIMA seleccionado por criterio de información de Akaike fue (0,2,1) en las cinco series.
+La media móvil de ventana 3 se reporta como verificación de cordura y no como contraste
+metodológico.
+
+> **Figura 4.** *Uso de internet: contraste entre los métodos de pronóstico y su error de validación.* *Nota. Elaboración propia a partir de `GET /api/prediccion/personas_internet`.*
+
+![Figura 4. Uso de internet: contraste entre los métodos de pronóstico](figuras/figura_comparacion_modelos.png)
+
+Tres lecturas se desprenden de la Tabla 7. Primera, **ningún método domina**: ARIMA obtiene el
+menor MAPE en las dos series TIC de mayor crecimiento reciente (hogares con internet y teléfono
+inteligente), la regresión lineal en la serie de uso individual de internet y en la de pobreza, y
+Holt en la serie larga del Banco Mundial. Este resultado valida empíricamente la decisión de
+seleccionar el método por serie en lugar de imponer uno de forma global. Segunda, **Holt es el
+método más estable del conjunto**: nunca registra el error más alto y su MAPE se mantiene por
+debajo del 1,3 % en las tres series de acceso a internet; la excepción es la serie de teléfono
+inteligente, donde el salto reciente del indicador favorece a ARIMA. Tercera, **la media móvil
+confirma su función de verificación de cordura**: su MAPE es entre siete y treinta y tres veces
+mayor que el del mejor método en esas mismas series, lo esperable en un procedimiento que por
+construcción no modela tendencia, y precisamente por ello su inclusión certifica que los tres
+métodos propiamente predictivos aportan información y no ruido.
+
+Conviene anotar que los errores de la serie de pobreza nacional son de otro orden de magnitud
+(MAPE entre 11 % y 15 % en los cuatro métodos). Esto no indica una falla del procedimiento sino
+una propiedad de la serie: la incidencia de pobreza no sigue una tendencia monótona sino
+oscilaciones ligadas al ciclo económico, de modo que ninguna extrapolación la reproduce bien. Por
+esa razón las proyecciones de pobreza se usan solo como contexto y no como base de escenarios.
+
+### 4.4.3 Proyección de los principales indicadores y escenarios
+
+Sobre el método recomendado por serie (Tabla 7) se proyectaron los principales indicadores de
+acceso hacia el año 2030, con un horizonte de cinco años dentro del límite de quince establecido
+en §3.6.3. La Tabla 8 presenta, para cada indicador, el valor proyectado por los tres métodos
+—lo que permite valorar la sensibilidad del resultado a la elección del modelo— y los tres
+escenarios derivados.
+
+> **Tabla 8.** *Proyección al año 2030 de los indicadores de acceso: contraste entre métodos y escenarios.*
+
+| Indicador | 2025 | Holt | OLS | ARIMA | Pesim. | Tendenc. | Optim. |
+|---|---|---|---|---|---|---|---|
+| Hogares con acceso a internet (%) | 71,3 | 90,8 | 89,0 | 94,5 | 83,5 | 94,5 | 94,5 |
+| Personas que usan internet (%) | 80,1 | 97,5 | 95,4 | 97,4 | 90,5 | 95,4 | 100,0 |
+| Personas con teléfono inteligente (%) | 59,3 | 82,3 | 83,9 | 68,6 | 68,6 | 68,6 | 93,5 |
+
+*Nota.* Elaboración propia a partir de `GET /api/prediccion/{serie}` con horizonte de cinco años.
+La columna 2025 es el valor observado; Holt, OLS y ARIMA son las proyecciones de cada método al
+año 2030, y las tres últimas, los escenarios para ese mismo año. El escenario tendencial
+corresponde al método recomendado por *backtesting* (Tabla 7); el optimista y el pesimista, a los
+límites del intervalo de predicción al 80 % de la regresión lineal, expandidos cuando es necesario
+para contener la proyección del método recomendado, de modo que no constituyen una distribución
+probabilística calibrada. Los porcentajes se interpretan dentro del rango 0–100 %.
+
+El contraste entre métodos resulta informativo por sí mismo. En las dos series de acceso a
+internet las tres proyecciones convergen en un rango estrecho —entre 89,0 % y 94,5 % para los
+hogares, y entre 95,4 % y 97,5 % para las personas—, lo que indica que la conclusión sustantiva
+(el acceso continuaría creciendo y se aproximaría a la universalización hacia el final de la
+década) no depende de la elección del modelo. En la tenencia de teléfono inteligente, en cambio,
+la dispersión es amplia (68,6 % según ARIMA frente a 83,9 % según OLS) porque la serie muestra una
+desaceleración reciente que ARIMA recoge y la recta global no; aquí el intervalo entre escenarios
+(68,6 % a 93,5 %) es la lectura honesta.
+
+> **Figura 5.** *Proyección del acceso a internet al 2030 con banda de escenarios.* *Nota. Elaboración propia.*
+
+![Figura 5. Proyección del acceso a internet al 2030 con banda de escenarios](figuras/figura3_proyeccion.png)
 
 El analfabetismo digital, por su parte, tiende a la práctica erradicación hacia finales de la
 década (proyección lineal cercana a 0 % en 2030). Esta proyección, sin embargo, presenta un
@@ -398,7 +489,7 @@ error de validación elevado (MAPE > 100 %) debido a que la serie se aproxima a 
 error porcentual se vuelve inestable; por ello se interpreta cualitativamente —como una
 tendencia hacia la reducción casi total— y no como una cifra puntual.
 
-### 4.4.2 Horizonte de cierre de la brecha urbano-rural
+### 4.4.4 Horizonte de cierre de la brecha urbano-rural
 
 Para estimar el horizonte de cierre de la brecha urbano-rural se ajustó una regresión lineal
 sobre la serie temporal de la brecha (área urbana menos rural) y se proyectó el año en que
@@ -431,12 +522,7 @@ lectura correcta no es "la brecha se cerrará el año X", sino que **con los dat
 disponibles no puede estimarse de forma confiable cuándo se cerraría** ninguna de las dos
 brechas —hogares o personas— si solo se extrapola la tendencia pasada.
 
-> **Figura 3.** *Proyección del acceso a internet al 2030 con banda de escenarios.* *Nota.
-> Elaboración propia.*
-
-![Figura 3. Proyección del acceso a internet al 2030 con banda de escenarios](figuras/figura3_proyeccion.png)
-
-### 4.4.3 Validación externa de las proyecciones
+### 4.4.5 Validación externa de las proyecciones
 
 **Fuente de datos:** `/api/prediccion/validacion-externa`; `fmi_weo_ecuador.csv` (FMI,
 2026); metas de conectividad de la UIT y la ONU (ITU & Office of the Secretary-General's
@@ -449,14 +535,14 @@ seleccionado por backtesting) se comparó con la del *World Economic Outlook* de
 2026 del Fondo Monetario Internacional, que constituye el pronóstico macroeconómico de
 referencia a nivel internacional. Ambas trayectorias resultan consistentes: la diferencia
 absoluta promedio en el período 2025–2030 es de 5,97 %, con una divergencia que crece
-gradualmente desde −2,09 % en 2025 hasta −9,09 % en 2030 (ver Tabla 8). La proyección propia
+gradualmente desde −2,09 % en 2025 hasta −9,09 % en 2030 (ver Tabla 9). La proyección propia
 es sistemáticamente más conservadora que la del FMI —lo esperable, dado que el método de
 ARIMA extrapola la serie histórica observada sin incorporar los supuestos de política
 económica que el FMI sí modela—, pero se mantiene en el mismo orden de magnitud y con la
 misma dirección, lo que respalda que el módulo prospectivo del sistema produce
 extrapolaciones plausibles y no artefactos del método.
 
-> **Tabla 8.** *Proyección propia del PIB per cápita frente al World Economic Outlook del
+> **Tabla 9.** *Proyección propia del PIB per cápita frente al World Economic Outlook del
 > FMI (USD corrientes).*
 
 | Año | Sistema (ARIMA) | FMI WEO (abr. 2026) | Diferencia (%) |
@@ -487,57 +573,9 @@ escenario pesimista lo situaría más lejos (83,47 % en 2030). Conviene subrayar
 naturaleza distinta de ambos contrastes: la comparación con el FMI valida el método (dos
 pronósticos independientes convergen), mientras que la meta UIT valora la suficiencia del
 ritmo (a dónde debería llegar el país); que el primero sea favorable y el segundo solo
-parcialmente refuerza la conclusión de §4.4.2: la trayectoria inercial es buena pero no
+parcialmente refuerza la conclusión de §4.4.4: la trayectoria inercial es buena pero no
 basta, especialmente en la dimensión del hogar, donde pesa la brecha territorial y rural
 documentada en §4.2.
-
-### 4.4.4 Comparación de modelos de proyección
-
-Para robustecer las proyecciones y valorar su sensibilidad al método elegido, se contrastaron
-cuatro modelos sobre la serie de uso de internet a nivel de personas (2014-2025, once
-observaciones anuales): la regresión lineal y el suavizado exponencial de Holt —ya empleados en
-§4.4.1—, un modelo ARIMA (autorregresivo integrado de media móvil, con orden seleccionado por el
-criterio de información de Akaike) y un modelo de crecimiento logístico, apropiado para una
-variable acotada que satura cerca del 100 %. Los cuatro se validaron por backtesting, ocultando
-los dos últimos años observados y comparando la predicción con el valor real (Tabla 9); la
-Figura 4 muestra las trayectorias proyectadas al año 2030.
-
-> **Tabla 9.** *Comparación de modelos de proyección del uso de internet: error de backtesting y
-> proyección al año 2030.*
-
-| Modelo | MAE | MAPE (%) | Proyección 2030 (%) |
-|---|---|---|---|
-| Regresión lineal | 0,23 | 0,29 | 95,3 |
-| Holt (suavizado exponencial) | 0,43 | 0,55 | 97,5 |
-| ARIMA (1,1,2) | 5,95 | 7,53 | 97,7 |
-| Crecimiento logístico | 2,53 | 3,20 | 88,1 |
-
-*Nota.* Elaboración propia a partir de la serie ENEMDU-TIC 2014-2025 (uso de internet por
-personas). MAE: error absoluto medio; MAPE: error porcentual absoluto medio, calculados sobre los
-dos últimos años ocultados en el backtesting.
-
-> **Figura 4.** *Proyección del uso de internet en el Ecuador al 2030: comparación de cuatro
-> modelos.*
-
-![Figura 4. Proyección del uso de internet al 2030 según cuatro modelos](figuras/figura_comparacion_modelos.png)
-
-Tres lecturas se desprenden de la comparación. Primera, los modelos más simples —la regresión
-lineal y Holt— obtienen el menor error de backtesting (MAPE de 0,3 % y 0,6 %), lo que respalda su
-elección como métodos principales del estudio: con una serie anual corta, la parsimonia supera a
-la complejidad. Segunda, el modelo ARIMA, pese a su mayor sofisticación, produce el mayor error
-(MAPE de 7,5 %), resultado consistente con la advertencia de que los modelos autorregresivos
-requieren series más largas para estimar sus parámetros con fiabilidad; su inclusión, por tanto,
-no mejora la proyección sino que ilustra ese límite metodológico. Tercera, el modelo de
-crecimiento logístico ofrece la proyección más conservadora (88,1 % en 2030) porque incorpora
-explícitamente la saturación del indicador, mientras que los modelos lineales extrapolan el
-crecimiento sin ese freno. En conjunto, las cuatro estimaciones para 2030 se sitúan en un rango
-de 88 % a 98 % que envuelve la proyección central del estudio (§4.4.1) y confirma su robustez
-frente a la elección del modelo.
-
-Dos modelos habituales en la comparación de pronósticos —SARIMA y Prophet— no se incorporaron por
-adecuación a los datos: SARIMA modela estacionalidad, ausente en una serie anual, y Prophet está
-diseñado para series largas y de alta frecuencia, condiciones que la serie disponible no cumple.
-Esta acotación se retoma en las limitaciones del componente prospectivo (Capítulo VI).
 
 ## 4.5 Modelo predictivo del acceso a internet a nivel de hogar (profundización del OE3)
 
@@ -597,15 +635,15 @@ reproducibilidad. La sensibilidad elevada y la menor especificidad reflejan que 
 mayoritaria es tener acceso (71,4 % ponderado): los modelos aciertan más al identificar
 hogares conectados que hogares excluidos.
 
-La curva característica operativa del receptor (ROC) de ambos modelos (Figura 5) se sitúa
+La curva característica operativa del receptor (ROC) de ambos modelos (Figura 6) se sitúa
 claramente por encima de la diagonal de azar en todo el rango, confirmando visualmente la
 capacidad discriminativa reportada en la Tabla 10 y la práctica equivalencia entre la regresión
 logística y el bosque aleatorio.
 
-> **Figura 5.** *Curva ROC del modelo de acceso a internet del hogar (2025).* *Nota.
+> **Figura 6.** *Curva ROC del modelo de acceso a internet del hogar (2025).* *Nota.
 > Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025b).*
 
-![Figura 5. Curva ROC del modelo de acceso a internet del hogar](figuras/figura4_roc.png)
+![Figura 6. Curva ROC del modelo de acceso a internet del hogar](figuras/figura4_roc.png)
 
 ### 4.5.2 Determinantes del acceso a nivel de hogar
 
@@ -683,11 +721,11 @@ cada modelo asigna a los hogares que cumplen el perfil; "ingreso bajo/alto" corr
 primer y al cuarto cuartil del ingreso per cápita del hogar. La cercanía entre la probabilidad
 predicha y el acceso observado indica una buena calibración del modelo.
 
-> **Figura 6.** *Determinantes socioeconómicos del acceso a internet del hogar según la
+> **Figura 7.** *Determinantes socioeconómicos del acceso a internet del hogar según la
 > regresión logística y el Random Forest (2025).* (Página *Modelo IA* del sistema; ver Anexo
 > G.) *Nota. Elaboración propia a partir de microdatos ENEMDU-TIC (INEC, 2025b).*
 
-![Figura 6. Determinantes socioeconómicos del acceso a internet del hogar según ambos modelos](figuras/figura5_modelo_ml.png)
+![Figura 7. Determinantes socioeconómicos del acceso a internet del hogar según ambos modelos](figuras/figura5_modelo_ml.png)
 
 ### 4.5.3 Evolución de los determinantes (2022–2025)
 
@@ -769,13 +807,13 @@ aquí formalizado como un perfil territorial propio. Esta tipología, visualizad
 coroplético en la página *Modelo IA* del sistema, ofrece un criterio de focalización
 directamente accionable que el promedio nacional oculta.
 
-> **Figura 7.** *Mapa de los perfiles territoriales de brecha digital identificados por
+> **Figura 8.** *Mapa de los perfiles territoriales de brecha digital identificados por
 > K-means (2025).* *Nota. Elaboración propia a partir de la re-agregación de microdatos
 > ENEMDU-TIC (INEC, 2025b); límites provinciales de geoBoundaries.*
 
-![Figura 7. Mapa de los perfiles territoriales de brecha digital identificados por K-means](figuras/figura6_clusters.png)
+![Figura 8. Mapa de los perfiles territoriales de brecha digital identificados por K-means](figuras/figura6_clusters.png)
 
-### 4.7 La brecha emergente: la asequibilidad del acceso a la inteligencia artificial
+## 4.7 La brecha emergente: la asequibilidad del acceso a la inteligencia artificial
 
 Los resultados anteriores caracterizaron la brecha digital ecuatoriana en su dimensión de
 acceso a internet y equipamiento. No obstante, la evolución tecnológica reciente introduce un
@@ -842,14 +880,161 @@ patrón de estratificación socioeconómica documentado a lo largo de este capí
 proyección se retoma en la discusión y en las recomendaciones como una de las principales
 líneas de continuidad del estudio.
 
+## 4.8 Discusión de los resultados
+
+Esta sección interpreta los resultados anteriores —y la propuesta tecnológica del Capítulo III—
+a la luz del marco teórico y los antecedentes del Capítulo II. La discusión se organiza por
+objetivo específico y sus limitaciones se recogen en §5.2. El argumento general que recorre el capítulo es que los
+hallazgos empíricos del caso ecuatoriano confirman, con matices, el modelo teórico según el
+cual la brecha digital es una expresión tecnológica de desigualdades socioeconómicas
+estructurales.
+
+### 4.8.1 Sobre la evolución histórica (OE1)
+
+Los resultados muestran un crecimiento sostenido y estadísticamente robusto del acceso a
+internet —de 32,4 % a 71,3 % de los hogares y de 45,6 % a 80,1 % de las personas entre 2014 y
+2025— acompañado de una reducción de la brecha urbano-rural que, sin embargo, no constituye una
+tendencia lineal significativa (§4.1). Este patrón es coherente con la advertencia central de
+Norris (2001) y van Dijk (2020): la expansión del acceso no se traduce automáticamente en la
+desaparición de las desigualdades. El hecho de que el acceso agregado crezca de forma
+estadísticamente fuerte (R² = 0,96) mientras la brecha territorial sigue una trayectoria
+irregular (R² = 0,15) ilustra empíricamente la tesis de que las brechas se desplazan y
+recomponen antes que cerrarse de manera mecánica. Asimismo, el salto de adopción observado en
+2020 coincide con lo señalado por Montalbán Román (2025) sobre el efecto catalizador de la
+pandemia de COVID-19, que aceleró la incorporación digital pero sobre una estructura de
+desigualdad preexistente.
+
+### 4.8.2 Sobre el diagnóstico actual (OE2)
+
+El diagnóstico de 2025 confirma que la brecha digital ecuatoriana reproduce las desigualdades
+socioeconómicas, en línea con el marco de Hilbert (2011) y la evidencia regional de la CEPAL
+(2018, 2025). Las brechas por quintil de ingreso (33,5 pp en acceso de hogares), por área
+(17,9 pp) y por etnia (28,9 pp entre población indígena y mestiza) coinciden, en sentido y
+magnitud, con los patrones que la CEPAL documenta para la región —donde las brechas por
+quintil llegaban a 20 pp y las urbano-rurales promediaban 27 pp—. El perfil del excluido
+digital identificado en §4.2.4 —rural, del quintil más pobre, indígena y con bajo nivel de
+instrucción— reproduce casi exactamente el hallazgo de Botello-Peñaloza (2015) para los
+hogares ecuatorianos de 2013, lo que sugiere que, pese al fuerte aumento del acceso en una
+década, la *estructura* de la exclusión se ha mantenido estable. La preeminencia del nivel
+educativo como eje de mayor desigualdad (hasta 61,3 pp en el uso individual) refuerza el papel
+del capital humano que Chinn y Fairlie (2007) sitúan entre los principales determinantes.
+
+La dimensión provincial (§4.2.5) amplía la literatura previa, que rara vez desciende a este
+nivel de desagregación para el Ecuador: la brecha territorial de 66,0 pp entre Azuay y Pastaza
+y, sobre todo, su ampliación entre 2022 y 2025, matizan el optimismo de la mejora nacional y
+muestran que el crecimiento agregado puede coexistir con el estancamiento de las provincias más
+rezagadas. La tipología territorial obtenida por aprendizaje no supervisado (§4.6) precisa
+este diagnóstico: las 24 provincias no forman un continuo homogéneo sino tres perfiles
+cualitativamente distintos —conectividad alta con área rural integrada, conectividad media con
+rezago rural marcado, y el rezago crítico de Pastaza, que retrocede mientras el resto avanza—.
+Este hallazgo dialoga con Vicente y López (2011), quienes advirtieron que la brecha regional no
+se reduce a la dicotomía urbano-rural: en efecto, el rasgo que separa a los dos grupos
+mayoritarios no es su nivel de acceso urbano —relativamente alto en ambos— sino la integración
+o el abandono de sus zonas rurales internas, lo que desplaza el foco de la política desde el
+promedio provincial hacia la brecha *dentro* de cada provincia. Finalmente, la posición
+rezagada del Ecuador frente a la región (§4.2.6) es consistente con la brecha global descrita
+por Norris (2001) y con el diagnóstico del Banco Mundial (2024).
+
+### 4.8.3 Sobre la relación socioeconómica (OE3)
+
+El contraste de hipótesis (§4.3) respalda el modelo teórico de determinantes: la fuerte
+correlación del uso de internet con el PIB per cápita (*r* = 0,93) y con la pobreza
+(*r* = −0,71), y la significancia global del modelo de regresión (R² = 0,86), confirman que
+los factores socioeconómicos se asocian significativamente con el acceso tecnológico, en plena
+coincidencia con Chinn y Fairlie (2007) —para quienes el ingreso es el determinante
+principal— y con Botello-Peñaloza (2015). No obstante, dos resultados exigen una lectura
+cuidadosa. Primero, la pérdida de significancia de la pobreza en el modelo multivariado, pese
+a su fuerte correlación bivariada, se explica por la elevada multicolinealidad entre los
+predictores (por ejemplo, pobreza y urbanización con *r* = −0,96), un problema metodológico
+conocido en este tipo de modelos. Segundo, el signo negativo y significativo del gasto en
+educación contradice la expectativa teórica; antes que interpretarlo como un efecto sustantivo
+—lo que carecería de respaldo teórico—, se interpreta como un artefacto estadístico derivado
+de la multicolinealidad y de la serie corta, máxime cuando el análisis bivariado no halla
+asociación significativa. Reportar este resultado de forma transparente, en lugar de omitirlo,
+es coherente con la exigencia de honestidad metodológica y con la advertencia, recurrente en
+la literatura, de no confundir asociación con causalidad.
+
+El modelo predictivo a nivel de hogar (§4.5) refuerza esta conclusión desde un diseño que
+supera precisamente las dos debilidades del análisis agregado —la serie corta y la
+multicolinealidad—, al trabajar con 8 526 hogares individuales de la ola de 2025 (y 34 766 en
+el conjunto 2022–2025). Que un clasificador alimentado exclusivamente con variables
+socioeconómicas alcance un AUC cercano a 0,80 demuestra que la condición socioeconómica del
+hogar contiene información suficiente para anticipar su acceso a internet, lo que constituye
+una confirmación independiente —a otra escala y con otra técnica— del rechazo de la hipótesis
+nula. Los determinantes identificados (ingreso per cápita, nivel de instrucción del jefe de
+hogar, composición del hogar) coinciden con los que Botello-Peñaloza (2015) halló con un
+modelo logit sobre los microdatos de 2013, lo que indica que la estructura de la exclusión ha
+permanecido estable durante más de una década, y con el peso del ingreso y del capital humano
+que Chinn y Fairlie (2007) documentan entre países. La práctica equivalencia entre la
+regresión logística y el bosque aleatorio (AUC de 0,795 frente a 0,797) aporta, además, un
+matiz metodológico relevante: la relación entre condición socioeconómica y acceso es
+esencialmente aditiva y monótona, sin interacciones complejas que el modelo lineal no capture
+(James et al., 2021). Finalmente, la caída monótona del AUC entre 2022 y 2025 (de 0,834 a
+0,795) admite una lectura sustantiva coherente con Cruz-Jesus et al. (2016), quienes
+documentaron la reducción gradual —sin desaparición— de la brecha educativa digital en Europa:
+a medida que el acceso se masifica, pierde estratificación socioeconómica; la desigualdad no
+desaparece, pero se atenúa en el margen.
+
+### 4.8.4 Sobre las proyecciones (OE4)
+
+Las proyecciones (§4.4) sugieren que, de mantenerse las tendencias, el uso de internet
+superaría el 95 % y el acceso de los hogares rondaría el 91 % hacia 2030. Estos escenarios son
+plausibles a la luz de la trayectoria histórica y de la experiencia regional, pero deben
+leerse como extrapolaciones condicionales, no como pronósticos deterministas. El hallazgo más
+relevante para la política es que el horizonte de cierre de la brecha urbano-rural es lejano e
+incierto (estimación hacia 2081, no significativa): la brecha no se cerraría por la mera
+continuación de la tendencia. Este resultado dialoga directamente con van Dijk (2020) y la
+CEPAL (2018, 2025), que insisten en que cerrar la brecha requiere intervención deliberada
+—infraestructura, asequibilidad y habilidades— y no la sola difusión espontánea de la
+tecnología. En otras palabras, el componente prospectivo del estudio convierte una
+observación teórica en una implicación de política concreta.
+
+La validación externa (§4.4.5) fortalece la credibilidad de estas extrapolaciones por dos
+vías complementarias. Por un lado, la proyección propia del PIB per cápita converge con el
+pronóstico independiente del FMI (diferencia absoluta promedio de 5,97 % en 2025–2030), lo que
+indica que el módulo prospectivo no produce artefactos del método sino trayectorias del mismo
+orden que las de un organismo especializado; la ligera posición conservadora de la proyección
+propia es coherente con su naturaleza puramente extrapolativa. Por otro lado, el contraste con
+las metas de conectividad universal al 2030 de la UIT y la ONU arroja un resultado dual que
+enriquece la lectura de política: el uso individual de internet alcanzaría el umbral del 95 %
+justo en 2030, pero el acceso de los hogares quedaría ligeramente por debajo (94,45 %), y no lo alcanzaría
+hasta cerca de 2031. Esta asimetría entre persona y hogar es consistente con el peso de la
+brecha territorial y rural documentada en §4.2 y §4.6: las personas pueden conectarse por vías
+individuales (datos móviles) antes de que sus hogares dispongan de una conexión fija, de modo
+que la meta más exigente —y la que mejor refleja la infraestructura— sigue requiriendo
+intervención deliberada.
+
+### 4.8.5 Sobre el producto tecnológico del proyecto integrador
+
+El sistema de analítica desarrollado cumple una función metodológica y aplicada: integra
+fuentes oficiales dispersas, automatiza los cálculos principales y presenta los resultados en
+un dashboard reproducible. Esto es coherente con la modalidad de proyecto integrador, en la que
+la memoria escrita debe evidenciar no solo el diagnóstico del problema, sino también una
+propuesta tecnológica vinculada con la formación profesional. En este caso, el producto no
+pretende reemplazar los tabulados oficiales del INEC ni los indicadores del Banco Mundial; su
+aporte consiste en articularlos en un flujo común de descarga, limpieza, análisis, predicción y
+visualización. De esta forma, el artefacto tecnológico fortalece la trazabilidad de la tesis:
+cada resultado puede ubicarse en una fuente, un script, un endpoint y una vista del dashboard.
+
+La principal fortaleza del producto es su reproducibilidad. Frente a una problemática cuyos
+datos suelen estar dispersos en portales, archivos ZIP, hojas de cálculo y formatos
+heterogéneos, la API y el dashboard permiten consultar los hallazgos sin repetir manualmente el
+proceso de integración. Su límite, en cambio, es que se trata de una herramienta analítica de
+apoyo a la investigación y no de una plataforma institucional en producción; por ello no
+incluye autenticación, gestión multiusuario ni actualización automática programada. Esta
+delimitación es adecuada para el alcance del estudio, pero marca una línea clara para trabajos
+futuros orientados a despliegue institucional.
+
 ---
 
 > **Verificación de trazabilidad:** cada §4.x responde a su objetivo específico (OE1–OE4)
-> y alimenta su conclusión (C1–C4); §4.5 profundiza el OE3 a nivel de microdato y §4.6
-> profundiza la dimensión territorial del OE2; §4.7 constituye una proyección prospectiva complementaria, ajena a los objetivos específicos. Toda cifra que aparezca en el resumen, la
-> discusión o las conclusiones debe aparecer primero aquí, con su fuente.
+> y alimenta su conclusión (C1–C4); §4.5 profundiza el OE3 a nivel de microdato, §4.6
+> profundiza la dimensión territorial del OE2 y §4.7 constituye una proyección prospectiva
+> complementaria, ajena a los objetivos específicos. Toda cifra que aparezca en el resumen, en
+> la discusión de §4.8 o en las conclusiones del Capítulo V debe aparecer primero en §4.1–§4.7,
+> con su fuente.
 
 > El resultado tecnológico del proyecto integrador —el sistema de analítica que produce,
 > integra y visualiza los datos presentados en este capítulo— se elabora y valida como
-> propuesta en el Capítulo V — Marco Propositivo, donde se documenta su descripción, los
+> propuesta en el Capítulo III (§3.8–§3.12), donde se documenta su descripción, los
 > recursos empleados, las etapas de desarrollo y su validación funcional (Anexo G).

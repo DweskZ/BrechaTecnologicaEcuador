@@ -17,27 +17,22 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 
 ORDEN = [
     "00-portada-preliminares.md",
-    "01-introduccion.md",
-    "02-capitulo1-problema.md",
-    "03-capitulo2-marco-teorico.md",
-    "04-capitulo3-metodologia.md",       # Capítulo III — Marco Investigativo
-    "05-capitulo4-resultados.md",        # Capítulo IV — Análisis y presentación de resultados
-    "06-marco-propositivo.md",           # Capítulo V — Marco Propositivo (propuesta / producto)
-    "06-capitulo5-discusion.md",         # Capítulo VI — Discusión
-    "07-conclusiones-recomendaciones.md",
-    "08-referencias.md",
-    "09-anexos.md",
+    "01-capitulo1-introduccion-problema.md",  # Capítulo I — Introducción y problema
+    "02-capitulo2-marco-teorico.md",          # Capítulo II — Marco teórico
+    "03-capitulo3-propuesta.md",              # Capítulo III — Propuesta (metodología + producto)
+    "04-capitulo4-resultados.md",             # Capítulo IV — Resultados y discusión
+    "05-capitulo5-conclusiones.md",           # Capítulo V — Conclusiones y recomendaciones
+    "06-referencias.md",
+    "07-anexos.md",
 ]
 
 ORDEN_MINIMO = [
     "00-portada-preliminares.md",
-    "01-introduccion.md",
-    "02-capitulo1-problema.md",
-    "04-capitulo3-metodologia.md",
-    "05-capitulo4-resultados.md",
-    "06-marco-propositivo.md",
-    "07-conclusiones-recomendaciones.md",
-    "08-referencias.md",
+    "01-capitulo1-introduccion-problema.md",
+    "03-capitulo3-propuesta.md",
+    "04-capitulo4-resultados.md",
+    "05-capitulo5-conclusiones.md",
+    "06-referencias.md",
 ]
 
 ORDEN_ULTRA = [
@@ -509,7 +504,7 @@ if APA70:
 
 for fname in (ORDEN_APA70 if APA70 else (ORDEN_ULTRA if ULTRA else (ORDEN_MINIMO if MINIMO else ORDEN))):
     path = os.path.join(BASE, fname)
-    render_file(path, is_portada=(fname == "00-portada-preliminares.md"), is_referencias=(fname == "08-referencias.md"))
+    render_file(path, is_portada=(fname == "00-portada-preliminares.md"), is_referencias=(fname == "06-referencias.md"))
 
 if APA70:
     for index, paragraph in enumerate(doc.paragraphs):
