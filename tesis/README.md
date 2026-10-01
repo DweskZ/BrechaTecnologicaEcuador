@@ -10,57 +10,85 @@
 > Markdown (formato pregrado ULEAM, español, APA 7). Es el **documento académico**
 > que sustenta y defiende el sistema de analítica desarrollado en este repositorio.
 
-## Estado de cada capítulo
+## Estructura (cinco capítulos)
+
+El documento sigue la estructura de cinco capítulos requerida por el tribunal: la introducción se
+fusiona con el planteamiento del problema (Cap. I), la metodología y el marco propositivo se
+integran en la propuesta (Cap. III), y la discusión deja de ser un capítulo independiente —se
+integra en el Cap. IV y sus limitaciones pasan al Cap. V—.
 
 | Archivo | Sección | Estado |
 |---|---|---|
 | `00-portada-preliminares.md` | Portada, resumen, abstract, índices | 🟢 Resumen/abstract/índices listos (faltan datos administrativos) |
-| `01-introduccion.md` | Introducción | 🟢 Redactada |
-| `02-capitulo1-problema.md` | Cap. I — El problema (objetivos e hipótesis **definidos**) | 🟢 Completo |
-| `03-capitulo2-marco-teorico.md` | Cap. II — Marco teórico / estado del arte | 🟢 Redactado con literatura verificada |
-| `04-capitulo3-metodologia.md` | Cap. III — Metodología (incluye ML y validación externa) | 🟢 Completo |
-| `05-capitulo4-resultados.md` | Cap. IV — Resultados (incluye §4.5 ML y §4.6 clustering) | 🟢 Completo con datos reales |
-| `06-marco-propositivo.md` | Cap. V — Marco Propositivo (producto/sistema) | 🟢 Redactado |
-| `06-capitulo5-discusion.md` | Cap. VI — Discusión | 🟢 Redactada |
-| `07-conclusiones-recomendaciones.md` | Conclusiones y recomendaciones | 🟢 Redactadas |
-| `08-referencias.md` | Referencias con estructura APA 7 | Auditoría documentada en `AUDITORIA-APA-7.md` |
-| `09-anexos.md` | Anexos | 🟢 Anexo F con datos; Anexo G con 7 capturas |
-| **`TESIS-COMPLETA.md`** | **Documento consolidado** (todos los capítulos en orden) | 🟢 Generado — ver `consolidar.ps1` |
-
-La versión APA 7 con límite de 70 páginas está en `TESIS-68-PAGINAS.docx` y
-`TESIS-68-PAGINAS.pdf` (**69 páginas**, incluidas portada, resumen, tablas,
-figuras y referencias). Su texto editable es `TESIS-APA7-70.md`. El generador
-de Word usa esta versión por defecto; `TESIS_APA70=0` permite generar el texto
-extenso, y `TESIS_APA70=0` junto con `TESIS_COMPACTO=0` produce su formato amplio.
-Los anexos y capturas de la versión extensa se mantienen por separado en el repositorio.
-El resultado de las comprobaciones y los pendientes de entrega se documentan en
-`REVISION-ENTREGA.md`.
+| `01-capitulo1-introduccion-problema.md` | Cap. I — Introducción y planteamiento del problema (objetivos e hipótesis **definidos**) | 🟢 Completo |
+| `02-capitulo2-marco-teorico.md` | Cap. II — Marco teórico / estado del arte | 🟢 Redactado con literatura verificada (incluye literatura IEEE en §2.2) |
+| `03-capitulo3-propuesta.md` | Cap. III — Propuesta: diseño metodológico (§3.1–§3.7) y sistema de analítica (§3.8–§3.12) | 🟢 Completo, con el diagrama de arquitectura (§3.10, Figura 1) |
+| `04-capitulo4-resultados.md` | Cap. IV — Resultados y discusión (§4.5 ML, §4.6 clustering, §4.8 discusión) | 🟢 Completo con datos reales |
+| `05-capitulo5-conclusiones.md` | Cap. V — Conclusiones, limitaciones, recomendaciones y líneas futuras | 🟢 Redactado |
+| `06-referencias.md` | Referencias con estructura APA 7 | Auditoría documentada en `AUDITORIA-APA-7.md` |
+| `07-anexos.md` | Anexos | 🟢 Anexo F con datos; Anexo G con 7 capturas |
+| **`TESIS-COMPLETA.md`** | **Documento consolidado extenso** (todos los capítulos en orden) | 🟢 Generado — ver `consolidar.ps1` |
+| **`TESIS-APA7-70.md`** | **Versión de entrega APA 7 con tope de 70 páginas** | 🟢 70 páginas |
 
 Leyenda: 🟢 listo para refinar · 🟡 estructura puesta, falta contenido/datos · 🔴 por hacer.
 
-### Documento consolidado
+> **Figura 1 (diagrama de la propuesta).** El Cap. III (§3.10) y la versión de entrega incrustan
+> `figuras/figura1_propuesta.png`, que encadena los cinco bloques de la arquitectura: *pipeline* de
+> datos → Holt (método central), OLS y ARIMA (contrastes, en paralelo) → validación MAE/MAPE →
+> proyección y escenarios → API y tablero. Se regenera con
+> `python data/scripts/generar_figura_propuesta.py` y su fuente editable en Mermaid es
+> `figuras/figura1_propuesta.mmd`; ambas deben actualizarse juntas. Las figuras restantes
+> (tendencias, brechas, pronóstico, ROC, determinantes y mapa de perfiles) son salidas analíticas
+> del sistema y no sustituyen ese diagrama.
 
-Para entregar o imprimir en un solo archivo, use **`TESIS-COMPLETA.md`**. Tras editar cualquier
-capítulo individual, regenérelo con:
+### Generar los documentos
+
+La versión de entrega es `TESIS-APA7-70.docx` / `.pdf` (**70 páginas**, incluidas portada,
+resumen, índice, tablas, figuras y referencias), generada desde `TESIS-APA7-70.md`.
+`TESIS-68-PAGINAS.docx` / `.pdf` se conserva por compatibilidad con entregas anteriores y
+contiene la misma compilación.
+
+```bash
+# Versión de entrega APA 7 (<= 70 páginas); es el modo por defecto.
+python tesis/generar_word.py                     # -> tesis/TESIS.docx
+
+# Versión extensa a partir de los capítulos sueltos.
+TESIS_APA70=0 TESIS_COMPACTO=0 python tesis/generar_word.py
+```
+
+El índice general se inserta como campo TOC nativo: Word lo rellena al abrir el documento. Para
+obtener un PDF con el índice ya calculado sin pasar por Word, use el exportador por LibreOffice:
+
+```bash
+python tesis/exportar_pdf.py tesis/TESIS-APA7-70.docx tesis/TESIS-APA7-70.pdf
+```
+
+Las figuras del Capítulo IV se regeneran desde la API en ejecución con
+`python data/scripts/generar_figuras_tesis.py`. La Figura 1 del Capítulo III (diagrama de la
+propuesta) no depende de la API y se regenera con
+`python data/scripts/generar_figura_propuesta.py`.
+
+### Documento consolidado extenso
+
+Para entregar o imprimir la versión extensa en un solo archivo, use **`TESIS-COMPLETA.md`**. Tras
+editar cualquier capítulo individual, regenérelo con:
 
 ```powershell
 cd tesis
 .\consolidar.ps1
 ```
 
-Para exportar a Word (si tiene [Pandoc](https://pandoc.org/) instalado):
+El resultado de las comprobaciones y los pendientes de entrega se documentan en
+`REVISION-ENTREGA.md`.
 
-```powershell
-pandoc TESIS-COMPLETA.md -o TESIS-COMPLETA.docx
-```
-
-> **Estado general (sep-2026):** documento redactado de extremo a extremo con datos reales y
-> referencias verificadas, ampliado con un módulo de aprendizaje automático (§4.5 modelo de
-> acceso a nivel de hogar, §4.6 tipología territorial por K-means) y validación externa de las
-> proyecciones (§4.4.3, FMI y metas UIT). Pendientes externos (solo aportables por el
-> estudiantes / la institución): nombre del tutor, cédulas, fechas, integración del tribunal,
-> firmas y confirmación de los formatos oficiales de certificación ULEAM. La facultad, carrera,
-> título profesional y ciudad ya constan en la portada.
+> **Estado general (oct-2026):** documento redactado de extremo a extremo con datos reales y
+> referencias verificadas, reorganizado en cinco capítulos, con un módulo de aprendizaje
+> automático (§4.5 modelo de acceso a nivel de hogar, §4.6 tipología territorial por K-means) y
+> validación externa de las proyecciones (§4.4.5, FMI y metas UIT). El diagrama de arquitectura de
+> §3.10 (Figura 1) ya está incorporado. Pendientes: los datos administrativos que solo puede
+> aportar el estudiante o la institución (nombre del tutor, cédulas, fechas, integración del
+> tribunal, firmas y confirmación de los formatos oficiales de certificación ULEAM). La facultad,
+> carrera, título profesional y ciudad ya constan en la portada.
 
 ## Reglas de trabajo (no negociables)
 
@@ -79,7 +107,7 @@ pandoc TESIS-COMPLETA.md -o TESIS-COMPLETA.docx
 | **OE1** Caracterizar la evolución histórica del acceso TIC e identificar tendencias y la trayectoria de la brecha urbano-rural | Pasado | Tendencias (CAGR, pendiente, R²), evolución de la brecha | `GET /api/analisis/tendencias`; `inec_tic_series.csv`, `banco_mundial_indicadores.csv` | §4.1 | C1 |
 | **OE2** Diagnosticar la brecha digital actual y su asociación con factores socioeconómicos, desagregada y con contexto regional | Presente | Brechas por quintil/etnia/área, perfil de exclusión, comparación regional | `/api/analisis/brecha-quintil`, `/brecha-etnia`, `/brecha-urbano-rural`, `/perfil-brecha`, `/banco-mundial/comparacion-regional`; `inec_tic_porcentajes_2025.csv` | §4.2 | C2 |
 | **OE3** Determinar la relación estadística entre factores socioeconómicos y acceso a internet | Relación / explicativo | Correlaciones (Pearson/Spearman) + regresión múltiple OLS; modelo predictivo a nivel de hogar (logística + Random Forest) | `/api/analisis/matriz-correlaciones`, `/analisis/correlacion`, `/analisis/regresion-multiple`, `/ml/modelo-acceso`, `/ml/evolucion-determinantes` | §4.3, §4.5 | C3 |
-| **OE4** Proyectar la evolución futura del acceso tecnológico y estimar el cierre de la brecha urbano-rural por escenarios | Futuro | OLS, Holt, ARIMA y media móvil con backtesting, escenarios, cierre de brecha, validación externa (FMI/UIT) | `/api/prediccion/{serie}`, `/prediccion/cierre-brecha`, `/prediccion/validacion-externa` | §4.4 | C4 |
+| **OE4** Proyectar la evolución futura del acceso tecnológico y estimar el cierre de la brecha urbano-rural por escenarios | Futuro | Holt como método central, con OLS y ARIMA de contraste (media móvil como verificación de cordura); backtesting MAE/MAPE, escenarios, cierre de brecha, validación externa (FMI/UIT) | `/api/prediccion/{serie}`, `/prediccion/cierre-brecha`, `/prediccion/validacion-externa` | §4.4 | C4 |
 | **OE2** (profundización territorial) Tipología de perfiles provinciales de la brecha | Presente | Agrupamiento K-means de las 24 provincias | `/api/ml/clustering-provincias` | §4.6 | C2 |
 
 ## Fuentes de verdad para datos y método

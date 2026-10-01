@@ -117,7 +117,7 @@ la brecha de *habilidades* pueden persistir incluso cuando la brecha de *acceso*
 ello, aunque los datos disponibles para Ecuador permiten medir con precisión el primer nivel
 (acceso, §2.2.1), los hallazgos de este estudio deben leerse como una condición necesaria, pero no
 suficiente, para el cierre pleno de la brecha digital, un matiz que se retoma explícitamente en las
-limitaciones de la discusión (Capítulo VI). Segundo, el hecho de que la propia CEPAL sitúe a Ecuador
+limitaciones del estudio (§5.2). Segundo, el hecho de que la propia CEPAL sitúe a Ecuador
 por debajo del promedio regional en habilidades digitales, pese a que —como se muestra en el
 Capítulo IV— el acceso a internet ha crecido de forma sostenida, sugiere que el país podría estar
 transitando más rápido por el primer nivel de brecha que por el segundo; esta hipótesis de
@@ -205,7 +205,23 @@ resultados, relativo a los beneficios sociales y económicos que efectivamente s
 uso. La revisión sistemática de Scheerder et al. (2017) confirma que estos dos últimos niveles
 —habilidades y resultados— están determinados, a su vez, por los mismos factores
 socioeconómicos (ingreso, educación y edad) que explican el primer nivel, de modo que las
-desigualdades de acceso tienden a prolongarse en desigualdades de uso y de aprovechamiento. La presente investigación se centra en el **primer nivel** (acceso de hogares y uso de
+desigualdades de acceso tienden a prolongarse en desigualdades de uso y de aprovechamiento.
+
+La evidencia de la ingeniería de telecomunicaciones respalda esta lectura escalonada y añade un
+argumento cuantitativo pertinente para el presente estudio. De La Hoz-Rosales et al. (2019), en
+un análisis internacional del uso de TIC por parte de individuos, empresas y gobiernos,
+encontraron que las tres formas de uso se asocian positivamente con el desarrollo humano, con un
+efecto mayor en los países de ingreso medio y bajo; su hallazgo sostiene empíricamente la idea
+del tercer nivel de brecha —los beneficios del uso no se distribuyen de forma homogénea— y
+justifica tratar el acceso como una variable con consecuencias sobre el desarrollo y no como un
+fin en sí mismo. En la misma dirección, el estudio de caso de Núñez-Bernal et al. (2022) en la
+comunidad rural de Tulú (Panamá) documentó que la disponibilidad declarada de dispositivos y de
+señal convive con un uso efectivo muy limitado, de modo que medir solo la disponibilidad
+sobreestima la inclusión digital real. Esta advertencia es especialmente relevante para el caso
+ecuatoriano porque las zonas rurales amazónicas y de la sierra central (§4.2.5) comparten con
+ese caso condiciones de dispersión poblacional y baja densidad de infraestructura.
+
+La presente investigación se centra en el **primer nivel** (acceso de hogares y uso de
 personas), por ser el directamente medible con los datos oficiales disponibles, sin desconocer
 que el cierre del acceso no garantiza el cierre de las brechas de habilidades y resultados —una
 advertencia recurrente en Norris (2001) y van Dijk (2020) que se retoma en la discusión. Conviene
@@ -248,6 +264,20 @@ que en este estudio constituyen las variables independientes:
   (Norris, 2001; CEPAL, 2018), si bien esta asociación no es puramente geográfica: factores
   institucionales y el ingreso regional también contribuyen a explicarla (Vicente & López, 2011).
 
+El determinante de urbanización merece precisarse con evidencia de ingeniería, porque es el que
+conecta la desigualdad socioeconómica con una restricción técnica concreta. Chiaraviglio et al.
+(2016) examinaron si las redes de quinta generación estaban en condiciones de atender zonas
+rurales y de bajos ingresos, y concluyeron que los modelos de despliegue vigentes —diseñados para
+densidades urbanas— no resultan sostenibles en territorios de población dispersa y baja capacidad
+de pago. En un trabajo posterior, Chiaraviglio et al. (2017) cuantificaron la viabilidad económica
+de llevar esas redes a dichas zonas y mostraron que su rentabilidad depende de reducir el costo
+por usuario mediante arquitecturas alternativas y esquemas de financiamiento público o compartido.
+Ambos trabajos sostienen un punto central de esta tesis: la brecha urbano-rural no es un residuo
+que la difusión tecnológica corrija por sí sola, sino el resultado previsible de una estructura de
+costos que castiga la baja densidad, de modo que su cierre requiere intervención deliberada —el
+argumento que la proyección del Capítulo IV (§4.4.4) y las recomendaciones del Capítulo V retoman
+con datos ecuatorianos.
+
 La hipótesis de la presente investigación (§1.5) se deriva directamente de este marco: si el
 ingreso, la pobreza y la educación determinan el acceso a nivel internacional y de hogares,
 debería observarse una asociación análoga en la serie agregada del Ecuador.
@@ -266,15 +296,51 @@ técnicas, cada una con respaldo metodológico:
 - **Regresión lineal múltiple** por mínimos cuadrados ordinarios (OLS), para estimar el efecto
   conjunto de varios factores sobre el acceso a internet y contrastar la hipótesis (Draper &
   Smith, 1998).
-- **Modelos de proyección**: regresión lineal con intervalos de predicción y suavizado
-  exponencial de Holt, adecuados para series cortas con tendencia, validados por backtesting
-  (Holt, 2004; Hyndman & Athanasopoulos, 2021).
+- **Modelos de proyección**: suavizado exponencial doble de Holt como método central, con la
+  regresión lineal (con intervalos de predicción) y ARIMA como contrastes, adecuados para series
+  cortas con tendencia y validados por backtesting (Holt, 2004; Hyndman & Athanasopoulos, 2021).
 - **Aprendizaje automático (machine learning)** sobre microdatos y unidades territoriales:
   clasificación supervisada y agrupamiento no supervisado, que se detallan a continuación por
   constituir la aportación metodológica diferencial del estudio.
 
 Estas técnicas permiten abordar las cuatro dimensiones del estudio —pasado, presente,
 relación y futuro— de manera coherente con los objetivos específicos.
+
+La elección del método de pronóstico merece fundamento propio, porque las series de este estudio
+son anuales y cortas: once observaciones en los indicadores TIC del INEC, hasta veintiséis en los
+del Banco Mundial y diecinueve en las de pobreza (§3.3). Bajo esas condiciones, el **suavizado
+exponencial doble de Holt** es el método central del componente prospectivo, pues modela nivel y
+tendencia sin requerir un componente estacional —ausente en datos anuales— ni la cantidad de
+observaciones que exige la identificación de un modelo autorregresivo (Holt, 2004; Hyndman &
+Athanasopoulos, 2021). La literatura de ingeniería confirma tanto su aptitud como sus condiciones
+de uso. Li (2013) comparó el suavizado de Holt con el de Brown sobre series de facturación de
+transporte de carga y halló que el primero produce menor error cuando la serie presenta tendencia
+sostenida, precisamente el rasgo de las series de adopción TIC. Saputra et al. (2016) mostraron
+que el desempeño de Holt depende de manera crítica de la calibración de sus parámetros de
+suavizado y propusieron optimizarlos por sección dorada en lugar de fijarlos arbitrariamente;
+Hani'Ah et al. (2021) replicaron esa estrategia para una variante con estacionalidad sobre series
+de venta de vehículos. Ambos trabajos justifican la decisión operativa de §3.6.3 de estimar los
+parámetros por máxima verosimilitud en lugar de imponerlos. Por último, Chamsukhee (2020)
+contrastó suavizado exponencial, ARIMA y redes de memoria larga y corto plazo sobre series de
+suscripción de bases bibliográficas y encontró que, con pocas observaciones, los métodos de
+suavizado igualan o superan a las alternativas más complejas, lo que respalda tratar ARIMA como
+contraste y no como método principal.
+
+Ese mismo cuerpo de literatura ofrece el puente hacia los resultados del Capítulo IV, donde el
+objeto pronosticado es específicamente el acceso a telecomunicaciones. Nalawade y Pawar (2015)
+aplicaron modelos ARIMA a series de telecomunicaciones y documentaron su utilidad para extrapolar
+demanda agregada, pero también la sensibilidad de la identificación del orden (p, d, q) a la
+longitud de la serie; de ahí que en §3.6.3 el orden se seleccione entre un conjunto acotado de
+candidatos aptos para series cortas y por criterio de información de Akaike. Krizanovic Cik et al.
+(2016) compararon distintos modelos de predicción de la adopción de servicios de banda ancha y
+concluyeron que ninguno domina en todos los indicadores, por lo que recomiendan validar
+empíricamente la elección caso por caso —el fundamento del *backtesting* por serie de §4.4.2—.
+Liborio et al. (2020) estimaron el consumo de internet en Brasil mediante ecuaciones estructurales
+y confirmaron, en un contexto latinoamericano comparable, el peso de las condiciones
+socioeconómicas sobre la demanda de conectividad. Finalmente, la revisión de Ferreira et al.
+(2023) sobre pronóstico de tráfico de red subraya que la comparación honesta entre métodos exige
+una partición de evaluación común y métricas de error explícitas, criterio que este estudio adopta
+al reportar el MAE y el MAPE de todos los métodos sobre la misma ventana de validación (§4.4.2).
 
 Dentro de la quinta familia, el **aprendizaje supervisado** aborda el problema de predecir una
 variable de respuesta a partir de un conjunto de predictores, aprendiendo la relación desde los
@@ -349,7 +415,7 @@ Subempleo (ENEMDU), un muestreo probabilístico, estratificado y por conglomerad
 nacional urbana y rural, cuyos resultados se expanden a la población total mediante factores de
 expansión calculados por el propio instituto (§3.3); ignorar estos factores —o, peor, agregar los
 microdatos sin ellos— produce estimaciones sesgadas, un riesgo que se documenta explícitamente en
-el diccionario de variables (Anexo A, §6.1) a propósito de la reconstrucción de la serie provincial
+el diccionario de variables (Anexo A) a propósito de la reconstrucción de la serie provincial
 de acceso a internet empleada en §4.2.5. Los indicadores del Banco Mundial, por su parte, provienen
 de registros administrativos y encuestas armonizadas internacionalmente (principalmente de la
 ITU y la UNESCO), lo que permite la comparación entre países pero introduce rezagos de publicación
@@ -419,7 +485,7 @@ vacío de integración —fuentes dispersas, ausencia de una mirada longitudinal
 territorial fina (§2.1.3)— que la propuesta tecnológica de esta tesis busca reducir.
 
 De esta última conclusión se deriva el **entorno tecnológico y la metodología de desarrollo
-preliminar** que se aplicará en la propuesta (Capítulo V). Dado que el problema es de
+preliminar** que se aplicará en la propuesta (§3.8–§3.12). Dado que el problema es de
 *integración y análisis reproducible de datos* —y no de gestión transaccional—, el entorno
 adecuado es un sistema de analítica compuesto por un servicio de procesamiento y análisis
 estadístico y una interfaz de visualización, antes que una aplicación con base de datos
@@ -427,12 +493,12 @@ transaccional. Como metodología de desarrollo preliminar se prevé un enfoque *
 incremental con prototipos** (Pressman & Maxim, 2015), en el que cada dimensión analítica se
 construye y valida por separado, sobre una arquitectura por capas que independice la lógica de
 análisis de los detalles de framework y almacenamiento (Martin, 2017). Esta previsión se concreta
-y justifica en el Capítulo V.
+y justifica en el Capítulo III (§3.8–§3.12).
 
 ---
 
 > **Cierre de coherencia:** las bases teóricas de §2.2 definen las variables y técnicas que
 > operacionaliza el Capítulo III y que producen los resultados del Capítulo IV; los
 > antecedentes de §2.1 son el referente con el que se contrastan dichos resultados en la
-> discusión (Capítulo VI); y las conclusiones de §2.4 anticipan la propuesta tecnológica del
-> Capítulo V.
+> discusión (§4.8); y las conclusiones de §2.4 anticipan la propuesta tecnológica del
+> Capítulo III.

@@ -12,6 +12,35 @@ import {
 
 const HORIZONTES = [3, 5, 7, 10];
 
+// Holt es el método central del pronóstico; OLS y ARIMA se ejecutan en paralelo
+// como algoritmos de contraste. La media móvil no es un contraste: es una base
+// ingenua que solo sirve para comprobar que los tres anteriores no se desvían.
+const METODOS_CONTRASTE = [
+  {
+    id: "holt", clave: "holt", etiqueta: "Holt",
+    nombre: "Holt (suavizado exponencial doble)", rol: "Método central",
+    leyenda: "Holt — método central", color: chartPalette[2],
+  },
+  {
+    id: "regresion_lineal", clave: "lineal", etiqueta: "OLS",
+    nombre: "OLS (regresión lineal)", rol: "Algoritmo de contraste",
+    leyenda: "OLS — algoritmo de contraste", color: chartPalette[0],
+  },
+  {
+    id: "arima", clave: "arima", etiqueta: "ARIMA",
+    nombre: "ARIMA", rol: "Algoritmo de contraste",
+    leyenda: "ARIMA — algoritmo de contraste", color: chartPalette[3],
+  },
+];
+
+const METODO_CORDURA = {
+  id: "media_movil", clave: "media_movil", etiqueta: "Media móvil (3 años)",
+  nombre: "Media móvil (3 años)", rol: "Verificación de cordura",
+  leyenda: "Media móvil — verificación de cordura", color: chartPalette[4],
+};
+
+const METODOS = [...METODOS_CONTRASTE, METODO_CORDURA];
+
 export default function Proyecciones() {
   const { text } = useTranslation();
   const [serieId, setSerieId] = useState("hogares_internet");
@@ -29,7 +58,7 @@ export default function Proyecciones() {
     <div>
       <PageHeader
         title="Proyecciones al Futuro"
-        subtitle="Estimaciones del comportamiento futuro de los indicadores tecnológicos y socioeconómicos con tres modelos (regresión lineal con intervalos de confianza, suavizado de Holt y ARIMA), validados mediante backtesting"
+        subtitle="Estimaciones del comportamiento futuro de los indicadores tecnológicos y socioeconómicos con el suavizado exponencial doble de Holt como método central y dos algoritmos de contraste, OLS (regresión lineal con intervalos de confianza) y ARIMA, validados mediante backtesting con MAE y MAPE"
       />
 
       <div className="projection-controls" style={{ display: "flex", gap: 12, marginBottom: 20, flexWrap: "wrap", alignItems: "flex-end" }}>
@@ -62,18 +91,14 @@ export default function Proyecciones() {
             const chartData = buildChartData(pred.data);
             const unidad = extractUnit(pred.data.nombre);
             const recomendado = pred.data.validacion.metodo_recomendado;
-            const modelos = [
-              { key: "lineal", id: "regresion_lineal", nombre: "Regresión lineal", color: chartPalette[0] },
-              { key: "holt", id: "holt", nombre: "Holt", color: chartPalette[2] },
-              { key: "arima", id: "arima", nombre: "ARIMA", color: chartPalette[3] },
-              { key: "media_movil", id: "media_movil", nombre: "Media móvil (3 años)", color: chartPalette[4] },
-            ].filter((m) => chartData.some((row) => row[m.key] != null));
+            const modelos = METODOS.filter((m) => chartData.some((row) => row[m.clave] != null));
             return (
               <Card title={`Proyección: ${pred.data.nombre} (al ${ultimoAnio + horizonte})`}>
                 <ChartNote>
-                  Línea sólida: datos históricos · líneas punteadas: proyección de cada modelo
-                  (regresión lineal, Holt, ARIMA y media móvil) · banda sombreada: intervalo de confianza 80%
-                  de la regresión lineal · el modelo recomendado por backtesting se marca en la leyenda.
+                  Línea sólida: datos históricos · líneas punteadas: proyección de Holt (método central)
+                  y de los dos algoritmos de contraste, OLS y ARIMA, más la media móvil como verificación
+                  de cordura · banda sombreada: intervalo de confianza 80% de OLS · el modelo con menor
+                  error en el backtesting se marca en la leyenda.
                 </ChartNote>
                 <ResponsiveContainer width="100%" height={360}>
                   <ComposedChart data={chartData} margin={{ top: 8, right: 64, bottom: 0, left: 0 }}>
@@ -88,13 +113,14 @@ export default function Proyecciones() {
                     <Area dataKey="rango" stackId="banda" stroke="none" fill={series.intervalo} fillOpacity={0.15} name={text("Intervalo de confianza 80%")} />
                     <Line dataKey="historico" stroke={series.historico} strokeWidth={2.5} dot={{ r: 3 }} name={text("Histórico")} connectNulls />
                     {modelos.map((m) => (
-                      <Line key={m.key} dataKey={m.key} stroke={m.color} strokeWidth={m.id === recomendado ? 2.75 : 1.75}
+                      <Line key={m.clave} dataKey={m.clave} stroke={m.color} strokeWidth={m.id === recomendado ? 2.75 : 1.75}
                         strokeDasharray="6 4" dot={{ r: m.id === recomendado ? 3 : 2 }}
-                        name={m.id === recomendado ? `${text(m.nombre)} (${text("recomendado")})` : text(m.nombre)} connectNulls
-                        label={m.id === recomendado ? lastPointLabel(chartData, m.key, m.color, unidad) : undefined} />
+                        name={m.id === recomendado ? `${text(m.leyenda)} (${text("recomendado")})` : text(m.leyenda)} connectNulls
+                        label={m.id === recomendado ? lastPointLabel(chartData, m.clave, m.color, unidad) : undefined} />
                     ))}
                   </ComposedChart>
                 </ResponsiveContainer>
+                <ContrasteMetodos validacion={pred.data.validacion} recomendado={recomendado} />
                 <MetricasModelos validacion={pred.data.validacion} recomendado={recomendado} />
                 <FuenteNote fuente={pred.data.fuente || "Serie historica del backend"} periodo={periodFromHistorico(pred.data.historico)} unidad={unidad || "valor"} />
               </Card>
@@ -138,14 +164,68 @@ export default function Proyecciones() {
   );
 }
 
+// Los tres métodos del pronóstico, uno junto a otro, con el error de
+// backtesting (MAE y MAPE) que publica la API para cada uno.
+function ContrasteMetodos({ validacion, recomendado }) {
+  const { text, formatNumber } = useTranslation();
+  const metodos = METODOS_CONTRASTE.filter((m) => validacion?.[m.id]);
+  if (!metodos.length) return null;
+
+  return (
+    <div style={{ marginTop: 18 }}>
+      <p style={{ fontSize: 12, fontWeight: 700, color: "var(--ec-control-text)", margin: "0 0 8px" }}>
+        {text("Holt (central) frente a OLS y ARIMA (contrastes) — error de backtesting")}
+      </p>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 12 }}>
+        {metodos.map((m) => {
+          const metricas = validacion[m.id];
+          const esCentral = m.id === "holt";
+          return (
+            <div key={m.id} style={{
+              padding: "12px 14px", borderRadius: 8, background: "var(--ec-control)",
+              border: `1px solid ${m.id === recomendado ? colors.accent : colors.border}`,
+              borderTop: `3px solid ${m.color}`,
+            }}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: "var(--ec-ink)" }}>{text(m.etiqueta)}</div>
+              <div style={{
+                display: "inline-block", marginTop: 4, padding: "2px 7px", borderRadius: 999,
+                fontSize: 11, fontWeight: 700, letterSpacing: 0.3,
+                background: esCentral ? colors.accentSoftBg : "transparent",
+                border: `1px solid ${esCentral ? colors.accent : colors.border}`,
+                color: "var(--ec-control-text)",
+              }}>
+                {text(m.rol)}
+              </div>
+              <dl style={{ display: "flex", gap: 16, margin: "10px 0 0" }}>
+                <div>
+                  <dt style={{ fontSize: 11, color: "var(--ec-muted)", letterSpacing: 0.5 }}>MAE</dt>
+                  <dd style={{ fontSize: 15, fontWeight: 700, color: "var(--ec-ink)", margin: 0 }}>
+                    {formatNumber(metricas.mae, { maximumFractionDigits: 3 })}
+                  </dd>
+                </div>
+                <div>
+                  <dt style={{ fontSize: 11, color: "var(--ec-muted)", letterSpacing: 0.5 }}>MAPE</dt>
+                  <dd style={{ fontSize: 15, fontWeight: 700, color: "var(--ec-ink)", margin: 0 }}>
+                    {metricas.mape == null ? text("N/D") : `${formatNumber(metricas.mape, { maximumFractionDigits: 2 })}%`}
+                  </dd>
+                </div>
+              </dl>
+              {m.id === recomendado && (
+                <p style={{ fontSize: 11, fontWeight: 700, color: colors.warning, margin: "8px 0 0" }}>
+                  {text("Menor error en este indicador")}
+                </p>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function MetricasModelos({ validacion, recomendado }) {
   const { text, formatNumber } = useTranslation();
-  const filas = [
-    ["regresion_lineal", "Regresión lineal"],
-    ["holt", "Holt"],
-    ["arima", "ARIMA"],
-    ["media_movil", "Media móvil (3 años)"],
-  ].filter(([key]) => validacion?.[key]);
+  const filas = METODOS.filter((m) => validacion?.[m.id]);
 
   return (
     <div style={{ marginTop: 18 }}>
@@ -157,21 +237,27 @@ function MetricasModelos({ validacion, recomendado }) {
           <thead>
             <tr style={{ textAlign: "right", color: "var(--ec-muted)", borderBottom: "1px solid var(--ec-border)" }}>
               <th scope="col" style={{ padding: "7px 8px", textAlign: "left" }}>{text("Modelo")}</th>
+              <th scope="col" style={{ padding: "7px 8px", textAlign: "left" }}>{text("Rol")}</th>
               <th scope="col" style={{ padding: "7px 8px" }}>MAE</th>
+              <th scope="col" style={{ padding: "7px 8px" }}>MAPE (%)</th>
               <th scope="col" style={{ padding: "7px 8px" }}>RMSE</th>
               <th scope="col" style={{ padding: "7px 8px" }}>sMAPE (%)</th>
             </tr>
           </thead>
           <tbody>
-            {filas.map(([key, nombre]) => {
-              const metricas = validacion[key];
-              const isRecommended = key === recomendado;
+            {filas.map((m) => {
+              const metricas = validacion[m.id];
+              const isRecommended = m.id === recomendado;
               return (
-                <tr key={key} style={{ background: isRecommended ? colors.accentSoftBg : "transparent", borderBottom: `1px solid ${colors.border}` }}>
+                <tr key={m.id} style={{ background: isRecommended ? colors.accentSoftBg : "transparent", borderBottom: `1px solid ${colors.border}` }}>
                   <td style={{ padding: "7px 8px", fontWeight: isRecommended ? 700 : 500, textAlign: "left" }}>
-                    {text(nombre)}{isRecommended ? ` · ${text("recomendado")}` : ""}
+                    {text(m.nombre)}{isRecommended ? ` · ${text("recomendado")}` : ""}
                   </td>
+                  <td style={{ padding: "7px 8px", textAlign: "left", color: "var(--ec-muted)" }}>{text(m.rol)}</td>
                   <td style={{ padding: "7px 8px", textAlign: "right" }}>{formatNumber(metricas.mae, { maximumFractionDigits: 3 })}</td>
+                  <td style={{ padding: "7px 8px", textAlign: "right" }}>
+                    {metricas.mape == null ? text("N/D") : formatNumber(metricas.mape, { maximumFractionDigits: 2 })}
+                  </td>
                   <td style={{ padding: "7px 8px", textAlign: "right" }}>{formatNumber(metricas.rmse, { maximumFractionDigits: 3 })}</td>
                   <td style={{ padding: "7px 8px", textAlign: "right" }}>{formatNumber(metricas.smape, { maximumFractionDigits: 3 })}</td>
                 </tr>
@@ -181,7 +267,7 @@ function MetricasModelos({ validacion, recomendado }) {
         </table>
       </div>
       <p style={{ fontSize: 11, color: "var(--ec-muted)", margin: "8px 0 0" }}>
-        {text("Menor valor = menor error. La validación usa los últimos dos años disponibles como prueba.")}
+        {text("Menor valor = menor error. La validación usa los últimos dos años disponibles como prueba. La media móvil se incluye como verificación de cordura frente a una base ingenua, no como algoritmo de contraste.")}
       </p>
     </div>
   );
@@ -266,47 +352,61 @@ function MetodologiaPanel({ data }) {
           <strong style={{ color: colors.warning }}>{text("Método recomendado:")}</strong> {text(formatMetodo(recomendado))}
           {" "}({text("menor error en backtesting")})
         </p>
+        <p style={{ fontSize: 12, margin: "6px 0 0", color: "var(--ec-control-text)", lineHeight: 1.5 }}>
+          {text("Holt es el método central del pronóstico; OLS y ARIMA son los dos algoritmos de contraste con los que se verifica su resultado.")}
+        </p>
       </div>
 
-      <div>
-        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "var(--ec-control-text)" }}>{text("Regresión lineal")}</p>
-        <Stat label="Pendiente anual" value={`${reg.pendiente_anual} pp/año`} />
-        <Stat label="R²" value={reg.r2} />
-        <Stat label="p-value" value={reg.p_value} />
-        {val.regresion_lineal && (
-          <Stat label="Backtest (MAE / MAPE)" value={`${val.regresion_lineal.mae} / ${val.regresion_lineal.mape ?? "N/D"}%`} />
-        )}
-      </div>
-
-      <div>
-        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "var(--ec-control-text)" }}>{text("Holt (suavizado exponencial)")}</p>
+      <MetodoBloque titulo="Holt (suavizado exponencial doble)" rol="Método central" backtest={val.holt}>
         {holt.error ? <p style={{ fontSize: 12, color: colors.danger }}>{text(holt.error)}</p> : (
           <>
             <Stat label="α (nivel)" value={holt.alpha} />
             <Stat label="β (tendencia)" value={holt.beta} />
-            {val.holt && (
-              <Stat label="Backtest (MAE / MAPE)" value={`${val.holt.mae} / ${val.holt.mape ?? "N/D"}%`} />
-            )}
           </>
         )}
-      </div>
+      </MetodoBloque>
 
-      <div>
-        <p style={{ fontSize: 12, fontWeight: 600, margin: "0 0 6px", color: "var(--ec-control-text)" }}>ARIMA</p>
+      <MetodoBloque titulo="OLS (regresión lineal)" rol="Algoritmo de contraste" backtest={val.regresion_lineal}>
+        <Stat label="Pendiente anual" value={`${reg.pendiente_anual} pp/año`} />
+        <Stat label="R²" value={reg.r2} />
+        <Stat label="p-value" value={reg.p_value} />
+      </MetodoBloque>
+
+      <MetodoBloque titulo="ARIMA" rol="Algoritmo de contraste" backtest={val.arima}>
         {!arima || arima.error ? <p style={{ fontSize: 12, color: colors.danger }}>{text(arima?.error ?? "No disponible")}</p> : (
           <>
             <Stat label="Orden (p, d, q)" value={`(${arima.orden.join(", ")})`} />
             <Stat label="AIC" value={arima.aic} />
-            {val.arima && (
-              <Stat label="Backtest (MAE / MAPE)" value={`${val.arima.mae} / ${val.arima.mape ?? "N/D"}%`} />
-            )}
           </>
         )}
-      </div>
+      </MetodoBloque>
 
       <p style={{ fontSize: 12, color: "var(--ec-muted)", margin: 0 }}>
-        {text("Backtesting: se entrena con todos los datos excepto los últimos 2 años y se compara la predicción contra el valor real (MAE = error absoluto medio, MAPE = error porcentual absoluto medio). El orden ARIMA se selecciona por AIC entre candidatos aptos para series anuales cortas.")}
+        {text("Los tres métodos se ajustan sobre la misma serie: Holt es el método central del pronóstico y OLS y ARIMA actúan como algoritmos de contraste que acotan su resultado. Backtesting: se entrena con todos los datos excepto los últimos 2 años y se compara la predicción contra el valor real (MAE = error absoluto medio, MAPE = error porcentual absoluto medio). El orden ARIMA se selecciona por AIC entre candidatos aptos para series anuales cortas. La media móvil de tres años acompaña el comparativo como verificación de cordura, no como contraste.")}
       </p>
+    </div>
+  );
+}
+
+function MetodoBloque({ titulo, rol, backtest, children }) {
+  const { text } = useTranslation();
+  return (
+    <div>
+      <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap", margin: "0 0 6px" }}>
+        <p style={{ fontSize: 12, fontWeight: 600, margin: 0, color: "var(--ec-control-text)" }}>{text(titulo)}</p>
+        <span style={{
+          fontSize: 11, fontWeight: 700, padding: "1px 7px", borderRadius: 999,
+          border: `1px solid ${rol === "Método central" ? colors.accent : colors.border}`,
+          background: rol === "Método central" ? colors.accentSoftBg : "transparent",
+          color: "var(--ec-control-text)",
+        }}>
+          {text(rol)}
+        </span>
+      </div>
+      {children}
+      {backtest && (
+        <Stat label="Backtest (MAE / MAPE)" value={`${backtest.mae} / ${backtest.mape ?? "N/D"}%`} />
+      )}
     </div>
   );
 }
@@ -458,12 +558,7 @@ function buildChartData(pred) {
   return [...historico.slice(0, -1), puente, ...futuro];
 }
 
-const NOMBRES_METODO = {
-  holt: "Suavizado exponencial de Holt",
-  regresion_lineal: "Regresión lineal",
-  arima: "ARIMA",
-  media_movil: "Media móvil (3 años)",
-};
+const NOMBRES_METODO = Object.fromEntries(METODOS.map((m) => [m.id, m.nombre]));
 
 function formatMetodo(metodo) {
   return NOMBRES_METODO[metodo] || metodo;
