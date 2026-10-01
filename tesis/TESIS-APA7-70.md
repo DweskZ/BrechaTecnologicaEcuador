@@ -676,15 +676,15 @@ La arquitectura encadena cinco bloques: el *pipeline* de datos que descarga y no
 fuentes oficiales; el núcleo de pronóstico, donde Holt opera como método central y la regresión
 lineal y ARIMA como contrastes; la validación por *backtesting* que selecciona el método por
 serie según su MAPE; la generación de la proyección y de los escenarios; y, finalmente, la
-exposición de los resultados a través de la API y del tablero. La Figura 1 debe representar esa
-cadena de forma unificada.
+exposición de los resultados a través de la API y del tablero. La Figura 1 representa esa cadena
+de forma unificada.
 
 
 > **Figura 1.** *Arquitectura de la propuesta: del dato oficial al escenario proyectado y a la vista del tablero.*
 
-**[DIAGRAMA PROPUESTA — pendiente Dashboard Dev]**
+![Figura 1. Arquitectura de la propuesta: del dato oficial al escenario proyectado y a la vista del tablero](figuras/figura1_propuesta.png)
 
-*Nota.* El diagrama debe mostrar, encadenados de izquierda a derecha, cinco bloques: (1) *pipeline* de datos, con la descarga desde la API del Banco Mundial y el portal del INEC, la limpieza y la consolidación en los datasets analíticos de `data/processed/`; (2) núcleo de pronóstico, con el suavizado exponencial doble de Holt como método central y la regresión lineal (OLS) y ARIMA como contrastes, indicando la media móvil de ventana 3 como verificación de cordura y no como contraste; (3) validación por *backtesting* con retención de los dos últimos años y cálculo de MAE y MAPE, de donde sale el método recomendado por serie; (4) proyección y escenarios tendencial, optimista y pesimista, más la estimación del cierre de la brecha urbano-rural; y (5) exposición de resultados en la API REST y en las siete vistas del tablero. Las Figuras 2 y 3 de este documento son salidas analíticas del sistema (proyección y curva ROC) y no sustituyen este diagrama de arquitectura.
+*Nota.* El diagrama encadena cinco bloques: (1) *pipeline* de datos, con la descarga desde la API del Banco Mundial y el portal del INEC, la limpieza y la consolidación en los datasets analíticos de `data/processed/`; (2) núcleo de pronóstico, donde el suavizado exponencial doble de Holt opera como método central y la regresión lineal (OLS) y ARIMA se ajustan en paralelo sobre la misma serie como algoritmos de contraste, mientras que la media móvil de ventana 3 figura como verificación de cordura y no como contraste; (3) validación por *backtesting* con retención de los dos últimos años y cálculo de MAE y MAPE, de donde sale el método recomendado por serie; (4) proyección y escenarios tendencial, optimista y pesimista, más la estimación del cierre de la brecha urbano-rural y el contraste con las proyecciones del FMI y la meta de conectividad 2030 de la UIT; y (5) exposición de resultados en la API REST y en las siete vistas del tablero. Las Figuras 2 y 3 de este documento son salidas analíticas del sistema (proyección y curva ROC) y no sustituyen este diagrama de arquitectura. Elaboración propia.
 
 ## 3.4 Etapas de desarrollo de la propuesta
 
@@ -1498,7 +1498,7 @@ discriminativa como indicador indirecto de la desestratificación del acceso.
 
 **Al producto tecnológico.** Preparar una versión desplegable del tablero con documentación de
 uso, control de versiones de datos, actualización programada de fuentes y pruebas de calidad más
-amplias, e incorporar el diagrama de arquitectura pendiente (Figura 1) como pieza de
+amplias, y mantener actualizado el diagrama de arquitectura (Figura 1) como pieza viva de
 documentación del sistema. Esto permitiría que pase de artefacto académico reproducible a
 herramienta institucional de consulta y apoyo a decisiones.
 

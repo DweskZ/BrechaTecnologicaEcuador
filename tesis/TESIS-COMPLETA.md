@@ -118,7 +118,7 @@ aquellas partes que se encuentran debidamente citadas.
 
 > El número de página se asigna al consolidar el documento final.
 
-- Figura 1. Arquitectura de la propuesta: del dato oficial al escenario proyectado (§3.10) — pendiente de elaboración.
+- Figura 1. Arquitectura de la propuesta: del dato oficial al escenario proyectado (§3.10).
 - Figura 2. Evolución del acceso y uso de internet con la brecha urbano-rural (§4.1).
 - Figura 3. Brecha digital por provincia y comparación regional (§4.2).
 - Figura 4. Uso de internet: contraste entre los métodos de pronóstico y su error de validación (§4.4.2).
@@ -1381,15 +1381,15 @@ fuentes oficiales (§3.6.1, §3.6.2); el núcleo de pronóstico, donde el suaviz
 de Holt opera como método central y la regresión lineal (OLS) y ARIMA como contrastes (§3.6.3); la
 validación por *backtesting* que selecciona el método por serie según su MAPE; la generación de la
 proyección y de los escenarios tendencial, optimista y pesimista; y, finalmente, la exposición de
-los resultados a través de la API REST y de las siete vistas del tablero. La Figura 1 debe
-representar esa cadena de forma unificada.
+los resultados a través de la API REST y de las siete vistas del tablero. La Figura 1 representa
+esa cadena de forma unificada.
 
 
 > **Figura 1.** *Arquitectura de la propuesta: del dato oficial al escenario proyectado y a la vista del tablero.*
 
-**[DIAGRAMA PROPUESTA — pendiente Dashboard Dev]**
+![Figura 1. Arquitectura de la propuesta: del dato oficial al escenario proyectado y a la vista del tablero](figuras/figura1_propuesta.png)
 
-*Nota.* El diagrama debe mostrar, encadenados de izquierda a derecha, cinco bloques: (1) *pipeline* de datos, con la descarga desde la API del Banco Mundial y el portal del INEC, la limpieza y la consolidación en los datasets analíticos de `data/processed/`; (2) núcleo de pronóstico, con el suavizado exponencial doble de Holt como método central y la regresión lineal (OLS) y ARIMA como contrastes, indicando la media móvil de ventana 3 como verificación de cordura y no como contraste; (3) validación por *backtesting* con retención de los dos últimos años y cálculo de MAE y MAPE, de donde sale el método recomendado por serie; (4) proyección y escenarios tendencial, optimista y pesimista, más la estimación del cierre de la brecha urbano-rural; y (5) exposición de resultados en la API REST y en las siete vistas del tablero. Las Figuras 2 a 8 de este documento son salidas analíticas del sistema (tendencias, brechas, proyección, curva ROC, determinantes y mapa de perfiles) y no sustituyen este diagrama de arquitectura.
+*Nota.* El diagrama encadena cinco bloques: (1) *pipeline* de datos, con la descarga desde la API del Banco Mundial y el portal del INEC, la limpieza y la consolidación en los datasets analíticos de `data/processed/`; (2) núcleo de pronóstico, donde el suavizado exponencial doble de Holt opera como método central y la regresión lineal (OLS) y ARIMA se ajustan en paralelo sobre la misma serie como algoritmos de contraste, mientras que la media móvil de ventana 3 figura como verificación de cordura y no como contraste; (3) validación por *backtesting* con retención de los dos últimos años y cálculo de MAE y MAPE, de donde sale el método recomendado por serie; (4) proyección y escenarios tendencial, optimista y pesimista, más la estimación del cierre de la brecha urbano-rural y el contraste con las proyecciones del FMI y la meta de conectividad 2030 de la UIT; y (5) exposición de resultados en la API REST y en las siete vistas del tablero. Las Figuras 2 a 8 de este documento son salidas analíticas del sistema (tendencias, brechas, proyección, curva ROC, determinantes y mapa de perfiles) y no sustituyen este diagrama de arquitectura. Elaboración propia; el diagrama se regenera con `data/scripts/generar_figura_propuesta.py` y su fuente editable en Mermaid está en `tesis/figuras/figura1_propuesta.mmd`.
 
 ## 3.11 Etapas de acción para el desarrollo de la propuesta
 
