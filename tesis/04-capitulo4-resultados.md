@@ -870,8 +870,8 @@ que una suscripción de IA a precio corriente no resulta asequible para ningún 
 en el Ecuador. Aun en el escenario de precio reducido (5 USD), el costo permanece por encima
 del umbral de asequibilidad para los tres quintiles de menores ingresos.
 
-Este hallazgo cobra mayor relevancia al vincularlo con el modelo de focalización desarrollado
-en la §4.5. Los hogares que dicho modelo identifica como estructuralmente excluidos del acceso
+Este hallazgo cobra mayor relevancia al vincularlo con el modelo predictivo del acceso a nivel de
+hogar de §4.5. Los hogares que dicho modelo identifica como estructuralmente excluidos del acceso
 a internet —caracterizados por menor ingreso, menor nivel educativo y residencia rural— son,
 en su mayoría, los mismos para los que la adopción de IA resulta económicamente inviable. La
 desigualdad no se limita, por tanto, a reproducirse en la nueva capa tecnológica, sino que

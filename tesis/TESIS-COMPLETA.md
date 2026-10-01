@@ -1225,7 +1225,7 @@ Hogares con acceso a internet (%),2025,Rural,48.3,INEC-ENEMDU-TIC
 
 El resultado son cinco datasets analíticos consolidados en `data/processed/` —indicadores
 del Banco Mundial, series y porcentajes TIC del INEC, tasas de empleo y pobreza—, que suman
-8.050 registros sin valores nulos, validados contrastando una muestra de cifras (PIB, uso de
+8.400 registros sin valores nulos, validados contrastando una muestra de cifras (PIB, uso de
 internet, desempleo, pobreza) contra las publicaciones oficiales correspondientes. Detalle
 completo en `data/metadata/PROCESO_LIMPIEZA.md`.
 
@@ -1383,8 +1383,8 @@ El desarrollo de la propuesta empleó los siguientes recursos:
   React 19 con Vite, Recharts, react-router-dom y lucide-react para el *dashboard*. Todo el
   ecosistema es de código abierto y sin costo de licencia.
 - **Recursos de hardware.** Un equipo de desarrollo estándar; el sistema no requiere
-  infraestructura especializada, pues los datos procesados (cerca de 8.600 registros en siete
-  archivos CSV) se mantienen en memoria sin necesidad de una base de datos (§3.11).
+  infraestructura especializada, pues los cinco datasets analíticos de §3.6.2 (8.400 registros)
+  se mantienen en memoria sin necesidad de una base de datos (§3.11).
 
 ## 3.10 Arquitectura de la propuesta
 
@@ -1472,9 +1472,13 @@ Al no tratarse de un despliegue en producción con usuarios finales, la propuest
 Primero, la **verificación funcional automatizada**: la suite de pruebas `pytest`
 (`backend/tests/`) ejercita cada método público de los servicios de análisis y de predicción y
 cada *endpoint* de la API de extremo a extremo, usando los datos reales de `data/processed/` con
-las mismas dependencias que ensambla el punto de entrada del sistema. Las pruebas confirman que
-las cifras que el producto entrega (correlaciones, brechas, tendencias, proyecciones) coinciden
-con los valores reportados en el Capítulo IV.
+las mismas dependencias que ensambla el punto de entrada del sistema. El alcance de esa
+verificación es preciso y no debe sobreestimarse: las pruebas comprueban que los servicios se
+ejecuten sobre los datos reales y que sus salidas sean estructural e internamente consistentes, y
+contrastan el cálculo de los indicadores de error contra valores conocidos, pero no fijan las
+cifras de MAE y MAPE de la Tabla 7, que el servicio de pronóstico recalcula en cada ejecución a
+partir de las series. La correspondencia entre esas cifras y las que reporta el Capítulo IV se
+comprobó consultando los *endpoints* de pronóstico, no mediante la suite de pruebas.
 
 Segundo, la **verificación de integración y compilación**: se generó el *build* de producción del
 *frontend* con Vite para comprobar que la interfaz compila sin errores y que consume
@@ -2377,8 +2381,8 @@ que una suscripción de IA a precio corriente no resulta asequible para ningún 
 en el Ecuador. Aun en el escenario de precio reducido (5 USD), el costo permanece por encima
 del umbral de asequibilidad para los tres quintiles de menores ingresos.
 
-Este hallazgo cobra mayor relevancia al vincularlo con el modelo de focalización desarrollado
-en la §4.5. Los hogares que dicho modelo identifica como estructuralmente excluidos del acceso
+Este hallazgo cobra mayor relevancia al vincularlo con el modelo predictivo del acceso a nivel de
+hogar de §4.5. Los hogares que dicho modelo identifica como estructuralmente excluidos del acceso
 a internet —caracterizados por menor ingreso, menor nivel educativo y residencia rural— son,
 en su mayoría, los mismos para los que la adopción de IA resulta económicamente inviable. La
 desigualdad no se limita, por tanto, a reproducirse en la nueva capa tecnológica, sino que
@@ -2648,9 +2652,10 @@ territoriales de la brecha.
 modalidad: convierte un problema de análisis de información dispersa en un sistema funcional
 formado por un *backend*, los servicios estadísticos y un tablero interactivo. La API y las siete
 vistas del *frontend* permiten reproducir los resultados centrales de la tesis, verificar las
-cifras y comunicar la brecha digital con mayor claridad a un público académico o técnico, y las
-pruebas automatizadas de §3.12 confirman la correspondencia entre lo que el sistema entrega y lo
-que reporta el Capítulo IV. Se concluye que el artefacto no acompaña al documento desde fuera: es
+cifras y comunicar la brecha digital con mayor claridad a un público académico o técnico, con el
+alcance que §3.12 precisa: las pruebas automatizadas acreditan que los servicios funcionan sobre
+los datos reales, mientras que la coincidencia con las cifras del Capítulo IV se comprobó
+consultando los *endpoints*. Se concluye que el artefacto no acompaña al documento desde fuera: es
 la implementación del método de integración, análisis y visualización de datos que la tesis
 propone.
 

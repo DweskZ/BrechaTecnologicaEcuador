@@ -104,3 +104,35 @@ incorporarlos sin superar las 70 páginas.
 
 
 
+
+## Correcciones del revisor académico (1 de octubre de 2026)
+
+- **Conteo de registros unificado.** §3.6.2 declaraba 8.050 registros y §3.9,
+  «cerca de 8.600 registros en siete archivos CSV». Ninguna de las dos cifras
+  coincidía con los datos. La suma real de los cinco datasets analíticos que
+  §3.6.2 enumera —`banco_mundial_indicadores` (207), `inec_tic_series` (198),
+  `inec_tic_porcentajes_2025` (432), `inec_empleo_tasas` (7.349) e
+  `inec_pobreza` (214)— es de **8.400 registros**, sin valores nulos,
+  verificada contra `data/logs/limpieza_datos.json` y contra las filas de los
+  archivos en `data/processed/`. Ambas secciones usan ahora esa cifra y el mismo
+  alcance («los cinco datasets analíticos de §3.6.2»), con lo que se evita
+  introducir una contradicción nueva con §3.11, que también habla de cinco
+  conjuntos.
+- **Remisión de §4.7 corregida.** El párrafo remitía al «modelo de focalización
+  desarrollado en la §4.5», pero §4.5 es el modelo predictivo del acceso a nivel
+  de hogar; el criterio de focalización pertenece a §4.6. Como el contenido del
+  párrafo describe hogares por ingreso, instrucción y área de residencia —los
+  determinantes de §4.5—, se corrigió la etiqueta en lugar del número: ahora
+  remite al «modelo predictivo del acceso a nivel de hogar de §4.5».
+- **Alcance de la validación automatizada precisado en §3.12.** El texto afirmaba
+  que las pruebas confirman que las cifras entregadas coinciden con las del
+  Capítulo IV. La revisión de `backend/tests/` muestra que las pruebas verifican
+  estructura, claves, longitudes y consistencia interna, y contrastan el cálculo
+  de los indicadores de error contra valores conocidos, pero no fijan los valores
+  de MAE y MAPE de la Tabla 7, que el servicio recalcula en cada ejecución. §3.12
+  lo precisa y aclara que la correspondencia con el Capítulo IV se comprobó
+  consultando los *endpoints* de pronóstico. Las afirmaciones dependientes del
+  Cap. V y de §3.5 de la versión de entrega se ajustaron en consecuencia.
+
+Verificaciones: 84 pruebas del backend superadas, referencias cruzadas resueltas
+y `TESIS-APA7-70.pdf` regenerado en **70 páginas**.

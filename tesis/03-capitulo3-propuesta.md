@@ -164,7 +164,7 @@ Hogares con acceso a internet (%),2025,Rural,48.3,INEC-ENEMDU-TIC
 
 El resultado son cinco datasets analíticos consolidados en `data/processed/` —indicadores
 del Banco Mundial, series y porcentajes TIC del INEC, tasas de empleo y pobreza—, que suman
-8.050 registros sin valores nulos, validados contrastando una muestra de cifras (PIB, uso de
+8.400 registros sin valores nulos, validados contrastando una muestra de cifras (PIB, uso de
 internet, desempleo, pobreza) contra las publicaciones oficiales correspondientes. Detalle
 completo en `data/metadata/PROCESO_LIMPIEZA.md`.
 
@@ -322,8 +322,8 @@ El desarrollo de la propuesta empleó los siguientes recursos:
   React 19 con Vite, Recharts, react-router-dom y lucide-react para el *dashboard*. Todo el
   ecosistema es de código abierto y sin costo de licencia.
 - **Recursos de hardware.** Un equipo de desarrollo estándar; el sistema no requiere
-  infraestructura especializada, pues los datos procesados (cerca de 8.600 registros en siete
-  archivos CSV) se mantienen en memoria sin necesidad de una base de datos (§3.11).
+  infraestructura especializada, pues los cinco datasets analíticos de §3.6.2 (8.400 registros)
+  se mantienen en memoria sin necesidad de una base de datos (§3.11).
 
 ## 3.10 Arquitectura de la propuesta
 
@@ -411,9 +411,13 @@ Al no tratarse de un despliegue en producción con usuarios finales, la propuest
 Primero, la **verificación funcional automatizada**: la suite de pruebas `pytest`
 (`backend/tests/`) ejercita cada método público de los servicios de análisis y de predicción y
 cada *endpoint* de la API de extremo a extremo, usando los datos reales de `data/processed/` con
-las mismas dependencias que ensambla el punto de entrada del sistema. Las pruebas confirman que
-las cifras que el producto entrega (correlaciones, brechas, tendencias, proyecciones) coinciden
-con los valores reportados en el Capítulo IV.
+las mismas dependencias que ensambla el punto de entrada del sistema. El alcance de esa
+verificación es preciso y no debe sobreestimarse: las pruebas comprueban que los servicios se
+ejecuten sobre los datos reales y que sus salidas sean estructural e internamente consistentes, y
+contrastan el cálculo de los indicadores de error contra valores conocidos, pero no fijan las
+cifras de MAE y MAPE de la Tabla 7, que el servicio de pronóstico recalcula en cada ejecución a
+partir de las series. La correspondencia entre esas cifras y las que reporta el Capítulo IV se
+comprobó consultando los *endpoints* de pronóstico, no mediante la suite de pruebas.
 
 Segundo, la **verificación de integración y compilación**: se generó el *build* de producción del
 *frontend* con Vite para comprobar que la interfaz compila sin errores y que consume

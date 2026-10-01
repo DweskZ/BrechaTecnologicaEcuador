@@ -86,9 +86,10 @@ territoriales de la brecha.
 modalidad: convierte un problema de análisis de información dispersa en un sistema funcional
 formado por un *backend*, los servicios estadísticos y un tablero interactivo. La API y las siete
 vistas del *frontend* permiten reproducir los resultados centrales de la tesis, verificar las
-cifras y comunicar la brecha digital con mayor claridad a un público académico o técnico, y las
-pruebas automatizadas de §3.12 confirman la correspondencia entre lo que el sistema entrega y lo
-que reporta el Capítulo IV. Se concluye que el artefacto no acompaña al documento desde fuera: es
+cifras y comunicar la brecha digital con mayor claridad a un público académico o técnico, con el
+alcance que §3.12 precisa: las pruebas automatizadas acreditan que los servicios funcionan sobre
+los datos reales, mientras que la coincidencia con las cifras del Capítulo IV se comprobó
+consultando los *endpoints*. Se concluye que el artefacto no acompaña al documento desde fuera: es
 la implementación del método de integración, análisis y visualización de datos que la tesis
 propone.
 

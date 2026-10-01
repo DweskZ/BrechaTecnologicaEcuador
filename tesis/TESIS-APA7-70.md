@@ -584,7 +584,7 @@ codificación mixta, separadores de campo y decimal no estándar, encabezados re
 filas y formato ancho en lugar de largo. Se resolvieron con scripts dedicados que homologan la
 codificación, reconstruyen un encabezado único y reestructuran los tabulados a formato largo
 (*tidy data*; Wickham, 2014). El resultado son cinco datasets analíticos consolidados en
-`data/processed/` que suman 8.050 registros sin valores nulos, validados contrastando una muestra
+`data/processed/` que suman 8.400 registros sin valores nulos, validados contrastando una muestra
 de cifras contra las publicaciones oficiales (`data/metadata/PROCESO_LIMPIEZA.md`).
 
 ### 3.1.5 Técnicas de análisis
@@ -739,17 +739,17 @@ mediante **experimentos de funcionalidad** en tres niveles. Primero, la **verifi
 automatizada**: la suite de pruebas del *backend* ejercita cada método público de los servicios
 de análisis y de predicción y cada *endpoint* de la API de extremo a extremo, usando los datos
 reales de `data/processed/` con las mismas dependencias que ensambla el punto de entrada del
-sistema, y confirma que las cifras que el producto entrega coinciden con los valores reportados
-en el Capítulo IV. Segundo, la **verificación de integración y compilación**: se generó el
+sistema. Esas pruebas, sin embargo, no fijan las cifras de MAE y MAPE de la Tabla 7, que el servicio
+de pronóstico recalcula en cada ejecución: comprueban que los servicios corran sobre los datos
+reales y que sus salidas sean consistentes, y la coincidencia con el Capítulo IV se verificó
+consultando los *endpoints*. Segundo, la **verificación de integración y compilación**: se generó el
 *build* de producción del *frontend* para comprobar que la interfaz compila sin errores y consume
 correctamente los *endpoints*. Tercero, la **evidencia de funcionamiento**: se verificaron las
 siete vistas en ejecución, donde el explorador de correlaciones reproduce *r* = 0,927 para el PIB
 per cápita frente al uso de internet, el modelo explicativo reporta R² = 0,862 y el modelo
 predictivo del acceso del hogar, un AUC de 0,795.
 
-Estas verificaciones muestran que el sistema integra, analiza y presenta los datos de la
-investigación, y permiten contrastar las cifras de la interfaz con los resultados del análisis. La
-aplicación todavía carece de autenticación, gestión multiusuario y actualización automática
+La aplicación todavía carece de autenticación, gestión multiusuario y actualización automática
 programada, límites coherentes con su naturaleza de artefacto de investigación reproducible, que
 se retoman en §5.2 y §5.3.
 
@@ -1440,9 +1440,9 @@ tecnológico en Ecuador, y el aumento del acceso durante la última década no h
 diferencias, por lo que los resultados respaldan políticas dirigidas a los grupos y territorios
 con menor conectividad. En el plano del proyecto integrador, la propuesta del Capítulo III
 cumplió su función instrumental: su API y sus siete vistas permiten consultar los resultados
-centrales de la tesis y contrastar las cifras presentadas con las series procesadas, y las
-pruebas automatizadas (§3.5) confirman la correspondencia entre lo que el sistema entrega y lo
-que el Capítulo IV reporta.
+centrales de la tesis y contrastar las cifras presentadas con las series procesadas; las pruebas
+automatizadas acreditan que los servicios funcionan sobre los datos reales y la coincidencia con el
+Capítulo IV se verificó consultando los *endpoints* (§3.5).
 
 ## 5.2 Limitaciones del estudio
 
