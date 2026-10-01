@@ -421,11 +421,68 @@ def figura5():
     print(f"OK -> {out}")
 
 
+# ---------------------------------------------------------------------------
+# Comparacion de metodos de pronostico (Holt central + OLS y ARIMA de contraste)
+# ---------------------------------------------------------------------------
+
+def figura_comparacion_modelos():
+    data = _forecast("personas_internet")
+    hist = pd.DataFrame(data["historico"])
+    validacion = data["validacion"]
+
+    metodos = (
+        ("holt", "Holt (método central)", BLUE, "o", "-"),
+        ("regresion_lineal", "Regresión lineal (OLS)", GREEN, "s", "--"),
+        ("arima", "ARIMA", ORANGE, "^", "-."),
+        ("media_movil", "Media móvil (verificación)", MUTED, "x", ":"),
+    )
+
+    fig, ax = plt.subplots(figsize=(6.3, 4.2), dpi=200)
+    ax.plot(hist["anio"], hist["valor"], color=INK, linewidth=2, marker="o",
+            markersize=3.5, label="Observado (INEC)")
+
+    ultimo = hist.iloc[-1]
+    for clave, etiqueta, color, marker, estilo in metodos:
+        bloque = data.get(clave) or {}
+        if "proyeccion" not in bloque:
+            continue
+        proy = pd.DataFrame(bloque["proyeccion"])
+        anios = pd.concat([pd.Series([ultimo["anio"]]), proy["anio"]])
+        valores = pd.concat([pd.Series([ultimo["valor"]]), proy["valor"]])
+        mape = (validacion.get(clave) or {}).get("mape")
+        sufijo = f" — MAPE {mape:.2f} %".replace(".", ",") if mape is not None else ""
+        ax.plot(anios, valores, color=color, linewidth=1.8, linestyle=estilo,
+                marker=marker, markersize=3.5, label=f"{etiqueta}{sufijo}")
+
+    ax.axvline(ultimo["anio"], color=MUTED, linewidth=1, linestyle=":")
+    ax.annotate("Proyección →", xy=(0.98, 0.97), xycoords="axes fraction",
+                fontsize=8, color=MUTED, ha="right", va="top")
+    ax.set_ylim(0, 105)
+    ax.yaxis.set_major_formatter(pct_formatter())
+    ax.xaxis.set_major_locator(mticker.MaxNLocator(integer=True))
+    ax.set_xlabel("Año")
+    ax.set_ylabel("%")
+    ax.set_title(
+        "Uso de internet: contraste entre métodos de pronóstico",
+        fontsize=11, fontweight="bold", color=INK, loc="left",
+    )
+    ax.legend(frameon=False, loc="lower right", fontsize=7.5)
+    for spine in ("top", "right"):
+        ax.spines[spine].set_visible(False)
+
+    fig.tight_layout()
+    out = OUT_DIR / "figura_comparacion_modelos.png"
+    fig.savefig(out)
+    plt.close(fig)
+    print(f"OK -> {out}")
+
+
 if __name__ == "__main__":
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     figura1()
     figura2()
     figura3()
+    figura_comparacion_modelos()
     figura_roc()
     figura4()
     figura5()

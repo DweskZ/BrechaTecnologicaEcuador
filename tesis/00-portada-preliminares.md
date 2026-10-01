@@ -89,27 +89,28 @@ aquellas partes que se encuentran debidamente citadas.
 - Tabla 4. Acceso a internet en el hogar por provincia: provincias extremas (§4.2.5).
 - Tabla 5. Correlación entre el uso de internet y factores socioeconómicos (§4.3.1).
 - Tabla 6. Coeficientes del modelo de regresión múltiple (§4.3.2).
-- Tabla 7. Proyección de los indicadores de acceso al año 2030 (§4.4.1).
-- Tabla 8. Proyección propia del PIB per cápita frente al World Economic Outlook del FMI (§4.4.3).
-- Tabla 9. Comparación de modelos de proyección del uso de internet (§4.4.4).
+- Tabla 7. Error de validación retrospectiva por método y serie (§4.4.2).
+- Tabla 8. Proyección al año 2030: contraste entre métodos y escenarios (§4.4.3).
+- Tabla 9. Proyección propia del PIB per cápita frente al World Economic Outlook del FMI (§4.4.5).
 - Tabla 10. Desempeño de los modelos de clasificación sobre la partición de prueba (§4.5.1).
 - Tabla 11. Principales determinantes del acceso a internet del hogar según ambos modelos (§4.5.2).
 - Tabla 12. Probabilidad de acceso a internet predicha por el modelo para perfiles de hogar contrastantes (§4.5.2).
 - Tabla 13. Perfiles territoriales de brecha digital identificados por K-means (§4.6).
 - Tabla 14. Costo de una suscripción de IA como proporción del ingreso per cápita por quintil (§4.7).
-- Tabla 15. Estrategia de focalización de política según el perfil territorial (Recomendaciones).
+- Tabla 15. Estrategia de focalización de política según el perfil territorial (§5.3).
 
 ## Índice de figuras
 
 > El número de página se asigna al consolidar el documento final.
 
-- Figura 1. Evolución del acceso y uso de internet con la brecha urbano-rural (§4.1).
-- Figura 2. Brecha digital por provincia y comparación regional (§4.2).
-- Figura 3. Proyección del acceso a internet al 2030 con banda de escenarios (§4.4).
-- Figura 4. Proyección del uso de internet al 2030: comparación de modelos (§4.4.4).
-- Figura 5. Curva ROC del modelo de acceso a internet del hogar (§4.5).
-- Figura 6. Determinantes socioeconómicos del acceso a internet del hogar según ambos modelos (§4.5).
-- Figura 7. Mapa de los perfiles territoriales de brecha digital identificados por K-means (§4.6).
+- Figura 1. Arquitectura de la propuesta: del dato oficial al escenario proyectado (§3.10).
+- Figura 2. Evolución del acceso y uso de internet con la brecha urbano-rural (§4.1).
+- Figura 3. Brecha digital por provincia y comparación regional (§4.2).
+- Figura 4. Uso de internet: contraste entre los métodos de pronóstico y su error de validación (§4.4.2).
+- Figura 5. Proyección del acceso a internet al 2030 con banda de escenarios (§4.4.3).
+- Figura 6. Curva ROC del modelo de acceso a internet del hogar (§4.5).
+- Figura 7. Determinantes socioeconómicos del acceso a internet del hogar según ambos modelos (§4.5).
+- Figura 8. Mapa de los perfiles territoriales de brecha digital identificados por K-means (§4.6).
 
 ---
 

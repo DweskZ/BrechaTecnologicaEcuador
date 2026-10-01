@@ -4,16 +4,13 @@ $base = Split-Path -Parent $MyInvocation.MyCommand.Path
 $out = Join-Path $base "TESIS-COMPLETA.md"
 $files = @(
   "00-portada-preliminares.md",
-  "01-introduccion.md",
-  "02-capitulo1-problema.md",
-  "03-capitulo2-marco-teorico.md",
-  "04-capitulo3-metodologia.md",
-  "05-capitulo4-resultados.md",
-  "06-marco-propositivo.md",
-  "06-capitulo5-discusion.md",
-  "07-conclusiones-recomendaciones.md",
-  "08-referencias.md",
-  "09-anexos.md"
+  "01-capitulo1-introduccion-problema.md",
+  "02-capitulo2-marco-teorico.md",
+  "03-capitulo3-propuesta.md",
+  "04-capitulo4-resultados.md",
+  "05-capitulo5-conclusiones.md",
+  "06-referencias.md",
+  "07-anexos.md"
 )
 $header = @"
 # Documento consolidado de tesis

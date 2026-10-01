@@ -4,8 +4,8 @@
 
 El texto académico está consolidado. La versión que cumple el límite de 70 hojas es
 `TESIS-68-PAGINAS.docx` y `TESIS-68-PAGINAS.pdf`, generada desde
-`TESIS-APA7-70.md`. El PDF tiene **69 páginas en total**, incluidas portada,
-índice, resumen, 11 tablas, dos figuras y referencias. La versión amplia
+`TESIS-APA7-70.md`. El PDF tiene **70 páginas en total**, incluidas portada,
+índice, resumen, 11 tablas, tres figuras y referencias. La versión amplia
 `TESIS-ACTUALIZADA` (124 páginas)
 queda solo como referencia de revisión.
 Esta versión es apta para revisión del tutor, pero requiere completar y aprobar los
@@ -13,9 +13,9 @@ preliminares institucionales antes de la entrega formal.
 
 ## Comprobaciones realizadas
 
-- Las dos figuras de la versión APA están incorporadas en Word y PDF. Los anexos
+- Las tres figuras de la versión APA están incorporadas en Word y PDF. Los anexos
   extensos y las capturas del dashboard están en la versión amplia y el repositorio.
-- El PDF APA tiene 69 páginas, dentro del máximo de 70.
+- El PDF APA tiene 70 páginas, en el límite del máximo de 70.
 - Se restauraron de forma breve los antecedentes internacionales y regionales
   y el apartado de técnicas analíticas; se corrigieron referencias internas
   defectuosas y se regeneraron Word y PDF.
@@ -51,8 +51,10 @@ preliminares institucionales antes de la entrega formal.
    una página de margen; incorporar varias hojas administrativas puede
    requerir reducir más el cuerpo del texto.
 
-Los resultados prospectivos, la Figura 1 y ambas versiones Word/PDF se
-sincronizaron con el código vigente el 25 de septiembre de 2026.
+Los resultados prospectivos y ambas versiones Word/PDF se sincronizaron con el
+código vigente el 25 de septiembre de 2026. El 1 de octubre de 2026 se incorporó
+la Figura 1 (diagrama de arquitectura de §3.3/§3.10) y se regeneraron Word y PDF,
+que pasaron de 69 a 70 páginas.
 
 Los anexos extensos se conservan en la versión amplia. Si ULEAM exige un único
 archivo autocontenido, habrá que seleccionar los anexos imprescindibles e
