@@ -56,6 +56,48 @@ código vigente el 25 de septiembre de 2026. El 1 de octubre de 2026 se incorpor
 la Figura 1 (diagrama de arquitectura de §3.3/§3.10) y se regeneraron Word y PDF,
 que pasaron de 69 a 70 páginas.
 
+## Revisión de redacción de los capítulos III a V (1 de octubre de 2026)
+
+Se revisó la prosa de los capítulos III, IV y V para mejorar su claridad y ajustar
+el registro al de un trabajo de titulación de pregrado, sin alterar ninguna cifra.
+Los cambios con efecto sobre el contenido fueron:
+
+- **Capítulo III.** Se reescribieron las aperturas telegráficas de §3.1–§3.3 y
+  §3.6.1, que eran fragmentos sin verbo. En §3.6.3 se declara ahora la jerarquía
+  del módulo prospectivo (Holt como método central; OLS y ARIMA como contrastes;
+  media móvil como verificación de cordura) y el horizonte acotado de 1 a 15 años,
+  que §4.4.3 ya citaba sin que la sección existiera. En §3.10 el párrafo que
+  presenta la Figura 1 pasó a describir la cadena de cinco bloques y su nota se
+  redujo a los elementos propios de una nota APA, eliminando la duplicación
+  literal entre ambos. En §3.8 se corrigió la enumeración de usuarios, que
+  anunciaba tres perfiles y describía dos.
+- **Capítulo IV.** Se añadió en §4.4.1 la distinción entre el método *central*
+  (Holt) y el *recomendado* por serie según el MAPE del *backtesting*, que el
+  capítulo usaba sin explicitar. En §4.4.3 se explica por qué el escenario
+  tendencial y el optimista del acceso de los hogares coinciden en la Tabla 8
+  (94,45 % y 94,48 %, iguales al redondear) y el párrafo sobre analfabetismo
+  digital se movió antes de la Figura 5. §4.4.4 se reordenó para que la conclusión
+  cierre la subsección e incorpora los valores de la brecha de uso que ya constaban
+  en la versión de entrega (pendiente −0,05 pp/año; R² = 0,003; *p* = 0,867; año
+  2482). §4.7 dejó de prometer una continuación en §4.8 que no existía y remite a
+  §5.4.
+- **Capítulo V.** Las conclusiones C1–C4 declaran explícitamente el cumplimiento
+  de cada objetivo específico y C4 detalla el procedimiento validado. §5.2 recoge
+  las limitaciones del módulo prospectivo (ventana de dos años, orden ARIMA entre
+  cuatro candidatos, escenarios no calibrados) que solo constaban en la versión de
+  entrega, y §5.4 incorpora la línea futura sobre acceso a IA que §4.7 anunciaba.
+
+Verificaciones de esta revisión:
+
+- Todas las cifras citadas se contrastaron contra el servicio de pronóstico en
+  ejecución (`ForecastService`): MAE/MAPE de la Tabla 7, pendientes, R², valores
+  *p* y años de cierre (2081 y 2482) coinciden con la salida del sistema.
+- `python -m pytest backend/tests -q`: 84 pruebas superadas.
+- Las referencias cruzadas `§x.y` de los tres capítulos y de la versión de entrega
+  resuelven a secciones existentes.
+- `TESIS-APA7-70.docx` / `.pdf` regenerados: **70 páginas**, dentro del límite.
+  `TESIS-68-PAGINAS` se mantiene como copia idéntica de esa compilación.
+
 Los anexos extensos se conservan en la versión amplia. Si ULEAM exige un único
 archivo autocontenido, habrá que seleccionar los anexos imprescindibles e
 incorporarlos sin superar las 70 páginas.
