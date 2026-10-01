@@ -318,7 +318,7 @@ transporte de carga y halló que el primero produce menor error cuando la serie 
 sostenida, precisamente el rasgo de las series de adopción TIC. Saputra et al. (2016) mostraron
 que el desempeño de Holt depende de manera crítica de la calibración de sus parámetros de
 suavizado y propusieron optimizarlos por sección dorada en lugar de fijarlos arbitrariamente;
-Hani'ah et al. (2021) replicaron esa estrategia para una variante con estacionalidad sobre series
+Hani'Ah et al. (2021) replicaron esa estrategia para una variante con estacionalidad sobre series
 de venta de vehículos. Ambos trabajos justifican la decisión operativa de §3.6.3 de estimar los
 parámetros por máxima verosimilitud en lugar de imponerlos. Por último, Chamsukhee (2020)
 contrastó suavizado exponencial, ARIMA y redes de memoria larga y corto plazo sobre series de
