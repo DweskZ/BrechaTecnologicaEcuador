@@ -1,0 +1,41 @@
+%% Figura 1 (Cap. III, §3.10) — Arquitectura de la propuesta.
+%% Fuente editable del diagrama. La versión que se incrusta en la tesis es
+%% `figura1_propuesta.png`, generada con `data/scripts/generar_figura_propuesta.py`;
+%% ambas deben mantenerse sincronizadas.
+flowchart TB
+    datos["<b>1 · Datos: fuentes oficiales</b><br/>INEC — ENEMDU-TIC, pobreza y empleo · Banco Mundial — WDI · FMI — WEO<br/>Descarga, limpieza y consolidación reproducibles en data/processed/"]
+
+    subgraph nucleo["<b>2 · Núcleo de pronóstico</b> (ForecastService)"]
+        direction LR
+        holt["<b>Holt</b><br/>Suavizado exponencial doble<br/>(nivel + tendencia)<br/><b>MÉTODO CENTRAL</b>"]
+        ols["<b>OLS</b><br/>Regresión lineal con<br/>intervalos al 80 % y 95 %<br/>CONTRASTE"]
+        arima["<b>ARIMA</b><br/>Orden (p, d, q)<br/>seleccionado por AIC<br/>CONTRASTE"]
+    end
+
+    cordura["<i>Media móvil de 3 años:<br/>verificación de cordura, no es un contraste</i>"]
+
+    validacion["<b>3 · Validación por backtesting</b><br/>Hold-out de los dos últimos años · MAE y MAPE por método<br/>El método con menor error se marca como recomendado para esa serie"]
+    proyeccion["<b>4 · Proyección y escenarios</b><br/>Horizonte configurable · escenarios tendencial, optimista y pesimista<br/>Año estimado de cierre de la brecha urbano-rural y contraste con FMI y meta UIT 2030"]
+    dashboard["<b>5 · Dashboard</b><br/>API REST (FastAPI) que publica series, métricas y escenarios<br/>Siete vistas del tablero React, con los tres métodos y su error visibles lado a lado"]
+
+    datos --> holt
+    datos --> ols
+    datos --> arima
+    holt --> validacion
+    ols --> validacion
+    arima --> validacion
+    nucleo -.- cordura
+    validacion --> proyeccion
+    proyeccion --> dashboard
+
+    classDef central fill:#e4f6ef,stroke:#1baf7a,stroke-width:3px,color:#0b0b0b;
+    classDef contraste fill:#e7f0fb,stroke:#2a78d6,stroke-width:1.5px,color:#0b0b0b;
+    classDef contrasteAlt fill:#fdeee7,stroke:#eb6834,stroke-width:1.5px,color:#0b0b0b;
+    classDef etapa fill:#f2f1ec,stroke:#52514e,stroke-width:1.5px,color:#0b0b0b;
+    classDef nota fill:none,stroke:none,color:#898781;
+
+    class holt central;
+    class ols contraste;
+    class arima contrasteAlt;
+    class datos,validacion,proyeccion,dashboard etapa;
+    class cordura nota;

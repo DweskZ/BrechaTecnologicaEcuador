@@ -103,7 +103,7 @@ aquellas partes que se encuentran debidamente citadas.
 
 > El número de página se asigna al consolidar el documento final.
 
-- Figura 1. Arquitectura de la propuesta: del dato oficial al escenario proyectado (§3.10) — pendiente de elaboración.
+- Figura 1. Arquitectura de la propuesta: del dato oficial al escenario proyectado (§3.10).
 - Figura 2. Evolución del acceso y uso de internet con la brecha urbano-rural (§4.1).
 - Figura 3. Brecha digital por provincia y comparación regional (§4.2).
 - Figura 4. Uso de internet: contraste entre los métodos de pronóstico y su error de validación (§4.4.2).
