@@ -215,12 +215,11 @@ provinciales se basan en submuestras de menor tamaño (del orden de 100 a 160 ho
 provincia, y menos en el corte rural), por lo que deben interpretarse con mayor margen de
 error que las cifras nacionales.
 
-Cabe acotar que, entre 2022 y 2025, mientras el promedio nacional subió de 60,4 % a 71,3 %,
-la brecha territorial entre la provincia extrema superior y la inferior aumentó (de 56,5 pp
-en 2022 a 66,0 pp en 2025), debido a que Pastaza no solo no avanzó sino que retrocedió
-(23,1 % en 2022 frente a 20,3 % en 2025). Este hallazgo matiza el optimismo de la mejora
-nacional: el crecimiento agregado puede coexistir con el estancamiento o retroceso de las
-provincias más rezagadas.
+Hay un dato que matiza el optimismo de la mejora nacional. Entre 2022 y 2025 el promedio nacional
+subió de 60,4 % a 71,3 %, pero la brecha territorial entre la provincia extrema superior y la
+inferior se amplió, de 56,5 pp en 2022 a 66,0 pp en 2025, porque Pastaza no solo no avanzó, sino
+que retrocedió (23,1 % en 2022 frente a 20,3 % en 2025). El crecimiento agregado, por tanto, puede
+coexistir con el estancamiento o el retroceso de las provincias más rezagadas.
 
 ### 4.2.6 Posición regional del Ecuador
 
@@ -260,9 +259,9 @@ en §4.1 y §4.2 no se ha traducido, en la misma medida, en usos orientados a la
 a la productividad: el cierre de la brecha de acceso material coexiste con una brecha de
 aprovechamiento, lo que confirma para el caso ecuatoriano la advertencia teórica de que el
 acceso es condición necesaria pero no suficiente (Scheerder et al., 2017; van Dijk, 2020).
-Cabe precisar que este indicador registra únicamente la primera opción de uso declarada por
-el informante, por lo que no excluye usos secundarios educativos o laborales; aun así, la
-distribución resulta ilustrativa de la jerarquía de usos predominante.
+Este indicador registra únicamente la primera opción de uso declarada por el informante, de modo que
+no excluye usos secundarios educativos o laborales; aun así, la distribución ilustra bien la
+jerarquía de usos predominante.
 
 ## 4.3 Relación entre factores socioeconómicos y acceso a internet (OE3 — Contraste de hipótesis)
 
@@ -327,11 +326,11 @@ El diagnóstico de multicolinealidad mediante el **factor de inflación de la va
 —anunciado en la metodología (§2.2.3, §3.6.3)— confirma la fuente de estas anomalías: la
 pobreza presenta un VIF de 18,23, muy por encima del umbral de 10 que señala multicolinealidad
 severa, y el PIB per cápita un VIF de 8,46, en la zona de alerta; solo el gasto en educación
-(VIF = 5,58) se mantiene en un nivel moderado. En otras palabras, la pobreza comparte tanta
-información con el resto de predictores —de forma destacada con el PIB per cápita y la
-urbanización— que su varianza estimada se infla y su coeficiente pierde precisión y
-significancia, pese a su fuerte asociación bivariada (§4.3.1). Por ello, el signo negativo del
-gasto en educación y la pérdida de significancia de la pobreza dentro del modelo deben
+(VIF = 5,58) se mantiene en un nivel moderado. La pobreza comparte tanta información con el resto
+de predictores —de forma destacada con el PIB per cápita y la urbanización— que su varianza
+estimada se infla y su coeficiente pierde precisión y significancia, pese a su fuerte asociación
+bivariada (§4.3.1). Por ello, el signo negativo del gasto en educación y la pérdida de
+significancia de la pobreza dentro del modelo deben
 interpretarse con cautela y no como evidencia de una relación causal inversa. Estos resultados
 son consistentes con la presencia de multicolinealidad —los factores socioeconómicos están
 fuertemente correlacionados entre sí (por ejemplo, pobreza y urbanización presentan
@@ -394,6 +393,15 @@ adecuación a los datos: SARIMA modela estacionalidad, ausente en una serie anua
 diseñado para series largas y de alta frecuencia, condiciones que la serie disponible no cumple.
 Esta acotación se retoma en las limitaciones del componente prospectivo (§5.2).
 
+Antes de pasar a los resultados hace falta distinguir dos planos que el capítulo utiliza en
+adelante. Holt es el método **central** en el plano metodológico: es el que la literatura respalda
+para esta clase de series y el que el sistema ajusta sobre todas ellas, de modo que siempre existe
+una trayectoria de referencia comparable. El método **recomendado** es otra cosa: es el que, serie
+por serie, obtuvo el menor MAPE en el *backtesting* de §4.4.2, y es el que alimenta el escenario
+tendencial de §4.4.3. Que en varias series el recomendado no sea Holt no contradice el papel
+central de este último; muestra que la elección se resolvió con evidencia empírica y no por
+supuesto.
+
 ### 4.4.2 Validación por backtesting
 
 Los cuatro métodos se validaron sobre la misma ventana de evaluación mediante *backtesting* con
@@ -440,11 +448,11 @@ mayor que el del mejor método en esas mismas series, lo esperable en un procedi
 construcción no modela tendencia, y precisamente por ello su inclusión certifica que los tres
 métodos propiamente predictivos aportan información y no ruido.
 
-Conviene anotar que los errores de la serie de pobreza nacional son de otro orden de magnitud
-(MAPE entre 11 % y 15 % en los cuatro métodos). Esto no indica una falla del procedimiento sino
-una propiedad de la serie: la incidencia de pobreza no sigue una tendencia monótona sino
-oscilaciones ligadas al ciclo económico, de modo que ninguna extrapolación la reproduce bien. Por
-esa razón las proyecciones de pobreza se usan solo como contexto y no como base de escenarios.
+Los errores de la serie de pobreza nacional son de otro orden de magnitud (MAPE entre 11 % y 15 %
+en los cuatro métodos). Esto no indica una falla del procedimiento, sino una propiedad de la
+serie: la incidencia de pobreza no sigue una tendencia monótona, sino oscilaciones ligadas al
+ciclo económico, de modo que ninguna extrapolación la reproduce bien. Por esa razón las
+proyecciones de pobreza se usan solo como contexto y no como base de escenarios.
 
 ### 4.4.3 Proyección de los principales indicadores y escenarios
 
@@ -470,24 +478,29 @@ límites del intervalo de predicción al 80 % de la regresión lineal, expandido
 para contener la proyección del método recomendado, de modo que no constituyen una distribución
 probabilística calibrada. Los porcentajes se interpretan dentro del rango 0–100 %.
 
-El contraste entre métodos resulta informativo por sí mismo. En las dos series de acceso a
-internet las tres proyecciones convergen en un rango estrecho —entre 89,0 % y 94,5 % para los
-hogares, y entre 95,4 % y 97,5 % para las personas—, lo que indica que la conclusión sustantiva
-(el acceso continuaría creciendo y se aproximaría a la universalización hacia el final de la
-década) no depende de la elección del modelo. En la tenencia de teléfono inteligente, en cambio,
-la dispersión es amplia (68,6 % según ARIMA frente a 83,9 % según OLS) porque la serie muestra una
-desaceleración reciente que ARIMA recoge y la recta global no; aquí el intervalo entre escenarios
-(68,6 % a 93,5 %) es la lectura honesta.
+El contraste entre métodos es informativo por sí mismo. En las dos series de acceso a internet las
+tres proyecciones convergen en un rango estrecho —entre 89,0 % y 94,5 % para los hogares, y entre
+95,4 % y 97,5 % para las personas—, lo que indica que la conclusión sustantiva (el acceso
+continuaría creciendo y se aproximaría a la universalización hacia el final de la década) no
+depende de la elección del modelo. Esa convergencia también explica por qué, en el acceso de
+los hogares, el escenario tendencial y el optimista aparecen con el mismo valor en la Tabla 8: el
+tendencial sigue a ARIMA, el método recomendado para esa serie (94,45 %), y el optimista toma el
+límite superior del intervalo de predicción al 80 % de la regresión lineal (94,48 %), que apenas lo
+supera; ambos se redondean a 94,5 %. La coincidencia es un efecto del redondeo, no una banda de
+incertidumbre nula. En la tenencia de teléfono inteligente, en cambio, la dispersión es amplia
+(68,6 % según ARIMA frente a 83,9 % según OLS), porque la serie muestra una desaceleración reciente
+que ARIMA recoge y la recta global no; aquí la lectura prudente es el intervalo entre escenarios
+(68,6 % a 93,5 %) y no una cifra puntual.
+
+El analfabetismo digital sigue un patrón distinto: tiende a la práctica erradicación hacia finales
+de la década, con una proyección lineal cercana a 0 % en 2030. Su error de validación, sin embargo,
+es muy elevado (MAPE > 100 %), porque la serie se aproxima a cero y ahí el error porcentual se
+vuelve inestable. Por eso esa proyección se interpreta de forma cualitativa —una tendencia hacia la
+reducción casi total— y no como una cifra puntual.
 
 > **Figura 5.** *Proyección del acceso a internet al 2030 con banda de escenarios.* *Nota. Elaboración propia.*
 
 ![Figura 5. Proyección del acceso a internet al 2030 con banda de escenarios](figuras/figura3_proyeccion.png)
-
-El analfabetismo digital, por su parte, tiende a la práctica erradicación hacia finales de la
-década (proyección lineal cercana a 0 % en 2030). Esta proyección, sin embargo, presenta un
-error de validación elevado (MAPE > 100 %) debido a que la serie se aproxima a cero, donde el
-error porcentual se vuelve inestable; por ello se interpreta cualitativamente —como una
-tendencia hacia la reducción casi total— y no como una cifra puntual.
 
 ### 4.4.4 Horizonte de cierre de la brecha urbano-rural
 
@@ -501,26 +514,23 @@ proyección lineal de la brecha para 2030 (22,8 pp) es superior a la brecha obse
 (17,9 pp), precisamente porque el modelo se ajusta sobre toda la serie histórica —de
 brechas mayores— y no captura el descenso reciente.
 
-La conclusión prudente es que, al ritmo histórico promedio, **la brecha urbano-rural no se
-cerraría en el horizonte cercano** y su estimación de cierre es altamente incierta. El
-mínimo alcanzado en 2025 es alentador, pero no constituye evidencia suficiente de una
-convergencia sostenida; el cierre efectivo de la brecha territorial dependerá de
-intervenciones de política pública dirigidas específicamente a las zonas rurales y a las
-provincias más rezagadas identificadas en §4.2.5, antes que de la mera continuación de la
-tendencia.
+El mismo ejercicio aplicado a la brecha urbano-rural en el *uso* de internet por personas muestra
+con más fuerza por qué hace falta esta cautela. El ajuste lineal sobre esa serie tiene un poder
+explicativo prácticamente nulo (pendiente = −0,05 pp/año; R² = 0,003; *p* = 0,867) y el año teórico
+de cierre que arroja la extrapolación, 2482, carece de todo significado sustantivo: solo confirma
+que la tendencia histórica es, en este caso, indistinguible de una ausencia de tendencia. Por eso
+el sistema desarrollado para este estudio reporta como "no confiable" cualquier año de cierre
+estimado más allá de aproximadamente medio siglo, en lugar de mostrarlo como una fecha puntual; así
+se evita que una cifra matemáticamente válida pero sin poder predictivo se lea como un pronóstico.
 
-El mismo ejercicio aplicado a la brecha urbano-rural en el *uso* de internet por personas
-ilustra con más fuerza esta cautela metodológica: el ajuste lineal sobre esa serie tiene un
-poder explicativo prácticamente nulo (R² = 0,003; *p* = 0,867), y el año teórico de cierre que
-arroja la extrapolación cae varios siglos hacia adelante, un resultado que carece de todo
-significado sustantivo y que solo confirma que la tendencia histórica es, en este caso,
-indistinguible de una ausencia de tendencia. Por ello, en el sistema desarrollado para este
-estudio, cualquier año de cierre estimado más allá de un horizonte de aproximadamente medio
-siglo se reporta como "no confiable" en lugar de mostrarse como una fecha puntual, para evitar
-que una cifra matemáticamente válida pero sin poder predictivo se lea como un pronóstico. La
-lectura correcta no es "la brecha se cerrará el año X", sino que **con los datos y el método
-disponibles no puede estimarse de forma confiable cuándo se cerraría** ninguna de las dos
-brechas —hogares o personas— si solo se extrapola la tendencia pasada.
+De ambos ejercicios se desprende la misma conclusión prudente: al ritmo histórico promedio **la
+brecha urbano-rural no se cerraría en el horizonte cercano**, y la lectura correcta no es "la
+brecha se cerrará el año X", sino que con los datos y el método disponibles no puede estimarse de
+forma confiable cuándo se cerraría ninguna de las dos brechas, ni la de los hogares ni la de las
+personas, si solo se extrapola la tendencia pasada. El mínimo alcanzado en 2025 es alentador, pero
+no basta como evidencia de una convergencia sostenida: el cierre efectivo dependerá de
+intervenciones de política pública dirigidas específicamente a las zonas rurales y a las provincias
+más rezagadas identificadas en §4.2.5, antes que de la sola continuación de la tendencia.
 
 ### 4.4.5 Validación externa de las proyecciones
 
@@ -569,13 +579,12 @@ escenario tendencial del sistema (96,1 % en 2030, serie del Banco Mundial) alcan
 umbral del 95 % precisamente en 2030, por lo que el Ecuador cumpliría la meta si la
 tendencia se sostiene; en cambio, en el **acceso de los hogares**, el escenario tendencial
 (94,45 % en 2030) quedaría ligeramente por debajo del umbral, que se alcanzaría hacia 2031, y el
-escenario pesimista lo situaría más lejos (83,47 % en 2030). Conviene subrayar la
-naturaleza distinta de ambos contrastes: la comparación con el FMI valida el método (dos
-pronósticos independientes convergen), mientras que la meta UIT valora la suficiencia del
-ritmo (a dónde debería llegar el país); que el primero sea favorable y el segundo solo
-parcialmente refuerza la conclusión de §4.4.4: la trayectoria inercial es buena pero no
-basta, especialmente en la dimensión del hogar, donde pesa la brecha territorial y rural
-documentada en §4.2.
+escenario pesimista lo situaría más lejos (83,47 % en 2030). Los dos contrastes tienen naturaleza
+distinta y no deben confundirse: la comparación con el FMI valida el método, porque dos pronósticos
+independientes convergen, mientras que la meta de la UIT valora la suficiencia del ritmo, es decir,
+a dónde debería llegar el país. Que el primero resulte favorable y el segundo solo parcialmente
+refuerza la conclusión de §4.4.4: la trayectoria inercial es buena, pero no basta, y menos en la
+dimensión del hogar, donde pesa la brecha territorial y rural documentada en §4.2.
 
 ## 4.5 Modelo predictivo del acceso a internet a nivel de hogar (profundización del OE3)
 
@@ -611,10 +620,10 @@ Ambos modelos alcanzan un desempeño satisfactorio y prácticamente equivalente:
 la curva ROC (AUC) de 0,795 la regresión logística y de 0,797 el bosque aleatorio, con una
 exactitud ponderada de 79,0 % y 78,3 % respectivamente (ver Tabla 10). Que un conjunto de
 variables puramente socioeconómicas —sin ninguna variable tecnológica— permita clasificar
-correctamente a cerca de cuatro de cada cinco hogares constituye, en sí mismo, el hallazgo
-central: **la condición socioeconómica del hogar contiene información suficiente para
-anticipar su acceso a internet**, lo que refuerza a escala micro el rechazo de la hipótesis
-nula establecido en §4.3.3. La equivalencia entre ambos modelos indica, además, que la
+correctamente a cerca de cuatro de cada cinco hogares es el hallazgo central de esta sección:
+**la condición socioeconómica del hogar contiene información suficiente para anticipar su acceso a
+internet**, lo que refuerza a escala micro el rechazo de la hipótesis nula establecido en §4.3.3.
+La equivalencia entre ambos modelos indica, además, que la
 relación es fundamentalmente aditiva y monótona: el bosque aleatorio, pese a su capacidad de
 capturar no linealidades, no supera de forma material al modelo lineal.
 
@@ -689,8 +698,8 @@ Estos resultados confirman a nivel micro los tres determinantes que el análisis
 análisis agregado no podía revelar: el efecto protector de tener miembros estudiando
 —coherente con la demanda educativa de conectividad—, la penalización asociada a la
 dependencia infantil y el efecto negativo de la edad del jefe de hogar, que apunta a una
-brecha generacional. Cabe reiterar que, por tratarse de datos observacionales de corte
-transversal, estos coeficientes describen asociaciones y no efectos causales.
+brecha generacional. Por tratarse de datos observacionales de corte transversal, estos
+coeficientes describen asociaciones y no efectos causales.
 
 Para traducir estos coeficientes a una magnitud interpretable, la Tabla 12 reporta la
 **probabilidad de acceso a internet que el modelo predice** para tres perfiles de hogar
@@ -852,7 +861,7 @@ asequible (Broadband Commission for Sustainable Development, 2018).
 cápita ponderado por el factor de expansión). Los precios de la IA constituyen supuestos de
 escenario, no valores observados.
 
-Los datos revelan una brecha de asequibilidad cercana a diez a uno: para el quintil más pobre,
+Los datos revelan una brecha de asequibilidad de cerca de diez a uno: para el quintil más pobre,
 una suscripción de 20 USD mensuales equivale al 29,3 % de su ingreso per cápita, frente al
 2,9 % del quintil más rico. Contrastados con el umbral del 2 % de la Comisión de Banda Ancha,
 los resultados son concluyentes: a 20 USD mensuales el costo supera dicho umbral en los cinco
@@ -869,25 +878,24 @@ desigualdad no se limita, por tanto, a reproducirse en la nueva capa tecnológic
 tiende a agravarse: un mismo hogar acumula la exclusión del acceso a internet y la exclusión
 del acceso a las herramientas de IA, configurando un fenómeno de doble exclusión digital.
 
-Debe subrayarse el carácter prospectivo y de escenario de este análisis, que no responde a un
-objetivo específico del estudio sino que proyecta sus hallazgos hacia una desigualdad
-emergente. Sus resultados dependen de supuestos de precio sujetos a variación —la tendencia a
-la baja de los costos podría atenuar la brecha en el futuro— y comparan el costo de una
-suscripción individual con el ingreso per cápita del hogar. No obstante, el anclaje empírico en
-la distribución real del ingreso permite sostener que, bajo las condiciones de precios
-vigentes, el acceso a la IA generativa reproduciría —y con probabilidad intensificaría— el
-patrón de estratificación socioeconómica documentado a lo largo de este capítulo. Esta
-proyección se retoma en la discusión y en las recomendaciones como una de las principales
-líneas de continuidad del estudio.
+Este análisis es prospectivo y de escenario, y no responde a ninguno de los objetivos específicos
+del estudio: proyecta sus hallazgos hacia una desigualdad emergente. Sus resultados dependen de
+supuestos de precio que pueden variar —la tendencia a la baja de los costos podría atenuar la
+brecha— y comparan el costo de una suscripción individual con el ingreso per cápita del hogar. Con
+esas salvedades, el anclaje en la distribución real del ingreso permite sostener que, a los precios
+vigentes, el acceso a la IA generativa reproduciría, y probablemente intensificaría, el patrón de
+estratificación socioeconómica documentado a lo largo del capítulo. Por su carácter exploratorio,
+esta proyección no se incorpora a la discusión por objetivos de §4.8 y se retoma entre las líneas
+de investigación futura (§5.4).
 
 ## 4.8 Discusión de los resultados
 
-Esta sección interpreta los resultados anteriores —y la propuesta tecnológica del Capítulo III—
-a la luz del marco teórico y los antecedentes del Capítulo II. La discusión se organiza por
-objetivo específico y sus limitaciones se recogen en §5.2. El argumento general que recorre el capítulo es que los
-hallazgos empíricos del caso ecuatoriano confirman, con matices, el modelo teórico según el
-cual la brecha digital es una expresión tecnológica de desigualdades socioeconómicas
-estructurales.
+Esta sección interpreta los resultados anteriores —y la propuesta tecnológica del Capítulo III— a
+la luz del marco teórico y los antecedentes del Capítulo II. La discusión se organiza por objetivo
+específico, y las limitaciones que condicionan cada lectura se recogen en §5.2. El argumento
+general que recorre el capítulo es que los hallazgos empíricos del caso ecuatoriano confirman, con
+matices, el modelo teórico según el cual la brecha digital es una expresión tecnológica de
+desigualdades socioeconómicas estructurales.
 
 ### 4.8.1 Sobre la evolución histórica (OE1)
 
@@ -986,8 +994,8 @@ incierto (estimación hacia 2081, no significativa): la brecha no se cerraría p
 continuación de la tendencia. Este resultado dialoga directamente con van Dijk (2020) y la
 CEPAL (2018, 2025), que insisten en que cerrar la brecha requiere intervención deliberada
 —infraestructura, asequibilidad y habilidades— y no la sola difusión espontánea de la
-tecnología. En otras palabras, el componente prospectivo del estudio convierte una
-observación teórica en una implicación de política concreta.
+tecnología. El aporte del componente prospectivo es traducir esa observación teórica en una
+implicación de política verificable con los datos del país.
 
 La validación externa (§4.4.5) fortalece la credibilidad de estas extrapolaciones por dos
 vías complementarias. Por un lado, la proyección propia del PIB per cápita converge con el
@@ -1013,8 +1021,9 @@ la memoria escrita debe evidenciar no solo el diagnóstico del problema, sino ta
 propuesta tecnológica vinculada con la formación profesional. En este caso, el producto no
 pretende reemplazar los tabulados oficiales del INEC ni los indicadores del Banco Mundial; su
 aporte consiste en articularlos en un flujo común de descarga, limpieza, análisis, predicción y
-visualización. De esta forma, el artefacto tecnológico fortalece la trazabilidad de la tesis:
-cada resultado puede ubicarse en una fuente, un script, un endpoint y una vista del dashboard.
+visualización. El efecto práctico de ese flujo, en términos de la discusión anterior, es que
+ninguna cifra de este capítulo queda sin respaldo verificable: la cadena de trazabilidad descrita
+en §3.10 permite rehacer cualquiera de ellas y comprobar si coincide.
 
 La principal fortaleza del producto es su reproducibilidad. Frente a una problemática cuyos
 datos suelen estar dispersos en portales, archivos ZIP, hojas de cálculo y formatos
