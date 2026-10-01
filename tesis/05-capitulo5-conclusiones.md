@@ -2,86 +2,96 @@
 
 ## 5.1 Conclusiones
 
-**C1 (cumplimiento del OE1 — evolución histórica).** El acceso a recursos tecnológicos en el
-Ecuador creció de manera sostenida y estadísticamente significativa durante 2014–2025: el
-acceso a internet de los hogares pasó de 32,4 % a 71,3 % y el uso de internet por personas de
-45,6 % a 80,1 %, con ritmos de crecimiento que sitúan a indicadores como la tenencia de
-teléfono inteligente y la reducción del analfabetismo digital entre los más dinámicos. La
-brecha urbano-rural alcanzó en 2025 su mínimo del período (17,9 pp en hogares; 16,8 pp en
-personas), pero su trayectoria fue irregular y su reducción no constituye una tendencia
-lineal estadísticamente robusta. Se concluye que el país ha avanzado decididamente en el
-primer nivel de la brecha digital, sin que ello implique todavía una convergencia territorial
-consolidada.
+**C1 (cumplimiento del OE1 — evolución histórica).** El objetivo de caracterizar la evolución
+histórica del acceso y la trayectoria de la brecha urbano-rural se cumplió sobre las series
+2014–2025. El acceso a internet de los hogares pasó de 32,4 % a 71,3 % y el uso de internet por
+personas, de 45,6 % a 80,1 %, con pendientes de 3,80 y 3,06 pp por año y R² = 0,96 en ambos casos;
+la tenencia de teléfono inteligente y la reducción del analfabetismo digital figuran entre los
+indicadores más dinámicos del período. La brecha urbano-rural alcanzó en 2025 su mínimo
+(17,9 pp en hogares y 16,8 pp en personas), pero su trayectoria fue irregular y su reducción no
+constituye una tendencia lineal robusta (R² = 0,15; *p* = 0,236). Se concluye que el país avanzó
+decididamente en el primer nivel de la brecha digital, sin que eso suponga todavía una
+convergencia territorial consolidada.
 
-**C2 (cumplimiento del OE2 — diagnóstico actual).** En 2025 la brecha digital ecuatoriana
-permanece fuertemente estructurada por condiciones socioeconómicas: el acceso aumenta con el
-quintil de ingreso (brecha de 33,5 pp entre Q1 y Q5), es menor en el área rural (17,9 pp) y
-en la población indígena (28,9 pp respecto a la mestiza), y su eje de mayor desigualdad es el
-nivel educativo (hasta 61,3 pp). La desagregación por sexo, en cambio, muestra una brecha reducida y de sentido variable —favorable a los hogares de jefatura masculina en el acceso del hogar (5,4 pp), pero favorable a las mujeres en el uso individual de internet—, lo que la distingue de las demás dimensiones. El perfil del excluido digital corresponde a quienes acumulan
-desventajas —hogares rurales, del quintil más pobre, indígenas y con bajo nivel de
-instrucción— y se reproduce además territorialmente: la brecha entre la provincia más
-conectada (Azuay) y la menos conectada (Pastaza) alcanza 66,0 pp e incluso se amplió entre
-2022 y 2025. La tipología territorial construida por aprendizaje no supervisado precisa este
-diagnóstico al identificar tres perfiles provinciales cualitativamente distintos: diez
-provincias de conectividad alta con área rural integrada, trece de conectividad media cuyo
-problema característico es el rezago de sus zonas rurales internas, y el caso crítico de
-Pastaza, único territorio que retrocede mientras el resto avanza. En el plano regional, el
-Ecuador se ubica rezagado frente a sus pares en uso de internet. Se concluye que el
-crecimiento agregado del acceso convive con desigualdades estructurales persistentes y que la
-política pública enfrenta tres problemas territoriales distintos, no un continuo homogéneo.
+**C2 (cumplimiento del OE2 — diagnóstico actual).** El objetivo de diagnosticar y desagregar la
+brecha actual se cumplió sobre la ola de julio de 2025. La brecha sigue fuertemente estructurada
+por condiciones socioeconómicas: el acceso aumenta con el quintil de ingreso (33,5 pp entre Q1 y
+Q5), es menor en el área rural (17,9 pp) y en la población indígena (28,9 pp respecto a la
+mestiza), y su eje de mayor desigualdad es el nivel educativo, con hasta 61,3 pp. La desagregación
+por sexo se comporta distinto del resto: la brecha es reducida y de sentido variable, favorable a
+los hogares de jefatura masculina en el acceso del hogar (5,4 pp) pero favorable a las mujeres en
+el uso individual de internet. El perfil del excluido digital corresponde a quienes acumulan
+desventajas —hogares rurales, del quintil más pobre, indígenas y con bajo nivel de instrucción— y
+se reproduce en el territorio: la brecha entre la provincia más conectada (Azuay) y la menos
+conectada (Pastaza) alcanza 66,0 pp e incluso se amplió entre 2022 y 2025. La tipología
+territorial construida por aprendizaje no supervisado precisa ese diagnóstico al identificar tres
+perfiles provinciales cualitativamente distintos: diez provincias de conectividad alta con área
+rural integrada, trece de conectividad media cuyo problema característico es el rezago de sus
+zonas rurales internas, y el caso crítico de Pastaza, único territorio que retrocede mientras el
+resto avanza. En el plano regional, el Ecuador queda rezagado frente a sus pares en uso de
+internet. Se concluye que el crecimiento agregado del acceso convive con desigualdades
+estructurales persistentes y que la política pública no enfrenta un continuo homogéneo, sino tres
+problemas territoriales distintos.
 
-**C3 (cumplimiento del OE3 — relación socioeconómica).** Se rechaza la hipótesis nula: los factores
-socioeconómicos se asocian de manera estadísticamente significativa con el acceso a internet.
-El uso de internet correlaciona de forma muy fuerte y positiva con el PIB per cápita
+**C3 (cumplimiento del OE3 — relación socioeconómica).** El objetivo de determinar la relación
+estadística se cumplió y permitió contrastar la hipótesis: **se rechaza la hipótesis nula**, pues
+los factores socioeconómicos se asocian de manera estadísticamente significativa con el acceso a
+internet. El uso de internet correlaciona de forma muy fuerte y positiva con el PIB per cápita
 (*r* = 0,93) y negativa con la pobreza (*r* = −0,71), y el modelo de regresión múltiple es
-globalmente significativo (R² = 0,86; *p* < 0,001), con el PIB per cápita como predictor
-significativo. El respaldo a la hipótesis de investigación es, no obstante, parcial en el plano
-agregado: se confirma el papel del ingreso, mientras que el efecto de la pobreza pierde
-significancia en el modelo multivariado y el del gasto en educación no se confirma, atribuible
-a multicolinealidad y a la brevedad de la serie. El modelo de aprendizaje automático a nivel de
-hogar confirma la relación de forma independiente y a otra escala: con variables exclusivamente
-socioeconómicas —ingreso per cápita, instrucción del jefe de hogar, composición del hogar—, los
-clasificadores anticipan el acceso a internet de un hogar con un AUC cercano a 0,80, y la
-jerarquía de esos determinantes se mantiene estable en las cuatro olas analizadas (2022–2025),
-aunque su poder de discriminación disminuye a medida que el acceso se masifica. Se concluye que
-los factores socioeconómicos —de manera destacada el ingreso y la educación— se asocian de forma significativa con el
-acceso tecnológico, sin que ello autorice a inferir causalidad.
+globalmente significativo (R² = 0,86; *p* < 0,001), con el PIB per cápita como único predictor
+individual significativo en el sentido esperado. El respaldo a la hipótesis de investigación es,
+en el plano agregado, parcial: se confirma el papel del ingreso, mientras que el efecto de la
+pobreza pierde significancia en el modelo multivariado y el del gasto en educación no se confirma,
+ambos atribuibles a la multicolinealidad y a la brevedad de la serie. El modelo de aprendizaje
+automático a nivel de hogar confirma la relación de forma independiente y a otra escala: con
+variables exclusivamente socioeconómicas —ingreso per cápita, instrucción del jefe de hogar y
+composición del hogar— los clasificadores anticipan el acceso a internet de un hogar con un AUC
+cercano a 0,80, y la jerarquía de esos determinantes se mantiene estable en las cuatro olas
+analizadas (2022–2025), aunque su poder de discriminación disminuye a medida que el acceso se
+masifica. Se concluye que los factores socioeconómicos —en particular el ingreso y la educación— se
+asocian de forma significativa con el acceso tecnológico, sin que eso autorice a inferir
+causalidad.
 
-**C4 (cumplimiento del OE4 — futuro).** De mantenerse las tendencias, los principales indicadores de
-acceso continuarían creciendo hacia 2030 (uso de internet por encima del 95 % y acceso de
-hogares en torno al 94,5 % en el escenario tendencial). La validación externa respalda la
-plausibilidad de estas proyecciones —la trayectoria propia del PIB per cápita converge con el
-pronóstico independiente del FMI, con una diferencia absoluta promedio de 5,97 %— y, a la vez, califica
-su suficiencia frente a las metas de conectividad universal de la UIT y la ONU: el uso
-individual alcanzaría el umbral del 95 % en 2030, pero el acceso de los hogares quedaría por
-debajo de la meta. Además, el horizonte de cierre de la brecha urbano-rural es lejano e
-incierto: la tendencia de reducción no es significativa y su extrapolación sitúa el cierre
-teórico muy lejos del horizonte de planificación. Se concluye que la brecha territorial no se
-cerraría por la sola continuación de la tendencia y que su cierre depende de intervenciones
-deliberadas de política pública.
+**C4 (cumplimiento del OE4 — futuro).** El objetivo de proyectar la evolución del acceso y estimar
+el horizonte de cierre de la brecha se cumplió con un procedimiento validado: el suavizado
+exponencial doble de Holt como método central, la regresión lineal (OLS) y ARIMA como contrastes
+independientes, y selección del método por serie según el menor MAPE en una validación
+retrospectiva de dos años (§4.4.2). De mantenerse las tendencias, los indicadores de acceso
+continuarían creciendo hacia 2030: el uso de internet por encima del 95 % y el acceso de los
+hogares en torno al 94,5 % en el escenario tendencial, con los tres métodos convergiendo en un
+rango estrecho. La validación externa respalda la plausibilidad de esas proyecciones —la
+trayectoria propia del PIB per cápita converge con el pronóstico independiente del FMI, con una
+diferencia absoluta promedio de 5,97 %— y, al mismo tiempo, califica su suficiencia frente a las
+metas de conectividad universal de la UIT y la ONU: el uso individual alcanzaría el umbral del
+95 % en 2030, pero el acceso de los hogares quedaría por debajo. El horizonte de cierre de la
+brecha urbano-rural, en cambio, resulta lejano e incierto, porque la tendencia de reducción no es
+significativa y su extrapolación sitúa el cierre teórico muy lejos de cualquier horizonte de
+planificación. Se concluye que la brecha territorial no se cerraría por la sola continuación de la
+tendencia y que su cierre depende de intervenciones deliberadas de política pública.
 
 **Conclusión general (responde a la pregunta central).** Los factores socioeconómicos se asocian
 de manera significativa con el acceso a recursos tecnológicos en el Ecuador: el ingreso, la
 pobreza, el nivel educativo, el área de residencia, la pertenencia étnica y la ubicación
-provincial estructuran de forma consistente quién accede y quién queda excluido. La brecha
-digital ecuatoriana es, por tanto, la expresión tecnológica de desigualdades socioeconómicas
-preexistentes. Aunque el acceso ha crecido de forma notable en la última década, las
-desigualdades de fondo persisten, por lo que el cierre de la brecha exige políticas focalizadas
-en los grupos y territorios más rezagados, antes que confiar en la difusión espontánea de la
-tecnología. El sistema de analítica desarrollado, al integrar fuentes oficiales hasta hoy
-dispersas y abordar las dimensiones histórica, actual, explicativa y prospectiva —incluido un
-componente de aprendizaje automático que modela el acceso a escala de hogar y tipifica los
-perfiles territoriales de la brecha—, constituye un instrumento reproducible para sustentar
-esas decisiones.
+provincial estructuran de forma consistente quién accede y quién queda excluido. La brecha digital
+ecuatoriana es, por tanto, la expresión tecnológica de desigualdades socioeconómicas preexistentes.
+El acceso creció de forma notable en la última década, pero las desigualdades de fondo persisten,
+de modo que cerrar la brecha exige políticas focalizadas en los grupos y territorios más rezagados
+y no la confianza en una difusión espontánea de la tecnología. El sistema de analítica desarrollado
+aporta a esa tarea un instrumento reproducible: integra fuentes oficiales hasta hoy dispersas y
+cubre las cuatro dimensiones del estudio —histórica, actual, explicativa y prospectiva—, con un
+componente de aprendizaje automático que modela el acceso a escala de hogar y tipifica los perfiles
+territoriales de la brecha.
 
-**Conclusión tecnológica del proyecto integrador.** El producto desarrollado cumple con la
-finalidad aplicada de la modalidad de proyecto integrador: transformar un problema de análisis
-de información dispersa en un sistema funcional compuesto por backend, servicios estadísticos y
-dashboard interactivo. La API y las siete vistas del frontend permiten reproducir los resultados
-centrales de la tesis, verificar las cifras y comunicar la brecha digital con mayor claridad a
-usuarios académicos o técnicos. Se concluye que el artefacto tecnológico no es un complemento
-decorativo del documento, sino la implementación que materializa el método de integración,
-análisis y visualización de datos propuesto.
+**Conclusión tecnológica del proyecto integrador.** El producto cumple la finalidad aplicada de la
+modalidad: convierte un problema de análisis de información dispersa en un sistema funcional
+formado por un *backend*, los servicios estadísticos y un tablero interactivo. La API y las siete
+vistas del *frontend* permiten reproducir los resultados centrales de la tesis, verificar las
+cifras y comunicar la brecha digital con mayor claridad a un público académico o técnico, con el
+alcance que §3.12 precisa: las pruebas automatizadas acreditan que los servicios funcionan sobre
+los datos reales, mientras que la coincidencia con las cifras del Capítulo IV se comprobó
+consultando los *endpoints*. Se concluye que el artefacto no acompaña al documento desde fuera: es
+la implementación del método de integración, análisis y visualización de datos que la tesis
+propone.
 
 ## 5.2 Limitaciones del estudio
 
@@ -91,6 +101,13 @@ Los hallazgos deben interpretarse considerando las siguientes limitaciones:
   los coeficientes de tendencia y los modelos de proyección son sensibles a valores atípicos y
   a la longitud de la serie, lo que amplía la incertidumbre, especialmente en el módulo
   prospectivo.
+- **Diseño del módulo prospectivo.** La validación retrospectiva de §4.4.2 se apoya en una ventana
+  de solo dos años, por lo que las diferencias de MAPE entre métodos próximos no deben leerse como
+  una jerarquía definitiva; el orden del modelo ARIMA se elige entre cuatro candidatos y no
+  mediante una búsqueda exhaustiva; y los escenarios optimista y pesimista derivan del intervalo
+  de predicción de la regresión lineal, de modo que no constituyen una distribución probabilística
+  calibrada alrededor del método recomendado. Los cuatro métodos extrapolan la tendencia histórica
+  y ninguno incorpora choques externos ni cambios de política.
 - **Vacío y quiebre metodológico 2020–2021.** No existe dato TIC para 2021 y el período
   pandémico introduce un quiebre que obliga a interpretar con cautela las comparaciones que lo
   atraviesan.
@@ -192,5 +209,11 @@ artefacto académico reproducible a herramienta institucional de consulta y apoy
 - Análisis territorial de mayor resolución (cantonal y parroquial) y de sus brechas internas.
 - Incorporación de la calidad del servicio (velocidad, asequibilidad) y de las habilidades y
   usos digitales, para abordar el segundo y tercer nivel de la brecha.
+- Medición del acceso efectivo a las herramientas de inteligencia artificial generativa. El
+  análisis de asequibilidad por escenarios de §4.7 muestra que, a los precios vigentes, una
+  suscripción mensual representa entre el 29,3 % del ingreso per cápita en el quintil más pobre y
+  el 2,9 % en el más rico, por encima del umbral de asequibilidad del 2 % en los cinco quintiles.
+  Confirmar o descartar esa barrera exige incorporar a las encuestas de hogares preguntas sobre uso
+  de IA, hoy inexistentes en la ENEMDU.
 - Evaluación del impacto de las políticas públicas de conectividad sobre el cierre efectivo de
   las brechas identificadas.

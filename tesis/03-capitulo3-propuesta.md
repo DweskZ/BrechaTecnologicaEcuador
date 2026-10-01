@@ -1,48 +1,49 @@
 # Capítulo III — Propuesta
 
-Este capítulo expone la propuesta del trabajo de titulación en sus dos componentes inseparables.
-El primero es el **diseño metodológico** con el que se produce la evidencia: enfoque, tipo y
-alcance, diseño, población y muestra, operacionalización de variables y técnicas de recolección y
-análisis (§3.1–§3.7). El segundo es el **artefacto tecnológico** que materializa ese diseño y lo
-hace reproducible: un sistema de analítica compuesto por una API y un tablero, del que se
-describen su propósito (§3.8), sus recursos (§3.9), su arquitectura (§3.10), sus etapas de
-desarrollo (§3.11) y su validación funcional (§3.12). En coherencia con la modalidad de proyecto
-integrador, la investigación no concluye en el análisis estadístico: el artefacto no sustituye a
-las fuentes oficiales ni a los resultados del Capítulo IV, pero encadena descarga, limpieza,
-análisis, predicción y visualización en un flujo trazable, de modo que cada cifra citada en la
-tesis pueda ubicarse en una fuente, un script, un *endpoint* y una vista.
+La propuesta de este trabajo de titulación tiene dos componentes que no pueden separarse. El
+primero es el **diseño metodológico** con el que se produce la evidencia: enfoque, tipo y alcance,
+diseño, población y muestra, operacionalización de variables y técnicas de recolección y análisis
+(§3.1–§3.7). El segundo es el **artefacto tecnológico** que materializa ese diseño y lo hace
+reproducible: un sistema de analítica formado por una API y un tablero, del que se describen su
+propósito (§3.8), sus recursos (§3.9), su arquitectura (§3.10), sus etapas de desarrollo (§3.11) y
+su validación funcional (§3.12). Esa doble estructura responde a la modalidad de proyecto
+integrador, en la que la investigación no termina en el análisis estadístico. El artefacto no
+sustituye a las fuentes oficiales ni a los resultados del Capítulo IV; lo que aporta es encadenar
+descarga, limpieza, análisis, predicción y visualización en un solo flujo, de modo que cada cifra
+citada en la tesis pueda rastrearse hasta una fuente, un script, un *endpoint* y una vista.
 
 ## 3.1 Enfoque y tipo de investigación
 
-Cuantitativo. El estudio mide variables numéricas (indicadores socioeconómicos y
-tecnológicos) y analiza sus relaciones mediante técnicas estadísticas, en línea con el marco
-teórico del Capítulo II (§2.2.3), que fundamenta cada técnica empleada. Se descarta un enfoque
-cualitativo o mixto porque las cuatro preguntas directrices (§1.2) —evolución, estado actual,
-relación estadística y proyección— exigen medir magnitudes, direcciones y significancia, no
-interpretar percepciones o discursos.
+El enfoque es cuantitativo. El estudio mide variables numéricas —indicadores socioeconómicos y
+tecnológicos— y analiza sus relaciones con técnicas estadísticas, siguiendo el marco teórico del
+Capítulo II (§2.2.3), que fundamenta cada una de ellas. Se descartó un enfoque cualitativo o mixto
+porque las cuatro preguntas directrices (§1.2) —evolución, estado actual, relación estadística y
+proyección— piden medir magnitudes, direcciones y significancia, no interpretar percepciones ni
+discursos.
 
 ## 3.2 Tipo y alcance
 
-Descriptivo (caracteriza la evolución y el estado de la brecha digital), correlacional
-(mide la asociación entre factores socioeconómicos y acceso TIC) y con un componente
-explicativo y prospectivo (modelo de regresión múltiple y proyecciones). Este alcance
-combinado responde directamente a la estructura de cuatro objetivos específicos del
-Capítulo I: el alcance descriptivo atiende al OE1 (pasado) y parte del OE2 (presente); el
-correlacional y explicativo, al OE3; y el prospectivo, al OE4.
+El alcance es descriptivo, correlacional, explicativo y prospectivo a la vez, porque cada objetivo
+específico exige un nivel distinto de análisis. El componente descriptivo caracteriza la evolución
+y el estado de la brecha digital y atiende al OE1 (pasado) y a parte del OE2 (presente); el
+correlacional mide la asociación entre los factores socioeconómicos y el acceso a las TIC y, junto
+con el explicativo —el modelo de regresión múltiple—, responde al OE3; el prospectivo, basado en
+las proyecciones, corresponde al OE4.
 
 ## 3.3 Diseño
 
-No experimental (no se manipulan variables; se observan datos secundarios ya producidos)
-y longitudinal (series temporales: Banco Mundial 2000–2025; INEC TIC 2014–2025; INEC
-empleo/pobreza 2007–2025/2026), con un corte transversal para el diagnóstico del año más
-reciente (desagregaciones de 2025). La combinación longitudinal-transversal no es
-redundante: la serie longitudinal permite caracterizar tendencias y proyectar (OE1, OE4),
-mientras que el corte transversal más reciente permite desagregar la brecha con el mayor
-nivel de detalle disponible —quintil, sexo, etnia y provincia— en un único momento
-comparable (OE2). El diseño incorpora, además, un **componente de nivel micro**: los
-microdatos de hogar de las cuatro olas del módulo ENEMDU-TIC (2022–2025) se emplean para
-modelar la probabilidad de acceso a internet a escala de hogar individual (§3.6.3, OE3) y
-para replicar el modelo por ola y examinar la estabilidad temporal de sus determinantes.
+El diseño es no experimental y longitudinal. No experimental porque no se manipula ninguna
+variable: se observan datos secundarios ya producidos por las fuentes oficiales. Longitudinal
+porque trabaja con series temporales —Banco Mundial 2000–2025, INEC TIC 2014–2025 e INEC de
+empleo y pobreza 2007–2025— a las que se añade un corte transversal con las desagregaciones del
+año más reciente, 2025. Esa combinación no es redundante, sino que reparte el trabajo entre los
+objetivos: la serie longitudinal permite caracterizar tendencias y proyectar (OE1 y OE4), mientras
+que el corte transversal más reciente permite desagregar la brecha con el mayor detalle disponible
+—quintil, sexo, etnia y provincia— en un único momento comparable (OE2). A ello se suma un
+**componente de nivel micro**: los microdatos de hogar de las cuatro olas del módulo ENEMDU-TIC
+(2022–2025), con los que se modela la probabilidad de acceso a internet de cada hogar (§3.6.3,
+OE3) y se replica el modelo ola por ola para comprobar si sus determinantes se mantienen estables
+en el tiempo.
 
 ## 3.4 Población y muestra
 
@@ -121,9 +122,9 @@ pipeline de seis etapas, cada una con su propio script y su propio registro de t
 
 ### 3.6.1 Recolección
 
-Datos secundarios obtenidos mediante scripts automatizados que consumen la API REST del
-Banco Mundial (WDI v2, `data/scripts/download_banco_mundial.py`) y rastrean el portal web
-del INEC (`data/scripts/download_inec_tic.py`, `download_inec_socio_v2.py`), dado que el
+Todos los datos son secundarios y se obtuvieron mediante scripts automatizados que consumen la
+API REST del Banco Mundial (WDI v2, `data/scripts/download_banco_mundial.py`) y rastrean el portal
+web del INEC (`data/scripts/download_inec_tic.py`, `download_inec_socio_v2.py`), dado que el
 INEC no ofrece una API pública equivalente. En total se descargaron 46 archivos —19 del
 Banco Mundial (9 indicadores en JSON y CSV, más un consolidado), 17 del módulo TIC del
 INEC (2017–2025, con 2021 ausente por el cambio metodológico de la pandemia) y 10 de los
@@ -163,7 +164,7 @@ Hogares con acceso a internet (%),2025,Rural,48.3,INEC-ENEMDU-TIC
 
 El resultado son cinco datasets analíticos consolidados en `data/processed/` —indicadores
 del Banco Mundial, series y porcentajes TIC del INEC, tasas de empleo y pobreza—, que suman
-8.050 registros sin valores nulos, validados contrastando una muestra de cifras (PIB, uso de
+8.400 registros sin valores nulos, validados contrastando una muestra de cifras (PIB, uso de
 internet, desempleo, pobreza) contra las publicaciones oficiales correspondientes. Detalle
 completo en `data/metadata/PROCESO_LIMPIEZA.md`.
 
@@ -184,15 +185,23 @@ completo en `data/metadata/PROCESO_LIMPIEZA.md`.
   estimada sobre los años en que las cuatro series tienen dato simultáneo; se reporta el
   coeficiente, el error estándar, el valor *p* y el factor de inflación de la varianza (VIF)
   de cada predictor (§2.2.3), además de la significancia global del modelo (*p* < 0,05).
-- **Prospectivo:** cuatro métodos por serie —regresión lineal con intervalos de
-  predicción al 80 % y 95 % (fórmula de Draper y Smith, 1998), suavizado exponencial doble
-  de Holt (`statsmodels.tsa.holtwinters.Holt`), ARIMA y media móvil—, entre los que se elige el de menor error en
-  un *backtesting*: se reentrena cada modelo omitiendo los últimos dos años observados, se
-  proyectan esos años y se comparan contra el valor real mediante el error absoluto medio
-  (MAE) y el error porcentual absoluto medio (MAPE). Sobre el método recomendado se
-  construyen tres escenarios (tendencial, optimista y pesimista) y, para la brecha
-  urbano-rural, se estima el año en que la tendencia lineal cruzaría cero. Detalle completo
-  en `data/metadata/METODOLOGIA_PREDICCION.md`.
+- **Prospectivo:** el método central es el **suavizado exponencial doble de Holt**
+  (`statsmodels.tsa.holtwinters.Holt`, con parámetros estimados por máxima verosimilitud),
+  porque las series disponibles son anuales, cortas y con tendencia pero sin estacionalidad
+  (§2.2.3). Lo acompañan dos contrastes independientes: la **regresión lineal simple (OLS)**
+  del indicador sobre el tiempo, con intervalos de predicción al 80 % y al 95 % calculados con
+  la fórmula de Draper y Smith (1998) —de los que salen además los escenarios optimista y
+  pesimista—, y un modelo **ARIMA** cuyo orden se elige por criterio de información de Akaike
+  entre los candidatos (1,1,1), (0,1,1), (1,1,0) y (0,2,1). Una **media móvil de ventana 3** se
+  calcula solo como verificación de cordura del servicio de pronóstico: al no poder extrapolar
+  una tendencia, sirve de referente mínimo y no de contraste metodológico. Los cuatro se
+  validan mediante *backtesting* con retención de los dos últimos años observados: se reentrena
+  cada modelo sin ellos, se proyectan esos años y se comparan contra el valor real mediante el
+  error absoluto medio (MAE) y el error porcentual absoluto medio (MAPE). El método recomendado
+  por serie es el de menor MAPE; sobre él se construyen tres escenarios —tendencial, optimista y
+  pesimista— con un horizonte acotado entre uno y quince años, y para la brecha urbano-rural se
+  estima el año en que la tendencia lineal cruzaría cero. Detalle completo en
+  `data/metadata/METODOLOGIA_PREDICCION.md`.
 - **Predictivo a nivel de hogar (aprendizaje supervisado):** regresión logística con
   predictores numéricos estandarizados (Hosmer et al., 2013) y bosque aleatorio de 300
   árboles (Breiman, 2001), entrenados sobre el dataset de microdatos descrito en §3.4 para
@@ -218,24 +227,26 @@ completo en `data/metadata/PROCESO_LIMPIEZA.md`.
 
 ### 3.6.4 Herramientas
 
-Python 3.12 (pandas para manipulación de datos; scipy para pruebas estadísticas y regresión
-simple; statsmodels para OLS, VIF y Holt; scikit-learn para regresión logística, bosque
-aleatorio y K-means; Pedregosa et al., 2011) implementa los servicios de análisis
-(`AnalysisService`, `ForecastService` y `MLService`) expuestos mediante una API REST en FastAPI
-bajo arquitectura limpia (Clean Architecture: capas de dominio, casos de uso y presentación), y
-consumidos por un dashboard interactivo en React con siete páginas de visualización (`Inicio`,
-`Brechas`, `Correlaciones`, `Tendencias`, `Provincias`, `Proyecciones` y `Modelo IA`), que
-incluye mapas coropléticos provinciales construidos sobre límites administrativos de
-geoBoundaries (Runfola et al., 2020). Esta decisión metodológica responde al propio carácter del
-trabajo de titulación de pregrado: en la colección institucional de Ingeniería en Sistemas de la
-ULEAM predominan soluciones aplicadas presentadas como trabajos de titulación o proyectos
-integradores, donde el artefacto tecnológico cumple una función instrumental y demostrativa
-respecto del problema abordado, antes que una lógica de expansión funcional propia de un producto
-comercial (Universidad Laica "Eloy Alfaro" de Manabí, s. f.). En consecuencia, el tablero de esta
-investigación se restringe a las vistas estrictamente necesarias para sostener los cuatro
+Todo el análisis se programó en Python 3.12: pandas para la manipulación de datos, scipy para las
+pruebas estadísticas y la regresión simple, statsmodels para OLS, el VIF y Holt, y scikit-learn
+para la regresión logística, el bosque aleatorio y K-means (Pedregosa et al., 2011). Esas
+bibliotecas sostienen los tres servicios de análisis del sistema —`AnalysisService`,
+`ForecastService` y `MLService`—, que se exponen mediante una API REST escrita en FastAPI bajo
+arquitectura limpia (*Clean Architecture*, con capas de dominio, casos de uso y presentación). Un
+tablero interactivo en React consume esa API y presenta los resultados en siete páginas de
+visualización —`Inicio`, `Brechas`, `Correlaciones`, `Tendencias`, `Provincias`, `Proyecciones` y
+`Modelo IA`—, entre ellas mapas coropléticos provinciales trazados sobre los límites
+administrativos de geoBoundaries (Runfola et al., 2020).
+
+Que el tablero tenga exactamente esas siete vistas, y no más, es una decisión deliberada de
+alcance. En la colección institucional de Ingeniería en Sistemas de la ULEAM predominan las
+soluciones aplicadas presentadas como trabajos de titulación o proyectos integradores, en las que
+el artefacto cumple una función instrumental y demostrativa frente al problema estudiado, no la
+lógica de expansión funcional de un producto comercial (Universidad Laica "Eloy Alfaro" de Manabí,
+s. f.). Por eso el tablero se limita a las vistas que hacen falta para sostener los cuatro
 objetivos específicos del estudio y su profundización mediante aprendizaje automático (página
-`Modelo IA`). La arquitectura completa del sistema se documenta en `data/metadata/ARQUITECTURA.md`
-y la metodología del componente de aprendizaje automático en `data/metadata/METODOLOGIA_ML.md`.
+`Modelo IA`). La arquitectura completa se documenta en `data/metadata/ARQUITECTURA.md` y la
+metodología del componente de aprendizaje automático, en `data/metadata/METODOLOGIA_ML.md`.
 
 > Hasta aquí el capítulo ha expuesto el diseño investigativo que sustenta los resultados del
 > Capítulo IV. El producto tecnológico que lo materializa —la API REST y el tablero— y su
@@ -268,17 +279,18 @@ La propuesta es un **sistema de analítica de datos sobre la brecha digital del 
 compuesto por dos aplicaciones que operan de forma integrada: una **interfaz de programación de
 aplicaciones (API) REST** que ejecuta la lógica de análisis y predicción sobre los datos
 oficiales procesados, y un **tablero web interactivo (dashboard)** que consume esa API y presenta
-los resultados en visualizaciones consultables. El sistema resuelve el problema de información
-planteado en §1.2: la dispersión de los datos del INEC y del Banco Mundial en fuentes y formatos
-heterogéneos que impiden su correlación directa. Frente a ese problema, el producto ofrece un
-punto único donde las series históricas, las desagregaciones sociales y territoriales, las
-correlaciones socioeconómicas y las proyecciones se calculan a partir de un mismo conjunto de
-datos validado y se exponen de forma trazable.
+los resultados en visualizaciones consultables. El sistema atiende el problema de información
+planteado en §1.2: los datos del INEC y del Banco Mundial están dispersos en fuentes y formatos
+heterogéneos que impiden correlacionarlos directamente. El sistema reúne esas fuentes en un solo
+lugar, donde las series históricas, las desagregaciones sociales y territoriales, las
+correlaciones socioeconómicas y las proyecciones se calculan sobre un mismo conjunto de datos
+validado y conservan la referencia a su origen.
 
-El sistema se dirige a tres tipos de usuario: investigadores y estudiantes que necesitan
-reproducir o extender el diagnóstico, y tomadores de decisión (por ejemplo, del MINTEL) que
-requieren un panorama focalizado de la brecha para priorizar intervenciones. Cada uno de los
-cuatro objetivos específicos del estudio tiene una representación operativa dentro del sistema:
+El sistema se diseñó para tres perfiles de usuario: investigadores que necesitan verificar o
+extender el diagnóstico, estudiantes que quieran reutilizar el *pipeline* de datos, y tomadores de
+decisión —del MINTEL, por ejemplo— que requieren un panorama focalizado de la brecha para
+priorizar intervenciones. Cada uno de los cuatro objetivos específicos del estudio tiene una
+representación operativa dentro del sistema:
 la evolución histórica (OE1) se observa en la vista de tendencias; el diagnóstico actual (OE2),
 en las vistas de brechas y provincias; la relación socioeconómica (OE3), en la vista de
 correlaciones; y la proyección (OE4), en la vista de proyecciones. A estas vistas se suma una
@@ -310,25 +322,35 @@ El desarrollo de la propuesta empleó los siguientes recursos:
   React 19 con Vite, Recharts, react-router-dom y lucide-react para el *dashboard*. Todo el
   ecosistema es de código abierto y sin costo de licencia.
 - **Recursos de hardware.** Un equipo de desarrollo estándar; el sistema no requiere
-  infraestructura especializada, pues los datos procesados (cerca de 8.600 registros en siete
-  archivos CSV) se mantienen en memoria sin necesidad de una base de datos (§3.11).
+  infraestructura especializada, pues los cinco datasets analíticos de §3.6.2 (8.400 registros)
+  se mantienen en memoria sin necesidad de una base de datos (§3.11).
 
 ## 3.10 Arquitectura de la propuesta
 
-La arquitectura encadena cinco bloques: el *pipeline* de datos que descarga y normaliza las
-fuentes oficiales (§3.6.1, §3.6.2); el núcleo de pronóstico, donde el suavizado exponencial doble
-de Holt opera como método central y la regresión lineal (OLS) y ARIMA como contrastes (§3.6.3); la
-validación por *backtesting* que selecciona el método por serie según su MAPE; la generación de la
-proyección y de los escenarios tendencial, optimista y pesimista; y, finalmente, la exposición de
-los resultados a través de la API REST y de las siete vistas del tablero. La Figura 1 representa
-esa cadena de forma unificada.
+La Figura 1 resume la arquitectura como una sola cadena que va del dato oficial a la vista del
+tablero, y se lee de izquierda a derecha en cinco bloques. El primero es el *pipeline* de datos ya
+descrito en §3.6.1 y §3.6.2: descarga las series desde la API del Banco Mundial y el portal del
+INEC, las limpia y las consolida en los datasets analíticos de `data/processed/`. El segundo es el
+núcleo de pronóstico, donde el suavizado exponencial doble de Holt opera como método central y la
+regresión lineal (OLS) y ARIMA se ajustan en paralelo sobre la misma serie como contrastes
+(§3.6.3). El tercero es la validación por *backtesting*, que retiene los dos últimos años
+observados, calcula el MAE y el MAPE de cada método y devuelve el recomendado para cada serie; de
+este bloque sale la Tabla 7 del Capítulo IV. El cuarto construye la proyección y los escenarios
+tendencial, optimista y pesimista, estima el cierre de la brecha urbano-rural y contrasta el
+resultado con las proyecciones del FMI y con la meta de conectividad 2030 de la UIT. El quinto
+expone todo lo anterior en la API REST y en las siete vistas del tablero.
+
+Lo que el diagrama hace explícito es que ningún bloque puede producir una cifra que no provenga
+del anterior. Esa dependencia en un solo sentido es la cadena de trazabilidad que sostiene el
+capítulo: cuando el Capítulo IV reporta una proyección, el diagrama indica por qué método se
+calculó, con qué validación se eligió y en qué vista puede volver a consultarse.
 
 
 > **Figura 1.** *Arquitectura de la propuesta: del dato oficial al escenario proyectado y a la vista del tablero.*
 
 ![Figura 1. Arquitectura de la propuesta: del dato oficial al escenario proyectado y a la vista del tablero](figuras/figura1_propuesta.png)
 
-*Nota.* El diagrama encadena cinco bloques: (1) *pipeline* de datos, con la descarga desde la API del Banco Mundial y el portal del INEC, la limpieza y la consolidación en los datasets analíticos de `data/processed/`; (2) núcleo de pronóstico, donde el suavizado exponencial doble de Holt opera como método central y la regresión lineal (OLS) y ARIMA se ajustan en paralelo sobre la misma serie como algoritmos de contraste, mientras que la media móvil de ventana 3 figura como verificación de cordura y no como contraste; (3) validación por *backtesting* con retención de los dos últimos años y cálculo de MAE y MAPE, de donde sale el método recomendado por serie; (4) proyección y escenarios tendencial, optimista y pesimista, más la estimación del cierre de la brecha urbano-rural y el contraste con las proyecciones del FMI y la meta de conectividad 2030 de la UIT; y (5) exposición de resultados en la API REST y en las siete vistas del tablero. Las Figuras 2 a 8 de este documento son salidas analíticas del sistema (tendencias, brechas, proyección, curva ROC, determinantes y mapa de perfiles) y no sustituyen este diagrama de arquitectura. Elaboración propia; el diagrama se regenera con `data/scripts/generar_figura_propuesta.py` y su fuente editable en Mermaid está en `tesis/figuras/figura1_propuesta.mmd`.
+*Nota.* MAE = error absoluto medio; MAPE = error porcentual absoluto medio; OLS = mínimos cuadrados ordinarios; FMI = Fondo Monetario Internacional; UIT = Unión Internacional de Telecomunicaciones. La media móvil de ventana 3 aparece en el segundo bloque como verificación de cordura y no como contraste metodológico (§3.6.3). Las Figuras 2 a 8 de este documento son salidas analíticas del sistema —tendencias, brechas, proyección, curva ROC, determinantes y mapa de perfiles— y no sustituyen a este diagrama de arquitectura. Elaboración propia; el diagrama se regenera con `data/scripts/generar_figura_propuesta.py` y su fuente editable en Mermaid está en `tesis/figuras/figura1_propuesta.mmd`, de modo que ambos archivos deben actualizarse juntos.
 
 ## 3.11 Etapas de acción para el desarrollo de la propuesta
 
@@ -389,9 +411,13 @@ Al no tratarse de un despliegue en producción con usuarios finales, la propuest
 Primero, la **verificación funcional automatizada**: la suite de pruebas `pytest`
 (`backend/tests/`) ejercita cada método público de los servicios de análisis y de predicción y
 cada *endpoint* de la API de extremo a extremo, usando los datos reales de `data/processed/` con
-las mismas dependencias que ensambla el punto de entrada del sistema. Las pruebas confirman que
-las cifras que el producto entrega (correlaciones, brechas, tendencias, proyecciones) coinciden
-con los valores reportados en el Capítulo IV.
+las mismas dependencias que ensambla el punto de entrada del sistema. El alcance de esa
+verificación es preciso y no debe sobreestimarse: las pruebas comprueban que los servicios se
+ejecuten sobre los datos reales y que sus salidas sean estructural e internamente consistentes, y
+contrastan el cálculo de los indicadores de error contra valores conocidos, pero no fijan las
+cifras de MAE y MAPE de la Tabla 7, que el servicio de pronóstico recalcula en cada ejecución a
+partir de las series. La correspondencia entre esas cifras y las que reporta el Capítulo IV se
+comprobó consultando los *endpoints* de pronóstico, no mediante la suite de pruebas.
 
 Segundo, la **verificación de integración y compilación**: se generó el *build* de producción del
 *frontend* con Vite para comprobar que la interfaz compila sin errores y que consume
@@ -409,10 +435,10 @@ R² = 0,862 (Figura G6), y el modelo predictivo del acceso a internet del hogar 
 determinantes, matrices de confusión y mapa de perfiles territoriales, con un AUC de 0,795
 (Figura G7).
 
-En conjunto, estos experimentos evidencian que el producto cumple su finalidad: no es un
-complemento decorativo del documento, sino la implementación que operacionaliza el método de
-integración, análisis y visualización de datos y que permite verificar de manera independiente
-los resultados de la investigación. Sus límites —ausencia de autenticación, de gestión
-multiusuario y de actualización automática programada— son coherentes con su naturaleza de
-artefacto de investigación reproducible y no de plataforma institucional en producción, y se
-retoman como líneas de trabajo futuro (§4.8.5 y §5.4).
+Los tres niveles, en conjunto, muestran que el sistema hace lo que la propuesta promete: integra
+las fuentes oficiales, ejecuta el análisis y permite verificar los resultados del Capítulo IV sin
+repetir a mano el proceso de integración. También delimitan lo que el sistema todavía no hace. No
+cuenta con autenticación, ni con gestión de varios usuarios, ni con actualización automática
+programada: son límites propios de un artefacto de investigación reproducible y no de una
+plataforma institucional en producción, y se retoman como líneas de trabajo futuro (§4.8.5
+y §5.4).
