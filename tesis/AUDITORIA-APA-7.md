@@ -3,7 +3,7 @@
 ## Resultado
 
 La bibliografía de la versión extensa contiene 42 entradas; la versión APA de
-69 páginas conserva 36 fuentes citadas. Se verificó que los 17 DOI consignados
+70 páginas conserva 36 fuentes citadas. Se verificó que los 17 DOI consignados
 resuelven a obras reales y que sus títulos, años, revistas, volúmenes y páginas
 coinciden con los metadatos de Crossref. También se comprobó en fuentes primarias
 la existencia de los trabajos de Montalbán Román y Veintimilla Rojas, la Agenda
@@ -31,15 +31,15 @@ no equivale a validar cada interpretación del contenido de las fuentes.
 
 ## Versión APA 7 dentro del límite
 
-`TESIS-68-PAGINAS.pdf` tiene **69 páginas en total**. El Word usa papel carta,
+`TESIS-68-PAGINAS.pdf` tiene **70 páginas en total**. El Word usa papel carta,
 Times New Roman 12 pt, doble espacio, márgenes de 2,54 cm, párrafos alineados a
 la izquierda con sangría inicial de 1,27 cm y numeración superior derecha. El
-resumen tiene 182 palabras y no lleva sangría inicial. Las 11 tablas y dos
+resumen tiene 182 palabras y no lleva sangría inicial. Las 11 tablas y tres
 figuras están numeradas consecutivamente, con número en negrita, título en
 cursiva y notas; las tablas usan reglas horizontales sin cuadrícula vertical.
 Las 36 referencias citadas en esta versión tienen sangría francesa de 1,27 cm
 y doble espacio. La versión extensa de 124 páginas y sus anexos se conservan
-para consulta, pero no integran el PDF de 69 páginas.
+para consulta, pero no integran el PDF de 70 páginas.
 
 ## Pendiente de revisión académica
 

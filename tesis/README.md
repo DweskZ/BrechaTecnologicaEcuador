@@ -22,26 +22,28 @@ integra en el Cap. IV y sus limitaciones pasan al Cap. V—.
 | `00-portada-preliminares.md` | Portada, resumen, abstract, índices | 🟢 Resumen/abstract/índices listos (faltan datos administrativos) |
 | `01-capitulo1-introduccion-problema.md` | Cap. I — Introducción y planteamiento del problema (objetivos e hipótesis **definidos**) | 🟢 Completo |
 | `02-capitulo2-marco-teorico.md` | Cap. II — Marco teórico / estado del arte | 🟢 Redactado con literatura verificada (incluye literatura IEEE en §2.2) |
-| `03-capitulo3-propuesta.md` | Cap. III — Propuesta: diseño metodológico (§3.1–§3.7) y sistema de analítica (§3.8–§3.12) | 🟡 Falta el diagrama de arquitectura (§3.10, Figura 1) |
+| `03-capitulo3-propuesta.md` | Cap. III — Propuesta: diseño metodológico (§3.1–§3.7) y sistema de analítica (§3.8–§3.12) | 🟢 Completo, con el diagrama de arquitectura (§3.10, Figura 1) |
 | `04-capitulo4-resultados.md` | Cap. IV — Resultados y discusión (§4.5 ML, §4.6 clustering, §4.8 discusión) | 🟢 Completo con datos reales |
 | `05-capitulo5-conclusiones.md` | Cap. V — Conclusiones, limitaciones, recomendaciones y líneas futuras | 🟢 Redactado |
 | `06-referencias.md` | Referencias con estructura APA 7 | Auditoría documentada en `AUDITORIA-APA-7.md` |
 | `07-anexos.md` | Anexos | 🟢 Anexo F con datos; Anexo G con 7 capturas |
 | **`TESIS-COMPLETA.md`** | **Documento consolidado extenso** (todos los capítulos en orden) | 🟢 Generado — ver `consolidar.ps1` |
-| **`TESIS-APA7-70.md`** | **Versión de entrega APA 7 con tope de 70 páginas** | 🟢 69 páginas |
+| **`TESIS-APA7-70.md`** | **Versión de entrega APA 7 con tope de 70 páginas** | 🟢 70 páginas |
 
 Leyenda: 🟢 listo para refinar · 🟡 estructura puesta, falta contenido/datos · 🔴 por hacer.
 
-> **Pendiente de contenido.** El Cap. III (§3.10) y la versión de entrega llevan un marcador
-> `[DIAGRAMA PROPUESTA — pendiente Dashboard Dev]` en lugar de la Figura 1. La nota al pie de esa
-> figura especifica qué debe representar el diagrama: *pipeline* de datos → Holt (método central),
-> OLS y ARIMA (contrastes) → validación MAE/MAPE → proyección y escenarios → API y tablero. Las
-> figuras restantes (tendencias, brechas, pronóstico, ROC, determinantes y mapa de perfiles) son
-> salidas analíticas del sistema y no sustituyen ese diagrama.
+> **Figura 1 (diagrama de la propuesta).** El Cap. III (§3.10) y la versión de entrega incrustan
+> `figuras/figura1_propuesta.png`, que encadena los cinco bloques de la arquitectura: *pipeline* de
+> datos → Holt (método central), OLS y ARIMA (contrastes, en paralelo) → validación MAE/MAPE →
+> proyección y escenarios → API y tablero. Se regenera con
+> `python data/scripts/generar_figura_propuesta.py` y su fuente editable en Mermaid es
+> `figuras/figura1_propuesta.mmd`; ambas deben actualizarse juntas. Las figuras restantes
+> (tendencias, brechas, pronóstico, ROC, determinantes y mapa de perfiles) son salidas analíticas
+> del sistema y no sustituyen ese diagrama.
 
 ### Generar los documentos
 
-La versión de entrega es `TESIS-APA7-70.docx` / `.pdf` (**69 páginas**, incluidas portada,
+La versión de entrega es `TESIS-APA7-70.docx` / `.pdf` (**70 páginas**, incluidas portada,
 resumen, índice, tablas, figuras y referencias), generada desde `TESIS-APA7-70.md`.
 `TESIS-68-PAGINAS.docx` / `.pdf` se conserva por compatibilidad con entregas anteriores y
 contiene la misma compilación.
@@ -62,7 +64,9 @@ python tesis/exportar_pdf.py tesis/TESIS-APA7-70.docx tesis/TESIS-APA7-70.pdf
 ```
 
 Las figuras del Capítulo IV se regeneran desde la API en ejecución con
-`python data/scripts/generar_figuras_tesis.py`.
+`python data/scripts/generar_figuras_tesis.py`. La Figura 1 del Capítulo III (diagrama de la
+propuesta) no depende de la API y se regenera con
+`python data/scripts/generar_figura_propuesta.py`.
 
 ### Documento consolidado extenso
 
@@ -80,11 +84,11 @@ El resultado de las comprobaciones y los pendientes de entrega se documentan en
 > **Estado general (oct-2026):** documento redactado de extremo a extremo con datos reales y
 > referencias verificadas, reorganizado en cinco capítulos, con un módulo de aprendizaje
 > automático (§4.5 modelo de acceso a nivel de hogar, §4.6 tipología territorial por K-means) y
-> validación externa de las proyecciones (§4.4.5, FMI y metas UIT). Pendientes: el diagrama de
-> arquitectura de §3.10 y los datos administrativos que solo puede aportar el estudiante o la
-> institución (nombre del tutor, cédulas, fechas, integración del tribunal, firmas y confirmación
-> de los formatos oficiales de certificación ULEAM). La facultad, carrera, título profesional y
-> ciudad ya constan en la portada.
+> validación externa de las proyecciones (§4.4.5, FMI y metas UIT). El diagrama de arquitectura de
+> §3.10 (Figura 1) ya está incorporado. Pendientes: los datos administrativos que solo puede
+> aportar el estudiante o la institución (nombre del tutor, cédulas, fechas, integración del
+> tribunal, firmas y confirmación de los formatos oficiales de certificación ULEAM). La facultad,
+> carrera, título profesional y ciudad ya constan en la portada.
 
 ## Reglas de trabajo (no negociables)
 
