@@ -476,45 +476,47 @@ priorizar la ejecución territorial de esos dos ejes.
 
 # Capítulo III — Propuesta
 
-Este capítulo expone la propuesta del trabajo de titulación en sus dos componentes
-inseparables. El primero es el **diseño metodológico** con el que se produce la evidencia:
-enfoque, diseño, fuentes, operacionalización y técnicas de análisis (§3.1). El segundo es el
-**artefacto tecnológico** que materializa ese diseño y lo hace reproducible: un sistema de
-analítica compuesto por una API y un tablero, del que se describen su propósito (§3.2), su
-arquitectura (§3.3), sus etapas de desarrollo (§3.4) y su validación funcional (§3.5). En
-coherencia con la modalidad de proyecto integrador, el artefacto no sustituye a las fuentes
-oficiales ni a los resultados del Capítulo IV: su aporte consiste en encadenar descarga,
-limpieza, análisis, predicción y visualización en un flujo trazable, de modo que cada cifra
-citada en la tesis pueda ubicarse en una fuente, un script, un *endpoint* y una vista.
+La propuesta de este trabajo de titulación tiene dos componentes que no pueden separarse. El
+primero es el **diseño metodológico** con el que se produce la evidencia: enfoque, diseño, fuentes,
+operacionalización y técnicas de análisis (§3.1). El segundo es el **artefacto tecnológico** que
+materializa ese diseño y lo hace reproducible: un sistema de analítica formado por una API y un
+tablero, del que se describen su propósito (§3.2), su arquitectura (§3.3), sus etapas de desarrollo
+(§3.4) y su validación funcional (§3.5). Esa doble estructura responde a la modalidad de proyecto
+integrador, en la que la investigación no termina en el análisis estadístico. El artefacto no
+sustituye a las fuentes oficiales ni a los resultados del Capítulo IV; lo que aporta es encadenar
+descarga, limpieza, análisis, predicción y visualización en un solo flujo, de modo que cada cifra
+citada en la tesis pueda rastrearse hasta una fuente, un script, un *endpoint* y una vista.
 
 ## 3.1 Diseño metodológico de la investigación
 
 ### 3.1.1 Enfoque, tipo y alcance
 
-El enfoque es **cuantitativo**: el estudio mide variables numéricas (indicadores
-socioeconómicos y tecnológicos) y analiza sus relaciones mediante técnicas estadísticas, en
-línea con el marco teórico (§2.2.3). Se descarta un enfoque cualitativo o mixto porque las
-cuatro preguntas directrices (§1.2) —evolución, estado actual, relación estadística y
-proyección— exigen medir magnitudes, direcciones y significancia, no interpretar percepciones.
+El enfoque es **cuantitativo**: el estudio mide variables numéricas —indicadores socioeconómicos y
+tecnológicos— y analiza sus relaciones mediante técnicas estadísticas, siguiendo el marco teórico
+(§2.2.3). Se descartó un enfoque cualitativo o mixto porque las cuatro preguntas directrices
+(§1.2) —evolución, estado actual, relación estadística y proyección— piden medir magnitudes,
+direcciones y significancia, no interpretar percepciones.
 
-El alcance es **descriptivo** (caracteriza la evolución y el estado de la brecha digital),
-**correlacional** (mide la asociación entre factores socioeconómicos y acceso TIC) y con
-componentes **explicativo** y **prospectivo** (regresión múltiple y proyecciones). Este alcance
-combinado responde a la estructura de objetivos específicos: el descriptivo atiende al OE1 y
-parte del OE2; el correlacional y explicativo, al OE3; y el prospectivo, al OE4.
+El alcance es **descriptivo**, **correlacional**, **explicativo** y **prospectivo** a la vez,
+porque cada objetivo específico exige un nivel distinto de análisis. El componente descriptivo
+caracteriza la evolución y el estado de la brecha digital y atiende al OE1 y a parte del OE2; el
+correlacional mide la asociación entre los factores socioeconómicos y el acceso a las TIC y, junto
+con el explicativo —el modelo de regresión múltiple—, responde al OE3; el prospectivo, basado en
+las proyecciones, corresponde al OE4.
 
 ### 3.1.2 Diseño y fuentes de datos
 
-El diseño es **no experimental** (no se manipulan variables; se observan datos secundarios ya
-producidos) y **longitudinal** (Banco Mundial 2000–2025; INEC TIC 2014–2025; INEC
-empleo y pobreza 2007–2025), con un corte transversal para el diagnóstico del año más reciente
-(desagregaciones de julio de 2025). La combinación no es redundante: la serie longitudinal
-permite caracterizar tendencias y proyectar (OE1, OE4), mientras que el corte transversal más
-reciente permite desagregar la brecha con el mayor nivel de detalle disponible —quintil, sexo,
-etnia y provincia— en un único momento comparable (OE2). El diseño incorpora, además, un
+El diseño es **no experimental** y **longitudinal**. No experimental porque no se manipula ninguna
+variable: se observan datos secundarios ya producidos por las fuentes oficiales. Longitudinal
+porque trabaja con series temporales —Banco Mundial 2000–2025, INEC TIC 2014–2025 e INEC de empleo
+y pobreza 2007–2025— a las que se añade un corte transversal con las desagregaciones del año más
+reciente, julio de 2025. Esa combinación no es redundante, sino que reparte el trabajo entre los
+objetivos: la serie longitudinal permite caracterizar tendencias y proyectar (OE1 y OE4), mientras
+que el corte transversal más reciente permite desagregar la brecha con el mayor detalle disponible
+—quintil, sexo, etnia y provincia— en un único momento comparable (OE2). A ello se suma un
 **componente de nivel micro**: los microdatos de hogar de las cuatro olas del módulo ENEMDU-TIC
-(2022–2025) se emplean para modelar la probabilidad de acceso a internet a escala de hogar
-individual (§3.1.5, OE3) y para examinar la estabilidad temporal de sus determinantes.
+(2022–2025), con los que se modela la probabilidad de acceso a internet de cada hogar (§3.1.5, OE3)
+y se examina la estabilidad temporal de sus determinantes.
 
 Las series disponibles para el componente prospectivo son anuales y de longitud desigual: once
 observaciones en los indicadores TIC del INEC (2014–2025, sin dato en 2021 por el quiebre
@@ -582,7 +584,7 @@ codificación mixta, separadores de campo y decimal no estándar, encabezados re
 filas y formato ancho en lugar de largo. Se resolvieron con scripts dedicados que homologan la
 codificación, reconstruyen un encabezado único y reestructuran los tabulados a formato largo
 (*tidy data*; Wickham, 2014). El resultado son cinco datasets analíticos consolidados en
-`data/processed/` que suman 8.050 registros sin valores nulos, validados contrastando una muestra
+`data/processed/` que suman 8.400 registros sin valores nulos, validados contrastando una muestra
 de cifras contra las publicaciones oficiales (`data/metadata/PROCESO_LIMPIEZA.md`).
 
 ### 3.1.5 Técnicas de análisis
@@ -659,8 +661,9 @@ producto ofrece un punto único donde las series históricas, las desagregacione
 territoriales, las correlaciones socioeconómicas y las proyecciones se calculan a partir de un
 mismo conjunto de datos validado y se exponen de forma trazable.
 
-El sistema se dirige a investigadores y estudiantes que necesitan reproducir o extender el
-diagnóstico, y a tomadores de decisión que requieren un panorama focalizado de la brecha. Cada
+El sistema se diseñó para tres perfiles de usuario: investigadores que necesitan verificar o
+extender el diagnóstico, estudiantes que quieran reutilizar el *pipeline* de datos, y tomadores de
+decisión que requieren un panorama focalizado de la brecha. Cada
 objetivo específico tiene una representación operativa: la evolución histórica (OE1) en la vista
 de tendencias; el diagnóstico actual (OE2), en las vistas de brechas y provincias; la relación
 socioeconómica (OE3), en la de correlaciones; y la proyección (OE4), en la de proyecciones. A
@@ -672,19 +675,25 @@ carácter instrumental del artefacto discutido en §2.1.3.
 
 ## 3.3 Arquitectura de la propuesta
 
-La arquitectura encadena cinco bloques: el *pipeline* de datos que descarga y normaliza las
-fuentes oficiales; el núcleo de pronóstico, donde Holt opera como método central y la regresión
-lineal y ARIMA como contrastes; la validación por *backtesting* que selecciona el método por
-serie según su MAPE; la generación de la proyección y de los escenarios; y, finalmente, la
-exposición de los resultados a través de la API y del tablero. La Figura 1 representa esa cadena
-de forma unificada.
+La Figura 1 resume la arquitectura como una sola cadena que va del dato oficial a la vista del
+tablero, y se lee de izquierda a derecha en cinco bloques: el *pipeline* de datos de §3.1.4, que
+descarga, limpia y consolida las series en `data/processed/`; el núcleo de pronóstico, donde Holt
+opera como método central y la regresión lineal (OLS) y ARIMA se ajustan en paralelo sobre la misma
+serie como contrastes (§3.1.5); la validación por *backtesting*, que retiene los dos últimos años
+observados, calcula el MAE y el MAPE de cada método y devuelve el recomendado por serie —de aquí
+sale la Tabla 7—; la construcción de la proyección, los escenarios y la estimación del cierre de la
+brecha, con su contraste contra el FMI y la meta de la UIT; y la exposición de todo ello en la API
+REST y en las siete vistas del tablero. Lo que el diagrama hace explícito es que ningún bloque puede
+producir una cifra que no provenga del anterior: cuando el Capítulo IV reporta una proyección, la
+Figura 1 indica por qué método se calculó, con qué validación se eligió y en qué vista puede volver
+a consultarse.
 
 
 > **Figura 1.** *Arquitectura de la propuesta: del dato oficial al escenario proyectado y a la vista del tablero.*
 
 ![Figura 1. Arquitectura de la propuesta: del dato oficial al escenario proyectado y a la vista del tablero](figuras/figura1_propuesta.png)
 
-*Nota.* El diagrama encadena cinco bloques: (1) *pipeline* de datos, con la descarga desde la API del Banco Mundial y el portal del INEC, la limpieza y la consolidación en los datasets analíticos de `data/processed/`; (2) núcleo de pronóstico, donde el suavizado exponencial doble de Holt opera como método central y la regresión lineal (OLS) y ARIMA se ajustan en paralelo sobre la misma serie como algoritmos de contraste, mientras que la media móvil de ventana 3 figura como verificación de cordura y no como contraste; (3) validación por *backtesting* con retención de los dos últimos años y cálculo de MAE y MAPE, de donde sale el método recomendado por serie; (4) proyección y escenarios tendencial, optimista y pesimista, más la estimación del cierre de la brecha urbano-rural y el contraste con las proyecciones del FMI y la meta de conectividad 2030 de la UIT; y (5) exposición de resultados en la API REST y en las siete vistas del tablero. Las Figuras 2 y 3 de este documento son salidas analíticas del sistema (proyección y curva ROC) y no sustituyen este diagrama de arquitectura. Elaboración propia.
+*Nota.* MAE = error absoluto medio; MAPE = error porcentual absoluto medio; OLS = mínimos cuadrados ordinarios; FMI = Fondo Monetario Internacional; UIT = Unión Internacional de Telecomunicaciones. La media móvil de ventana 3 aparece en el segundo bloque como verificación de cordura y no como contraste metodológico (§3.1.5). Las Figuras 2 y 3 de este documento son salidas analíticas del sistema —proyección y curva ROC— y no sustituyen a este diagrama de arquitectura. Elaboración propia.
 
 ## 3.4 Etapas de desarrollo de la propuesta
 
@@ -730,17 +739,17 @@ mediante **experimentos de funcionalidad** en tres niveles. Primero, la **verifi
 automatizada**: la suite de pruebas del *backend* ejercita cada método público de los servicios
 de análisis y de predicción y cada *endpoint* de la API de extremo a extremo, usando los datos
 reales de `data/processed/` con las mismas dependencias que ensambla el punto de entrada del
-sistema, y confirma que las cifras que el producto entrega coinciden con los valores reportados
-en el Capítulo IV. Segundo, la **verificación de integración y compilación**: se generó el
+sistema. Esas pruebas, sin embargo, no fijan las cifras de MAE y MAPE de la Tabla 7, que el servicio
+de pronóstico recalcula en cada ejecución: comprueban que los servicios corran sobre los datos
+reales y que sus salidas sean consistentes, y la coincidencia con el Capítulo IV se verificó
+consultando los *endpoints*. Segundo, la **verificación de integración y compilación**: se generó el
 *build* de producción del *frontend* para comprobar que la interfaz compila sin errores y consume
 correctamente los *endpoints*. Tercero, la **evidencia de funcionamiento**: se verificaron las
 siete vistas en ejecución, donde el explorador de correlaciones reproduce *r* = 0,927 para el PIB
 per cápita frente al uso de internet, el modelo explicativo reporta R² = 0,862 y el modelo
 predictivo del acceso del hogar, un AUC de 0,795.
 
-Estas verificaciones muestran que el sistema integra, analiza y presenta los datos de la
-investigación, y permiten contrastar las cifras de la interfaz con los resultados del análisis. La
-aplicación todavía carece de autenticación, gestión multiusuario y actualización automática
+La aplicación todavía carece de autenticación, gestión multiusuario y actualización automática
 programada, límites coherentes con su naturaleza de artefacto de investigación reproducible, que
 se retoman en §5.2 y §5.3.
 
@@ -913,12 +922,11 @@ provinciales se basan en submuestras de menor tamaño (del orden de 100 a 160 ho
 provincia, y menos en el corte rural), por lo que deben interpretarse con mayor margen de
 error que las cifras nacionales.
 
-Cabe acotar que, entre 2022 y 2025, mientras el promedio nacional subió de 60,4 % a 71,3 %,
-la brecha territorial entre la provincia extrema superior y la inferior aumentó (de 56,5 pp
-en 2022 a 66,0 pp en 2025), debido a que Pastaza no solo no avanzó sino que retrocedió
-(23,1 % en 2022 frente a 20,3 % en 2025). Este hallazgo matiza el optimismo de la mejora
-nacional: el crecimiento agregado puede coexistir con el estancamiento o retroceso de las
-provincias más rezagadas.
+Hay un dato que matiza el optimismo de la mejora nacional. Entre 2022 y 2025 el promedio nacional
+subió de 60,4 % a 71,3 %, pero la brecha territorial entre la provincia extrema superior y la
+inferior se amplió, de 56,5 pp en 2022 a 66,0 pp en 2025, porque Pastaza no solo no avanzó, sino
+que retrocedió (23,1 % en 2022 frente a 20,3 % en 2025). El crecimiento agregado, por tanto, puede
+coexistir con el estancamiento o el retroceso de las provincias más rezagadas.
 
 ## 4.3 Relación entre factores socioeconómicos y acceso a internet (OE3 — Contraste de hipótesis)
 
@@ -1006,9 +1014,8 @@ No obstante, el respaldo a la hipótesis de investigación (Hi) es parcial. Se c
 robusta el componente referido al ingreso y, en el análisis bivariado, el referido a la pobreza.
 En cambio, no se confirma el componente del gasto público en educación, cuya relación no es
 significativa en términos bivariados y presenta un signo inesperado en el modelo multivariado.
-Conviene reiterar que, por tratarse de un diseño no experimental sobre datos secundarios, estas
-asociaciones no autorizan a inferir causalidad: describen una covariación histórica, no un
-mecanismo causal demostrado.
+Por tratarse de un diseño no experimental sobre datos secundarios, estas asociaciones no autorizan
+a inferir causalidad: describen una covariación histórica, no un mecanismo causal demostrado.
 
 ## 4.4 Proyección y cierre de la brecha (OE4 — Futuro)
 
@@ -1017,26 +1024,25 @@ mecanismo causal demostrado.
 
 ### 4.4.1 Método central y contrastes
 
-El componente prospectivo se construyó sobre el **suavizado exponencial doble de Holt** como
-método central, por las razones expuestas en §2.2.3 y §3.1.5: las series disponibles son anuales,
-cortas y con tendencia pero sin estacionalidad, condiciones en las que un modelo de nivel y
-tendencia con parámetros estimados por máxima verosimilitud resulta más estable que alternativas
-de mayor complejidad paramétrica (Chamsukhee, 2020; Li, 2013).
+El componente prospectivo se construyó sobre el **suavizado exponencial doble de Holt** como método
+central, por las razones expuestas en §2.2.3 y §3.1.5: las series son anuales, cortas y con
+tendencia pero sin estacionalidad, condiciones en las que un modelo de nivel y tendencia estimado
+por máxima verosimilitud resulta más estable que alternativas de mayor complejidad paramétrica
+(Chamsukhee, 2020; Li, 2013). Para no depender de un único método se añadieron **dos contrastes
+independientes**, especificados en §3.1.5: la **regresión lineal simple (OLS)**, cuya pendiente es
+directamente la velocidad de cambio anual y cuyos intervalos de predicción generan los escenarios
+optimista y pesimista (§4.4.3), y un modelo **ARIMA** en el que el orden seleccionado por criterio
+de información de Akaike fue (0,2,1) en las cinco series, coherente con series que crecen de forma
+sostenida. La **media móvil de ventana 3** opera como verificación de cordura y no como contraste:
+su error es, en efecto, el mayor en todas las series evaluadas (§4.4.2).
 
-Para no depender de un único método se incorporaron **dos contrastes independientes**. El primero
-es la **regresión lineal simple (OLS)** del indicador sobre el tiempo, que cumple una doble
-función: provee una extrapolación interpretable —su pendiente es directamente la velocidad de
-cambio anual— y, mediante los intervalos de predicción al 80 % y al 95 % de Draper y Smith (1998),
-aporta la cuantificación de incertidumbre con la que se construyen los escenarios optimista y
-pesimista (§4.4.3). El segundo es un modelo **ARIMA** cuyo orden se selecciona por criterio de
-información de Akaike entre los candidatos (1,1,1), (0,1,1), (1,1,0) y (0,2,1); en las cinco
-series analizadas el orden seleccionado fue (0,2,1) —segunda diferencia con un término de media
-móvil—, coherente con series que crecen de forma sostenida, y el carácter acotado del conjunto de
-candidatos responde a la advertencia de Nalawade y Pawar (2015) sobre la sensibilidad de la
-identificación del orden en series breves. Finalmente, una **media móvil de ventana 3** se calcula
-como verificación de cordura: por construcción no puede extrapolar una tendencia, de modo que
-opera como referente mínimo y no como contraste metodológico —su error es, en efecto, el mayor en
-todas las series evaluadas (§4.4.2)—.
+De ahí en adelante el capítulo distingue dos planos. Holt es el método **central** en el plano
+metodológico: el que la literatura respalda para esta clase de series y el que el sistema ajusta
+sobre todas ellas, de modo que siempre hay una trayectoria de referencia comparable. El método
+**recomendado** es otra cosa: el que, serie por serie, obtuvo el menor MAPE en el *backtesting* de
+§4.4.2, y el que alimenta el escenario tendencial de §4.4.3. Que en varias series el recomendado no
+sea Holt no contradice el papel central de este último; muestra que la elección se resolvió con
+evidencia empírica y no por supuesto.
 
 ### 4.4.2 Validación por backtesting
 
@@ -1079,11 +1085,11 @@ siete y treinta y tres veces mayor que el del mejor método en esas mismas serie
 un procedimiento que por construcción no modela tendencia, y precisamente por ello su inclusión
 certifica que los tres métodos propiamente predictivos aportan información y no ruido.
 
-Conviene anotar que los errores de la serie de pobreza nacional son de otro orden de magnitud
-(MAPE entre 11 % y 15 % en los cuatro métodos). Esto no indica una falla del procedimiento sino
-una propiedad de la serie: la incidencia de pobreza no sigue una tendencia monótona sino
-oscilaciones ligadas al ciclo económico, de modo que ninguna extrapolación la reproduce bien. Por
-esa razón las proyecciones de pobreza se usan solo como contexto y no como base de escenarios.
+Los errores de la serie de pobreza nacional son de otro orden de magnitud (MAPE entre 11 % y 15 %
+en los cuatro métodos). Esto no indica una falla del procedimiento, sino una propiedad de la serie:
+la incidencia de pobreza no sigue una tendencia monótona, sino oscilaciones ligadas al ciclo
+económico, de modo que ninguna extrapolación la reproduce bien. Por esa razón las proyecciones de
+pobreza se usan solo como contexto y no como base de escenarios.
 
 ### 4.4.3 Proyección de los indicadores y escenarios
 
@@ -1110,17 +1116,22 @@ límites del intervalo de predicción al 80 % de la regresión lineal, expandido
 para contener la proyección del método recomendado, de modo que no constituyen una distribución
 probabilística calibrada. Los porcentajes se interpretan dentro del rango 0–100 %.
 
-El contraste entre métodos resulta informativo por sí mismo. En las dos series de acceso a
-internet las tres proyecciones convergen en un rango estrecho —entre 89,0 % y 94,5 % para los
-hogares, y entre 95,4 % y 97,5 % para las personas—, lo que indica que la conclusión sustantiva
-(el acceso continuaría creciendo y se aproximaría a la universalización hacia el final de la
-década) no depende de la elección del modelo. En la tenencia de teléfono inteligente, en cambio,
-la dispersión es amplia (68,6 % según ARIMA frente a 83,9 % según OLS) porque la serie muestra una
-desaceleración reciente que ARIMA recoge y la recta global no; aquí el intervalo entre escenarios
-(68,6 % a 93,5 %) es la lectura honesta. El analfabetismo digital, por su parte, tiende a la
-práctica erradicación hacia finales de la década, pero su error de validación es muy elevado
-porque la serie se aproxima a cero —donde el error porcentual se vuelve inestable—, de modo que se
-interpreta cualitativamente y no como una cifra puntual.
+El contraste entre métodos es informativo por sí mismo. En las dos series de acceso a internet las
+tres proyecciones convergen en un rango estrecho —entre 89,0 % y 94,5 % para los hogares, y entre
+95,4 % y 97,5 % para las personas—, lo que indica que la conclusión sustantiva (el acceso
+continuaría creciendo y se aproximaría a la universalización hacia el final de la década) no
+depende de la elección del modelo. Esa convergencia también explica por qué, en el acceso de los
+hogares, el escenario tendencial y el optimista aparecen con el mismo valor en la Tabla 8: el
+tendencial sigue a ARIMA, el método recomendado para esa serie (94,45 %), y el optimista toma el
+límite superior del intervalo de predicción al 80 % de la regresión lineal (94,48 %), que apenas lo
+supera; ambos se redondean a 94,5 %. La coincidencia es un efecto del redondeo, no una banda de
+incertidumbre nula. En la tenencia de teléfono inteligente, en cambio, la dispersión es amplia
+(68,6 % según ARIMA frente a 83,9 % según OLS), porque la serie muestra una desaceleración reciente
+que ARIMA recoge y la recta global no; aquí la lectura prudente es el intervalo entre escenarios
+(68,6 % a 93,5 %) y no una cifra puntual. El analfabetismo digital sigue un patrón distinto: tiende a la práctica erradicación
+hacia finales de la década, pero su error de validación es muy elevado porque la serie se aproxima a
+cero —donde el error porcentual se vuelve inestable—, de modo que se interpreta de forma cualitativa
+y no como una cifra puntual.
 
 > **Figura 2.** *Proyección del acceso a internet al 2030 con banda de escenarios.* *Nota.
 > Elaboración propia.*
@@ -1139,20 +1150,20 @@ proyección lineal de la brecha para 2030 (22,8 pp) es superior a la brecha obse
 (17,9 pp), precisamente porque el modelo se ajusta sobre toda la serie histórica —de
 brechas mayores— y no captura el descenso reciente.
 
-El mismo ejercicio aplicado a la brecha en el *uso* de internet por personas ilustra con más
-fuerza esta cautela: el ajuste lineal sobre esa serie tiene un poder explicativo prácticamente
-nulo (pendiente = −0,05 pp/año; R² = 0,003; *p* = 0,867) y el año teórico de cierre que arroja la
-extrapolación (2482) carece de todo significado sustantivo. Por ello, en el sistema desarrollado
-para este estudio, cualquier año de cierre estimado más allá de aproximadamente medio siglo se
-reporta como "no confiable" en lugar de mostrarse como una fecha puntual, para evitar que una
+El mismo ejercicio aplicado a la brecha en el *uso* de internet por personas muestra con más fuerza
+por qué hace falta esta cautela: el ajuste lineal sobre esa serie tiene un poder explicativo
+prácticamente nulo (pendiente = −0,05 pp/año; R² = 0,003; *p* = 0,867) y el año teórico de cierre
+que arroja la extrapolación, 2482, carece de todo significado sustantivo. Por eso el sistema
+desarrollado para este estudio reporta como "no confiable" cualquier año de cierre estimado más allá
+de aproximadamente medio siglo, en lugar de mostrarlo como una fecha puntual; así se evita que una
 cifra matemáticamente válida pero sin poder predictivo se lea como un pronóstico.
 
-La conclusión prudente es que, al ritmo histórico promedio, **la brecha urbano-rural no se
-cerraría en el horizonte cercano**: la lectura correcta no es "la brecha se cerrará el año X",
-sino que con los datos y el método disponibles no puede estimarse de forma confiable cuándo se
-cerraría ninguna de las dos brechas si solo se extrapola la tendencia pasada. El mínimo alcanzado
-en 2025 es alentador, pero no constituye evidencia de una convergencia sostenida: el cierre
-efectivo dependerá de intervenciones dirigidas a las zonas rurales y a las provincias más
+De ambos ejercicios se desprende la misma conclusión prudente: al ritmo histórico promedio **la
+brecha urbano-rural no se cerraría en el horizonte cercano**, y la lectura correcta no es "la brecha
+se cerrará el año X", sino que con los datos y el método disponibles no puede estimarse de forma
+confiable cuándo se cerraría ninguna de las dos brechas si solo se extrapola la tendencia pasada. El
+mínimo alcanzado en 2025 es alentador, pero no basta como evidencia de una convergencia sostenida:
+el cierre efectivo dependerá de intervenciones dirigidas a las zonas rurales y a las provincias más
 rezagadas identificadas en §4.2.5 —conclusión convergente con la restricción de costos del
 despliegue rural que documentan Chiaraviglio et al. (2016, 2017)—.
 
@@ -1194,11 +1205,12 @@ Secretary-General's Envoy on Technology, 2022). El contraste arroja un resultado
 alcanzaría el umbral precisamente en 2030, por lo que el Ecuador cumpliría la meta si la
 tendencia se sostiene; en cambio, en el **acceso de los hogares**, el escenario tendencial
 (94,45 %) quedaría ligeramente por debajo y se alcanzaría hacia 2031, y el escenario pesimista lo
-situaría más lejos (83,47 %). Conviene subrayar la naturaleza distinta de ambos contrastes: la
-comparación con el FMI valida el método, mientras que la meta de la UIT valora la suficiencia del
-ritmo; que el primero sea favorable y el segundo solo parcialmente refuerza la conclusión de
-§4.4.4: la trayectoria inercial es buena pero no basta, especialmente en la dimensión del hogar,
-donde pesa la brecha territorial y rural documentada en §4.2.
+situaría más lejos (83,47 %). Los dos contrastes tienen naturaleza distinta y no deben confundirse:
+la comparación con el FMI valida el método, porque dos pronósticos independientes convergen,
+mientras que la meta de la UIT valora la suficiencia del ritmo, es decir, a dónde debería llegar el
+país. Que el primero resulte favorable y el segundo solo parcialmente refuerza la conclusión de
+§4.4.4: la trayectoria inercial es buena, pero no basta, y menos en la dimensión del hogar, donde
+pesa la brecha territorial y rural documentada en §4.2.
 
 ## 4.5 Profundización mediante aprendizaje automático
 
@@ -1224,7 +1236,7 @@ Ambos modelos alcanzan un desempeño satisfactorio y prácticamente equivalente:
 curva ROC (AUC) de 0,795 la regresión logística y de 0,797 el bosque aleatorio, con una exactitud
 ponderada de 79,0 % y 78,3 % respectivamente (ver Tabla 10). Que un conjunto de variables
 puramente socioeconómicas permita clasificar correctamente a cerca de cuatro de cada cinco
-hogares constituye el hallazgo central: **la condición socioeconómica del hogar contiene
+hogares es el hallazgo central de esta sección: **la condición socioeconómica del hogar contiene
 información suficiente para anticipar su acceso a internet**, lo que refuerza a escala micro el
 rechazo de la hipótesis nula establecido en §4.3.3. La equivalencia entre ambos modelos indica,
 además, que la relación es fundamentalmente aditiva y monótona.
@@ -1428,9 +1440,9 @@ tecnológico en Ecuador, y el aumento del acceso durante la última década no h
 diferencias, por lo que los resultados respaldan políticas dirigidas a los grupos y territorios
 con menor conectividad. En el plano del proyecto integrador, la propuesta del Capítulo III
 cumplió su función instrumental: su API y sus siete vistas permiten consultar los resultados
-centrales de la tesis y contrastar las cifras presentadas con las series procesadas, y las
-pruebas automatizadas (§3.5) confirman la correspondencia entre lo que el sistema entrega y lo
-que el Capítulo IV reporta.
+centrales de la tesis y contrastar las cifras presentadas con las series procesadas; las pruebas
+automatizadas acreditan que los servicios funcionan sobre los datos reales y la coincidencia con el
+Capítulo IV se verificó consultando los *endpoints* (§3.5).
 
 ## 5.2 Limitaciones del estudio
 
