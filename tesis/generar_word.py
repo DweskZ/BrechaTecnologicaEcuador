@@ -254,7 +254,10 @@ def add_image(rel_path):
         return
     with Image.open(full_path) as im:
         aspect = im.width / im.height
-    max_width = 15.5 if APA70 else (8.5 if MINIMO else (10.5 if COMPACTO else 15.5))
+    # En APA 7 el cuerpo va a doble espacio: una figura a ancho completo ocupa
+    # media pagina y arrastra saltos que dejan planas en blanco, asi que se
+    # acota el ancho para que figura y texto convivan en la misma pagina.
+    max_width = 12.5 if APA70 else (8.5 if MINIMO else (10.5 if COMPACTO else 15.5))
     max_height = 17.5 if "anexo_g" in rel_path.replace("\\", "/") else 20.0
     width = min(max_width, max_height * aspect)
     doc.add_picture(full_path, width=Cm(width))
