@@ -11,6 +11,7 @@ from docx.shared import RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from PIL import Image
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -49,6 +50,7 @@ MINIMO = os.environ.get("TESIS_MINIMO") == "1"
 ULTRA = os.environ.get("TESIS_ULTRA") == "1"
 APA70 = os.environ.get("TESIS_APA70", "1") == "1"
 doc = Document()
+TABLE_COUNT = 0
 
 normal = doc.styles["Normal"]
 normal.font.name = FUENTE
@@ -67,7 +69,38 @@ for sec in doc.sections:
     sec.right_margin = margin
 
 
-def add_run_rich(par, text):
+def add_url(par, url):
+    """Inserta un enlace real conservando la URL visible en la bibliografía."""
+    hyperlink = OxmlElement("w:hyperlink")
+    hyperlink.set(qn("r:id"), par.part.relate_to(url, RT.HYPERLINK, is_external=True))
+    run = OxmlElement("w:r")
+    props = OxmlElement("w:rPr")
+    color = OxmlElement("w:color")
+    color.set(qn("w:val"), "0563C1")
+    props.append(color)
+    underline = OxmlElement("w:u")
+    underline.set(qn("w:val"), "single")
+    props.append(underline)
+    run.append(props)
+    value = OxmlElement("w:t")
+    # Word no parte de forma fiable algunas URL largas: puede sacarlas del
+    # margen y recortar caracteres en el PDF. Los puntos de corte son invisibles
+    # y solo afectan al texto mostrado; el destino del enlace sigue intacto.
+    displayed = []
+    since_break = 0
+    for char in url:
+        displayed.append(char)
+        since_break += 1
+        if char in "/-_." or since_break >= 24:
+            displayed.append("\u200b")
+            since_break = 0
+    value.text = "".join(displayed)
+    run.append(value)
+    hyperlink.append(run)
+    par._p.append(hyperlink)
+
+
+def add_run_rich(par, text, link_urls=False):
     """Interpreta **bold**, *italic* y _italic_ simplisticamente."""
     text = re.sub(r"`([^`]+)`", r"\1", text)
     text = re.sub(r"\[([^]]+)\]\(([^)]+)\)", r"\1 (\2)", text)
@@ -87,6 +120,15 @@ def add_run_rich(par, text):
                 if s.startswith("*") and s.endswith("*") and len(s) > 2:
                     run = par.add_run(s[1:-1])
                     run.italic = True
+                elif link_urls:
+                    for fragment in re.split(r"(https?://\S+)", s):
+                        if fragment.startswith(("https://", "http://")):
+                            url = fragment.rstrip(".,")
+                            add_url(par, url)
+                            if len(url) < len(fragment):
+                                par.add_run(fragment[len(url):])
+                        elif fragment:
+                            par.add_run(fragment)
                 else:
                     par.add_run(s)
 
@@ -118,7 +160,7 @@ def heading(text, level, page_break=False):
     p.paragraph_format.space_before = Pt(0 if APA70 else (6 if MINIMO else (10 if COMPACTO else (18 if level == 1 else 12))))
     p.paragraph_format.space_after = Pt(0 if APA70 else (2 if MINIMO else (3 if COMPACTO else 6)))
     p.paragraph_format.keep_with_next = True
-    if APA70 and level == 1 and (text == "Referencias" or is_body_title):
+    if APA70 and level == 1 and (text in ("Resumen", "Referencias") or is_body_title):
         p.paragraph_format.page_break_before = True
     elif (level == 1 or page_break) and not APA70:
         p.paragraph_format.page_break_before = should_page_break or page_break
@@ -178,8 +220,10 @@ def enable_update_fields_on_open(doc):
 
 def add_table(rows):
     """rows: lista de listas de celdas (strings). La primera fila es encabezado."""
+    global TABLE_COUNT
     if not rows:
         return
+    TABLE_COUNT += 1
     ncols = len(rows[0])
     table = doc.add_table(rows=len(rows), cols=ncols)
     if not APA70:
@@ -190,6 +234,8 @@ def add_table(rows):
             cell.text = ""
             p = cell.paragraphs[0]
             p.paragraph_format.line_spacing = 1.0 if APA70 else 1.0
+            if APA70 and TABLE_COUNT in (2, 3, 8, 10, 12):
+                p.paragraph_format.keep_with_next = True
             if i == 0:
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             add_run_rich(p, cell_text)
@@ -201,11 +247,15 @@ def add_table(rows):
         for cell in row.cells:
             for p in cell.paragraphs:
                 for r in p.runs:
-                    r.font.size = Pt(10 if APA70 else (7 if MINIMO else (7.5 if COMPACTO else 10)))
+                    r.font.size = Pt(9 if APA70 else (7 if MINIMO else (7.5 if COMPACTO else 10)))
                     r.font.name = FUENTE
     if APA70:
         # APA 7: solo tres reglas horizontales, sin cuadrícula vertical.
         for row_index, row in enumerate(table.rows):
+            row_props = row._tr.get_or_add_trPr()
+            row_props.append(OxmlElement("w:cantSplit"))
+            if row_index == 0:
+                row_props.append(OxmlElement("w:tblHeader"))
             for cell in row.cells:
                 tc_pr = cell._tc.get_or_add_tcPr()
                 borders = OxmlElement("w:tcBorders")
@@ -469,7 +519,7 @@ def render_file(path, is_portada=False, is_referencias=False):
             p.add_run("Nota.").italic = True
             add_run_rich(p, " " + paragraph_text[len("*Nota.*"):].strip())
         else:
-            add_run_rich(p, paragraph_text)
+            add_run_rich(p, paragraph_text, link_urls=is_referencias)
         in_lista = False
 
 
@@ -478,6 +528,7 @@ if APA70:
     for value, bold in [
         (title, True),
         ("Luis Emilio Figueroa Arteaga y Carlos Chile Silva", False),
+        ("Tutor: Ing. Jorge Sergio Herrera Tapia", False),
         ("Universidad Laica Eloy Alfaro de Manabí", False),
         ("Facultad de Ciencias de la Vida y Tecnologías", False),
         ("Carrera de Ingeniería en Software", False),

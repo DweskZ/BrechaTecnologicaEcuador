@@ -218,11 +218,11 @@ completo en `data/metadata/PROCESO_LIMPIEZA.md`.
   sobre cuatro rasgos estandarizados de su perfil de brecha digital (acceso total, acceso
   rural, brecha urbano-rural interna y variación 2022–2025); el número de grupos se
   selecciona maximizando el coeficiente de silueta (Rousseeuw, 1987) en el rango k = 2–5.
-- **Validación externa de proyecciones:** la proyección propia del PIB per cápita se
+- **Contraste externo de proyecciones:** la proyección propia del PIB per cápita se
   contrasta con el *World Economic Outlook* del FMI (abril de 2026, descargado de su API
   pública mediante `data/scripts/download_fmi_weo.py`) y las proyecciones de uso y acceso a
   internet se contrastan con las metas de conectividad universal al 2030 de la UIT y la ONU
-  (umbral del 95 %), distinguiendo entre validación de método (pronóstico contra pronóstico)
+  (umbral del 95 %), distinguiendo entre contraste de plausibilidad (pronóstico contra pronóstico)
   y valoración normativa (pronóstico contra meta).
 
 ### 3.6.4 Herramientas
@@ -314,7 +314,7 @@ El desarrollo de la propuesta empleó los siguientes recursos:
   Indicators* del Banco Mundial (§3.6.1), bajo licencia abierta con atribución. Para el módulo de
   aprendizaje automático se construyó adicionalmente un conjunto de 34 766 hogares a partir de los
   microdatos ENEMDU-TIC 2022–2025 y se incorporaron las proyecciones del *World Economic Outlook*
-  del Fondo Monetario Internacional como referencia de validación externa (§4.4.5, §4.5).
+  del Fondo Monetario Internacional como referencia de comparación externa (§4.4.5).
 - **Recursos tecnológicos (software).** Python 3.12 con las bibliotecas pandas, SciPy y
   statsmodels para el procesamiento y el análisis estadístico; scikit-learn para los modelos de
   aprendizaje automático (regresión logística, bosque aleatorio y K-means); FastAPI y Uvicorn
@@ -382,7 +382,7 @@ descrito en §3.6:
    quintil y por etnia, tendencias históricas, matriz de correlaciones, perfil de la brecha y
    comparación regional); `ForecastService` (proyecciones con regresión lineal y suavizado de
    Holt, *backtesting*, cierre de la brecha urbano-rural, regresión múltiple explicativa y
-   validación externa contra el FMI y las metas UIT); y `MLService` (modelo de acceso por
+   contraste externo con el FMI y las metas UIT); y `MLService` (modelo de acceso por
    regresión logística y bosque aleatorio, evolución anual de los determinantes y agrupamiento
    provincial por K-means). Los tres se apoyan en el repositorio de datos y en SciPy, statsmodels
    y scikit-learn.

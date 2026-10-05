@@ -23,12 +23,13 @@ los hogares de jefatura masculina en el acceso del hogar (5,4 pp) pero favorable
 el uso individual de internet. El perfil del excluido digital corresponde a quienes acumulan
 desventajas —hogares rurales, del quintil más pobre, indígenas y con bajo nivel de instrucción— y
 se reproduce en el territorio: la brecha entre la provincia más conectada (Azuay) y la menos
-conectada (Pastaza) alcanza 66,0 pp e incluso se amplió entre 2022 y 2025. La tipología
+conectada (Pastaza) alcanza 66,0 pp en las estimaciones puntuales de 2025 y supera la de 2022; el cambio requiere cautela por el tamaño de las submuestras. La tipología
 territorial construida por aprendizaje no supervisado precisa ese diagnóstico al identificar tres
 perfiles provinciales cualitativamente distintos: diez provincias de conectividad alta con área
 rural integrada, trece de conectividad media cuyo problema característico es el rezago de sus
-zonas rurales internas, y el caso crítico de Pastaza, único territorio que retrocede mientras el
-resto avanza. En el plano regional, el Ecuador queda rezagado frente a sus pares en uso de
+zonas rurales internas, y el caso crítico de Pastaza, con el mayor descenso estimado y la menor
+conectividad. Guayas también registra un descenso puntual menor entre 2022 y 2025. En el plano
+regional, el Ecuador queda rezagado frente a sus pares en uso de
 internet. Se concluye que el crecimiento agregado del acceso convive con desigualdades
 estructurales persistentes y que la política pública no enfrenta un continuo homogéneo, sino tres
 problemas territoriales distintos.
@@ -40,10 +41,11 @@ internet. El uso de internet correlaciona de forma muy fuerte y positiva con el 
 (*r* = 0,93) y negativa con la pobreza (*r* = −0,71), y el modelo de regresión múltiple es
 globalmente significativo (R² = 0,86; *p* < 0,001), con el PIB per cápita como único predictor
 individual significativo en el sentido esperado. El respaldo a la hipótesis de investigación es,
-en el plano agregado, parcial: se confirma el papel del ingreso, mientras que el efecto de la
-pobreza pierde significancia en el modelo multivariado y el del gasto en educación no se confirma,
-ambos atribuibles a la multicolinealidad y a la brevedad de la serie. El modelo de aprendizaje
-automático a nivel de hogar confirma la relación de forma independiente y a otra escala: con
+en el plano agregado, parcial: se observa una asociación positiva con el PIB per cápita, mientras
+que la pobreza pierde significancia en el modelo multivariado y el gasto en educación presenta
+un signo contrario al esperado. La multicolinealidad y la brevedad de la serie limitan la
+interpretación de esos coeficientes. El modelo de aprendizaje automático a nivel de hogar aporta
+evidencia complementaria a otra escala: con
 variables exclusivamente socioeconómicas —ingreso per cápita, instrucción del jefe de hogar y
 composición del hogar— los clasificadores anticipan el acceso a internet de un hogar con un AUC
 cercano a 0,80, y la jerarquía de esos determinantes se mantiene estable en las cuatro olas
@@ -53,17 +55,18 @@ asocian de forma significativa con el acceso tecnológico, sin que eso autorice 
 causalidad.
 
 **C4 (cumplimiento del OE4 — futuro).** El objetivo de proyectar la evolución del acceso y estimar
-el horizonte de cierre de la brecha se cumplió con un procedimiento validado: el suavizado
+el horizonte de cierre de la brecha se cumplió con un procedimiento evaluado retrospectivamente: el suavizado
 exponencial doble de Holt como método central, la regresión lineal (OLS) y ARIMA como contrastes
 independientes, y selección del método por serie según el menor MAPE en una validación
 retrospectiva de dos años (§4.4.2). De mantenerse las tendencias, los indicadores de acceso
 continuarían creciendo hacia 2030: el uso de internet por encima del 95 % y el acceso de los
 hogares en torno al 94,5 % en el escenario tendencial, con los tres métodos convergiendo en un
-rango estrecho. La validación externa respalda la plausibilidad de esas proyecciones —la
-trayectoria propia del PIB per cápita converge con el pronóstico independiente del FMI, con una
-diferencia absoluta promedio de 5,97 %— y, al mismo tiempo, califica su suficiencia frente a las
-metas de conectividad universal de la UIT y la ONU: el uso individual alcanzaría el umbral del
-95 % en 2030, pero el acceso de los hogares quedaría por debajo. El horizonte de cierre de la
+rango estrecho. Como contraste externo, la trayectoria propia del PIB per cápita mantiene la
+dirección del pronóstico del FMI, con una diferencia absoluta promedio de 5,97 % que aumenta
+hacia 2030; esta comparación entre pronósticos no valida su exactitud. Frente a las metas de
+conectividad universal de la UIT y la ONU, la serie del Banco Mundial superaría el umbral
+numérico del 95 % en 2030, pero su población de referencia difiere de la meta para personas de
+15 años o más; el acceso de los hogares quedaría por debajo. El horizonte de cierre de la
 brecha urbano-rural, en cambio, resulta lejano e incierto, porque la tendencia de reducción no es
 significativa y su extrapolación sitúa el cierre teórico muy lejos de cualquier horizonte de
 planificación. Se concluye que la brecha territorial no se cerraría por la sola continuación de la
@@ -175,12 +178,11 @@ perfil de cada territorio.
 |---|---|---|---|
 | Conectividad alta | 10 | Acceso urbano y rural relativamente integrados (brecha U-R ≈ 7 pp) | Universalizar el tramo final y consolidar el segundo nivel de brecha: habilidades y usos digitales, calidad y asequibilidad del servicio. |
 | Conectividad media / rezago rural | 13 | Acceso urbano aceptable pero área rural rezagada (brecha U-R ≈ 24 pp) | Extensión de infraestructura de banda ancha fija a las parroquias rurales; subsidio focalizado a hogares rurales de bajo ingreso. |
-| Rezago crítico | 1 (Pastaza) | Acceso muy bajo y en retroceso; brecha U-R extrema (56 pp) | Intervención integral y prioritaria (infraestructura troncal + última milla + asequibilidad), con seguimiento específico por su tendencia negativa. |
+| Rezago crítico | 1 (Pastaza) | Menor acceso y descenso puntual estimado; brecha U-R extrema (56 pp) | Intervención integral y prioritaria (infraestructura troncal + última milla + asequibilidad), con seguimiento específico. |
 
-*Nota.* Elaboración propia a partir de los perfiles de §4.6. La estrategia asume que la
-focalización por perfil es más costo-eficiente que una asignación uniforme, dado que el
-problema característico difiere entre grupos (universalización vs. brecha rural interna vs.
-rezago estructural).
+*Nota.* Elaboración propia a partir de los perfiles de §4.6. La focalización por
+perfil responde a diferencias observadas entre grupos; su costo-eficiencia debe
+evaluarse antes de aplicarla.
 
 **A la academia.** Extender el modelado a nivel de hogar iniciado en este estudio hacia diseños
 longitudinales de panel que sigan a los mismos hogares en el tiempo y permitan aproximarse a
@@ -210,10 +212,9 @@ artefacto académico reproducible a herramienta institucional de consulta y apoy
 - Incorporación de la calidad del servicio (velocidad, asequibilidad) y de las habilidades y
   usos digitales, para abordar el segundo y tercer nivel de la brecha.
 - Medición del acceso efectivo a las herramientas de inteligencia artificial generativa. El
-  análisis de asequibilidad por escenarios de §4.7 muestra que, a los precios vigentes, una
-  suscripción mensual representa entre el 29,3 % del ingreso per cápita en el quintil más pobre y
-  el 2,9 % en el más rico, por encima del umbral de asequibilidad del 2 % en los cinco quintiles.
-  Confirmar o descartar esa barrera exige incorporar a las encuestas de hogares preguntas sobre uso
-  de IA, hoy inexistentes en la ENEMDU.
+  análisis de escenarios de §4.7 muestra que una suscripción hipotética de 20 USD mensuales
+  equivaldría al 29,3 % del ingreso per cápita medio del quintil más pobre y al 2,9 % del más
+  rico. La ENEMDU no permite medir uso de IA ni establecer si ese costo impide su adopción;
+  futuras encuestas deberían incluir preguntas sobre uso, modalidad gratuita o de pago y gasto.
 - Evaluación del impacto de las políticas públicas de conectividad sobre el cierre efectivo de
   las brechas identificadas.

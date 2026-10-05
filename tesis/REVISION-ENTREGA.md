@@ -1,5 +1,97 @@
 # Revisión de entrega — 25 de septiembre de 2026
 
+## Auditoría APA 7 de la entrega vigente (5 de octubre de 2026)
+
+El archivo vigente para la primera revisión es
+`TESIS-PRIMERA-REVISION-CON-ENLACES.docx` / `.pdf`, exportado desde
+`TESIS-APA7-70.md`. Tiene 70 páginas, 12 tablas, tres figuras y 49 referencias
+con URL visible y activa. Los 28 DOI de esta bibliografía se cotejaron con
+Crossref y sus títulos coinciden. Se corrigieron las primeras citas de autores
+institucionales, se situó el resumen en una página propia y se inspeccionaron
+las tablas, notas y referencias tras la paginación final. Véase
+`AUDITORIA-APA-7.md` para el alcance y las condiciones pendientes. Las cifras
+de versiones anteriores que aparecen más abajo documentan revisiones históricas.
+
+## Primera revisión del tutor (4 de octubre de 2026)
+
+La revisión bibliográfica posterior comprobó que las 49 referencias de la versión
+APA y las 54 de la versión extensa tienen URL visible. Se reemplazaron destinos
+erróneos y se activaron los enlaces en Word y PDF; véase `AUDITORIA-APA-7.md`.
+
+Se incorporó el nombre **Ing. Jorge Sergio Herrera Tapia** en la portada y la
+certificación. La versión `TESIS-PRIMERA-REVISION-CON-ENLACES.docx` / `.pdf` tiene 70 páginas.
+Se inspeccionó visualmente la paginación completa y las páginas modificadas de la
+exportación final. El cotejo con los CSV procesados y las tablas oficiales INEC-TIC 2025
+confirmó las principales series nacionales, desagregaciones por quintil y etnia,
+valores provinciales seleccionados y tamaños de la muestra de hogares. También se
+recalcularon las correlaciones y la regresión de la Tabla 6 a partir de los datos
+procesados. Los promedios de los tres perfiles territoriales se recalcularon desde
+el CSV provincial.
+
+El cotejo detectó que **Guayas también tiene una disminución puntual** de acceso a
+internet del hogar entre 2022 y 2025 (69,1 % a 68,2 %); Pastaza registra la mayor
+(23,1 % a 20,3 %). Se corrigió la interpretación que presentaba a Pastaza como el
+único descenso. Estas diferencias provinciales no tienen aquí una prueba de
+significación estadística y se interpretan con cautela por el tamaño de las
+submuestras. También se matizó la supuesta progresión monotónica del uso
+individual de internet en todos los quintiles intermedios.
+
+Este cotejo no equivale a una auditoría exhaustiva de todas las publicaciones
+citadas ni a una validación independiente de las métricas de aprendizaje automático
+y pronóstico. La revisión académica del tutor sigue siendo necesaria. Para esta
+primera lectura se priorizó la coherencia científica del manuscrito; los datos
+administrativos restantes pueden completarse después.
+
+## Revisión integral del manuscrito (4 de octubre de 2026)
+
+Se revisaron los cinco capítulos, los preliminares, la versión fuente abreviada y la
+trazabilidad entre objetivos, resultados y conclusiones. La revisión detectó y corrigió:
+
+- Lenguaje causal en la pregunta central y el objetivo general, incompatible con el
+  diseño observacional. El título indicado por los autores se conserva literalmente:
+  «Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos
+  tecnológicos en el Ecuador».
+- Inferencias excesivas a partir del R², de un *backtesting* de dos años, de la
+  comparación entre dos pronósticos y de AUC similares entre clasificadores.
+- Comparación de la meta UIT para personas de 15 años o más con un indicador del Banco
+  Mundial referido a la población general; el contraste ahora se presenta como orientativo.
+- Aplicación indebida del umbral del 2 % para banda ancha a suscripciones de IA; la
+  sección §4.7 ahora describe únicamente la carga relativa de dos precios supuestos y
+  reconoce que no se observa el uso de IA ni la «doble exclusión» en la ENEMDU.
+- Una remisión de §3.9 a §4.5 para el contraste con el FMI y el rótulo sin número del
+  esquema causa-efecto, que se distingue de las figuras numeradas.
+
+Comprobaciones estáticas: las referencias a secciones `§x.y` de las dos versiones
+consolidadas resuelven; las imágenes locales existen; la fuente abreviada contiene 12
+tablas y tres figuras numeradas sin saltos, y la extensa 15 tablas y ocho figuras.
+Los cinco CSV analíticos citados en §3.6.2 suman 8.400 filas de datos
+(207 + 198 + 432 + 7.349 + 214). Estas comprobaciones no sustituyen el cotejo de
+cada cifra de resultados con su fuente oficial ni una lectura del tutor de cada cita.
+
+Pendiente para entrega formal: incorporar los datos y páginas institucionales y
+confirmar con ULEAM el formato y el límite de páginas. La versión de primera revisión
+del tutor se regeneró y se inspeccionó en PDF desde la fuente actual.
+
+La [página oficial de formatos de titulación de grado de ULEAM](https://departamentos.uleam.edu.ec/gestion-aseguramiento-calidad/2020/06/22/titulacion-de-estudiantes-de-grado-bajo-la-unidad-de-integracion-curricular/)
+identifica como vigentes el manual PAT-04 v3 y los formatos PAT-04-F-001 a F-008;
+ubica las antiguas directrices PAT-04-F-019 en la sección «formatos no vigentes».
+Por ello no se usó esa plantilla antigua como autoridad para modificar la portada o
+certificaciones. El [reglamento de evaluación estudiantil de ULEAM](https://www.uleam.edu.ec/wp-content/uploads/2024/08/REGLAMENTO-DEL-SISTEMA-INTERNO-DE-EVALUACION-ESTUDIANTIL-DE-LA-UNIVERDIAD-LAICA-ELOY-ALFARO-DE-MANABI.pdf)
+deja a la facultad los criterios específicos de elaboración; el formato aplicable a esta
+carrera debe confirmarse con la facultad o el tutor.
+
+## Revisión metodológica del pronóstico (4 de octubre de 2026)
+
+Se corrigió en §4.4.2 una comparación errónea de la media móvil: la Tabla 7 no
+respalda que su MAPE sea entre siete y treinta y tres veces el mínimo en todas las
+series. Ahora se reportan dos extremos observables (14,56 % frente a 11,11 % en
+pobreza y 9,65 % frente a 0,29 % en uso individual de internet). Se moderaron
+también las inferencias basadas en un *backtesting* de solo dos años y la explicación
+del mayor error en la serie de pobreza. Los cambios se incorporaron al capítulo IV,
+a la versión fuente de 70 páginas y al documento consolidado.
+
+Esta corrección está incorporada en los archivos de primera revisión del tutor.
+
 ## Resultado
 
 El texto académico está consolidado. La versión que cumple el límite de 70 hojas es
@@ -34,7 +126,7 @@ preliminares institucionales antes de la entrega formal.
 
 ## Pendiente de los autores y la institución
 
-1. Confirmar e incorporar el nombre y grado del tutor, las cédulas de los autores,
+1. Incorporar las cédulas de los autores,
    fechas, nombres y cargos del tribunal, y las firmas.
 2. Sustituir o completar las páginas de certificación, autoría y cesión de
    derechos según las plantillas oficiales vigentes de ULEAM. La cesión de

@@ -43,8 +43,10 @@ Leyenda: 🟢 listo para refinar · 🟡 estructura puesta, falta contenido/dato
 
 ### Generar los documentos
 
-La versión de entrega es `TESIS-APA7-70.docx` / `.pdf` (**70 páginas**, incluidas portada,
-resumen, índice, tablas, figuras y referencias), generada desde `TESIS-APA7-70.md`.
+Para la primera revisión del tutor, usar `TESIS-PRIMERA-REVISION-CON-ENLACES.docx` y
+`TESIS-PRIMERA-REVISION-CON-ENLACES.pdf`, generados desde `TESIS-APA7-70.md` con el nombre del tutor
+actualizado y 70 páginas. La fuente Markdown actual contiene 12 tablas y tres figuras.
+Los archivos anteriores `TESIS-APA7-70.docx` / `.pdf` se conservan como referencia histórica.
 `TESIS-68-PAGINAS.docx` / `.pdf` se conserva por compatibilidad con entregas anteriores y
 contiene la misma compilación.
 
@@ -84,9 +86,9 @@ El resultado de las comprobaciones y los pendientes de entrega se documentan en
 > **Estado general (oct-2026):** documento redactado de extremo a extremo con datos reales y
 > referencias verificadas, reorganizado en cinco capítulos, con un módulo de aprendizaje
 > automático (§4.5 modelo de acceso a nivel de hogar, §4.6 tipología territorial por K-means) y
-> validación externa de las proyecciones (§4.4.5, FMI y metas UIT). El diagrama de arquitectura de
+> contraste externo de las proyecciones (§4.4.5, FMI y metas UIT). El diagrama de arquitectura de
 > §3.10 (Figura 1) ya está incorporado. Pendientes: los datos administrativos que solo puede
-> aportar el estudiante o la institución (nombre del tutor, cédulas, fechas, integración del
+> aportar el estudiante o la institución (cédulas, fechas, integración del
 > tribunal, firmas y confirmación de los formatos oficiales de certificación ULEAM). La facultad,
 > carrera, título profesional y ciudad ya constan en la portada.
 
@@ -107,7 +109,7 @@ El resultado de las comprobaciones y los pendientes de entrega se documentan en
 | **OE1** Caracterizar la evolución histórica del acceso TIC e identificar tendencias y la trayectoria de la brecha urbano-rural | Pasado | Tendencias (CAGR, pendiente, R²), evolución de la brecha | `GET /api/analisis/tendencias`; `inec_tic_series.csv`, `banco_mundial_indicadores.csv` | §4.1 | C1 |
 | **OE2** Diagnosticar la brecha digital actual y su asociación con factores socioeconómicos, desagregada y con contexto regional | Presente | Brechas por quintil/etnia/área, perfil de exclusión, comparación regional | `/api/analisis/brecha-quintil`, `/brecha-etnia`, `/brecha-urbano-rural`, `/perfil-brecha`, `/banco-mundial/comparacion-regional`; `inec_tic_porcentajes_2025.csv` | §4.2 | C2 |
 | **OE3** Determinar la relación estadística entre factores socioeconómicos y acceso a internet | Relación / explicativo | Correlaciones (Pearson/Spearman) + regresión múltiple OLS; modelo predictivo a nivel de hogar (logística + Random Forest) | `/api/analisis/matriz-correlaciones`, `/analisis/correlacion`, `/analisis/regresion-multiple`, `/ml/modelo-acceso`, `/ml/evolucion-determinantes` | §4.3, §4.5 | C3 |
-| **OE4** Proyectar la evolución futura del acceso tecnológico y estimar el cierre de la brecha urbano-rural por escenarios | Futuro | Holt como método central, con OLS y ARIMA de contraste (media móvil como verificación de cordura); backtesting MAE/MAPE, escenarios, cierre de brecha, validación externa (FMI/UIT) | `/api/prediccion/{serie}`, `/prediccion/cierre-brecha`, `/prediccion/validacion-externa` | §4.4 | C4 |
+| **OE4** Proyectar la evolución futura del acceso tecnológico y estimar el cierre de la brecha urbano-rural por escenarios | Futuro | Holt como método central, con OLS y ARIMA de contraste (media móvil como referencia mínima); backtesting MAE/MAPE, escenarios, cierre de brecha, contraste externo (FMI/UIT) | `/api/prediccion/{serie}`, `/prediccion/cierre-brecha`, `/prediccion/validacion-externa` | §4.4 | C4 |
 | **OE2** (profundización territorial) Tipología de perfiles provinciales de la brecha | Presente | Agrupamiento K-means de las 24 provincias | `/api/ml/clustering-provincias` | §4.6 | C2 |
 
 ## Fuentes de verdad para datos y método

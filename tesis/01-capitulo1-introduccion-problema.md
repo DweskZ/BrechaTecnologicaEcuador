@@ -53,7 +53,7 @@ parte de la literatura ecuatoriana disponible se limita a un año, una fuente o 
 específico (§2.1.3), sin ofrecer una mirada longitudinal e integrada de la brecha digital.
 
 El presente trabajo aborda ese vacío mediante un enfoque de analítica de datos aplicado a
-fuentes oficiales. Su objetivo general es analizar la influencia de los factores
+fuentes oficiales. Su objetivo general es analizar la relación entre los factores
 socioeconómicos en el acceso a recursos tecnológicos en el Ecuador, integrando datos del INEC
 y del Banco Mundial en un sistema reproducible que permite caracterizar la brecha digital en
 cuatro dimensiones: su evolución histórica (pasado), su estado actual y su desagregación social
@@ -145,7 +145,7 @@ longitudinal e integrada.
 ### 1.2.2 Formulación del problema
 
 **Pregunta central:**
-¿De qué manera los factores socioeconómicos influyen en el acceso a recursos tecnológicos
+¿Cómo se relacionan los factores socioeconómicos con el acceso a recursos tecnológicos
 en el Ecuador durante el período de estudio?
 
 **Sub-preguntas (preguntas directrices):**
@@ -160,8 +160,8 @@ en el Ecuador durante el período de estudio?
 
 ### 1.2.3 Diagrama causa-efecto del problema
 
-Las causas del problema central —*la influencia no cuantificada de los factores socioeconómicos
-sobre el acceso desigual a recursos tecnológicos en el Ecuador, agravada por la dispersión de la
+Las causas propuestas del problema central —*la relación insuficientemente caracterizada entre
+factores socioeconómicos y acceso desigual a recursos tecnológicos en el Ecuador, agravada por la dispersión de la
 información*— y sus efectos se sintetizan en el siguiente esquema causa-efecto (Ishikawa):
 
 ```
@@ -182,13 +182,13 @@ información*— y sus efectos se sintetizan en el siguiente esquema causa-efect
 ────────────────────────────────┘              └────────────────────────────────
 ```
 
-> **Figura.** *Diagrama causa-efecto de la problemática central.* Nota. Elaboración propia.
+> **Esquema.** *Diagrama causa-efecto de la problemática central.* Nota. Elaboración propia.
 
 ## 1.3 Objetivos
 
 ### Objetivo general
 
-Analizar la influencia de los factores socioeconómicos en el acceso a recursos
+Analizar la relación entre los factores socioeconómicos y el acceso a recursos
 tecnológicos en el Ecuador, mediante técnicas de analítica de datos aplicadas a fuentes
 oficiales del INEC y del Banco Mundial, con el fin de caracterizar la brecha digital en
 sus dimensiones histórica, actual y prospectiva.
