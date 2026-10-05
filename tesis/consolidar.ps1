@@ -15,9 +15,9 @@ $files = @(
 $header = @"
 # Documento consolidado de tesis
 
-> **Título:** Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador  
+> **Título:** Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador
 > **Autores:** Luis Emilio Figueroa Arteaga · Carlos Chile Silva · **Institución:** ULEAM
-> **Generado:** $(Get-Date -Format 'yyyy-MM-dd') — consolidación automática de los capítulos en ``tesis/``.  
+> **Generado:** $(Get-Date -Format 'yyyy-MM-dd') — consolidación automática de los capítulos en ``tesis/``.
 > Para editar, modifique el archivo de capítulo correspondiente y vuelva a ejecutar ``consolidar.ps1``.
 
 ---

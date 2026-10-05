@@ -20,7 +20,7 @@ previo a la obtención del título de Ingeniero en Software
 Luis Emilio Figueroa Arteaga
 Carlos Chile Silva
 
-**Tutor:** Por confirmar
+**Tutor:** Ing. Jorge Sergio Herrera Tapia
 
 Manta — Ecuador
 2026
@@ -45,7 +45,7 @@ Manta, ____ de ____________ de 2026.
 
 Lo certifico,
 
-Ing. ____________________ — Docente Tutor *(por confirmar)*
+Ing. Jorge Sergio Herrera Tapia — Docente tutor
 
 ## Tribunal de sustentación
 
@@ -152,7 +152,7 @@ La brecha digital constituye una manifestación tecnológica de las desigualdade
 socioeconómicas y un determinante del desarrollo. En el Ecuador, la información necesaria para
 analizar la relación entre las condiciones socioeconómicas y el acceso tecnológico se encuentra
 dispersa en fuentes oficiales heterogéneas, lo que dificulta su estudio integrado. El presente
-trabajo tuvo como objetivo analizar la influencia de los factores socioeconómicos en el acceso
+trabajo tuvo como objetivo analizar la relación de los factores socioeconómicos con el acceso
 a recursos tecnológicos en el Ecuador mediante técnicas de analítica de datos aplicadas a
 fuentes del INEC y del Banco Mundial. Se adoptó un enfoque cuantitativo de alcance
 descriptivo, correlacional y prospectivo, con diseño no experimental longitudinal (2000–2025),

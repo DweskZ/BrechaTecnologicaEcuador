@@ -1,9 +1,9 @@
 # Documento consolidado de tesis
 
-> **Título:** Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador  
+> **Título:** Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador
 > **Autores:** Luis Emilio Figueroa Arteaga · Carlos Chile Silva · **Institución:** ULEAM
-> **Generado:** 2026-10-01 — consolidación automática de los capítulos en ``tesis/``.  
-> Para editar, modifique el archivo de capítulo correspondiente y vuelva a ejecutar ``consolidar.ps1``.
+> **Generado:** 2026-10-05 — consolidación automática de los capítulos en `tesis/`.
+> Para editar, modifique el archivo de capítulo correspondiente y vuelva a ejecutar `consolidar.ps1`.
 
 ---
 
@@ -12,6 +12,7 @@
 ---
 
 <!-- origen: 00-portada-preliminares.md -->
+
 
 # Páginas preliminares
 
@@ -35,7 +36,7 @@ previo a la obtención del título de Ingeniero en Software
 Luis Emilio Figueroa Arteaga
 Carlos Chile Silva
 
-**Tutor:** Por confirmar
+**Tutor:** Ing. Jorge Sergio Herrera Tapia
 
 Manta — Ecuador
 2026
@@ -60,7 +61,7 @@ Manta, ____ de ____________ de 2026.
 
 Lo certifico,
 
-Ing. ____________________ — Docente Tutor *(por confirmar)*
+Ing. Jorge Sergio Herrera Tapia — Docente tutor
 
 ## Tribunal de sustentación
 
@@ -167,7 +168,7 @@ La brecha digital constituye una manifestación tecnológica de las desigualdade
 socioeconómicas y un determinante del desarrollo. En el Ecuador, la información necesaria para
 analizar la relación entre las condiciones socioeconómicas y el acceso tecnológico se encuentra
 dispersa en fuentes oficiales heterogéneas, lo que dificulta su estudio integrado. El presente
-trabajo tuvo como objetivo analizar la influencia de los factores socioeconómicos en el acceso
+trabajo tuvo como objetivo analizar la relación de los factores socioeconómicos con el acceso
 a recursos tecnológicos en el Ecuador mediante técnicas de analítica de datos aplicadas a
 fuentes del INEC y del Banco Mundial. Se adoptó un enfoque cuantitativo de alcance
 descriptivo, correlacional y prospectivo, con diseño no experimental longitudinal (2000–2025),
@@ -232,6 +233,7 @@ learning, Ecuador.
 
 <!-- origen: 01-capitulo1-introduccion-problema.md -->
 
+
 # Capítulo I — Introducción y planteamiento del problema
 
 ## 1.1 Introducción
@@ -287,7 +289,7 @@ parte de la literatura ecuatoriana disponible se limita a un año, una fuente o 
 específico (§2.1.3), sin ofrecer una mirada longitudinal e integrada de la brecha digital.
 
 El presente trabajo aborda ese vacío mediante un enfoque de analítica de datos aplicado a
-fuentes oficiales. Su objetivo general es analizar la influencia de los factores
+fuentes oficiales. Su objetivo general es analizar la relación entre los factores
 socioeconómicos en el acceso a recursos tecnológicos en el Ecuador, integrando datos del INEC
 y del Banco Mundial en un sistema reproducible que permite caracterizar la brecha digital en
 cuatro dimensiones: su evolución histórica (pasado), su estado actual y su desagregación social
@@ -379,7 +381,7 @@ longitudinal e integrada.
 ### 1.2.2 Formulación del problema
 
 **Pregunta central:**
-¿De qué manera los factores socioeconómicos influyen en el acceso a recursos tecnológicos
+¿Cómo se relacionan los factores socioeconómicos con el acceso a recursos tecnológicos
 en el Ecuador durante el período de estudio?
 
 **Sub-preguntas (preguntas directrices):**
@@ -394,8 +396,8 @@ en el Ecuador durante el período de estudio?
 
 ### 1.2.3 Diagrama causa-efecto del problema
 
-Las causas del problema central —*la influencia no cuantificada de los factores socioeconómicos
-sobre el acceso desigual a recursos tecnológicos en el Ecuador, agravada por la dispersión de la
+Las causas propuestas del problema central —*la relación insuficientemente caracterizada entre
+factores socioeconómicos y acceso desigual a recursos tecnológicos en el Ecuador, agravada por la dispersión de la
 información*— y sus efectos se sintetizan en el siguiente esquema causa-efecto (Ishikawa):
 
 ```
@@ -416,13 +418,13 @@ información*— y sus efectos se sintetizan en el siguiente esquema causa-efect
 ────────────────────────────────┘              └────────────────────────────────
 ```
 
-> **Figura.** *Diagrama causa-efecto de la problemática central.* Nota. Elaboración propia.
+> **Esquema.** *Diagrama causa-efecto de la problemática central.* Nota. Elaboración propia.
 
 ## 1.3 Objetivos
 
 ### Objetivo general
 
-Analizar la influencia de los factores socioeconómicos en el acceso a recursos
+Analizar la relación entre los factores socioeconómicos y el acceso a recursos
 tecnológicos en el Ecuador, mediante técnicas de analítica de datos aplicadas a fuentes
 oficiales del INEC y del Banco Mundial, con el fin de caracterizar la brecha digital en
 sus dimensiones histórica, actual y prospectiva.
@@ -548,6 +550,7 @@ estudio.
 ---
 
 <!-- origen: 02-capitulo2-marco-teorico.md -->
+
 
 # Capítulo II — Marco teórico
 
@@ -1059,6 +1062,7 @@ y justifica en el Capítulo III (§3.8–§3.12).
 
 <!-- origen: 03-capitulo3-propuesta.md -->
 
+
 # Capítulo III — Propuesta
 
 La propuesta de este trabajo de titulación tiene dos componentes que no pueden separarse. El
@@ -1279,11 +1283,11 @@ completo en `data/metadata/PROCESO_LIMPIEZA.md`.
   sobre cuatro rasgos estandarizados de su perfil de brecha digital (acceso total, acceso
   rural, brecha urbano-rural interna y variación 2022–2025); el número de grupos se
   selecciona maximizando el coeficiente de silueta (Rousseeuw, 1987) en el rango k = 2–5.
-- **Validación externa de proyecciones:** la proyección propia del PIB per cápita se
+- **Contraste externo de proyecciones:** la proyección propia del PIB per cápita se
   contrasta con el *World Economic Outlook* del FMI (abril de 2026, descargado de su API
   pública mediante `data/scripts/download_fmi_weo.py`) y las proyecciones de uso y acceso a
   internet se contrastan con las metas de conectividad universal al 2030 de la UIT y la ONU
-  (umbral del 95 %), distinguiendo entre validación de método (pronóstico contra pronóstico)
+  (umbral del 95 %), distinguiendo entre contraste de plausibilidad (pronóstico contra pronóstico)
   y valoración normativa (pronóstico contra meta).
 
 ### 3.6.4 Herramientas
@@ -1375,7 +1379,7 @@ El desarrollo de la propuesta empleó los siguientes recursos:
   Indicators* del Banco Mundial (§3.6.1), bajo licencia abierta con atribución. Para el módulo de
   aprendizaje automático se construyó adicionalmente un conjunto de 34 766 hogares a partir de los
   microdatos ENEMDU-TIC 2022–2025 y se incorporaron las proyecciones del *World Economic Outlook*
-  del Fondo Monetario Internacional como referencia de validación externa (§4.4.5, §4.5).
+  del Fondo Monetario Internacional como referencia de comparación externa (§4.4.5).
 - **Recursos tecnológicos (software).** Python 3.12 con las bibliotecas pandas, SciPy y
   statsmodels para el procesamiento y el análisis estadístico; scikit-learn para los modelos de
   aprendizaje automático (regresión logística, bosque aleatorio y K-means); FastAPI y Uvicorn
@@ -1443,7 +1447,7 @@ descrito en §3.6:
    quintil y por etnia, tendencias históricas, matriz de correlaciones, perfil de la brecha y
    comparación regional); `ForecastService` (proyecciones con regresión lineal y suavizado de
    Holt, *backtesting*, cierre de la brecha urbano-rural, regresión múltiple explicativa y
-   validación externa contra el FMI y las metas UIT); y `MLService` (modelo de acceso por
+   contraste externo con el FMI y las metas UIT); y `MLService` (modelo de acceso por
    regresión logística y bosque aleatorio, evolución anual de los determinantes y agrupamiento
    provincial por K-means). Los tres se apoyan en el repositorio de datos y en SciPy, statsmodels
    y scikit-learn.
@@ -1508,6 +1512,7 @@ y §5.4).
 ---
 
 <!-- origen: 04-capitulo4-resultados.md -->
+
 
 # Capítulo IV — Análisis y presentación de resultados
 
@@ -1620,8 +1625,10 @@ instrucción y la provincia.
 
 ### 4.2.1 Brecha por quintil de ingreso
 
-El acceso tecnológico aumenta de manera consistente con el nivel de ingreso del hogar. En el
-acceso a internet de los hogares, el quintil más pobre (Q1) registró 50,8 % frente al 84,3 %
+El acceso de los hogares a internet, el equipamiento y la tenencia de teléfono inteligente
+aumentan de Q1 a Q5. El uso individual de internet presenta una pequeña variación entre los
+quintiles intermedios, aunque Q5 supera a Q1. En el acceso a internet de los hogares, el
+quintil más pobre (Q1) registró 50,8 % frente al 84,3 %
 del quintil más rico (Q5), una brecha de 33,5 pp y una razón de 1,7 veces (ver Tabla 2). La
 desigualdad es aún más marcada en el equipamiento tecnológico del hogar (Q1 = 11,6 %; Q5 = 57,8 %;
 razón de 5,0 veces) y en la tenencia de teléfono inteligente (razón de 2,1 veces). El
@@ -1728,9 +1735,10 @@ error que las cifras nacionales.
 
 Hay un dato que matiza el optimismo de la mejora nacional. Entre 2022 y 2025 el promedio nacional
 subió de 60,4 % a 71,3 %, pero la brecha territorial entre la provincia extrema superior y la
-inferior se amplió, de 56,5 pp en 2022 a 66,0 pp en 2025, porque Pastaza no solo no avanzó, sino
-que retrocedió (23,1 % en 2022 frente a 20,3 % en 2025). El crecimiento agregado, por tanto, puede
-coexistir con el estancamiento o el retroceso de las provincias más rezagadas.
+inferior pasó de 56,5 pp en 2022 a 66,0 pp en 2025. La estimación puntual de Pastaza bajó de
+23,1 % a 20,3 %; Guayas también presentó una baja menor (69,1 % a 68,2 %). Dado el tamaño de las
+submuestras provinciales, estas diferencias no prueban por sí solas un cambio estadísticamente
+significativo. El crecimiento agregado puede coexistir con rezagos territoriales persistentes.
 
 ### 4.2.6 Posición regional del Ecuador
 
@@ -1805,13 +1813,13 @@ porcentaje de individuos que usan internet (IT.NET.USER.ZS).
 
 ### 4.3.2 Modelo de regresión múltiple
 
-Para estimar el efecto conjunto de los factores socioeconómicos se ajustó un modelo de
+Para examinar la asociación conjunta de los factores socioeconómicos se ajustó un modelo de
 regresión lineal múltiple por mínimos cuadrados ordinarios (OLS), con el uso de internet como
 variable dependiente y el PIB per cápita, la pobreza extrema y el gasto público en educación
 como variables explicativas (n = 17 años, 2000–2024). El modelo es globalmente significativo
-y de alto poder explicativo: R² = 0,86 (R² ajustado = 0,83; *p* del modelo < 0,001), es
-decir, las tres variables en conjunto explican el 86 % de la variación histórica del uso de
-internet (ver Tabla 6).
+y tiene R² = 0,86 (R² ajustado = 0,83; *p* del modelo < 0,001). Esto indica que el
+modelo ajusta el 86 % de la variación observada del uso de internet en los 17 años
+analizados; no establece cuánto de esa variación fue causado por los predictores (Tabla 6).
 
 A nivel de coeficientes individuales, el PIB per cápita resultó positivo y significativo
 (+0,014 pp de uso de internet por cada dólar adicional de PIB per cápita; *p* = 0,012). El
@@ -1834,11 +1842,11 @@ no resultó significativa dentro del modelo (*p* = 0,37).
 indican multicolinealidad severa y valores > 5, moderada (Gujarati & Porter, 2009).
 
 El diagnóstico de multicolinealidad mediante el **factor de inflación de la varianza (VIF)**
-—anunciado en la metodología (§2.2.3, §3.6.3)— confirma la fuente de estas anomalías: la
+—anunciado en la metodología (§2.2.3, §3.6.3)— muestra una limitación importante del modelo: la
 pobreza presenta un VIF de 18,23, muy por encima del umbral de 10 que señala multicolinealidad
 severa, y el PIB per cápita un VIF de 8,46, en la zona de alerta; solo el gasto en educación
 (VIF = 5,58) se mantiene en un nivel moderado. La pobreza comparte tanta información con el resto
-de predictores —de forma destacada con el PIB per cápita y la urbanización— que su varianza
+de predictores —entre ellos el PIB per cápita— que su varianza
 estimada se infla y su coeficiente pierde precisión y significancia, pese a su fuerte asociación
 bivariada (§4.3.1). Por ello, el signo negativo del gasto en educación y la pérdida de
 significancia de la pobreza dentro del modelo deben
@@ -1848,7 +1856,7 @@ fuertemente correlacionados entre sí (por ejemplo, pobreza y urbanización pres
 *r* = −0,96)— y con las limitaciones de una serie temporal corta (17 observaciones anuales).
 En el análisis bivariado, el gasto en educación no muestra asociación significativa con el uso
 de internet (§4.3.1), por lo que su coeficiente negativo en el modelo multivariado
-probablemente refleja un artefacto estadístico antes que un efecto sustantivo. Se reporta este
+puede reflejar inestabilidad de la estimación y no debe leerse como un efecto sustantivo. Se reporta este
 hallazgo de manera transparente por exigencia de honestidad metodológica.
 
 ### 4.3.3 Contraste de la hipótesis
@@ -1862,7 +1870,7 @@ hipótesis nula**: los factores socioeconómicos se asocian de manera significat
 acceso a internet en el Ecuador.
 
 No obstante, el respaldo a la hipótesis de investigación (Hi) es parcial. Se confirma de
-forma robusta el componente referido al ingreso —mayores niveles de PIB per cápita se
+en estos datos el componente referido al PIB per cápita —mayores niveles se
 asocian con mayor acceso— y, en el análisis bivariado, el componente referido a la pobreza
 —menores niveles de pobreza se asocian con mayor acceso—. En cambio, no se confirma el
 componente referido al gasto público en educación, cuya relación no es significativa en
@@ -1949,20 +1957,22 @@ metodológico.
 Tres lecturas se desprenden de la Tabla 7. Primera, **ningún método domina**: ARIMA obtiene el
 menor MAPE en las dos series TIC de mayor crecimiento reciente (hogares con internet y teléfono
 inteligente), la regresión lineal en la serie de uso individual de internet y en la de pobreza, y
-Holt en la serie larga del Banco Mundial. Este resultado valida empíricamente la decisión de
-seleccionar el método por serie en lugar de imponer uno de forma global. Segunda, **Holt es el
-método más estable del conjunto**: nunca registra el error más alto y su MAPE se mantiene por
+Holt en la serie larga del Banco Mundial. En esta ventana de dos años, el resultado favorece
+seleccionar el método por serie; no establece cuál será superior en periodos futuros. Segunda,
+**Holt es el método más estable del conjunto**: nunca registra el error más alto y su MAPE se mantiene por
 debajo del 1,3 % en las tres series de acceso a internet; la excepción es la serie de teléfono
 inteligente, donde el salto reciente del indicador favorece a ARIMA. Tercera, **la media móvil
-confirma su función de verificación de cordura**: su MAPE es entre siete y treinta y tres veces
-mayor que el del mejor método en esas mismas series, lo esperable en un procedimiento que por
-construcción no modela tendencia, y precisamente por ello su inclusión certifica que los tres
-métodos propiamente predictivos aportan información y no ruido.
+sirve como referencia mínima**: su MAPE supera al del método recomendado en las cinco series,
+pero la diferencia varía mucho, desde 14,56 % frente a 11,11 % en pobreza hasta 9,65 % frente a
+0,29 % en uso individual de internet. Como la media móvil de ventana 3 no extrapola la tendencia,
+esta comparación ayuda a contextualizar los errores; por sí sola no demuestra la capacidad de
+generalización de los otros métodos.
 
 Los errores de la serie de pobreza nacional son de otro orden de magnitud (MAPE entre 11 % y 15 %
-en los cuatro métodos). Esto no indica una falla del procedimiento, sino una propiedad de la
-serie: la incidencia de pobreza no sigue una tendencia monótona, sino oscilaciones ligadas al
-ciclo económico, de modo que ninguna extrapolación la reproduce bien. Por esa razón las
+en los cuatro métodos). En esta ventana, ninguno predijo bien la incidencia de pobreza, cuya
+trayectoria presenta oscilaciones que una extrapolación simple puede omitir. Dos años de
+evaluación no permiten atribuir el error exclusivamente a esa característica de la serie. Por
+esa razón las
 proyecciones de pobreza se usan solo como contexto y no como base de escenarios.
 
 ### 4.4.3 Proyección de los principales indicadores y escenarios
@@ -2043,7 +2053,7 @@ no basta como evidencia de una convergencia sostenida: el cierre efectivo depend
 intervenciones de política pública dirigidas específicamente a las zonas rurales y a las provincias
 más rezagadas identificadas en §4.2.5, antes que de la sola continuación de la tendencia.
 
-### 4.4.5 Validación externa de las proyecciones
+### 4.4.5 Contraste externo de las proyecciones
 
 **Fuente de datos:** `/api/prediccion/validacion-externa`; `fmi_weo_ecuador.csv` (FMI,
 2026); metas de conectividad de la UIT y la ONU (ITU & Office of the Secretary-General's
@@ -2060,8 +2070,9 @@ gradualmente desde −2,09 % en 2025 hasta −9,09 % en 2030 (ver Tabla 9). La p
 es sistemáticamente más conservadora que la del FMI —lo esperable, dado que el método de
 ARIMA extrapola la serie histórica observada sin incorporar los supuestos de política
 económica que el FMI sí modela—, pero se mantiene en el mismo orden de magnitud y con la
-misma dirección, lo que respalda que el módulo prospectivo del sistema produce
-extrapolaciones plausibles y no artefactos del método.
+misma dirección. Esta concordancia es una comprobación contextual de plausibilidad, no una
+validación de exactitud: el pronóstico del FMI tampoco es un resultado observado y la
+diferencia entre ambos aumenta con el horizonte.
 
 > **Tabla 9.** *Proyección propia del PIB per cápita frente al World Economic Outlook del
 > FMI (USD corrientes).*
@@ -2087,12 +2098,13 @@ de 15 años y más) y del acceso de los hogares, y consideran la meta "cumplida 
 cumplida" a partir del 95 % (ITU & Office of the Secretary-General's Envoy on Technology,
 2022). El contraste arroja un resultado dual: en el **uso individual de internet**, el
 escenario tendencial del sistema (96,1 % en 2030, serie del Banco Mundial) alcanzaría el
-umbral del 95 % precisamente en 2030, por lo que el Ecuador cumpliría la meta si la
-tendencia se sostiene; en cambio, en el **acceso de los hogares**, el escenario tendencial
+umbral numérico del 95 % precisamente en 2030. La comparación es orientativa: el indicador
+del Banco Mundial se refiere a la población general y la meta a personas de 15 años o más,
+por lo que no permite declarar cumplida la meta. En el **acceso de los hogares**, el escenario tendencial
 (94,45 % en 2030) quedaría ligeramente por debajo del umbral, que se alcanzaría hacia 2031, y el
 escenario pesimista lo situaría más lejos (83,47 % en 2030). Los dos contrastes tienen naturaleza
-distinta y no deben confundirse: la comparación con el FMI valida el método, porque dos pronósticos
-independientes convergen, mientras que la meta de la UIT valora la suficiencia del ritmo, es decir,
+distinta: la comparación con el FMI contextualiza una extrapolación frente a otro pronóstico,
+mientras que la meta de la UIT ofrece un referente normativo del ritmo, es decir,
 a dónde debería llegar el país. Que el primero resulte favorable y el segundo solo parcialmente
 refuerza la conclusión de §4.4.4: la trayectoria inercial es buena, pero no basta, y menos en la
 dimensión del hogar, donde pesa la brecha territorial y rural documentada en §4.2.
@@ -2134,9 +2146,8 @@ variables puramente socioeconómicas —sin ninguna variable tecnológica— per
 correctamente a cerca de cuatro de cada cinco hogares es el hallazgo central de esta sección:
 **la condición socioeconómica del hogar contiene información suficiente para anticipar su acceso a
 internet**, lo que refuerza a escala micro el rechazo de la hipótesis nula establecido en §4.3.3.
-La equivalencia entre ambos modelos indica, además, que la
-relación es fundamentalmente aditiva y monótona: el bosque aleatorio, pese a su capacidad de
-capturar no linealidades, no supera de forma material al modelo lineal.
+El bosque aleatorio no mejora de forma apreciable la discriminación en esta partición de
+prueba. Esa similitud de desempeño no permite deducir que la relación sea aditiva o monótona.
 
 > **Tabla 10.** *Desempeño de los modelos de clasificación sobre la partición de prueba
 > (2 132 hogares, ola de julio de 2025; métricas ponderadas por factor de expansión).*
@@ -2296,8 +2307,9 @@ El agrupamiento revela tres perfiles territoriales nítidos (ver Tabla 13):
   (52,6 %) y una brecha interna de 24,0 pp, más de tres veces la del primer grupo. Su avance
   (+15,6 pp) fue algo menor.
 - **Rezago crítico** (1 provincia: Pastaza): acceso de 20,3 %, área rural de 15,6 %, la
-  brecha interna más extrema del país (56,3 pp) y, a contracorriente de todo el resto, una
-  variación **negativa** (−2,8 pp desde 2022). El algoritmo aísla a Pastaza en un grupo
+  brecha interna más extrema del país (56,3 pp) y una variación **negativa** (−2,8 pp
+  desde 2022). Guayas también registra una baja menor (−0,8 pp), pero pertenece al perfil
+  intermedio por sus otros indicadores. El algoritmo aísla a Pastaza en un grupo
   propio: su perfil no es una versión más pobre del grupo intermedio, sino un caso
   cualitativamente distinto.
 
@@ -2322,8 +2334,8 @@ pertenecen al perfil intermedio, cuyo problema característico no es el acceso u
 rezago de sus zonas rurales. La segunda es que la política pública no enfrenta un continuo
 homogéneo sino **tres problemas distintos**: mantener y universalizar en el primer grupo,
 cerrar la brecha rural interna en el segundo, e intervenir de forma integral y prioritaria
-en Pastaza, cuyo retroceso mientras el resto del país avanza (ya señalado en §4.2.5) queda
-aquí formalizado como un perfil territorial propio. Esta tipología, visualizada como mapa
+en Pastaza, cuyo bajo acceso, amplia brecha interna y retroceso quedan formalizados como un
+perfil territorial propio. Esta tipología, visualizada como mapa
 coroplético en la página *Modelo IA* del sistema, ofrece un criterio de focalización
 directamente accionable que el promedio nacional oculta.
 
@@ -2337,13 +2349,10 @@ directamente accionable que el promedio nacional oculta.
 
 Los resultados anteriores caracterizaron la brecha digital ecuatoriana en su dimensión de
 acceso a internet y equipamiento. No obstante, la evolución tecnológica reciente introduce un
-nuevo nivel de desigualdad: el acceso efectivo a las herramientas de inteligencia artificial
-(IA) generativa. En el marco de los niveles de la brecha digital (van Dijk, 2020), este acceso
-constituye una manifestación emergente del segundo nivel —las condiciones materiales y las
-habilidades para el uso de la tecnología—, en tanto las aplicaciones de IA de uso extendido
-operan mayoritariamente bajo modelos de suscripción de pago. En consecuencia, la capacidad de
-pago del hogar se convierte en una barrera estructural, análoga a la que históricamente se
-asoció con el acceso a internet.
+nueva pregunta sobre desigualdad: quién puede usar las herramientas de inteligencia artificial
+(IA) generativa y bajo qué condiciones. En el marco de los niveles de la brecha digital (van
+Dijk, 2020), el precio de las funciones de pago puede ser una barrera material. También existen
+modalidades gratuitas, por lo que el precio de una suscripción no mide el acceso total a la IA.
 
 Para dimensionar esta barrera se realizó un análisis de asequibilidad por escenarios. A
 diferencia de las secciones previas, este análisis no mide el uso observado de IA —variable no
@@ -2352,10 +2361,10 @@ ingreso per cápita mensual real de los hogares (microdatos ENEMDU-TIC de julio 
 n = 8 526 hogares, ponderado por el factor de expansión) y se contrastó con el costo de una
 suscripción mensual a un servicio de IA generativa en dos escenarios de precio: 20 USD,
 correspondiente al plan individual de referencia ChatGPT Plus (OpenAI, 2026), y 5 USD, como
-escenario de plan reducido. Como referencia de asequibilidad se adopta el umbral internacional
-de la Comisión de Banda Ancha para el Desarrollo Sostenible, que fija en el 2 % del ingreso
-mensual la frontera por debajo de la cual un servicio digital de nivel básico se considera
-asequible (Broadband Commission for Sustainable Development, 2018).
+escenario hipotético de plan reducido. La meta del 2 % de la Comisión de Banda Ancha corresponde
+al precio de un servicio de banda ancha de nivel básico como proporción del ingreso nacional bruto
+per cápita; no define la asequibilidad de una suscripción de IA según el ingreso de cada quintil
+(Broadband Commission for Sustainable Development, 2018).
 
 > **Tabla 14.** *Costo de una suscripción de IA como proporción del ingreso per cápita mensual,
 > por quintil de ingreso (Ecuador, 2025).*
@@ -2372,30 +2381,25 @@ asequible (Broadband Commission for Sustainable Development, 2018).
 cápita ponderado por el factor de expansión). Los precios de la IA constituyen supuestos de
 escenario, no valores observados.
 
-Los datos revelan una brecha de asequibilidad de cerca de diez a uno: para el quintil más pobre,
+El ejercicio muestra una diferencia de carga relativa cercana a diez a uno: para el quintil más pobre,
 una suscripción de 20 USD mensuales equivale al 29,3 % de su ingreso per cápita, frente al
-2,9 % del quintil más rico. Contrastados con el umbral del 2 % de la Comisión de Banda Ancha,
-los resultados son concluyentes: a 20 USD mensuales el costo supera dicho umbral en los cinco
-quintiles —esto es, para la totalidad de la población, incluido el quintil más rico—, de modo
-que una suscripción de IA a precio corriente no resulta asequible para ningún grupo de ingreso
-en el Ecuador. Aun en el escenario de precio reducido (5 USD), el costo permanece por encima
-del umbral de asequibilidad para los tres quintiles de menores ingresos.
+2,9 % del quintil más rico. En el escenario de 5 USD, las proporciones serían 7,3 % y 0,7 %,
+respectivamente. Estos cocientes comparan un precio individual con el ingreso per cápita medio
+de cada quintil; no permiten afirmar qué proporción de hogares podría pagar el servicio ni
+establecer un umbral oficial de asequibilidad para la IA.
 
-Este hallazgo cobra mayor relevancia al vincularlo con el modelo predictivo del acceso a nivel de
-hogar de §4.5. Los hogares que dicho modelo identifica como estructuralmente excluidos del acceso
-a internet —caracterizados por menor ingreso, menor nivel educativo y residencia rural— son,
-en su mayoría, los mismos para los que la adopción de IA resulta económicamente inviable. La
-desigualdad no se limita, por tanto, a reproducirse en la nueva capa tecnológica, sino que
-tiende a agravarse: un mismo hogar acumula la exclusión del acceso a internet y la exclusión
-del acceso a las herramientas de IA, configurando un fenómeno de doble exclusión digital.
+El modelo de §4.5 identifica asociaciones entre ingreso, educación, residencia y acceso a
+internet. Es plausible que esas condiciones influyan también en la contratación de servicios
+de IA de pago, pero la ENEMDU no pregunta por uso ni gasto en IA. Estos datos no permiten
+identificar hogares con ambas formas de exclusión ni cuantificar una eventual doble exclusión.
 
 Este análisis es prospectivo y de escenario, y no responde a ninguno de los objetivos específicos
 del estudio: proyecta sus hallazgos hacia una desigualdad emergente. Sus resultados dependen de
 supuestos de precio que pueden variar —la tendencia a la baja de los costos podría atenuar la
-brecha— y comparan el costo de una suscripción individual con el ingreso per cápita del hogar. Con
-esas salvedades, el anclaje en la distribución real del ingreso permite sostener que, a los precios
-vigentes, el acceso a la IA generativa reproduciría, y probablemente intensificaría, el patrón de
-estratificación socioeconómica documentado a lo largo del capítulo. Por su carácter exploratorio,
+brecha— y comparan el costo de una suscripción individual con el ingreso per cápita del hogar.
+La distribución del ingreso permite mostrar cuánto pesaría esa suscripción bajo los supuestos
+elegidos; la existencia y magnitud de una brecha de uso de IA quedan como preguntas empíricas
+abiertas. Por su carácter exploratorio,
 esta proyección no se incorpora a la discusión por objetivos de §4.8 y se retoma entre las líneas
 de investigación futura (§5.4).
 
@@ -2445,7 +2449,7 @@ muestran que el crecimiento agregado puede coexistir con el estancamiento de las
 rezagadas. La tipología territorial obtenida por aprendizaje no supervisado (§4.6) precisa
 este diagnóstico: las 24 provincias no forman un continuo homogéneo sino tres perfiles
 cualitativamente distintos —conectividad alta con área rural integrada, conectividad media con
-rezago rural marcado, y el rezago crítico de Pastaza, que retrocede mientras el resto avanza—.
+rezago rural marcado, y el rezago crítico de Pastaza, que presenta el mayor retroceso—.
 Este hallazgo dialoga con Vicente y López (2011), quienes advirtieron que la brecha regional no
 se reduce a la dicotomía urbano-rural: en efecto, el rasgo que separa a los dos grupos
 mayoritarios no es su nivel de acceso urbano —relativamente alto en ambos— sino la integración
@@ -2473,26 +2477,20 @@ asociación significativa. Reportar este resultado de forma transparente, en lug
 es coherente con la exigencia de honestidad metodológica y con la advertencia, recurrente en
 la literatura, de no confundir asociación con causalidad.
 
-El modelo predictivo a nivel de hogar (§4.5) refuerza esta conclusión desde un diseño que
-supera precisamente las dos debilidades del análisis agregado —la serie corta y la
-multicolinealidad—, al trabajar con 8 526 hogares individuales de la ola de 2025 (y 34 766 en
-el conjunto 2022–2025). Que un clasificador alimentado exclusivamente con variables
-socioeconómicas alcance un AUC cercano a 0,80 demuestra que la condición socioeconómica del
-hogar contiene información suficiente para anticipar su acceso a internet, lo que constituye
-una confirmación independiente —a otra escala y con otra técnica— del rechazo de la hipótesis
-nula. Los determinantes identificados (ingreso per cápita, nivel de instrucción del jefe de
-hogar, composición del hogar) coinciden con los que Botello-Peñaloza (2015) halló con un
-modelo logit sobre los microdatos de 2013, lo que indica que la estructura de la exclusión ha
-permanecido estable durante más de una década, y con el peso del ingreso y del capital humano
-que Chinn y Fairlie (2007) documentan entre países. La práctica equivalencia entre la
-regresión logística y el bosque aleatorio (AUC de 0,795 frente a 0,797) aporta, además, un
-matiz metodológico relevante: la relación entre condición socioeconómica y acceso es
-esencialmente aditiva y monótona, sin interacciones complejas que el modelo lineal no capture
-(James et al., 2021). Finalmente, la caída monótona del AUC entre 2022 y 2025 (de 0,834 a
-0,795) admite una lectura sustantiva coherente con Cruz-Jesus et al. (2016), quienes
-documentaron la reducción gradual —sin desaparición— de la brecha educativa digital en Europa:
-a medida que el acceso se masifica, pierde estratificación socioeconómica; la desigualdad no
-desaparece, pero se atenúa en el margen.
+El modelo predictivo a nivel de hogar (§4.5) aporta una perspectiva complementaria a la
+serie agregada: trabaja con 8 526 hogares de la ola de 2025 (y 34 766 en el conjunto
+2022–2025), aunque sus predictores también pueden estar correlacionados. Un AUC cercano a
+0,80 indica capacidad de discriminación en la partición de prueba con variables
+socioeconómicas; no constituye por sí mismo una prueba independiente de la hipótesis
+estadística sobre la serie agregada. Ingreso, instrucción del jefe de hogar y composición
+figuran entre los predictores destacados, en línea con los factores estudiados por
+Botello-Peñaloza (2015) en microdatos de 2013 y por Chinn y Fairlie (2007) entre países.
+Esa coincidencia no demuestra estabilidad de los efectos durante una década. La regresión
+logística y el bosque aleatorio obtienen AUC similares (0,795 y 0,797); esa similitud tampoco
+permite descartar interacciones o relaciones no lineales. Finalmente, el AUC cae de 0,834 en
+2022 a 0,795 en 2025. Esto puede ser compatible con una menor diferenciación socioeconómica
+del acceso, pero también depende de la prevalencia de la clase y de la composición de cada
+ola; no permite atribuir por sí solo la caída a un cambio estructural.
 
 ### 4.8.4 Sobre las proyecciones (OE4)
 
@@ -2508,20 +2506,15 @@ CEPAL (2018, 2025), que insisten en que cerrar la brecha requiere intervención 
 tecnología. El aporte del componente prospectivo es traducir esa observación teórica en una
 implicación de política verificable con los datos del país.
 
-La validación externa (§4.4.5) fortalece la credibilidad de estas extrapolaciones por dos
-vías complementarias. Por un lado, la proyección propia del PIB per cápita converge con el
-pronóstico independiente del FMI (diferencia absoluta promedio de 5,97 % en 2025–2030), lo que
-indica que el módulo prospectivo no produce artefactos del método sino trayectorias del mismo
-orden que las de un organismo especializado; la ligera posición conservadora de la proyección
-propia es coherente con su naturaleza puramente extrapolativa. Por otro lado, el contraste con
-las metas de conectividad universal al 2030 de la UIT y la ONU arroja un resultado dual que
-enriquece la lectura de política: el uso individual de internet alcanzaría el umbral del 95 %
-justo en 2030, pero el acceso de los hogares quedaría ligeramente por debajo (94,45 %), y no lo alcanzaría
-hasta cerca de 2031. Esta asimetría entre persona y hogar es consistente con el peso de la
-brecha territorial y rural documentada en §4.2 y §4.6: las personas pueden conectarse por vías
-individuales (datos móviles) antes de que sus hogares dispongan de una conexión fija, de modo
-que la meta más exigente —y la que mejor refleja la infraestructura— sigue requiriendo
-intervención deliberada.
+El contraste externo (§4.4.5) sitúa las extrapolaciones en dos contextos. La proyección
+propia del PIB per cápita tiene la misma dirección que la del FMI, con una diferencia absoluta
+promedio de 5,97 % en 2025–2030; la distancia creciente impide tratar esa coincidencia como
+validación predictiva. Frente a las metas de conectividad de la UIT y la ONU, el indicador
+general de uso individual del Banco Mundial superaría el 95 % en 2030, mientras que el acceso
+de los hogares quedaría en 94,45 % y alcanzaría ese umbral hacia 2031. La comparación del uso
+individual es orientativa porque la meta se refiere a personas de 15 años o más. Además, la
+diferencia entre uso individual y acceso del hogar no identifica por sí sola la tecnología de
+conexión ni su causa territorial; ambas requieren datos adicionales.
 
 ### 4.8.5 Sobre el producto tecnológico del proyecto integrador
 
@@ -2564,6 +2557,7 @@ futuros orientados a despliegue institucional.
 
 <!-- origen: 05-capitulo5-conclusiones.md -->
 
+
 # Capítulo V — Conclusiones y recomendaciones
 
 ## 5.1 Conclusiones
@@ -2589,12 +2583,13 @@ los hogares de jefatura masculina en el acceso del hogar (5,4 pp) pero favorable
 el uso individual de internet. El perfil del excluido digital corresponde a quienes acumulan
 desventajas —hogares rurales, del quintil más pobre, indígenas y con bajo nivel de instrucción— y
 se reproduce en el territorio: la brecha entre la provincia más conectada (Azuay) y la menos
-conectada (Pastaza) alcanza 66,0 pp e incluso se amplió entre 2022 y 2025. La tipología
+conectada (Pastaza) alcanza 66,0 pp en las estimaciones puntuales de 2025 y supera la de 2022; el cambio requiere cautela por el tamaño de las submuestras. La tipología
 territorial construida por aprendizaje no supervisado precisa ese diagnóstico al identificar tres
 perfiles provinciales cualitativamente distintos: diez provincias de conectividad alta con área
 rural integrada, trece de conectividad media cuyo problema característico es el rezago de sus
-zonas rurales internas, y el caso crítico de Pastaza, único territorio que retrocede mientras el
-resto avanza. En el plano regional, el Ecuador queda rezagado frente a sus pares en uso de
+zonas rurales internas, y el caso crítico de Pastaza, con el mayor descenso estimado y la menor
+conectividad. Guayas también registra un descenso puntual menor entre 2022 y 2025. En el plano
+regional, el Ecuador queda rezagado frente a sus pares en uso de
 internet. Se concluye que el crecimiento agregado del acceso convive con desigualdades
 estructurales persistentes y que la política pública no enfrenta un continuo homogéneo, sino tres
 problemas territoriales distintos.
@@ -2606,10 +2601,11 @@ internet. El uso de internet correlaciona de forma muy fuerte y positiva con el 
 (*r* = 0,93) y negativa con la pobreza (*r* = −0,71), y el modelo de regresión múltiple es
 globalmente significativo (R² = 0,86; *p* < 0,001), con el PIB per cápita como único predictor
 individual significativo en el sentido esperado. El respaldo a la hipótesis de investigación es,
-en el plano agregado, parcial: se confirma el papel del ingreso, mientras que el efecto de la
-pobreza pierde significancia en el modelo multivariado y el del gasto en educación no se confirma,
-ambos atribuibles a la multicolinealidad y a la brevedad de la serie. El modelo de aprendizaje
-automático a nivel de hogar confirma la relación de forma independiente y a otra escala: con
+en el plano agregado, parcial: se observa una asociación positiva con el PIB per cápita, mientras
+que la pobreza pierde significancia en el modelo multivariado y el gasto en educación presenta
+un signo contrario al esperado. La multicolinealidad y la brevedad de la serie limitan la
+interpretación de esos coeficientes. El modelo de aprendizaje automático a nivel de hogar aporta
+evidencia complementaria a otra escala: con
 variables exclusivamente socioeconómicas —ingreso per cápita, instrucción del jefe de hogar y
 composición del hogar— los clasificadores anticipan el acceso a internet de un hogar con un AUC
 cercano a 0,80, y la jerarquía de esos determinantes se mantiene estable en las cuatro olas
@@ -2619,17 +2615,18 @@ asocian de forma significativa con el acceso tecnológico, sin que eso autorice 
 causalidad.
 
 **C4 (cumplimiento del OE4 — futuro).** El objetivo de proyectar la evolución del acceso y estimar
-el horizonte de cierre de la brecha se cumplió con un procedimiento validado: el suavizado
+el horizonte de cierre de la brecha se cumplió con un procedimiento evaluado retrospectivamente: el suavizado
 exponencial doble de Holt como método central, la regresión lineal (OLS) y ARIMA como contrastes
 independientes, y selección del método por serie según el menor MAPE en una validación
 retrospectiva de dos años (§4.4.2). De mantenerse las tendencias, los indicadores de acceso
 continuarían creciendo hacia 2030: el uso de internet por encima del 95 % y el acceso de los
 hogares en torno al 94,5 % en el escenario tendencial, con los tres métodos convergiendo en un
-rango estrecho. La validación externa respalda la plausibilidad de esas proyecciones —la
-trayectoria propia del PIB per cápita converge con el pronóstico independiente del FMI, con una
-diferencia absoluta promedio de 5,97 %— y, al mismo tiempo, califica su suficiencia frente a las
-metas de conectividad universal de la UIT y la ONU: el uso individual alcanzaría el umbral del
-95 % en 2030, pero el acceso de los hogares quedaría por debajo. El horizonte de cierre de la
+rango estrecho. Como contraste externo, la trayectoria propia del PIB per cápita mantiene la
+dirección del pronóstico del FMI, con una diferencia absoluta promedio de 5,97 % que aumenta
+hacia 2030; esta comparación entre pronósticos no valida su exactitud. Frente a las metas de
+conectividad universal de la UIT y la ONU, la serie del Banco Mundial superaría el umbral
+numérico del 95 % en 2030, pero su población de referencia difiere de la meta para personas de
+15 años o más; el acceso de los hogares quedaría por debajo. El horizonte de cierre de la
 brecha urbano-rural, en cambio, resulta lejano e incierto, porque la tendencia de reducción no es
 significativa y su extrapolación sitúa el cierre teórico muy lejos de cualquier horizonte de
 planificación. Se concluye que la brecha territorial no se cerraría por la sola continuación de la
@@ -2741,12 +2738,11 @@ perfil de cada territorio.
 |---|---|---|---|
 | Conectividad alta | 10 | Acceso urbano y rural relativamente integrados (brecha U-R ≈ 7 pp) | Universalizar el tramo final y consolidar el segundo nivel de brecha: habilidades y usos digitales, calidad y asequibilidad del servicio. |
 | Conectividad media / rezago rural | 13 | Acceso urbano aceptable pero área rural rezagada (brecha U-R ≈ 24 pp) | Extensión de infraestructura de banda ancha fija a las parroquias rurales; subsidio focalizado a hogares rurales de bajo ingreso. |
-| Rezago crítico | 1 (Pastaza) | Acceso muy bajo y en retroceso; brecha U-R extrema (56 pp) | Intervención integral y prioritaria (infraestructura troncal + última milla + asequibilidad), con seguimiento específico por su tendencia negativa. |
+| Rezago crítico | 1 (Pastaza) | Menor acceso y descenso puntual estimado; brecha U-R extrema (56 pp) | Intervención integral y prioritaria (infraestructura troncal + última milla + asequibilidad), con seguimiento específico. |
 
-*Nota.* Elaboración propia a partir de los perfiles de §4.6. La estrategia asume que la
-focalización por perfil es más costo-eficiente que una asignación uniforme, dado que el
-problema característico difiere entre grupos (universalización vs. brecha rural interna vs.
-rezago estructural).
+*Nota.* Elaboración propia a partir de los perfiles de §4.6. La focalización por
+perfil responde a diferencias observadas entre grupos; su costo-eficiencia debe
+evaluarse antes de aplicarla.
 
 **A la academia.** Extender el modelado a nivel de hogar iniciado en este estudio hacia diseños
 longitudinales de panel que sigan a los mismos hogares en el tiempo y permitan aproximarse a
@@ -2776,11 +2772,10 @@ artefacto académico reproducible a herramienta institucional de consulta y apoy
 - Incorporación de la calidad del servicio (velocidad, asequibilidad) y de las habilidades y
   usos digitales, para abordar el segundo y tercer nivel de la brecha.
 - Medición del acceso efectivo a las herramientas de inteligencia artificial generativa. El
-  análisis de asequibilidad por escenarios de §4.7 muestra que, a los precios vigentes, una
-  suscripción mensual representa entre el 29,3 % del ingreso per cápita en el quintil más pobre y
-  el 2,9 % en el más rico, por encima del umbral de asequibilidad del 2 % en los cinco quintiles.
-  Confirmar o descartar esa barrera exige incorporar a las encuestas de hogares preguntas sobre uso
-  de IA, hoy inexistentes en la ENEMDU.
+  análisis de escenarios de §4.7 muestra que una suscripción hipotética de 20 USD mensuales
+  equivaldría al 29,3 % del ingreso per cápita medio del quintil más pobre y al 2,9 % del más
+  rico. La ENEMDU no permite medir uso de IA ni establecer si ese costo impide su adopción;
+  futuras encuestas deberían incluir preguntas sobre uso, modalidad gratuita o de pago y gasto.
 - Evaluación del impacto de las políticas públicas de conectividad sobre el cierre efectivo de
   las brechas identificadas.
 
@@ -2789,13 +2784,14 @@ artefacto académico reproducible a herramienta institucional de consulta y apoy
 
 <!-- origen: 06-referencias.md -->
 
+
 # Referencias
 
 Banco Mundial. (2024). *Economía digital para América Latina y el Caribe: Diagnóstico de país, Ecuador*. https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099028101262416449
 
 Banco Mundial. (2026). *World Development Indicators* [Conjunto de datos]. https://data.worldbank.org/indicator
 
-Botello-Peñaloza, H. A. (2015). Determinantes del acceso al internet: Evidencia de los hogares del Ecuador. *Entramado, 11*(2), 12–19. https://doi.org/10.18041/entramado.2015v11n2.22205
+Botello-Peñaloza, H. A. (2015). Determinantes del acceso al internet: Evidencia de los hogares del Ecuador. *Entramado, 11*(2), 12–19. https://dialnet.unirioja.es/descarga/articulo/5466451.pdf
 
 Breiman, L. (2001). Random forests. *Machine Learning, 45*(1), 5–32. https://doi.org/10.1023/A:1010933404324
 
@@ -2813,19 +2809,19 @@ Comisión Económica para América Latina y el Caribe. (2018). *Estado de la ban
 
 Comisión Económica para América Latina y el Caribe. (2025). *Superar las trampas del desarrollo de América Latina y el Caribe en la era digital: El potencial transformador de las tecnologías digitales y la inteligencia artificial* (LC/CMSI.9/3/Rev.1). Naciones Unidas. https://www.cepal.org/es/publicaciones/80841-superar-trampas-desarrollo-america-latina-caribe-la-era-digital-potencial
 
-Constitución de la República del Ecuador. (2008). Registro Oficial 449 de 20 de octubre de 2008.
+Constitución de la República del Ecuador. (2008). Registro Oficial 449 de 20 de octubre de 2008. https://www.asambleanacional.gob.ec/sites/default/files/constituciondelarepublicadelecuador-incluyereformas-consultapopular7demayo.pdf
 
 Cruz-Jesus, F., Vicente, M. R., Bacao, F., & Oliveira, T. (2016). The education-related digital divide: An analysis for the EU-28. *Computers in Human Behavior, 56*, 72–82. https://doi.org/10.1016/j.chb.2015.11.027
 
 De La Hoz-Rosales, B., Camacho Ballesta, J. A., Tamayo-Torres, I., & Buelvas-Ferreira, K. (2019). Effects of information and communication technology usage by individuals, businesses, and government on human development: An international analysis. *IEEE Access, 7*, 129225–129243. https://doi.org/10.1109/ACCESS.2019.2939404
 
-Draper, N. R., & Smith, H. (1998). *Applied regression analysis* (3.ª ed.). Wiley.
+Draper, N. R., & Smith, H. (1998). *Applied regression analysis* (3.ª ed.). Wiley. https://doi.org/10.1002/9781118625590
 
 Ferreira, G. O., Ravazzi, C., Dabbene, F., Calafiore, G. C., & Fiore, M. (2023). Forecasting network traffic: A survey and tutorial with open-source comparative evaluation. *IEEE Access, 11*, 6018–6044. https://doi.org/10.1109/ACCESS.2023.3236261
 
 Fondo Monetario Internacional. (2026). *World Economic Outlook database: Abril de 2026* [Conjunto de datos]. https://data.imf.org/Datasets/WEO
 
-Gujarati, D. N., & Porter, D. C. (2009). *Basic econometrics* (5.ª ed.). McGraw-Hill.
+Gujarati, D. N., & Porter, D. C. (2009). *Basic econometrics* (5.ª ed.). McGraw-Hill. https://search.worldcat.org/title/Basic-econometrics/oclc/610776961
 
 Hani'Ah, M., Putri, I. K., & Ririd, A. R. T. H. (2021). Parameter optimization of Holt–Winters exponential smoothing using golden section method for predicting Indonesian car sales. En *2021 International Conference on Electrical and Information Technology (IEIT)* (pp. 21–26). IEEE. https://doi.org/10.1109/IEIT53149.2021.9587379
 
@@ -2845,7 +2841,7 @@ Instituto Nacional de Estadística y Censos. (2025b). *Tecnologías de la Inform
 
 International Telecommunication Union & Office of the Secretary-General's Envoy on Technology. (2022). *Achieving universal and meaningful digital connectivity: Setting a baseline and targets for 2030*. https://www.itu.int/itu-d/meetings/statistics/wp-content/uploads/sites/8/2022/04/UniversalMeaningfulDigitalConnectivityTargets2030.pdf
 
-International Telecommunication Union. (2023). *Measuring digital development: Facts and figures 2023*. https://www.itu.int/en/ITU-D/Statistics/Pages/facts/default.aspx
+International Telecommunication Union. (2023). *Measuring digital development: Facts and figures 2023*. https://www.itu.int/itu-d/reports/statistics/facts-figures-2023/
 
 James, G., Witten, D., Hastie, T., & Tibshirani, R. (2021). *An introduction to statistical learning: With applications in R* (2.ª ed.). Springer. https://doi.org/10.1007/978-1-0716-1418-1
 
@@ -2857,11 +2853,11 @@ Li, X. (2013). Comparison and analysis between Holt exponential smoothing and Br
 
 Liborio, M. P., Ekel, P. Y., De Mello Lyrio, R., Bernardes, P., Soares, G. L., & Machado-Coelho, T. M. (2020). Structural equation modeling applied to internet consumption forecast in Brazil. *IEEE Access, 8*, 161816–161824. https://doi.org/10.1109/ACCESS.2020.3016286
 
-MacQueen, J. (1967). Some methods for classification and analysis of multivariate observations. En L. M. Le Cam & J. Neyman (Eds.), *Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability* (Vol. 1, pp. 281–297). University of California Press.
+MacQueen, J. (1967). Some methods for classification and analysis of multivariate observations. En L. M. Le Cam & J. Neyman (Eds.), *Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability* (Vol. 1, pp. 281–297). University of California Press. https://projecteuclid.org/euclid.bsmsp/1200512992
 
-Martin, R. C. (2017). *Clean architecture: A craftsman's guide to software structure and design*. Prentice Hall.
+Martin, R. C. (2017). *Clean architecture: A craftsman's guide to software structure and design*. Prentice Hall. https://www.pearson.com/en-us/subject-catalog/p/Martin-Clean-Architecture-A-Craftsman-s-Guide-to-Software-Structure-and-Design/P200000009528
 
-Ministerio de Telecomunicaciones y de la Sociedad de la Información. (2022). *Agenda de Transformación Digital del Ecuador 2022–2025*. https://www.telecomunicaciones.gob.ec/wp-content/uploads/2022/08/Agenda-transformacion-digital-2022-2025.pdf
+Ministerio de Telecomunicaciones y de la Sociedad de la Información. (2022). *Agenda de Transformación Digital del Ecuador 2022–2025*. https://dnpse.gobiernoelectronico.gob.ec/tipologias/observatorio/wp-content/uploads/2022/09/Agenda-transformacion-digital-2022-2025.pdf
 
 Mocnik, D., & Sirec, K. (2010). The determinants of Internet use controlling for income level: Cross-country empirical evidence. *Information Economics and Policy, 22*(3), 243–256. https://doi.org/10.1016/j.infoecopol.2010.01.002
 
@@ -2879,7 +2875,7 @@ OpenAI. (2026). *ChatGPT pricing* [plan Plus, 20 USD al mes]. Recuperado el 24 d
 
 Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830. https://jmlr.org/papers/v12/pedregosa11a.html
 
-Pressman, R. S., & Maxim, B. R. (2015). *Software engineering: A practitioner's approach* (8.ª ed.). McGraw-Hill Education.
+Pressman, R. S., & Maxim, B. R. (2015). *Software engineering: A practitioner's approach* (8.ª ed.). McGraw-Hill Education. https://glencoe.mheducation.com/sites/0078022126/information_center_view0/table_of_contents.html
 
 Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. *Journal of Computational and Applied Mathematics, 20*, 53–65. https://doi.org/10.1016/0377-0427(87)90125-7
 
@@ -2889,9 +2885,9 @@ Saputra, N. D., Aziz, A., & Harjito, B. (2016). Parameter optimization of Brown'
 
 Scheerder, A., van Deursen, A. J. A. M., & van Dijk, J. A. G. M. (2017). Determinants of Internet skills, uses and outcomes. A systematic review of the second- and third-level digital divide. *Telematics and Informatics, 34*(8), 1607–1624. https://doi.org/10.1016/j.tele.2017.07.007
 
-Universidad Laica "Eloy Alfaro" de Manabí. (s. f.). *Ingeniería en Sistemas* [Colección del repositorio institucional]. Repositorio Digital ULEAM. https://repositorio.uleam.edu.ec/handle/123456789/17
+Universidad Laica Eloy Alfaro de Manabí. (s. f.). *Ingeniería en Sistemas* [Colección del repositorio institucional]. Repositorio Digital ULEAM. https://repositorio.uleam.edu.ec/handle/123456789/17
 
-van Dijk, J. A. G. M. (2020). *The digital divide*. Polity Press.
+van Dijk, J. A. G. M. (2020). *The digital divide*. Polity Press. https://search.worldcat.org/title/The-digital-divide/oclc/1105751497
 
 Veintimilla Rojas, C. M. (2025). *Análisis del gobierno electrónico y la brecha tecnológica en el Ecuador* [Tesis de grado, Universidad Técnica Particular de Loja]. Repositorio Institucional UTPL. https://dspace.utpl.edu.ec/handle/29.500.19856/73447
 
@@ -2903,6 +2899,7 @@ Wickham, H. (2014). Tidy data. *Journal of Statistical Software, 59*(10), 1–23
 ---
 
 <!-- origen: 07-anexos.md -->
+
 
 # Anexos
 
