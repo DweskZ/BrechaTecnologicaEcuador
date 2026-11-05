@@ -150,7 +150,7 @@ ejemplo, un tabulado del INEC en formato ancho como:
 
 ```
 Encuesta | Periodo | Indicador            | Total | Urbana | Rural
-ENEMDU   | jul-25  | Hogares con internet | 71,3  | 64,3   | 48,3
+ENEMDU   | jul-25  | Hogares con internet | 71,3  | 76,6   | 58,7
 ```
 
 se transforma en el formato largo utilizado por el sistema:
@@ -158,8 +158,8 @@ se transforma en el formato largo utilizado por el sistema:
 ```
 indicador,anio,area,valor,fuente
 Hogares con acceso a internet (%),2025,Total,71.3,INEC-ENEMDU-TIC
-Hogares con acceso a internet (%),2025,Urbana,64.3,INEC-ENEMDU-TIC
-Hogares con acceso a internet (%),2025,Rural,48.3,INEC-ENEMDU-TIC
+Hogares con acceso a internet (%),2025,Urbana,76.6,INEC-ENEMDU-TIC
+Hogares con acceso a internet (%),2025,Rural,58.7,INEC-ENEMDU-TIC
 ```
 
 El resultado son cinco datasets analíticos consolidados en `data/processed/` —indicadores

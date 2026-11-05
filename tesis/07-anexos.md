@@ -12,7 +12,7 @@
   `GET /api/analisis/brecha-provincia`.
 - **Anexo G — Capturas del dashboard.** Figuras de las 7 páginas analíticas del sistema en
   ejecución (`frontend`, backend en `http://127.0.0.1:8000`), capturadas el 2 y el 5 de julio
-  de 2026. Estas capturas sustentan las Figuras 1–6 del Capítulo IV y muestran los mismos
+  de 2026. Estas capturas sustentan los resultados del Capítulo IV y muestran los mismos
   valores citados en el cuerpo del documento (p. ej. r = 0,927 en Correlaciones; R² = 0,862 en
   Proyecciones; AUC = 0,795 en Modelo IA).
 
