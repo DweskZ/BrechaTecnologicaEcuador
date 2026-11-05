@@ -1731,7 +1731,11 @@ rurales de provincias amazónicas y de la sierra central.
 2025). El ranking completo de las 24 provincias se presenta en el Anexo F. Las estimaciones
 provinciales se basan en submuestras de menor tamaño (del orden de 100 a 160 hogares por
 provincia, y menos en el corte rural), por lo que deben interpretarse con mayor margen de
-error que las cifras nacionales.
+error que las cifras nacionales. En Pastaza, siete hogares rurales de un mismo sector censal, todos
+sin internet, concentran el 67,2 % del peso rural de la provincia: sin ponderar, el 62,0 % de los
+hogares rurales muestreados tiene acceso, y al excluir ese sector la estimación provincial sería de
+52,9 %. Por ello, la cifra de Pastaza y la brecha territorial de 66,0 pp se leen como una cota
+superior sensible al diseño muestral.
 
 Hay un dato que matiza el optimismo de la mejora nacional. Entre 2022 y 2025 el promedio nacional
 subió de 60,4 % a 71,3 %, pero la brecha territorial entre la provincia extrema superior y la
@@ -1948,7 +1952,10 @@ celda reporta MAE / MAPE; *n* es el número de observaciones anuales de la serie
 en las unidades de cada serie y el MAPE en porcentaje. El método recomendado es el de menor MAPE;
 el orden ARIMA seleccionado por criterio de información de Akaike fue (0,2,1) en las cinco series.
 La media móvil de ventana 3 se reporta como verificación de cordura y no como contraste
-metodológico.
+metodológico. Los parámetros de Holt estimados por máxima verosimilitud quedaron en la frontera de
+su rango (β = 0 en las cinco series; α = 1 en tres de ellas, α = 0 en personas que usan internet y
+α = 0,86 en pobreza), un efecto de la brevedad de las series que justifica contrastar Holt con OLS
+y ARIMA.
 
 > **Figura 4.** *Uso de internet: contraste entre los métodos de pronóstico y su error de validación.* *Nota. Elaboración propia a partir de `GET /api/prediccion/personas_internet`.*
 

@@ -922,7 +922,8 @@ sierra central.
 *Nota.* Elaboración propia a partir de la re-agregación de microdatos ENEMDU-TIC (INEC, 2025b). U-R = urbano-rural; pp = puntos porcentuales. Las estimaciones
 provinciales se basan en submuestras de menor tamaño (del orden de 100 a 160 hogares por
 provincia, y menos en el corte rural), por lo que deben interpretarse con mayor margen de
-error que las cifras nacionales.
+error que las cifras nacionales. En Pastaza, un solo sector censal concentra el 67,2 % del peso
+rural; sin él, la provincia tendría 52,9 %, así que los 66,0 pp son una cota superior.
 
 Hay un dato que matiza el optimismo de la mejora nacional. Entre 2022 y 2025 el promedio nacional
 subió de 60,4 % a 71,3 %, pero la brecha territorial entre la provincia extrema superior y la
@@ -1074,7 +1075,7 @@ resultado completo.
 (`GET /api/prediccion/{serie}`, campo `validacion`) sobre los datos de `data/processed/`. Cada
 celda reporta MAE / MAPE; *n* es el número de observaciones anuales de la serie. El MAE se expresa
 en las unidades de cada serie y el MAPE en porcentaje. El método recomendado es el de menor MAPE;
-el orden ARIMA seleccionado por criterio de información de Akaike fue (0,2,1) en las cinco series.
+los parámetros de Holt quedaron en la frontera (β = 0 en las cinco series; α = 1 en tres).
 La media móvil de ventana 3 se reporta como verificación de cordura y no como contraste
 metodológico.
 
