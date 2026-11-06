@@ -95,11 +95,10 @@ Esta corrección está incorporada en los archivos de primera revisión del tuto
 ## Resultado
 
 El texto académico está consolidado. La versión que cumple el límite de 70 hojas es
-`TESIS-68-PAGINAS.docx` y `TESIS-68-PAGINAS.pdf`, generada desde
+`TESIS-APA7-70.docx` y `TESIS-APA7-70.pdf`, generada desde
 `TESIS-APA7-70.md`. El PDF tiene **70 páginas en total**, incluidas portada,
-índice, resumen, 11 tablas, tres figuras y referencias. La versión amplia
-`TESIS-ACTUALIZADA` (124 páginas)
-queda solo como referencia de revisión.
+índice, resumen, 12 tablas, tres figuras y referencias. La versión amplia se
+regenera desde los capítulos sueltos con `TESIS_APA70=0 TESIS_COMPACTO=0`.
 Esta versión es apta para revisión del tutor, pero requiere completar y aprobar los
 preliminares institucionales antes de la entrega formal.
 
@@ -188,7 +187,6 @@ Verificaciones de esta revisión:
 - Las referencias cruzadas `§x.y` de los tres capítulos y de la versión de entrega
   resuelven a secciones existentes.
 - `TESIS-APA7-70.docx` / `.pdf` regenerados: **70 páginas**, dentro del límite.
-  `TESIS-68-PAGINAS` se mantiene como copia idéntica de esa compilación.
 
 Los anexos extensos se conservan en la versión amplia. Si ULEAM exige un único
 archivo autocontenido, habrá que seleccionar los anexos imprescindibles e

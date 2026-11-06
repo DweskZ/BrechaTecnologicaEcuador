@@ -8,6 +8,9 @@ __pycache__/
 tesis/TESIS.docx
 tesis/render_apa70/
 
+# Archivos de bloqueo de Microsoft Office
+~$*
+
 # Archivos temporales de herramientas locales
 .superpowers/
 .atl/

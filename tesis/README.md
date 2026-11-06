@@ -43,12 +43,12 @@ Leyenda: 🟢 listo para refinar · 🟡 estructura puesta, falta contenido/dato
 
 ### Generar los documentos
 
-Para la primera revisión del tutor, usar `TESIS-PRIMERA-REVISION-CON-ENLACES.docx` y
-`TESIS-PRIMERA-REVISION-CON-ENLACES.pdf`, generados desde `TESIS-APA7-70.md` con el nombre del tutor
-actualizado y 70 páginas. La fuente Markdown actual contiene 12 tablas y tres figuras.
-Los archivos anteriores `TESIS-APA7-70.docx` / `.pdf` se conservan como referencia histórica.
-`TESIS-68-PAGINAS.docx` / `.pdf` se conserva por compatibilidad con entregas anteriores y
-contiene la misma compilación.
+La fuente única de la versión de entrega es `TESIS-APA7-70.md` (12 tablas, tres figuras).
+`TESIS-APA7-70.docx` / `.pdf` se regeneran desde ella con `generar_word.py` y `exportar_pdf.py`
+(LibreOffice) y tienen 70 páginas. `TESIS-PRIMERA-REVISION-CON-ENLACES.docx` / `.pdf` es la
+exportación desde Word enviada a la primera revisión del tutor; no se regenera automáticamente,
+por lo que debe volver a exportarse desde Word después de cada cambio en el Markdown.
+La versión extensa (capítulos sueltos) se genera con `TESIS_APA70=0 TESIS_COMPACTO=0`.
 
 ```bash
 # Versión de entrega APA 7 (<= 70 páginas); es el modo por defecto.
