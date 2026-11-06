@@ -1,6 +1,6 @@
 # Resumen
 
-Esta investigación examinó la relación entre condiciones socioeconómicas y acceso a recursos tecnológicos en Ecuador. Se integraron series oficiales del INEC y del Banco Mundial en un estudio cuantitativo, no experimental y longitudinal, con análisis descriptivo, correlacional y prospectivo. Se entrenaron modelos de clasificación con 34 766 hogares de la ENEMDU-TIC 2022–2025 y se agruparon las 24 provincias según su perfil de acceso. El acceso a internet de los hogares aumentó de 32,4 % en 2014 a 71,3 % en 2025, pero la brecha urbano-rural fue de 17,9 puntos porcentuales. La diferencia entre los quintiles extremos de ingreso fue de 33,5 puntos y la distancia entre las provincias extremas alcanzó 66,0 puntos. El uso de internet se asoció positivamente con el PIB per cápita (r = 0,93) y negativamente con la pobreza (r = −0,71). La regresión múltiple fue significativa (R² = 0,86; p < 0,001); el modelo a nivel de hogar alcanzó un AUC cercano a 0,80. La proyección se construyó con suavizado exponencial doble de Holt como método central y con regresión lineal y ARIMA como contrastes, seleccionando por serie el de menor error en una validación retrospectiva. Se concluye que ingreso, educación y territorio se asocian con el acceso, sin establecer causalidad, y que reducir la brecha rural requiere políticas focalizadas.
+Esta investigación examinó la relación entre condiciones socioeconómicas y acceso a recursos tecnológicos en Ecuador. Se integraron series oficiales del INEC y del Banco Mundial en un estudio cuantitativo, no experimental y longitudinal, con análisis descriptivo, correlacional y prospectivo. Se entrenaron modelos de clasificación con 34 766 hogares de la ENEMDU-TIC 2022–2025 y se agruparon las 24 provincias según su perfil de acceso. El acceso a internet de los hogares aumentó de 32,4 % en 2014 a 71,3 % en 2025, pero la brecha urbano-rural fue de 17,9 puntos porcentuales. La diferencia entre los quintiles extremos de ingreso fue de 33,5 puntos y la distancia entre provincias extremas fue de 31 a 66 puntos, según se incluya a Pastaza. El uso de internet se asoció positivamente con el PIB per cápita (r = 0,93) y negativamente con la pobreza (r = −0,71). La regresión múltiple fue significativa (R² = 0,86; p < 0,001); el modelo a nivel de hogar alcanzó un AUC cercano a 0,80. La proyección se construyó con suavizado exponencial doble de Holt como método central y con regresión lineal y ARIMA como contrastes, seleccionando por serie el de menor error en una validación retrospectiva. Se concluye que ingreso, educación y territorio se asocian con el acceso, sin establecer causalidad, y que reducir la brecha rural requiere políticas focalizadas.
 
 *Palabras clave:* brecha digital, Ecuador, desigualdad socioeconómica, acceso a internet, analítica de datos.
 
@@ -1312,7 +1312,7 @@ tres grupos (k = 3; silueta = 0,35). Diez provincias conforman el perfil de **co
 (78,0 % de acceso promedio y 6,9 pp de brecha interna); trece integran el perfil de
 **conectividad media con rezago rural** (64,8 % y 24,0 pp); y Pastaza forma por sí sola un perfil
 de **rezago crítico** (20,3 % de acceso y 56,3 pp de brecha). Esta clasificación sugiere
-focalizar la intervención rural y priorizar Pastaza, sin interpretar la agrupación como una
+focalizar la intervención rural y verificar el caso de Pastaza (§4.2.5), sin interpretar la agrupación como una
 explicación causal (INEC, 2025b). Por tratarse de 24 unidades y un coeficiente de silueta
 moderado, la tipología es exploratoria.
 
@@ -1341,9 +1341,9 @@ Botello-Peñaloza (2015) para los hogares ecuatorianos de 2013, lo que sugiere q
 aumento del acceso en una década, la *estructura* de la exclusión se ha mantenido estable; y la
 preeminencia del nivel educativo refuerza el papel del capital humano que Chinn y Fairlie (2007)
 sitúan entre los principales determinantes. La dimensión provincial (§4.2.5) amplía la literatura
-previa, que rara vez desciende a este nivel de desagregación para el Ecuador: la brecha de 66,0 pp
-entre Azuay y Pastaza y su ampliación entre 2022 y 2025 muestran que el crecimiento agregado puede
-coexistir con el estancamiento de las provincias más rezagadas. La tipología territorial (§4.5.2)
+previa, que rara vez desciende a este nivel de desagregación para el Ecuador: la brecha de 31 a 66 pp
+entre provincias extremas, según el caso de Pastaza (§4.2.5), muestra que el crecimiento agregado
+puede coexistir con el rezago de las provincias más atrasadas. La tipología territorial (§4.5.2)
 dialoga con Vicente y López (2011), quienes advirtieron que la brecha regional no se reduce a la
 dicotomía urbano-rural: el rasgo que separa a los dos grupos mayoritarios no es su nivel de acceso
 urbano —alto en ambos— sino la integración o el abandono de sus zonas rurales internas, lo que
@@ -1408,10 +1408,10 @@ estructurada por condiciones socioeconómicas: el acceso aumenta con el quintil 
 respecto a la mestiza), y su eje de mayor desigualdad es el nivel educativo (hasta 61,3 pp); la
 desagregación por sexo, en cambio, muestra una brecha reducida y de sentido variable. El perfil
 del excluido digital corresponde a quienes acumulan desventajas y se reproduce territorialmente:
-la brecha estimada entre Azuay y Pastaza alcanza 66,0 pp en 2025 y supera la de 2022; el cambio debe leerse con cautela por el tamaño de las submuestras. La
+la brecha entre provincias extremas va de 31 a 66,0 pp, según se incluya a Pastaza (§4.2.5). La
 tipología territorial identifica tres perfiles provinciales distintos: diez provincias de
 conectividad alta, trece de conectividad media cuyo problema característico es el rezago de sus
-zonas rurales internas y el caso crítico de Pastaza. Se concluye que el crecimiento agregado
+zonas rurales internas y el caso de Pastaza, aún por verificar. Se concluye que el crecimiento agregado
 convive con desigualdades estructurales persistentes y que la política pública enfrenta tres
 problemas territoriales distintos, no un continuo homogéneo.
 
@@ -1487,7 +1487,7 @@ programada, y todavía no cuenta con evaluación de adopción institucional.
 **A la política pública (MINTEL y entidades de conectividad).** Focalizar la inversión en los
 grupos y territorios más excluidos: zonas rurales, hogares del quintil de ingresos más bajo,
 población indígena y, de forma prioritaria, las provincias amazónicas y de la sierra central con
-mayor rezago (Pastaza, Napo y Morona Santiago). Dado que el nivel educativo es el principal eje
+mayor rezago (Napo, Morona Santiago y Pastaza, previa verificación). Dado que el nivel educativo es el principal eje
 de desigualdad, las políticas de conectividad deben acompañarse de programas de alfabetización y
 competencias digitales, abordando no solo el primer nivel de la brecha sino también el segundo.
 La tipología territorial de §4.5.2 permite traducir esta recomendación en una **estrategia de
@@ -1500,9 +1500,9 @@ focalización diferenciada por perfil**, sintetizada en la Tabla 12.
 |---|---|---|---|
 | Conectividad alta | 10 | Acceso urbano y rural integrados (brecha U-R ≈ 7 pp) | Universalizar acceso y reforzar habilidades, calidad y asequibilidad. |
 | Conectividad media / rezago rural | 13 | Área rural rezagada (brecha U-R ≈ 24 pp) | Extender banda ancha y subsidiar hogares rurales de bajo ingreso. |
-| Rezago crítico | 1 | Menor acceso y descenso estimado; brecha U-R de 56 pp | Priorizar infraestructura y asequibilidad con seguimiento específico. |
+| Rezago crítico (por verificar) | 1 | Menor acceso estimado; brecha U-R de 56 pp | Verificar la cifra con el INEC antes de priorizar inversión. |
 
-*Nota.* Elaboración propia a partir de los perfiles de §4.5.2. U-R = urbano-rural; Pastaza integra el perfil crítico.
+*Nota.* Elaboración propia a partir de los perfiles de §4.5.2. U-R = urbano-rural; Pastaza integra el perfil crítico; su cifra depende de un sector censal (§4.2.5).
 
 **A la academia.** Extender el modelado a nivel de hogar hacia diseños longitudinales de panel
 que permitan aproximarse a relaciones causales; incorporar las dimensiones de habilidades y de

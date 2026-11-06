@@ -802,7 +802,9 @@ El agrupamiento revela tres perfiles territoriales nítidos (ver Tabla 13):
   desde 2022). Guayas también registra una baja menor (−0,8 pp), pero pertenece al perfil
   intermedio por sus otros indicadores. El algoritmo aísla a Pastaza en un grupo
   propio: su perfil no es una versión más pobre del grupo intermedio, sino un caso
-  cualitativamente distinto.
+  cualitativamente distinto. Ese aislamiento depende de la estimación ponderada de Pastaza,
+  dominada por un solo sector censal (§4.2.5), por lo que el perfil debe verificarse antes de
+  usarse para asignar recursos.
 
 > **Tabla 13.** *Perfiles territoriales de brecha digital identificados por K-means
 > (promedios por grupo, 2025).*
@@ -824,9 +826,8 @@ concentran a la mayor parte de la población —incluida Guayas, la más poblada
 pertenecen al perfil intermedio, cuyo problema característico no es el acceso urbano sino el
 rezago de sus zonas rurales. La segunda es que la política pública no enfrenta un continuo
 homogéneo sino **tres problemas distintos**: mantener y universalizar en el primer grupo,
-cerrar la brecha rural interna en el segundo, e intervenir de forma integral y prioritaria
-en Pastaza, cuyo bajo acceso, amplia brecha interna y retroceso quedan formalizados como un
-perfil territorial propio. Esta tipología, visualizada como mapa
+cerrar la brecha rural interna en el segundo, y verificar el caso de Pastaza, cuyo perfil
+propio descansa en una estimación sensible al diseño muestral (§4.2.5). Esta tipología, visualizada como mapa
 coroplético en la página *Modelo IA* del sistema, ofrece un criterio de focalización
 directamente accionable que el promedio nacional oculta.
 
@@ -934,9 +935,9 @@ educativo como eje de mayor desigualdad (hasta 61,3 pp en el uso individual) ref
 del capital humano que Chinn y Fairlie (2007) sitúan entre los principales determinantes.
 
 La dimensión provincial (§4.2.5) amplía la literatura previa, que rara vez desciende a este
-nivel de desagregación para el Ecuador: la brecha territorial de 66,0 pp entre Azuay y Pastaza
-y, sobre todo, su ampliación entre 2022 y 2025, matizan el optimismo de la mejora nacional y
-muestran que el crecimiento agregado puede coexistir con el estancamiento de las provincias más
+nivel de desagregación para el Ecuador: la brecha territorial de 31 a 66,0 pp entre provincias
+extremas, según se incluya a Pastaza (§4.2.5), matiza el optimismo de la mejora nacional y
+muestra que el crecimiento agregado puede coexistir con el estancamiento de las provincias más
 rezagadas. La tipología territorial obtenida por aprendizaje no supervisado (§4.6) precisa
 este diagnóstico: las 24 provincias no forman un continuo homogéneo sino tres perfiles
 cualitativamente distintos —conectividad alta con área rural integrada, conectividad media con

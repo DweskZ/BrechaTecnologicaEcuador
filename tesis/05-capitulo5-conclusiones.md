@@ -23,12 +23,12 @@ los hogares de jefatura masculina en el acceso del hogar (5,4 pp) pero favorable
 el uso individual de internet. El perfil del excluido digital corresponde a quienes acumulan
 desventajas —hogares rurales, del quintil más pobre, indígenas y con bajo nivel de instrucción— y
 se reproduce en el territorio: la brecha entre la provincia más conectada (Azuay) y la menos
-conectada (Pastaza) alcanza 66,0 pp en las estimaciones puntuales de 2025 y supera la de 2022; el cambio requiere cautela por el tamaño de las submuestras. La tipología
+conectada (Pastaza) alcanza 66,0 pp en la estimación puntual de 2025, y 31 pp si se excluye Pastaza, cuya cifra depende de un solo sector censal (§4.2.5). La tipología
 territorial construida por aprendizaje no supervisado precisa ese diagnóstico al identificar tres
 perfiles provinciales cualitativamente distintos: diez provincias de conectividad alta con área
 rural integrada, trece de conectividad media cuyo problema característico es el rezago de sus
-zonas rurales internas, y el caso crítico de Pastaza, con el mayor descenso estimado y la menor
-conectividad. Guayas también registra un descenso puntual menor entre 2022 y 2025. En el plano
+zonas rurales internas, y el caso de Pastaza, con la menor conectividad estimada, que debe
+verificarse. Guayas también registra un descenso puntual menor entre 2022 y 2025. En el plano
 regional, el Ecuador queda rezagado frente a sus pares en uso de
 internet. Se concluye que el crecimiento agregado del acceso convive con desigualdades
 estructurales persistentes y que la política pública no enfrenta un continuo homogéneo, sino tres
@@ -162,8 +162,8 @@ líneas de investigación futura propuestas en las conclusiones.
 **A la política pública (MINTEL y entidades de conectividad).** Focalizar la inversión en
 conectividad en los grupos y territorios identificados como más excluidos: las zonas rurales,
 los hogares del quintil de ingresos más bajo, la población indígena y, de forma prioritaria,
-las provincias amazónicas y de la sierra central con mayor rezago (en particular Pastaza, Napo
-y Morona Santiago). Dado que el nivel educativo es el principal eje de desigualdad, las
+las provincias amazónicas y de la sierra central con mayor rezago (en particular Napo, Morona
+Santiago y, previa verificación de su cifra, Pastaza). Dado que el nivel educativo es el principal eje de desigualdad, las
 políticas de conectividad deben acompañarse de programas de alfabetización y competencias
 digitales, abordando así no solo el primer nivel de la brecha, sino también el segundo. La
 tipología territorial de §4.6 permite traducir esta recomendación en una **estrategia de
@@ -178,7 +178,7 @@ perfil de cada territorio.
 |---|---|---|---|
 | Conectividad alta | 10 | Acceso urbano y rural relativamente integrados (brecha U-R ≈ 7 pp) | Universalizar el tramo final y consolidar el segundo nivel de brecha: habilidades y usos digitales, calidad y asequibilidad del servicio. |
 | Conectividad media / rezago rural | 13 | Acceso urbano aceptable pero área rural rezagada (brecha U-R ≈ 24 pp) | Extensión de infraestructura de banda ancha fija a las parroquias rurales; subsidio focalizado a hogares rurales de bajo ingreso. |
-| Rezago crítico | 1 (Pastaza) | Menor acceso y descenso puntual estimado; brecha U-R extrema (56 pp) | Intervención integral y prioritaria (infraestructura troncal + última milla + asequibilidad), con seguimiento específico. |
+| Rezago crítico (por verificar) | 1 (Pastaza) | Menor acceso estimado; brecha U-R extrema (56 pp), dependiente de un solo sector censal | Verificar la estimación con el INEC; si se confirma, intervención integral (infraestructura troncal + última milla + asequibilidad). |
 
 *Nota.* Elaboración propia a partir de los perfiles de §4.6. La focalización por
 perfil responde a diferencias observadas entre grupos; su costo-eficiencia debe
