@@ -19,6 +19,11 @@ from use_cases.data_port import DataPort
 class AnalysisService:
     """Servicio central de análisis estadístico."""
 
+    # Por encima de este porcentaje del peso provincial en un solo sector
+    # censal, la estimación depende de pocos hogares y se marca como inestable.
+    # En 2022-2025 hay un corte natural entre 32,7 % y 45,5 %.
+    UMBRAL_CONCENTRACION_SECTOR = 40.0
+
     def __init__(self, repo: DataPort):
         self._repo = repo
 
@@ -637,6 +642,7 @@ class AnalysisService:
             values="valor",
             aggfunc="first",
         ).reset_index()
+        diagnostico = self._diagnostico_ponderacion(anio)
 
         provincias = []
         for _, row in pivot.iterrows():
@@ -648,6 +654,7 @@ class AnalysisService:
             brecha_ur = None
             if pd.notna(urbana) and pd.notna(rural):
                 brecha_ur = round(float(urbana - rural), 2)
+            diag = diagnostico.get(str(row["provincia_codigo"]).zfill(2), {})
             provincias.append({
                 "provincia_codigo": row["provincia_codigo"],
                 "provincia": row["provincia"],
@@ -656,6 +663,9 @@ class AnalysisService:
                 "rural": round(float(rural), 2) if pd.notna(rural) else None,
                 "brecha_urbano_rural": brecha_ur,
                 "n_muestra": int(n_muestra_por_provincia.get(row["provincia_codigo"], 0)) or None,
+                "peso_sector_max_pct": diag.get("peso_sector_max_pct"),
+                "acceso_sin_ponderar": diag.get("acceso_sin_ponderar"),
+                "estimacion_inestable": diag.get("estimacion_inestable", False),
             })
 
         provincias.sort(key=lambda p: p["total"], reverse=True)
@@ -677,7 +687,18 @@ class AnalysisService:
                 "provincia_menor_acceso": peor["provincia"],
                 "valor_menor": peor["total"],
                 "brecha_territorial_pp": round(mejor["total"] - peor["total"], 2),
+                "provincias_inestables": [p["provincia"] for p in provincias if p["estimacion_inestable"]],
+                "umbral_concentracion_pct": self.UMBRAL_CONCENTRACION_SECTOR,
             }
+            estables = [p for p in provincias if not p["estimacion_inestable"]]
+            if estables:
+                mejor_e, peor_e = estables[0], estables[-1]
+                resumen.update({
+                    "provincia_mayor_acceso_estable": mejor_e["provincia"],
+                    "provincia_menor_acceso_estable": peor_e["provincia"],
+                    "valor_menor_estable": peor_e["total"],
+                    "brecha_territorial_estable_pp": round(mejor_e["total"] - peor_e["total"], 2),
+                })
 
         return {
             "indicador": indicador,
@@ -688,6 +709,35 @@ class AnalysisService:
             "provincias": provincias,
             "resumen": resumen,
         }
+
+    def _diagnostico_ponderacion(self, anio: int) -> dict:
+        """
+        Por provincia, qué parte del peso de expansión concentra su sector
+        censal más pesado (ciudad + conglomerado del identificador de hogar)
+        y el acceso sin ponderar de la muestra. Sirve para advertir cuándo el
+        valor ponderado descansa en pocos hogares.
+        """
+        ml = self._repo.ml_hogares
+        if ml.empty or "id_hogar" not in ml.columns:
+            return {}
+        sub = ml[ml["anio"] == anio]
+        if sub.empty:
+            return {}
+        sector = sub["id_hogar"].astype(str).str.split("-").str[:2].str.join("-")
+        codigos = sub["provincia_codigo"].astype(str).str.zfill(2)
+
+        diagnostico = {}
+        for codigo, grupo in sub.groupby(codigos):
+            pesos = grupo.groupby(sector.loc[grupo.index])["fexp_n"].sum()
+            if pesos.sum() <= 0:
+                continue
+            concentracion = float(pesos.max() / pesos.sum() * 100)
+            diagnostico[codigo] = {
+                "peso_sector_max_pct": round(concentracion, 1),
+                "acceso_sin_ponderar": round(float(grupo["tiene_internet"].mean() * 100), 1),
+                "estimacion_inestable": concentracion > self.UMBRAL_CONCENTRACION_SECTOR,
+            }
+        return diagnostico
 
     # ── Comparación regional (Presente) ─────────────────────────────
 

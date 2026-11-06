@@ -177,6 +177,21 @@ def test_brecha_provincia_resumen_territorial(service):
     )
 
 
+def test_brecha_provincia_marca_estimaciones_inestables(service):
+    resultado = service.brecha_provincia(anio=2025)
+    resumen = resultado["resumen"]
+    umbral = resumen["umbral_concentracion_pct"]
+
+    for p in resultado["provincias"]:
+        if p["peso_sector_max_pct"] is not None:
+            assert p["estimacion_inestable"] == (p["peso_sector_max_pct"] > umbral)
+
+    assert resumen["provincias_inestables"] == ["Pastaza"]
+    assert resumen["provincia_menor_acceso"] == "Pastaza"
+    assert resumen["provincia_menor_acceso_estable"] != "Pastaza"
+    assert resumen["brecha_territorial_estable_pp"] < resumen["brecha_territorial_pp"]
+
+
 def test_brecha_provincia_anio_invalido_usa_mas_reciente(service):
     resultado = service.brecha_provincia(anio=1990)
     assert resultado["anio"] == max(resultado["anios_disponibles"])

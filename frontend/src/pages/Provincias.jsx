@@ -52,6 +52,9 @@ function Contenido({ data, setAnio }) {
   const min = Math.min(...valores);
   const max = Math.max(...valores);
   const chartData = provincias.map((p) => ({ name: text(p.provincia), valor: p.total }));
+  const nombresInestables = new Set(provincias.filter((p) => p.estimacion_inestable).map((p) => text(p.provincia)));
+  const inestables = resumen.provincias_inestables ?? [];
+  const hayInestables = inestables.length > 0 && resumen.brecha_territorial_estable_pp != null;
 
   return (
     <div>
@@ -77,8 +80,20 @@ function Contenido({ data, setAnio }) {
         <KpiCard title="Promedio nacional" value={nacional} unit="%" subtitle={`Hogares con internet, ${anioActual}`} />
         <KpiCard title="Mayor acceso" value={resumen.valor_mayor} unit="%" subtitle={resumen.provincia_mayor_acceso} color={colors.positive} />
         <KpiCard title="Menor acceso" value={resumen.valor_menor} unit="%" subtitle={resumen.provincia_menor_acceso} color={colors.danger} />
-        <KpiCard title="Brecha territorial" value={resumen.brecha_territorial_pp} unit="pp" subtitle="Entre la mejor y la peor provincia" color={colors.danger} />
+        <KpiCard
+          title="Brecha territorial"
+          value={resumen.brecha_territorial_pp}
+          unit="pp"
+          subtitle={hayInestables
+            ? `Sin estimaciones inestables: ${resumen.brecha_territorial_estable_pp} pp`
+            : "Entre la mejor y la peor provincia"}
+          color={colors.danger}
+        />
       </div>
+
+      {hayInestables && (
+        <AvisoInestables inestables={inestables} resumen={resumen} />
+      )}
 
       <SectionTitle hint={`${provincias.length} provincias, ${anioActual}`}>
         Mapa del acceso a internet en el hogar
@@ -109,11 +124,22 @@ function Contenido({ data, setAnio }) {
               label={{ value: `${text("Nacional")} ${nacional}%`, position: "top", fontSize: 12, fill: colors.ink }} />
               <Bar dataKey="valor" radius={[0, 4, 4, 0]} isAnimationActive={false}>
               {chartData.map((d) => (
-                <Cell key={d.name} fill={scaleColor(d.valor, min, max, nacional)} />
+                <Cell
+                  key={d.name}
+                  fill={scaleColor(d.valor, min, max, nacional)}
+                  fillOpacity={nombresInestables.has(d.name) ? 0.4 : 1}
+                  stroke={nombresInestables.has(d.name) ? colors.warning : undefined}
+                  strokeDasharray={nombresInestables.has(d.name) ? "4 2" : undefined}
+                />
               ))}
             </Bar>
           </BarChart>
         </ResponsiveContainer>
+        {hayInestables && (
+          <ChartNote>
+            Las barras translúcidas con borde punteado son estimaciones inestables: un solo sector censal concentra más del 40 % del peso de expansión de la provincia.
+          </ChartNote>
+        )}
         <FuenteNote fuente="INEC, ENEMDU-TIC microdatos ponderados" periodo={String(anioActual)} unidad="%" extra={`n provincias: ${provincias.length}`} />
       </Card>
 
@@ -138,7 +164,7 @@ function MapaAcceso({ provincias, min, max, nacional, anio }) {
         valueByCode={valueByCode}
         colorFor={(p) => scaleColor(p.total, min, max, nacional)}
         labelFor={(nombre, p) => p
-          ? `${nombre} — ${p.total}% ${text("de hogares con internet")} (${anio})${p.brecha_urbano_rural != null ? ` · ${text("brecha U-R")} ${p.brecha_urbano_rural} pp` : ""}`
+          ? `${nombre} — ${p.total}% ${text("de hogares con internet")} (${anio})${p.brecha_urbano_rural != null ? ` · ${text("brecha U-R")} ${p.brecha_urbano_rural} pp` : ""}${p.estimacion_inestable ? ` · ${text("estimación inestable")}` : ""}`
           : `${nombre} — ${text("sin datos")}`}
       />
       <div style={{ display: "flex", alignItems: "center", gap: 4, marginTop: 10, justifyContent: "center" }}>
@@ -177,6 +203,9 @@ function TablaProvincias({ provincias, min, max, nacional }) {
             <th scope="col" style={{ ...th, textAlign: "right" }}>{text("Rural")}</th>
             <th scope="col" style={{ ...th, textAlign: "right" }}>{text("Brecha U-R")}</th>
             <th scope="col" style={{ ...th, textAlign: "right" }}>n</th>
+            <th scope="col" style={{ ...th, textAlign: "right" }} title={text("Porcentaje del peso de expansión de la provincia que concentra su sector censal más pesado")}>
+              {text("Peso del sector mayor")}
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -189,6 +218,14 @@ function TablaProvincias({ provincias, min, max, nacional }) {
                   background: scaleColor(p.total, min, max, nacional),
                 }} />
                 {text(p.provincia)}
+                {p.estimacion_inestable && (
+                  <span style={{
+                    marginLeft: 8, padding: "1px 6px", borderRadius: 4, fontSize: 11, fontWeight: 700,
+                    color: colors.warning, border: `1px solid ${colors.warning}`, whiteSpace: "nowrap",
+                  }}>
+                    {text("inestable")}
+                  </span>
+                )}
               </td>
               <td style={{ ...num, fontWeight: 700, color: colors.ink }}>{p.total}%</td>
               <td style={num}>{p.urbana ?? "-"}{p.urbana != null ? "%" : ""}</td>
@@ -197,10 +234,32 @@ function TablaProvincias({ provincias, min, max, nacional }) {
                 {p.brecha_urbano_rural != null ? `${p.brecha_urbano_rural} pp` : "-"}
               </td>
               <td style={num}>{p.n_muestra ?? "-"}</td>
+              <td style={{ ...num, color: p.estimacion_inestable ? colors.warning : colors.muted, fontWeight: p.estimacion_inestable ? 700 : 400 }}>
+                {p.peso_sector_max_pct != null ? `${p.peso_sector_max_pct}%` : "-"}
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+function AvisoInestables({ inestables, resumen }) {
+  const { text } = useTranslation();
+  return (
+    <div role="note" style={{
+      marginBottom: 24, padding: "12px 16px", borderRadius: 8,
+      border: `1px solid ${colors.warning}`, borderLeft: `4px solid ${colors.warning}`, background: colors.surface,
+    }}>
+      <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: colors.text }}>
+        <strong style={{ color: colors.warning }}>{text("Estimación inestable:")}</strong>{" "}
+        {inestables.map((p) => text(p)).join(", ")}.{" "}
+        {text("Un solo sector censal concentra más del 40 % del peso de expansión de la provincia, así que el valor ponderado depende de muy pocos hogares.")}{" "}
+        {text("Sin estas provincias, la brecha territorial es de")}{" "}
+        <strong>{resumen.brecha_territorial_estable_pp} pp</strong>{" "}
+        ({text(resumen.provincia_mayor_acceso_estable)} – {text(resumen.provincia_menor_acceso_estable)}).
+      </p>
     </div>
   );
 }

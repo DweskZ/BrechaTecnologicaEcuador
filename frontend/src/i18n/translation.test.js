@@ -138,3 +138,10 @@ test("official names and provinces switch with the language", () => {
   assert.equal(translateText("es", "Failed to fetch"), "No se pudo conectar con el servidor");
 });
 
+
+test("translateText translates the unstable-estimate gap subtitle", () => {
+  assert.equal(
+    translateText("en", "Sin estimaciones inestables: 30.93 pp"),
+    "Excluding unstable estimates: 30.93 pp",
+  );
+});
