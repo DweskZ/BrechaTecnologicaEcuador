@@ -362,6 +362,11 @@ function MetodologiaPanel({ data }) {
           <>
             <Stat label="α (nivel)" value={holt.alpha} />
             <Stat label="β (tendencia)" value={holt.beta} />
+            {lecturaHolt(holt.alpha, holt.beta).map((frase) => (
+              <p key={frase} style={{ fontSize: 12, color: "var(--ec-muted)", margin: "6px 0 0", lineHeight: 1.5 }}>
+                {text(frase)}
+              </p>
+            ))}
           </>
         )}
       </MetodoBloque>
@@ -559,6 +564,21 @@ function buildChartData(pred) {
 }
 
 const NOMBRES_METODO = Object.fromEntries(METODOS.map((m) => [m.id, m.nombre]));
+
+// α y β estimados por máxima verosimilitud suelen caer en los extremos con
+// series anuales cortas; en esos casos Holt se reduce a un modelo más simple.
+function lecturaHolt(alpha, beta) {
+  const frases = [];
+  if (alpha == null || beta == null) return frases;
+  if (alpha >= 0.99 && beta <= 0.01) {
+    frases.push("Con α = 1 y β = 0, Holt equivale a un paseo aleatorio con deriva fija: parte del último valor observado y le suma la pendiente inicial cada año.");
+  } else if (alpha <= 0.01 && beta <= 0.01) {
+    frases.push("Con α = 0 y β = 0, Holt no actualiza ni el nivel ni la pendiente: la proyección es una recta fija determinada por los valores iniciales.");
+  } else if (beta <= 0.01) {
+    frases.push("Con β = 0, la pendiente no se actualiza con los datos nuevos: Holt proyecta con la tendencia inicial.");
+  }
+  return frases;
+}
 
 function formatMetodo(metodo) {
   return NOMBRES_METODO[metodo] || metodo;
