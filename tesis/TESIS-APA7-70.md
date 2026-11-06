@@ -927,10 +927,11 @@ rural; sin él, la provincia tendría 52,9 %, así que los 66,0 pp son una cota 
 
 Hay un dato que matiza el optimismo de la mejora nacional. Entre 2022 y 2025 el promedio nacional
 subió de 60,4 % a 71,3 %, pero la brecha territorial entre la provincia extrema superior y la
-inferior pasó de 56,5 pp en 2022 a 66,0 pp en 2025. La estimación puntual de Pastaza bajó de
-23,1 % a 20,3 %; Guayas también presentó una baja menor (69,1 % a 68,2 %). Dado el tamaño de las
-submuestras provinciales, estas diferencias no prueban por sí solas un cambio estadísticamente
-significativo. El crecimiento agregado puede coexistir con rezagos territoriales persistentes.
+inferior pasó de 56,5 pp en 2022 a 66,0 pp en 2025. Ese aumento depende de estimaciones en las
+que un solo sector censal concentra más del 40 % del peso provincial (Morona Santiago en 2023,
+Napo en 2024 y Pastaza en 2024 y 2025); sin ellas, la distancia baja de 56,5 a 30,9 pp. Dado el
+tamaño de las submuestras provinciales, ninguna de las dos lecturas prueba por sí sola un cambio
+estadísticamente significativo. El crecimiento agregado puede coexistir con rezagos territoriales persistentes.
 
 ## 4.3 Relación entre factores socioeconómicos y acceso a internet (OE3 — Contraste de hipótesis)
 
