@@ -3,7 +3,8 @@ import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import Layout from "./components/Layout";
 import { useTranslation } from "./i18n/useTranslation";
 
-const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Narrativa = lazy(() => import("./pages/Narrativa"));
+const Detalles = lazy(() => import("./pages/Detalles"));
 const Brechas = lazy(() => import("./pages/Brechas"));
 const Correlaciones = lazy(() => import("./pages/Correlaciones"));
 const Tendencias = lazy(() => import("./pages/Tendencias"));
@@ -33,7 +34,8 @@ export default function App() {
       <Suspense fallback={<LoadingPage />}>
         <Routes>
           <Route element={<Layout />}>
-            <Route path="/" element={<Dashboard />} />
+            <Route path="/" element={<Narrativa />} />
+            <Route path="/detalles" element={<Detalles />} />
             <Route path="/brechas" element={<Brechas />} />
             <Route path="/correlaciones" element={<Correlaciones />} />
             <Route path="/tendencias" element={<Tendencias />} />

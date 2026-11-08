@@ -5,6 +5,7 @@ import { ResponsiveContainer, Card, Loading, ErrorMsg, PageHeader, ChartNote, Fu
 import { axisProps, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
 import { colors, series, chart as chartPalette } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
+import { ARTICLE_URL } from "../services/kpiDefs";
 import {
   ComposedChart, Area, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
   ReferenceLine,
@@ -42,7 +43,7 @@ const METODO_CORDURA = {
 const METODOS = [...METODOS_CONTRASTE, METODO_CORDURA];
 
 export default function Proyecciones() {
-  const { text } = useTranslation();
+  const { text, t } = useTranslation();
   const [serieId, setSerieId] = useState("hogares_internet");
   const [horizonte, setHorizonte] = useState(5);
 
@@ -57,6 +58,7 @@ export default function Proyecciones() {
   return (
     <div>
       <PageHeader
+        kicker="Proyección"
         title="Proyecciones al Futuro"
         subtitle="Estimaciones del comportamiento futuro de los indicadores tecnológicos y socioeconómicos con el suavizado exponencial doble de Holt como método central y dos algoritmos de contraste, OLS (regresión lineal con intervalos de confianza) y ARIMA, validados mediante backtesting con MAE y MAPE"
       />
@@ -132,6 +134,12 @@ export default function Proyecciones() {
           </Card>
         </div>
       )}
+
+      <aside className="warn-note" role="note" style={{ marginTop: 4, marginBottom: 28 }}>
+        <b>{t("proj_warn_title")}</b>
+        {t("proj_warn_body")}{" "}
+        <a href={ARTICLE_URL} target="_blank" rel="noopener noreferrer">{t("see_article")}</a>
+      </aside>
 
       <div style={{ ...responsiveTwoCol, marginBottom: 20 }}>
         <Card title="¿Cuándo se cerraría la brecha urbano-rural de internet?">

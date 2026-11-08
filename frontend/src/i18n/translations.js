@@ -1,3 +1,5 @@
+import { editorialEs, editorialEn, editorialText } from "./editorial.js";
+
 export const translations = {
   es: {
     year: "Año {year}",
@@ -25,6 +27,7 @@ export const translations = {
     not_found_title: "Página no encontrada",
     not_found_message: "La dirección solicitada no existe.",
     back_home: "Volver al inicio",
+    ...editorialEs,
   },
   en: {
     year: "Year {year}",
@@ -52,10 +55,12 @@ export const translations = {
     not_found_title: "Page not found",
     not_found_message: "The requested address does not exist.",
     back_home: "Back to home",
+    ...editorialEn,
   },
 };
 
 const textTranslations = {
+  ...editorialText,
   "Tabla desplazable": "Scrollable table",
   "Resultados desplazables": "Scrollable results",
   "Ver datos del mapa": "View map data",
@@ -383,10 +388,13 @@ const textTranslations = {
   "El analfabetismo digital corresponde a población de 15 a 49 años.": "Digital illiteracy corresponds to the population aged 15 to 49.",
   "Las series 2016–2017 y 2022–2025 provienen de ENEMDU; 2018–2020 corresponden a MULTIPROPÓSITO.": "The 2016–2017 and 2022–2025 series come from the National Employment Survey; 2018–2020 correspond to the Multipurpose Survey.",
   "Los porcentajes se interpretan respecto del total de cada grupo.": "Percentages are interpreted relative to the total of each group.",
-  "Provincias ordenadas de mayor a menor. Los tonos frios muestran provincias por encima del promedio nacional y los tonos calidos, por debajo; la linea vertical marca ese promedio.": "Provinces ranked from highest to lowest. Cool tones show provinces above the national average and warm tones those below; the vertical line marks that average.",
+  "Provincias ordenadas de mayor a menor. Las barras rojas están por debajo del promedio nacional y las demás, por encima; la línea vertical marca ese promedio.": "Provinces ranked from highest to lowest. Red bars are below the national average and the rest above it; the vertical line marks that average.",
+  "Menor acceso (estimación estable)": "Lowest access (stable estimate)",
+  "Entre la mejor y la peor provincia con estimación estable": "Between the best and worst province with a stable estimate",
+  "Excluidas de mayor/menor acceso y de la brecha por ser estimaciones inestables:": "Excluded from highest/lowest access and from the gap because their estimates are unstable:",
   "La escala de un solo tono sobrevive daltonismo e impresión en blanco y negro.": "The single-hue scale remains readable with color blindness and in black-and-white print.",
-  "Tonos cálidos: por debajo del promedio nacional": "Warm tones: below the national average",
-  "tonos fríos: por encima.": "cool tones: above it.",
+  "Rojo: por debajo del promedio nacional": "Red: below the national average",
+  "resto de la escala: por encima.": "rest of the scale: above it.",
   "Ambas fuentes describen Ecuador, pero difieren en granularidad, cobertura temporal y metodología de medición. Por eso sus cifras no siempre coinciden.": "Both sources describe Ecuador, but they differ in granularity, time coverage and measurement methodology. That is why their figures do not always coincide.",
   "La relacion visual se contrasta con Pearson:": "The visual relationship is contrasted with Pearson:",
   "La pobreza rural se mantiene por encima de la urbana y nacional; la lectura se muestra como brecha estructural, no como explicacion causal unica.": "Rural poverty remains above urban and national poverty; this is read as a structural gap, not as a single causal explanation.",

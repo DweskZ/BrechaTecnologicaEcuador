@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { editorialEs, editorialEn } from "./editorial.js";
 import { formatLocaleNumber, translations, translate, translateText } from "./translations.js";
 
 test("Spanish and English catalogs contain the same keys", () => {
@@ -138,3 +139,21 @@ test("official names and provinces switch with the language", () => {
   assert.equal(translateText("es", "Failed to fetch"), "No se pudo conectar con el servidor");
 });
 
+
+test("editorial catalogs define the same keys and placeholders in both languages", () => {
+  assert.deepEqual(Object.keys(editorialEn).sort(), Object.keys(editorialEs).sort());
+  const placeholders = (value) => [...value.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
+  Object.keys(editorialEs).forEach((key) => {
+    assert.equal(placeholders(editorialEn[key]), placeholders(editorialEs[key]), key);
+  });
+});
+
+test("newspaper copy translates and keeps the El Quantificador scoping", () => {
+  assert.equal(translate("es", "nav_home"), "Narrativa");
+  assert.equal(translate("en", "nav_details"), "Details");
+  assert.equal(translate("en", "figure_label"), "Figure");
+  assert.match(translate("es", "vigencia_body"), /Sánchez Pazmiño, 2026/);
+  assert.doesNotMatch(translate("es", "vigencia_body"), /TIC/);
+  assert.equal(translateText("en", "Por quintil"), "By quintile");
+  assert.equal(translate("en", "home_h1_a", { n: "Seven" }), "Seven in every ten households are now connected.");
+});

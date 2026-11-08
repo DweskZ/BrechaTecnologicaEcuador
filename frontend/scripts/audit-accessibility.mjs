@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 import axe from "axe-core";
 
 const baseUrl = process.env.A11Y_BASE_URL || "http://127.0.0.1:5173";
-const routes = ["/", "/brechas", "/correlaciones", "/tendencias", "/provincias", "/proyecciones", "/modelo-ia", "/ruta-inexistente"];
+const routes = ["/", "/detalles", "/brechas", "/correlaciones", "/tendencias", "/provincias", "/proyecciones", "/modelo-ia", "/ruta-inexistente"];
 const widths = [1280, 860, 520, 390, 320];
 const failures = [];
 let audited = 0;

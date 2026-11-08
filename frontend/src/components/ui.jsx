@@ -1,93 +1,83 @@
-import { Link } from "react-router-dom";
-import { Children, cloneElement, isValidElement } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Children, cloneElement, createContext, isValidElement, useContext, useEffect, useId, useState } from "react";
 import { ResponsiveContainer as RechartsResponsiveContainer } from "recharts";
+import { Maximize2, Minimize2, Link2, Download, Check } from "lucide-react";
+import Reveal from "./Reveal";
+import { useInView } from "../hooks/useInView";
+import { useCountUp } from "../hooks/useCountUp";
 import { colors, font } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
 
-// Encabezado de página — título + bajada. Unifica la jerarquía superior.
-export function PageHeader({ title, subtitle }) {
+// Height multiplier for charts inside an expanded ("Ampliar") figure.
+const FigureScaleContext = createContext(1);
+const EXPANDED_SCALE = 1.35;
+
+// Encabezado de página: sobrecabeza (kicker), titular centrado y bajada en cursiva.
+export function PageHeader({ title, subtitle, kicker }) {
   const { text } = useTranslation();
   return (
-    <header style={{ margin: "0 0 24px" }}>
-      <h1 style={{ fontSize: font.h1, fontWeight: 700, margin: 0, color: colors.ink, letterSpacing: "-0.01em" }}>
-        {text(title)}
-      </h1>
-      {subtitle && (
-        <p style={{ fontSize: font.label, color: colors.muted, margin: "6px 0 0", maxWidth: 720, lineHeight: 1.5 }}>
-          {text(subtitle)}
-        </p>
-      )}
+    <header className="page-head">
+      {kicker && <div className="kicker">{text(kicker)}</div>}
+      <h1>{text(title)}</h1>
+      {subtitle && <p className="dek">{text(subtitle)}</p>}
     </header>
   );
 }
 
-// Título de sección — separador de segundo nivel entre bloques de gráficos.
+// Título de sección: versalitas con filete.
 export function SectionTitle({ children, hint }) {
   const { text } = useTranslation();
   return (
-    <div style={{ margin: "8px 0 14px", display: "flex", alignItems: "baseline", gap: 10 }}>
-      <h2 style={{
-        fontSize: 13, fontWeight: 700, margin: 0, color: colors.faint,
-        textTransform: "uppercase", letterSpacing: "0.06em",
-      }}>
-        {text(children)}
-      </h2>
-      {hint && <span style={{ fontSize: font.caption, color: colors.faint }}>{text(hint)}</span>}
-      <span style={{ flex: 1, height: 1, background: colors.border, alignSelf: "center" }} />
+    <div className="section-title">
+      <h2>{text(children)}</h2>
+      {hint && <span className="hint">{text(hint)}</span>}
+      <span className="line" />
     </div>
   );
 }
 
-// KpiCard: si recibe `to`, la tarjeta completa es un enlace de navegación interna.
-export function KpiCard({ title, value, unit, subtitle, color = colors.brand, to }) {
-  const { text } = useTranslation();
-  const cardStyle = {
-    background: colors.surface, borderRadius: 12, padding: "18px 22px",
-    border: `1px solid ${colors.border}`, boxShadow: "0 1px 2px rgba(16,24,40,0.04)",
-    flex: "1 1 200px", minWidth: 180, borderTop: `3px solid ${color}`,
-  };
+// Cifra clave sin caja; si recibe `to`, toda la cifra es un enlace interno.
+export function KpiCard({ title, value, unit, subtitle, to }) {
+  const { text, formatNumber } = useTranslation();
+  const [ref, seen] = useInView();
+  const numeric = typeof value === "number" && Number.isFinite(value);
+  const decimals = numeric ? (String(value).split(".")[1]?.length ?? 0) : 0;
+  const animated = useCountUp(numeric && seen ? value : null, 1100);
+  const shown = numeric ? formatNumber(seen ? animated ?? value : 0, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : value;
   const inner = (
     <>
-      <p style={{ fontSize: font.caption, color: colors.muted, margin: 0, textTransform: "uppercase", letterSpacing: "0.04em", fontWeight: 600 }}>
-        {text(title)}
-      </p>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 5, marginTop: 8 }}>
-        <span style={{ fontSize: 34, fontWeight: 700, color: colors.ink, letterSpacing: "-0.02em" }}>{typeof value === "string" ? text(value) : value}</span>
-        {unit && <span style={{ fontSize: 15, color: colors.muted, fontWeight: 600 }}>{text(unit)}</span>}
-      </div>
-      {subtitle && <p style={{ fontSize: font.caption, color: colors.faint, margin: "6px 0 0" }}>{text(subtitle)}</p>}
+      <span className="k-title blk">{text(title)}</span>
+      <span className="k-value" ref={ref}>
+        <span className="k-num" aria-label={numeric ? formatNumber(value, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : undefined}>{typeof value === "string" ? text(value) : shown}</span>
+        {unit && <span className="k-unit">{text(unit)}</span>}
+      </span>
+      {subtitle && <span className="k-sub blk">{text(subtitle)}</span>}
     </>
   );
-  if (to) {
-    return (
-      <Link
-        to={to}
-        className="kpi-card-link"
-        style={{ ...cardStyle, textDecoration: "none", display: "block", cursor: "pointer" }}
-      >
-        {inner}
-      </Link>
-    );
-  }
-  return <div style={cardStyle}>{inner}</div>;
+  if (to) return <Link to={to} className="kpi-stat is-link kpi-card-link">{inner}</Link>;
+  return <div className="kpi-stat">{inner}</div>;
+}
+
+// Contenedor de cifras clave: filete grueso arriba y fino abajo, columnas separadas por filetes.
+export function KpiRow({ children }) {
+  return <div className="kpi-row">{children}</div>;
 }
 
 // Nota descriptiva bajo un gráfico — explica en una línea qué muestra y cómo leerlo.
 export function ChartNote({ children }) {
   const { text } = useTranslation();
-  return (
-    <p style={{ fontSize: font.caption, color: colors.muted, margin: "0 0 12px", lineHeight: 1.5 }}>
-      {text(children)}
-    </p>
-  );
+  return <p className="chart-note">{text(children)}</p>;
 }
 
 // The adjacent data table is the screen-reader presentation of each chart.
-export function ResponsiveContainer({ children, ...props }) {
+export function ResponsiveContainer({ children, height, ...props }) {
+  const scale = useContext(FigureScaleContext);
   const visual = isValidElement(children) ? cloneElement(children, { accessibilityLayer: false }) : children;
-  return <div aria-hidden="true"><RechartsResponsiveContainer {...props}>{visual}</RechartsResponsiveContainer></div>;
+  const h = typeof height === "number" ? Math.round(height * scale) : height;
+  return <div aria-hidden="true"><RechartsResponsiveContainer {...props} height={h}>{visual}</RechartsResponsiveContainer></div>;
 }
 
+// APA-style footnote: "Nota. Fuente: ... · Periodo: ..."
 export function FuenteNote({ fuente, periodo, unidad, extra }) {
   const { t, text } = useTranslation();
   const parts = [
@@ -97,11 +87,7 @@ export function FuenteNote({ fuente, periodo, unidad, extra }) {
     extra && text(extra),
   ].filter(Boolean);
   if (parts.length === 0) return null;
-  return (
-    <p style={{ fontSize: font.caption, color: colors.faint, margin: "10px 0 0", lineHeight: 1.45 }}>
-      {parts.join(" · ")}
-    </p>
-  );
+  return <p className="figure-note"><b>{t("note_label")}</b> {parts.join(" · ")}</p>;
 }
 
 export function EmptyState({ message = "Sin datos para este filtro." }) {
@@ -110,7 +96,7 @@ export function EmptyState({ message = "Sin datos para este filtro." }) {
     <div style={{
       minHeight: 160, display: "flex", alignItems: "center", justifyContent: "center",
       color: colors.muted, fontSize: font.label, border: `1px dashed ${colors.border}`,
-      borderRadius: 8, background: "var(--ec-control)",
+      background: "var(--ec-control)",
     }}>
       {text(message)}
     </div>
@@ -121,20 +107,25 @@ export function SegmentedControl({ items, value, onChange, ariaLabel }) {
   const { text } = useTranslation();
   return (
     <div role="group" aria-label={ariaLabel} style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-      {items.map((item) => {
-        const active = item.id === value;
-        return (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => onChange(item.id)}
-            aria-pressed={active}
-            style={segmentedButtonStyle(active)}
-          >
-            {text(item.label)}
-          </button>
-        );
-      })}
+      {items.map((item) => (
+        <button key={item.id} type="button" className="seg-btn" onClick={() => onChange(item.id)} aria-pressed={item.id === value}>
+          {text(item.label)}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// Accessible tab list styled as a joined segmented control.
+export function Tabs({ items, value, onChange, ariaLabel }) {
+  const { text } = useTranslation();
+  return (
+    <div className="tabs" role="tablist" aria-label={ariaLabel}>
+      {items.map((item) => (
+        <button key={item.id} type="button" role="tab" className="seg-btn" aria-selected={item.id === value} onClick={() => onChange(item.id)}>
+          {text(item.label)}
+        </button>
+      ))}
     </div>
   );
 }
@@ -143,38 +134,90 @@ export function SelectControl({ label, value, onChange, children, style = {} }) 
   const { text } = useTranslation();
   return (
     <label style={{ display: "grid", gap: 7, fontSize: font.body, color: colors.text, ...style }}>
-      <span style={{ fontSize: font.caption, color: colors.faint, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+      <span style={{ fontSize: 11, color: colors.muted, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em" }}>
         {text(label)}
       </span>
-      <select value={value} onChange={(event) => onChange(event.target.value)} style={selectStyle}>
+      <select value={value} onChange={(event) => onChange(event.target.value)} className="field-select">
         {children}
       </select>
     </label>
   );
 }
 
-export function Card({ title, children, style = {} }) {
-  const { text } = useTranslation();
+// Figure/table block: red small-caps "Figura N" label (CSS counter), bold title, content,
+// and an "Ampliar" toggle that makes the block span the full grid and enlarges its charts.
+export function Card({ title, children, style = {}, kind = "figure", expandable = true, endpoint }) {
+  const { t, text } = useTranslation();
+  const [wide, setWide] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const { pathname } = useLocation();
+  const id = useId();
+  const slug = title ? String(title).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) : undefined;
   const chartDataSets = collectChartData(children);
+  const titled = Boolean(title);
+  const canExpand = titled && expandable;
+  useEffect(() => {
+    if (!wide) return undefined;
+    const onKey = (event) => { if (event.key === "Escape") setWide(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [wide]);
+  const copyLink = async () => {
+    const url = `${window.location.origin}${pathname}#${slug}`;
+    try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { window.prompt(t("fig_copy_link"), url); }
+  };
+  const downloadCsv = () => downloadFigureCsv(chartDataSets[0], slug);
   return (
-    <div style={{
-      background: colors.surface, borderRadius: 12, padding: 24,
-      border: `1px solid ${colors.border}`, boxShadow: "0 1px 2px rgba(16,24,40,0.04)", ...style,
-    }}>
-      {title && <h2 style={{ fontSize: font.title, fontWeight: 600, margin: "0 0 16px", color: colors.text }}>{text(title)}</h2>}
-      {children}
-      {chartDataSets.map((data, index) => (
-        <ChartDataTable key={index} data={data} caption={title ? `${text("Datos de")}: ${text(title)}` : text("Datos del gráfico")} />
-      ))}
-    </div>
+    <FigureScaleContext.Provider value={wide ? EXPANDED_SCALE : 1}>
+      <section id={slug} className={`fig${wide ? " is-wide" : ""}`} data-kind={kind} data-untitled={titled ? undefined : ""}
+        data-label={kind === "table" ? t("table_label") : t("figure_label")} style={style} aria-labelledby={titled ? `${id}-t` : undefined}>
+        {titled && (
+          <div className="fig-head">
+            <div>
+              <span className="fig-num" aria-hidden="true" data-label={kind === "table" ? t("table_label") : t("figure_label")} />
+              <h2 id={`${id}-t`} className="fig-title">{text(title)}</h2>
+            </div>
+            <div className="fig-tools" role="group" aria-label={t("fig_tools")}>
+              {endpoint && <code className="api-chip" title={t("fig_api_endpoint")}>GET /api{endpoint}</code>}
+              <button type="button" className="fig-tool" onClick={copyLink} aria-label={`${t("fig_copy_link")}: ${text(title)}`} title={t("fig_copy_link")}>
+                {copied ? <Check size={14} aria-hidden="true" /> : <Link2 size={14} aria-hidden="true" />}
+                <span className="sr-only" role="status">{copied ? t("fig_copied") : ""}</span>
+              </button>
+              {chartDataSets.length > 0 && (
+                <button type="button" className="fig-tool" onClick={downloadCsv} aria-label={`${t("fig_download_csv")}: ${text(title)}`} title={t("fig_download_csv")}>
+                  <Download size={14} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+            {canExpand && (
+              <button type="button" className="fig-expand" aria-pressed={wide} onClick={() => setWide((v) => !v)}
+                aria-label={`${wide ? t("figure_shrink") : t("figure_enlarge")}: ${text(title)}`}>
+                {wide ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}
+                <span>{wide ? t("figure_shrink") : t("figure_enlarge")}</span>
+              </button>
+            )}
+          </div>
+        )}
+        {chartDataSets.length > 0 ? <Reveal minHeight={260}>{children}</Reveal> : children}
+        {chartDataSets.map((data, index) => (
+          <ChartDataTable key={index} data={data} caption={title ? `${text("Datos de")}: ${text(title)}` : text("Datos del gráfico")} />
+        ))}
+      </section>
+    </FigureScaleContext.Provider>
   );
 }
 
-export function Loading() {
+export function Skeleton({ height = 16, width = "100%", style = {} }) {
+  return <div className="skeleton" aria-hidden="true" style={{ height, width, ...style }} />;
+}
+
+export function Loading({ height = 220 }) {
   const { t } = useTranslation();
   return (
-    <div role="status" aria-live="polite" style={{ display: "flex", justifyContent: "center", padding: 40, color: colors.muted, fontSize: font.label }}>
-      {t("loading")}
+    <div role="status" aria-live="polite" style={{ display: "grid", gap: 12, padding: "8px 0" }}>
+      <span className="sr-only">{t("loading")}</span>
+      <Skeleton height={16} width="38%" />
+      <Skeleton height={height} />
     </div>
   );
 }
@@ -183,37 +226,12 @@ export function ErrorMsg({ message }) {
   const { t, text } = useTranslation();
   return (
     <div role="alert" aria-live="assertive" style={{
-      background: "var(--ec-error-bg)", color: colors.danger, padding: 16, borderRadius: 8,
+      background: "var(--ec-error-bg)", color: colors.danger, padding: 16,
       border: "1px solid var(--ec-error-border)", fontSize: font.label, fontWeight: 500,
     }}>
       {t("error")}: {text(message)}
     </div>
   );
-}
-
-const selectStyle = {
-  height: 38,
-  border: `1px solid ${colors.border}`,
-  borderRadius: 8,
-  background: colors.surface,
-  color: colors.text,
-  fontSize: font.body,
-  padding: "0 10px",
-  minWidth: 0,
-};
-
-function segmentedButtonStyle(active) {
-  return {
-    minHeight: 44,
-    padding: "0 15px",
-    borderRadius: 8,
-    border: `1px solid ${active ? colors.brand : colors.border}`,
-    background: active ? colors.brand : colors.surface,
-    color: active ? "var(--ec-active-text)" : colors.controlText,
-    fontSize: font.body,
-    fontWeight: 700,
-    cursor: "pointer",
-  };
 }
 
 function collectChartData(children) {
@@ -263,4 +281,21 @@ export function ChartDataTable({ data, caption }) {
 function formatChartCell(value, text) {
   if (typeof value === "number") return String(value);
   return text(String(value));
+}
+
+// Downloads the figure's tabular data as UTF-8 CSV (thesis reproducibility).
+function downloadFigureCsv(rows, slug) {
+  if (!rows?.length) return;
+  const columns = [...new Set(rows.flatMap((row) => Object.keys(row)))];
+  const escape = (v) => {
+    const s = v == null ? "" : String(v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const csv = [columns.join(","), ...rows.map((row) => columns.map((c) => escape(row[c])).join(","))].join("\n");
+  const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${slug || "figure"}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
 }

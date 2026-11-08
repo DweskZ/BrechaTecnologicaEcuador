@@ -16,13 +16,16 @@ export const colors = {
   accent: "#f4c430",      // amarillo ecuatoriano: progreso y selección
   accentSoftBg: "var(--ec-accent-soft)",
   ecuadorRed: "var(--ec-chart-red)",
+  paper: "var(--ec-bg)",
+  rule: "var(--ec-rule)",
+  warn: "var(--ec-warning)",
 
-  // Navegación institucional
-  navBg: "var(--ec-navy)",
-  navSurface: "var(--ec-navy-raised)",
-  navBorder: "var(--ec-nav-border)",
-  navText: "#f7fbff",
-  navMuted: "var(--ec-nav-muted)",
+  // Navegación (edición periódico: barra lateral clara)
+  navBg: "var(--ec-side-bg)",
+  navSurface: "var(--ec-control)",
+  navBorder: "var(--ec-border)",
+  navText: "var(--ec-ink)",
+  navMuted: "var(--ec-muted)",
 
   // Acentos para texto (versiones oscuras de los colores de gráfico)
   positive: "var(--ec-positive)",
@@ -50,7 +53,7 @@ export const series = {
   inec: chart[2],
   urbano: chart[0],
   rural: chart[1],
-  brecha: chart[1],
+  brecha: chart[5],
   acceso: chart[0],
   pobreza: chart[1],
   empleo: chart[2],
@@ -66,7 +69,7 @@ export const series = {
   intervalo: chart[0],
 };
 
-export const sequentialBlue = ["#dcecf8", "#b8d6ec", "#82b8dd", "#4a93c8", "#1262b3"];
+export const sequentialBlue = ["var(--ec-div-up-1)", "var(--ec-div-up-2)", "var(--ec-div-up-3)", "var(--ec-div-up-4)", "var(--ec-div-up-5)"];
 
 // Paletas categóricas institucionales: diferentes en tono y luminosidad,
 // sin introducir el violeta genérico de la interfaz anterior.
@@ -74,8 +77,29 @@ export const clusterPalette = [chart[0], chart[1], chart[2], chart[3], "var(--ec
 export const countryPalette = [chart[4], "var(--ec-chart-cyan)", chart[2], chart[3]];
 
 // Escala divergente territorial: azul = sobre el promedio; rojo = bajo el promedio.
-export const aboveAverageScale = ["#dcecf8", "#b8d6ec", "#82b8dd", "#4a93c8", "#0b4f91"];
-export const belowAverageScale = ["#fde7ea", "#f8c7cf", "#ef929f", "#df596b", "#b42335"];
+// Los tonos viven como variables CSS para que el modo nocturno los reajuste.
+export const aboveAverageScale = [1, 2, 3, 4, 5].map((i) => `var(--ec-div-up-${i})`);
+export const belowAverageScale = [1, 2, 3, 4, 5].map((i) => `var(--ec-div-dn-${i})`);
+
+// Confiabilidad de una estimación provincial según el tamaño muestral n.
+// El color nunca es la única señal: cada nivel lleva símbolo y regla.
+export const reliability = {
+  high: { key: "high", color: "var(--ec-positive)", label: "Confiable", symbol: "●", rule: "n ≥ 300" },
+  medium: { key: "medium", color: "var(--ec-warning)", label: "Moderada", symbol: "▲", rule: "n 150–299" },
+  low: { key: "low", color: "var(--ec-danger)", label: "Inestable", symbol: "■", rule: "n < 150" },
+};
+
+export function reliabilityOf(n) {
+  if (n >= 300) return reliability.high;
+  if (n >= 150) return reliability.medium;
+  return reliability.low;
+}
+
+export const fontFamily = {
+  display: '"Playfair Display", "Source Serif 4", Georgia, serif',
+  serif: '"Source Serif 4", Georgia, "Times New Roman", serif',
+  sans: 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+};
 
 export const font = {
   caption: 12,

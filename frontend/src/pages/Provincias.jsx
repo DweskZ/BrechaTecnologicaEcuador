@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
 import { ResponsiveContainer,
@@ -6,27 +7,14 @@ import { ResponsiveContainer,
 } from "../components/ui";
 import { axisProps, gridProps } from "../components/chartUtils";
 import { aboveAverageScale, belowAverageScale, colors } from "../theme";
+import { scaleColor, isUnstable, provinceCallouts } from "../services/mapScale";
+import ProvinceTooltip from "../components/ProvinceTooltip";
+import { fmt } from "../services/format";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell, ReferenceLine,
 } from "recharts";
 import EcuadorMap from "../components/EcuadorMap";
 import { useTranslation } from "../i18n/useTranslation";
-
-function scaleColor(value, min, max, pivot) {
-  if (max === min) return aboveAverageScale[2];
-
-  if (value >= pivot) {
-    const upperDenominator = Math.max(max - pivot, 1);
-    const t = (value - pivot) / upperDenominator;
-    const index = Math.min(aboveAverageScale.length - 1, Math.max(0, Math.floor(t * aboveAverageScale.length)));
-    return aboveAverageScale[index];
-  }
-
-  const lowerDenominator = Math.max(pivot - min, 1);
-  const t = (pivot - value) / lowerDenominator;
-  const index = Math.min(belowAverageScale.length - 1, Math.max(0, Math.floor(t * belowAverageScale.length)));
-  return belowAverageScale[index];
-}
 
 export default function Provincias() {
   const [anio, setAnio] = useState(null);
@@ -35,6 +23,7 @@ export default function Provincias() {
   return (
     <div>
       <PageHeader
+        kicker="Territorio"
         title="Brecha digital por provincia"
         subtitle="Acceso a internet en el hogar por provincia, re-agregado desde microdatos ENEMDU-TIC con factor de expansion."
       />
@@ -51,7 +40,11 @@ function Contenido({ data, setAnio }) {
   const valores = provincias.map((p) => p.total);
   const min = Math.min(...valores);
   const max = Math.max(...valores);
-  const chartData = provincias.map((p) => ({ name: text(p.provincia), valor: p.total }));
+  const { hash } = useLocation();
+  const [selected, setSelected] = useState(() => (/^#\d{2}$/.test(hash) ? hash.slice(1) : null));
+  const selectedName = selected ? provincias.find((p) => String(p.provincia_codigo).padStart(2, "0") === selected)?.provincia : null;
+  const estables = stableExtremes(provincias, resumen);
+  const chartData = provincias.map((p) => ({ name: text(p.provincia), valor: p.total, raw: p.provincia, inestable: isUnstable(p) }));
 
   return (
     <div>
@@ -75,57 +68,60 @@ function Contenido({ data, setAnio }) {
 
       <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 24 }}>
         <KpiCard title="Promedio nacional" value={nacional} unit="%" subtitle={`Hogares con internet, ${anioActual}`} />
-        <KpiCard title="Mayor acceso" value={resumen.valor_mayor} unit="%" subtitle={resumen.provincia_mayor_acceso} color={colors.positive} />
-        <KpiCard title="Menor acceso" value={resumen.valor_menor} unit="%" subtitle={resumen.provincia_menor_acceso} color={colors.danger} />
-        <KpiCard title="Brecha territorial" value={resumen.brecha_territorial_pp} unit="pp" subtitle="Entre la mejor y la peor provincia" color={colors.danger} />
+        <KpiCard title="Mayor acceso" value={estables.mejor.total} unit="%" subtitle={text(estables.mejor.provincia)} color={colors.positive} />
+        <KpiCard title="Menor acceso (estimación estable)" value={estables.peor.total} unit="%" subtitle={text(estables.peor.provincia)} color={colors.danger} />
+        <KpiCard title="Brecha territorial" value={estables.brecha} unit="pp" subtitle="Entre la mejor y la peor provincia con estimación estable" color={colors.danger} />
       </div>
+      {estables.excluidas.length > 0 && (
+        <p style={{ fontSize: 12, color: colors.muted, margin: "-12px 0 20px", lineHeight: 1.5 }}>
+          {text("Excluidas de mayor/menor acceso y de la brecha por ser estimaciones inestables:")}{" "}
+          {estables.excluidas.map((p) => `${text(p.provincia)} (${fmt(p.total)} %)`).join(", ")}.
+        </p>
+      )}
 
-      <SectionTitle hint={`${provincias.length} provincias, ${anioActual}`}>
-        Mapa del acceso a internet en el hogar
-      </SectionTitle>
-      <Card style={{ marginBottom: 24 }}>
+      <div className="analysis-two-column" style={{ gridTemplateColumns: "minmax(0, 1.15fr) minmax(0, 1fr)", marginBottom: 24 }}>
+      <Card title="Mapa del acceso a internet en el hogar" endpoint="/analisis/brecha-provincia">
         <ChartNote>
-          Intensidad azul proporcional al porcentaje de hogares con internet: más oscuro, mayor acceso.
-          La escala de un solo tono sobrevive daltonismo e impresión en blanco y negro.
+          Rojo: debajo del promedio nacional; el resto de la escala, por encima (más intenso, más lejos del promedio). Trama: estimación inestable (n &lt; 150 o peso de expansión concentrado).
+          Pasa el cursor o usa el teclado sobre una provincia; clic o Enter la fija y la resalta en el ranking.
         </ChartNote>
-        <MapaAcceso provincias={provincias} min={min} max={max} nacional={nacional} anio={anioActual} />
+        <MapaAcceso provincias={provincias} min={min} max={max} nacional={nacional} anio={anioActual} selected={selected} onSelect={setSelected} />
         <FuenteNote fuente="INEC, ENEMDU-TIC microdatos ponderados" periodo={String(anioActual)} unidad="%" />
       </Card>
 
-      <SectionTitle hint={`${provincias.length} provincias, ${anioActual}`}>
-        Ranking de acceso a internet en el hogar
-      </SectionTitle>
-      <Card style={{ marginBottom: 24 }}>
+      <Card title="Ranking de acceso a internet en el hogar" endpoint="/analisis/brecha-provincia">
         <ChartNote>
-          Provincias ordenadas de mayor a menor. Los tonos frios muestran provincias por encima del promedio nacional y los tonos calidos, por debajo; la linea vertical marca ese promedio.
+          Provincias ordenadas de mayor a menor. Las barras rojas están por debajo del promedio nacional y las demás, por encima; la línea vertical marca ese promedio.
         </ChartNote>
-        <ResponsiveContainer width="100%" height={Math.max(420, provincias.length * 22)}>
+        <ResponsiveContainer width="100%" height={Math.max(420, provincias.length * 26)}>
           <BarChart data={chartData} layout="vertical" margin={{ left: 10, right: 30 }}>
             <CartesianGrid {...gridProps} horizontal={false} />
             <XAxis type="number" domain={[0, 100]} {...axisProps} unit="%" />
-            <YAxis type="category" dataKey="name" {...axisProps} width={185} />
-            <Tooltip formatter={(v) => [`${v}%`, text("Hogares con internet")]} />
+            <YAxis type="category" dataKey="name" {...axisProps} width={185} interval={0} />
+            <Tooltip formatter={(v) => [`${fmt(v)}%`, text("Hogares con internet")]} />
             <ReferenceLine x={nacional} stroke={colors.ink} strokeDasharray="4 4"
               label={{ value: `${text("Nacional")} ${nacional}%`, position: "top", fontSize: 12, fill: colors.ink }} />
               <Bar dataKey="valor" radius={[0, 4, 4, 0]} isAnimationActive={false}>
               {chartData.map((d) => (
-                <Cell key={d.name} fill={scaleColor(d.valor, min, max, nacional)} />
+                <Cell key={d.name} fill={scaleColor(d.valor, min, max, nacional)}
+                  fillOpacity={selectedName && selectedName !== d.raw ? 0.3 : 1}
+                  stroke={selectedName === d.raw ? "var(--ec-ink)" : "none"} strokeWidth={selectedName === d.raw ? 2 : 0} />
               ))}
             </Bar>
           </BarChart>
         </ResponsiveContainer>
         <FuenteNote fuente="INEC, ENEMDU-TIC microdatos ponderados" periodo={String(anioActual)} unidad="%" extra={`n provincias: ${provincias.length}`} />
       </Card>
+      </div>
 
-      <SectionTitle>Detalle por provincia y area</SectionTitle>
-      <Card>
-        <TablaProvincias provincias={provincias} min={min} max={max} nacional={nacional} />
+      <Card title="Detalle por provincia y area" kind="table" expandable={false}>
+        <TablaProvincias provincias={provincias} min={min} max={max} nacional={nacional} selectedName={selectedName} />
       </Card>
     </div>
   );
 }
 
-function MapaAcceso({ provincias, min, max, nacional, anio }) {
+function MapaAcceso({ provincias, min, max, nacional, anio, selected, onSelect }) {
   const { text } = useTranslation();
   const valueByCode = {};
   provincias.forEach((p) => {
@@ -133,12 +129,17 @@ function MapaAcceso({ provincias, min, max, nacional, anio }) {
   });
   const leyenda = [...belowAverageScale].reverse().concat(aboveAverageScale);
   return (
-    <div style={{ maxWidth: 720, margin: "0 auto" }}>
+    <div style={{ maxWidth: 640, margin: "0 auto" }}>
       <EcuadorMap
         valueByCode={valueByCode}
         colorFor={(p) => scaleColor(p.total, min, max, nacional)}
+        hatchFor={isUnstable}
+        callouts={provinceCallouts(provincias, text, text("inestable"))}
+        selected={selected}
+        onSelect={onSelect}
+        tooltipFor={(name, p) => <ProvinceTooltip name={name} p={p} nacional={nacional} />}
         labelFor={(nombre, p) => p
-          ? `${nombre} — ${p.total}% ${text("de hogares con internet")} (${anio})${p.brecha_urbano_rural != null ? ` · ${text("brecha U-R")} ${p.brecha_urbano_rural} pp` : ""}`
+          ? `${nombre} — ${fmt(p.total)}% ${text("de hogares con internet")} (${anio})${p.brecha_urbano_rural != null ? ` · ${text("brecha U-R")} ${fmt(p.brecha_urbano_rural)} pp` : ""}`
           : `${nombre} — ${text("sin datos")}`}
       />
       <div style={{ display: "flex", alignItems: "center", gap: 4, marginTop: 10, justifyContent: "center" }}>
@@ -149,13 +150,13 @@ function MapaAcceso({ provincias, min, max, nacional, anio }) {
         <span style={{ fontSize: 12, color: colors.muted, marginLeft: 4 }}>{max}%</span>
       </div>
       <p style={{ fontSize: 11, color: colors.muted, textAlign: "center", margin: "6px 0 0" }}>
-        {text("Tonos cálidos: por debajo del promedio nacional")} ({nacional}%) · {text("tonos fríos: por encima.")}
+        {text("Rojo: por debajo del promedio nacional")} ({nacional}%) · {text("resto de la escala: por encima.")}
       </p>
     </div>
   );
 }
 
-function TablaProvincias({ provincias, min, max, nacional }) {
+function TablaProvincias({ provincias, min, max, nacional, selectedName }) {
   const { text } = useTranslation();
   const th = {
     textAlign: "left", padding: "10px 12px", fontSize: 12, fontWeight: 700,
@@ -181,7 +182,7 @@ function TablaProvincias({ provincias, min, max, nacional }) {
         </thead>
         <tbody>
           {provincias.map((p, i) => (
-            <tr key={p.provincia_codigo}>
+            <tr key={p.provincia_codigo} style={selectedName === p.provincia ? { background: "var(--ec-hover)", boxShadow: "inset 3px 0 0 var(--ec-ink)" } : undefined}>
               <td style={{ ...td, color: colors.faint }}>{i + 1}</td>
               <td style={{ ...td, fontWeight: 600 }}>
                 <span style={{
@@ -203,4 +204,27 @@ function TablaProvincias({ provincias, min, max, nacional }) {
       </table>
     </div>
   );
+}
+
+// Extremes over provinces with a stable estimate (thesis §4.2.5): unstable ones
+// (n < 150 or flagged, e.g. Pastaza) would otherwise inflate the territorial gap.
+function stableExtremes(provincias, resumen) {
+  const valid = provincias.filter((p) => p.total != null);
+  const stable = valid.filter((p) => !isUnstable(p));
+  if (!stable.length) {
+    return {
+      mejor: { provincia: resumen.provincia_mayor_acceso, total: resumen.valor_mayor },
+      peor: { provincia: resumen.provincia_menor_acceso, total: resumen.valor_menor },
+      brecha: resumen.brecha_territorial_pp,
+      excluidas: [],
+    };
+  }
+  const mejor = stable.reduce((a, b) => (b.total > a.total ? b : a));
+  const peor = stable.reduce((a, b) => (b.total < a.total ? b : a));
+  return {
+    mejor,
+    peor,
+    brecha: Math.round((mejor.total - peor.total) * 100) / 100,
+    excluidas: valid.filter((p) => isUnstable(p)).sort((a, b) => a.total - b.total),
+  };
 }
