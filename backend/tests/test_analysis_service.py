@@ -216,6 +216,55 @@ def test_brecha_provincia_resumen_territorial(service):
     )
 
 
+def test_brecha_provincia_marca_estimaciones_inestables(service):
+    resultado = service.brecha_provincia(anio=2025)
+    resumen = resultado["resumen"]
+    umbral = resumen["umbral_concentracion_pct"]
+    assert umbral == 40.0
+
+    for p in resultado["provincias"]:
+        assert p["inestable"] == (p["peso_max_sector"] > umbral)
+        assert (p["motivo"] is not None) == p["inestable"]
+        assert p["n_muestra"] is not None  # n se conserva como información
+
+    assert resumen["provincias_inestables"] == ["Pastaza"]
+    assert resumen["provincia_menor_acceso"] == "Pastaza"
+    assert resumen["brecha_territorial_pp"] == pytest.approx(66.04, abs=0.01)
+    assert resumen["provincia_mayor_acceso_estable"] == "Azuay"
+    assert resumen["provincia_menor_acceso_estable"] == "Napo"
+    assert resumen["brecha_territorial_estable_pp"] == pytest.approx(30.93, abs=0.01)
+
+
+def test_brecha_provincia_inestables_por_anio(service):
+    esperado = {
+        2022: [],
+        2023: ["Morona Santiago"],
+        2024: ["Napo", "Pastaza"],
+        2025: ["Pastaza"],
+    }
+    for anio, provincias in esperado.items():
+        resumen = service.brecha_provincia(anio=anio)["resumen"]
+        assert sorted(resumen["provincias_inestables"]) == sorted(provincias)
+    # Sin estimaciones marcadas la brecha estable coincide con la bruta.
+    r22 = service.brecha_provincia(anio=2022)["resumen"]
+    assert r22["brecha_territorial_estable_pp"] == r22["brecha_territorial_pp"]
+
+
+def test_brecha_provincia_sin_archivo_de_concentracion_no_marca(repo):
+    class RepoSinConcentracion:
+        def __getattr__(self, nombre):
+            if nombre == "concentracion_peso":
+                import pandas as pd
+                return pd.DataFrame()
+            return getattr(repo, nombre)
+
+    from use_cases.analysis_service import AnalysisService
+
+    resultado = AnalysisService(repo=RepoSinConcentracion()).brecha_provincia(anio=2025)
+    assert all(not p["inestable"] for p in resultado["provincias"])
+    assert resultado["resumen"]["provincias_inestables"] == []
+
+
 def test_brecha_provincia_anio_invalido_usa_mas_reciente(service):
     resultado = service.brecha_provincia(anio=1990)
     assert resultado["anio"] == max(resultado["anios_disponibles"])

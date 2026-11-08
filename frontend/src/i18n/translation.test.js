@@ -157,3 +157,12 @@ test("newspaper copy translates and keeps the El Quantificador scoping", () => {
   assert.equal(translateText("en", "Por quintil"), "By quintile");
   assert.equal(translate("en", "home_h1_a", { n: "Seven" }), "Seven in every ten households are now connected.");
 });
+
+test("instability copy describes the weight-concentration criterion, not sample size", () => {
+  for (const cat of [editorialEs, editorialEn]) {
+    assert.ok(!/150/.test(cat.map_note), "map_note must not cite n < 150");
+    assert.ok(/40 %/.test(cat.map_note));
+    assert.ok(cat.tt_unstable.includes("{share}"));
+    assert.ok(cat.flagged_body.includes("{share}"));
+  }
+});

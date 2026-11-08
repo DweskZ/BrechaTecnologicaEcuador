@@ -13,7 +13,7 @@ export default function ProvinceTooltip({ name, p, nacional }) {
       <div className="tt-value">{fmt(p.total)} %</div>
       <div>{t("tt_vs_national", { diff: fmtPp(diff) })}</div>
       <div>n = {p.n_muestra ?? "—"} · <span style={{ color: rel.color }}>{rel.symbol} {text(rel.label)}</span></div>
-      {isUnstable(p) && <div className="tt-warn">{t("tt_unstable")}</div>}
+      {isUnstable(p) && <div className="tt-warn">{t("tt_unstable", { share: fmt(p.peso_max_sector) })}</div>}
     </>
   );
 }

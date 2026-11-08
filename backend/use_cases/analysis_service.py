@@ -23,6 +23,13 @@ class AnalysisService:
     # utilizan internet" y duplicaba cada año con una serie de otra unidad.
     INDICADOR_HOGARES_INTERNET = "Hogares con acceso a internet"
 
+    # Criterio de estabilidad de las estimaciones provinciales: si un solo
+    # sector censal (UPM) concentra más de este porcentaje del peso de
+    # expansión de la provincia, la estimación descansa en muy pocos hogares
+    # y se marca como inestable. Verificado en
+    # data/scripts/concentracion_peso_provincial.py (2022-2025).
+    UMBRAL_CONCENTRACION_SECTOR = 40.0
+
     def __init__(self, repo: DataPort):
         self._repo = repo
 
@@ -643,6 +650,7 @@ class AnalysisService:
             values="valor",
             aggfunc="first",
         ).reset_index()
+        concentracion = self._concentracion_peso(anio)
 
         provincias = []
         for _, row in pivot.iterrows():
@@ -654,6 +662,8 @@ class AnalysisService:
             brecha_ur = None
             if pd.notna(urbana) and pd.notna(rural):
                 brecha_ur = round(float(urbana - rural), 2)
+            peso_max = concentracion.get(str(row["provincia_codigo"]).zfill(2))
+            inestable = peso_max is not None and peso_max > self.UMBRAL_CONCENTRACION_SECTOR
             provincias.append({
                 "provincia_codigo": row["provincia_codigo"],
                 "provincia": row["provincia"],
@@ -662,6 +672,13 @@ class AnalysisService:
                 "rural": round(float(rural), 2) if pd.notna(rural) else None,
                 "brecha_urbano_rural": brecha_ur,
                 "n_muestra": int(n_muestra_por_provincia.get(row["provincia_codigo"], 0)) or None,
+                "peso_max_sector": peso_max,
+                "inestable": inestable,
+                "motivo": (
+                    f"Un solo sector censal concentra el {peso_max:.1f} % del peso de expansión "
+                    f"provincial (umbral {self.UMBRAL_CONCENTRACION_SECTOR:.0f} %)"
+                    if inestable else None
+                ),
             })
 
         provincias.sort(key=lambda p: p["total"], reverse=True)
@@ -683,7 +700,19 @@ class AnalysisService:
                 "provincia_menor_acceso": peor["provincia"],
                 "valor_menor": peor["total"],
                 "brecha_territorial_pp": round(mejor["total"] - peor["total"], 2),
+                "umbral_concentracion_pct": self.UMBRAL_CONCENTRACION_SECTOR,
+                "provincias_inestables": [p["provincia"] for p in provincias if p["inestable"]],
             }
+            estables = [p for p in provincias if not p["inestable"]]
+            if estables:
+                mejor_e, peor_e = estables[0], estables[-1]
+                resumen.update({
+                    "provincia_mayor_acceso_estable": mejor_e["provincia"],
+                    "valor_mayor_estable": mejor_e["total"],
+                    "provincia_menor_acceso_estable": peor_e["provincia"],
+                    "valor_menor_estable": peor_e["total"],
+                    "brecha_territorial_estable_pp": round(mejor_e["total"] - peor_e["total"], 2),
+                })
 
         return {
             "indicador": indicador,
@@ -693,6 +722,22 @@ class AnalysisService:
             "n_provincias": len(provincias),
             "provincias": provincias,
             "resumen": resumen,
+        }
+
+    def _concentracion_peso(self, anio: int) -> dict:
+        """
+        Porcentaje del peso de expansión provincial que concentra el sector
+        censal más pesado, por código de provincia, para el año dado. Proviene
+        de `concentracion_peso_provincial.csv`. Si el archivo no está
+        disponible devuelve un dict vacío (ninguna estimación se marca).
+        """
+        df = getattr(self._repo, "concentracion_peso", None)
+        if df is None or df.empty:
+            return {}
+        sub = df[df["anio"] == anio]
+        return {
+            str(c).zfill(2): float(v)
+            for c, v in zip(sub["provincia_codigo"], sub["peso_max_sector_pct"])
         }
 
     # ── Comparación regional (Presente) ─────────────────────────────

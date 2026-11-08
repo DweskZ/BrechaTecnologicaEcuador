@@ -1,0 +1,169 @@
+{
+  "fecha_ejecucion": "2026-11-08 14:25:26",
+  "criterio": "un solo sector censal (ciudad + conglomerado) con > 40.0 % del peso fexp provincial",
+  "umbral_pct": 40.0,
+  "coherencia_con_inec_tic_provincias": {
+    "max_dif_valor_pp": 0.0,
+    "filas_con_n_distinto": 0
+  },
+  "sensibilidad_clave_prov_conglomerado_cambia_marca": [],
+  "estimaciones_inestables": [
+    {
+      "anio": 2023,
+      "provincia": "Morona Santiago",
+      "peso_max_sector_pct": 44.9,
+      "hogares_sector_mayor": 7,
+      "valor": 28.19,
+      "valor_sin_sector_mayor": 51.16,
+      "acceso_sin_ponderar": 50.0,
+      "n_muestra": 104
+    },
+    {
+      "anio": 2024,
+      "provincia": "Napo",
+      "peso_max_sector_pct": 60.2,
+      "hogares_sector_mayor": 7,
+      "valor": 20.42,
+      "valor_sin_sector_mayor": 51.36,
+      "acceso_sin_ponderar": 58.4,
+      "n_muestra": 137
+    },
+    {
+      "anio": 2024,
+      "provincia": "Pastaza",
+      "peso_max_sector_pct": 69.7,
+      "hogares_sector_mayor": 7,
+      "valor": 19.83,
+      "valor_sin_sector_mayor": 65.44,
+      "acceso_sin_ponderar": 62.7,
+      "n_muestra": 161
+    },
+    {
+      "anio": 2025,
+      "provincia": "Pastaza",
+      "peso_max_sector_pct": 61.6,
+      "hogares_sector_mayor": 7,
+      "valor": 20.29,
+      "valor_sin_sector_mayor": 52.82,
+      "acceso_sin_ponderar": 66.5,
+      "n_muestra": 158
+    }
+  ],
+  "brechas_extremas": {
+    "2022": {
+      "todas": {
+        "mayor": "Pichincha",
+        "valor_mayor": 79.57,
+        "menor": "Pastaza",
+        "valor_menor": 23.08,
+        "brecha_pp": 56.49,
+        "n_provincias": 24
+      },
+      "estables": {
+        "mayor": "Pichincha",
+        "valor_mayor": 79.57,
+        "menor": "Pastaza",
+        "valor_menor": 23.08,
+        "brecha_pp": 56.49,
+        "n_provincias": 24
+      }
+    },
+    "2023": {
+      "todas": {
+        "mayor": "Pichincha",
+        "valor_mayor": 75.83,
+        "menor": "Morona Santiago",
+        "valor_menor": 28.19,
+        "brecha_pp": 47.64,
+        "n_provincias": 24
+      },
+      "estables": {
+        "mayor": "Pichincha",
+        "valor_mayor": 75.83,
+        "menor": "Napo",
+        "valor_menor": 32.95,
+        "brecha_pp": 42.88,
+        "n_provincias": 23
+      }
+    },
+    "2024": {
+      "todas": {
+        "mayor": "Pichincha",
+        "valor_mayor": 80.78,
+        "menor": "Pastaza",
+        "valor_menor": 19.83,
+        "brecha_pp": 60.95,
+        "n_provincias": 24
+      },
+      "estables": {
+        "mayor": "Pichincha",
+        "valor_mayor": 80.78,
+        "menor": "Morona Santiago",
+        "valor_menor": 34.56,
+        "brecha_pp": 46.22,
+        "n_provincias": 22
+      }
+    },
+    "2025": {
+      "todas": {
+        "mayor": "Azuay",
+        "valor_mayor": 86.33,
+        "menor": "Pastaza",
+        "valor_menor": 20.29,
+        "brecha_pp": 66.04,
+        "n_provincias": 24
+      },
+      "estables": {
+        "mayor": "Azuay",
+        "valor_mayor": 86.33,
+        "menor": "Napo",
+        "valor_menor": 55.4,
+        "brecha_pp": 30.93,
+        "n_provincias": 23
+      }
+    }
+  },
+  "pastaza_2025_rural": {
+    "anio": 2025,
+    "peso_max_sector_rural_pct": 67.2,
+    "hogares_sector_rural": 7,
+    "hogares_sector_rural_con_internet": 0,
+    "hogares_rurales_muestra": 79,
+    "acceso_rural_ponderado": 15.57,
+    "acceso_rural_sin_ponderar": 62.0,
+    "acceso_rural_sin_sector_mayor": 47.51
+  },
+  "maximos_peso_sector_no_marcados": [
+    {
+      "anio": 2025,
+      "provincia": "Orellana",
+      "peso_max_sector_pct": 32.6,
+      "n_muestra": 162
+    },
+    {
+      "anio": 2022,
+      "provincia": "Morona Santiago",
+      "peso_max_sector_pct": 31.6,
+      "n_muestra": 111
+    },
+    {
+      "anio": 2022,
+      "provincia": "Napo",
+      "peso_max_sector_pct": 31.5,
+      "n_muestra": 135
+    },
+    {
+      "anio": 2025,
+      "provincia": "Tungurahua",
+      "peso_max_sector_pct": 30.3,
+      "n_muestra": 715
+    },
+    {
+      "anio": 2023,
+      "provincia": "Carchi",
+      "peso_max_sector_pct": 30.1,
+      "n_muestra": 193
+    }
+  ],
+  "salida": "data/processed/concentracion_peso_provincial.csv"
+}

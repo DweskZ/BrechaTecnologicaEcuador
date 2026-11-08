@@ -1,11 +1,10 @@
-import { aboveAverageScale, belowAverageScale, reliabilityOf } from "../theme";
+import { aboveAverageScale, belowAverageScale } from "../theme";
 import { fmt } from "./format";
 
-// Provinces whose estimate is flagged as unstable regardless of n (survey weight
-// concentrated in one census sector, thesis §4.2.5).
-export const FLAGGED = new Set(["Pastaza"]);
-
-export const isUnstable = (p) => FLAGGED.has(p.provincia) || reliabilityOf(p.n_muestra ?? 0).key === "low";
+// Single stability criterion, computed by the backend (brecha_provincia, field
+// `inestable`): one census sector holds more than 40 % of the province's expansion
+// weight (thesis §3.5 and §4.2.5). The sample size n is shown as information only.
+export const isUnstable = (p) => p?.inestable === true;
 
 // Diverging scale around the national average: blue above, red below.
 export function scaleColor(value, min, max, pivot) {
@@ -32,7 +31,7 @@ export function provinceCallouts(provincias, translate, unstableLabel) {
   if (worst.provincia_codigo !== best.provincia_codigo) {
     out.push({ code: String(worst.provincia_codigo).padStart(2, "0"), title: translate(worst.provincia), subtitle: `${fmt(worst.total)} %` });
   }
-  valid.filter((p) => FLAGGED.has(p.provincia) && !out.some((o) => o.code === String(p.provincia_codigo).padStart(2, "0"))).forEach((p) => {
+  valid.filter((p) => isUnstable(p) && !out.some((o) => o.code === String(p.provincia_codigo).padStart(2, "0"))).forEach((p) => {
     out.push({ code: String(p.provincia_codigo).padStart(2, "0"), title: translate(p.provincia), subtitle: `${fmt(p.total)} % ${unstableLabel}` });
   });
   return out;

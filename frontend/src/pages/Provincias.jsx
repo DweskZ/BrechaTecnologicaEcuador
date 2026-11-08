@@ -82,7 +82,7 @@ function Contenido({ data, setAnio }) {
       <div className="analysis-two-column" style={{ gridTemplateColumns: "minmax(0, 1.15fr) minmax(0, 1fr)", marginBottom: 24 }}>
       <Card title="Mapa del acceso a internet en el hogar" endpoint="/analisis/brecha-provincia">
         <ChartNote>
-          Rojo: debajo del promedio nacional; el resto de la escala, por encima (más intenso, más lejos del promedio). Trama: estimación inestable (n &lt; 150 o peso de expansión concentrado).
+          Rojo: debajo del promedio nacional; el resto de la escala, por encima (más intenso, más lejos del promedio). Trama: estimación inestable (un solo sector censal concentra más del 40 % del peso de expansión provincial).
           Pasa el cursor o usa el teclado sobre una provincia; clic o Enter la fija y la resalta en el ranking.
         </ChartNote>
         <MapaAcceso provincias={provincias} min={min} max={max} nacional={nacional} anio={anioActual} selected={selected} onSelect={setSelected} />
@@ -206,8 +206,9 @@ function TablaProvincias({ provincias, min, max, nacional, selectedName }) {
   );
 }
 
-// Extremes over provinces with a stable estimate (thesis §4.2.5): unstable ones
-// (n < 150 or flagged, e.g. Pastaza) would otherwise inflate the territorial gap.
+// Extremes over provinces with a stable estimate (thesis §4.2.5): those flagged by
+// the backend (`inestable`: one census sector holds > 40 % of the provincial
+// expansion weight) would otherwise inflate the territorial gap.
 function stableExtremes(provincias, resumen) {
   const valid = provincias.filter((p) => p.total != null);
   const stable = valid.filter((p) => !isUnstable(p));

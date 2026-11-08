@@ -4,12 +4,9 @@ import ChartCard, { Notes } from "../ChartCard";
 import DataTable from "../DataTable";
 import { reliability, reliabilityOf } from "../../theme";
 import { fmt, fmtPct } from "../../services/format";
+import { isUnstable } from "../../services/mapScale";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { useTranslation } from "../../i18n/useTranslation";
-
-// Provinces with a known design effect: estimate shown but flagged as unstable
-// regardless of n (survey weight concentrated in one census sector, thesis §4.2.5).
-const FLAGGED = new Set(["Pastaza"]);
 
 function Tick({ x, y, payload, rows }) {
   const { text } = useTranslation();
@@ -29,7 +26,7 @@ function Tick({ x, y, payload, rows }) {
 function buildProvinceRows(data) {
   return (data?.provincias || [])
     .filter((p) => p.total != null)
-    .map((p) => ({ ...p, rel: reliabilityOf(p.n_muestra), flagged: FLAGGED.has(p.provincia) }))
+    .map((p) => ({ ...p, rel: reliabilityOf(p.n_muestra), flagged: isUnstable(p) }))
     .sort((a, b) => b.total - a.total);
 }
 
@@ -44,7 +41,7 @@ export default function ProvinceCard({ prov, openId, onToggle }) {
   return (
     <ChartCard
       id="territorio-provincias" eyebrow="Territorio" title="Ranking provincial de hogares con internet"
-      description={flagged.length ? t("desc_flagged", { list: flagged.map((f) => `${text(f.provincia)} (${fmtPct(f.total)}, n = ${f.n_muestra})`).join(", ") }) : text("Cada barra se colorea según el tamaño de muestra de la provincia.")}
+      description={flagged.length ? t("desc_flagged", { list: flagged.map((f) => `${text(f.provincia)} (${fmtPct(f.total)}, n = ${f.n_muestra}, ${fmt(f.peso_max_sector)} %)`).join(", ") }) : text("Cada barra se colorea según el tamaño de muestra de la provincia.")}
       preview={
         <span className="preview" aria-hidden="true">
           <span className="legend-row">
@@ -66,7 +63,7 @@ export default function ProvinceCard({ prov, openId, onToggle }) {
         <div key={f.provincia} className="warning" role="note">
           <AlertTriangle size={18} aria-hidden="true" />
           <span>
-            <b>{t("flagged_title", { name: text(f.provincia) })}</b> {t("flagged_body", { value: fmtPct(f.total), n: f.n_muestra })}
+            <b>{t("flagged_title", { name: text(f.provincia) })}</b> {t("flagged_body", { value: fmtPct(f.total), n: f.n_muestra, share: fmt(f.peso_max_sector) })}
           </span>
         </div>
       ))}
@@ -89,7 +86,7 @@ export default function ProvinceCard({ prov, openId, onToggle }) {
       <Notes
         method="Porcentaje de hogares con acceso a internet en cada provincia. El color indica la confiabilidad de la estimación según el número de hogares encuestados (n): cuanto menor es la muestra, mayor es la incertidumbre."
         source={t("province_source", { year: anio ?? "", nat: fmtPct(prov.data?.nacional) })}
-        extra="Las provincias con n < 150 deben interpretarse como orden de magnitud, no como posición exacta en el ranking."
+        extra="Una estimación se marca como inestable cuando un solo sector censal concentra más del 40 % del peso de expansión de la provincia; n se muestra como información. Las estimaciones inestables deben leerse como orden de magnitud, no como posición exacta en el ranking."
       />
       <DataTable caption="Hogares con internet por provincia" rows={rows}
         columns={[{ key: "provincia", label: "Provincia" }, { key: "total", label: "Total (%)", text: (r) => fmt(r.total) }, { key: "urbana", label: "Urbana (%)", text: (r) => (r.urbana == null ? "—" : fmt(r.urbana)) }, { key: "rural", label: "Rural (%)", text: (r) => (r.rural == null ? "—" : fmt(r.rural)) }, { key: "n_muestra", label: "n", text: (r) => String(r.n_muestra) }, { key: "rel", label: "Confiabilidad", text: (r) => `${r.rel.symbol} ${r.flagged ? t("unstable_concentrated") : text(r.rel.label)}` }]} />
