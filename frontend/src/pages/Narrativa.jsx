@@ -43,6 +43,7 @@ export default function Narrativa() {
   });
   const gapFirst = gapRows[0];
   const gapLast = gapRows.at(-1);
+  const ruralTenths = gapLast ? Math.min(9, Math.max(1, Math.round(gapLast.Rural / 10))) : null;
   const catchUp = gapLast ? gapRows.find((r) => r.Urbana >= gapLast.Rural) : null;
 
   return (
@@ -53,7 +54,7 @@ export default function Narrativa() {
           <div style={{ marginTop: 16 }}><ErrorMsg message={tic.error} /></div>
         ) : hasHero ? (
           <>
-            <h1>{t("home_h1_a", { n: t(`num_word_${tenths}`) })} <em>{t("home_h1_b")}</em></h1>
+            <h1>{t("home_h1_a", { n: t(`num_word_${tenths}`) })}{ruralTenths && ruralTenths < tenths && <> <em>{t("home_h1_b", { n: t(`num_word_${ruralTenths}`).toLowerCase() })}</em></>}</h1>
             <p className="dek">{t("home_dek", { years, mult: last.Total / first.Total > 2 ? t("mult_double") : t("mult_times", { x: fmt(last.Total / first.Total) }) })}</p>
           </>
         ) : <Skeleton height={120} style={{ marginTop: 16 }} />}
