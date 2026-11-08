@@ -168,8 +168,7 @@ poverty (r = −0.71); the multiple regression model was significant (R² = 0.86
 p < 0.001), so the null hypothesis was rejected. At the household level, the variables
 Socioeconomic variables alone predict Internet access with an AUC close to 0.80, with the
 per capita income, the education of the head of the household and the composition of the household as
-main determinants, and the territorial grouping identifies three provincial profiles
-digital divide; own projections are consistent with the IMF forecast and
+main determinants, and the territorial grouping identifies two consolidated provincial profiles of the digital divide and one atypical case (Pastaza) that depends on an unstable estimate; own projections are consistent with the IMF forecast and
 with the ITU 2030 connectivity goals. It is concluded that the socioeconomic factors
 —especially income, education and territory— are significantly associated with the
 technological access, and that closing the urban-rural gap requires focused policies,
@@ -201,8 +200,7 @@ associated with GDP per capita (r = 0.93) and negatively with poverty (r = −0.
 regression model was significant (R² = 0.86; p < 0.001), so the null hypothesis was rejected.
 At the household level, socioeconomic variables alone predict internet access with an AUC close
 to 0.80 —with per capita income, the household head's education, and household composition as
-the main determinants—and territorial clustering identifies three provincial profiles of the
-digital divide; the study's own projections are consistent with the IMF forecast and with the
+the main determinants—and territorial clustering identifies two consolidated provincial profiles of the digital divide and one atypical case (Pastaza) that depends on an unstable estimate; the study's own projections are consistent with the IMF forecast and with the
 ITU 2030 connectivity targets. It is concluded that socioeconomic factors—especially income,
 education, and territory— are significantly associated with technological access, and that closing the
 urban-rural gap requires targeted policies, since it would not occur through the mere

@@ -41,9 +41,7 @@ of human capital that Chinn and Fairlie (2007) place among the main determinants
 
 The provincial dimension (§4.2.5) expands previous literature, which rarely descends to this
 level of disaggregation for Ecuador: the territorial gap of 30.9 pp between Azuay and Napo, the extreme provinces with a stable estimate in 2025, and the volatility of the Amazonian estimates (§4.2.5) qualify the optimism of national improvement and show that aggregate growth can coexist with persistent territorial lags The territorial typology obtained by unsupervised learning (§4.6) specifies
-this diagnosis: the 24 provinces do not form a homogeneous continuum but three profiles
-qualitatively different —high connectivity with integrated rural area, medium connectivity with
-marked rural backwardness, and the critical backwardness of Pastaza, which recedes while the rest advances.
+this diagnosis: the 24 provinces do not form a homogeneous continuum but two consolidated profiles —high connectivity with an integrated rural area and medium connectivity with marked rural backwardness— and one atypical case, Pastaza, whose lag profile depends on an unstable estimate and disappears when it is excluded (§4.6).
 This finding is in dialogue with Vicente and López (2011), who warned that the regional gap does not
 is reduced to the urban-rural dichotomy: in effect, the feature that separates the two groups
 majority is not their level of urban access—relatively high in both—but the integration
@@ -177,9 +175,8 @@ The findings should be interpreted considering the following limitations:
   satisfactory but not high (AUC ≈ 0.80) and is more accurate in identifying connected households than
   excluded, due to class imbalance. The provincial typology, for its part, groups only
   24 units with moderate clustering quality (silhouette = 0.35), so it should
-  be read as a descriptive targeting instrument and not as a classification
-  definitive.
-- **Provincial estimates with small subsamples.** The figures by province, especially the rural section, are based on small samples and carry a greater margin of error; moreover, in four of the 96 province-year estimates a single census sector holds more than 40 % of the expansion weight (§3.4), so they are flagged as unstable.
+  be read as a descriptive targeting instrument and not as a definitive classification; moreover, the profile of Pastaza depends on an unstable estimate and disappears when it is excluded.
+- **Provincial estimates with small subsamples.** The figures by province, especially the rural section, are based on small samples and carry a greater margin of error; moreover, in four of the 96 province-year estimates a single census sector holds more than 40 % of the expansion weight (§3.4), so they are flagged as unstable. Even when not flagged, provinces with small subsamples remain noisy; for example, Napo in 2025 is estimated from n = 131 households and Morona Santiago from n = 94.
 - **Transition of the ENEMDU sampling frame.** INEC is migrating the ENEMDU sampling frame from the 2010 census to the 2022 census, which may affect the future comparability of the series, and the employment figures for June to October 2026 were rescheduled to 22 December 2026 (Sánchez Pazmiño, 2026).
 - **Conceptual differences between sources.** Poverty by INEC national line is not
   directly comparable with the international poverty of the World Bank ($2.15/day), and the

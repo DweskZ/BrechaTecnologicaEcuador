@@ -96,8 +96,7 @@ la pobreza (r = −0,71); el modelo de regresión múltiple resultó significati
 p < 0,001), por lo que se rechazó la hipótesis nula. A nivel de hogar, las variables
 socioeconómicas por sí solas predicen el acceso a internet con un AUC cercano a 0,80, con el
 ingreso per cápita, la instrucción del jefe de hogar y la composición del hogar como
-principales determinantes, y el agrupamiento territorial identifica tres perfiles provinciales
-de brecha digital; las proyecciones propias resultan consistentes con el pronóstico del FMI y
+principales determinantes, y el agrupamiento territorial identifica dos perfiles provinciales consolidados de brecha digital y un caso atípico (Pastaza) que depende de una estimación inestable; las proyecciones propias resultan consistentes con el pronóstico del FMI y
 con las metas de conectividad 2030 de la UIT. Se concluye que los factores socioeconómicos
 —en especial el ingreso, la educación y el territorio— se asocian significativamente con el
 acceso tecnológico, y que el cierre de la brecha urbano-rural requiere políticas focalizadas,
@@ -127,8 +126,7 @@ associated with GDP per capita (r = 0.93) and negatively with poverty (r = −0.
 regression model was significant (R2 = 0.86; p < 0.001), so the null hypothesis was rejected.
 At the household level, socioeconomic variables alone predict internet access with an AUC close
 to 0.80 —with per capita income, the household head's education, and household composition as
-the main determinants— and territorial clustering identifies three provincial profiles of the
-digital divide; the study's own projections are consistent with the IMF forecast and with the
+the main determinants— and territorial clustering identifies two consolidated provincial profiles of the digital divide and one atypical case (Pastaza) that depends on an unstable estimate; the study's own projections are consistent with the IMF forecast and with the
 ITU 2030 connectivity targets. It is concluded that socioeconomic factors —especially income,
 education, and territory— are significantly associated with technological access, and that closing the
 urban-rural gap requires targeted policies, since it would not occur through the mere

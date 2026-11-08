@@ -764,9 +764,9 @@ mediante el algoritmo K-means (aprendizaje no supervisado) sobre cuatro rasgos e
 de su perfil de brecha digital en 2025: el acceso total a internet del hogar, el acceso en el
 área rural, la brecha interna urbano-rural y la variación del acceso total entre 2022 y 2025.
 El número de grupos se seleccionó maximizando el coeficiente de silueta —una medida de la
-calidad del agrupamiento— en el rango de 2 a 5, resultando óptimo k = 3 (silueta = 0,35).
+calidad del agrupamiento— en el rango de 2 a 5, resultando óptimo k = 3 (silueta = 0,35). Cabe advertir que el agrupamiento emplea la estimación de 2025 de Pastaza, marcada como inestable según el criterio de §3.4; su efecto se evalúa más adelante.
 
-El agrupamiento revela tres perfiles territoriales nítidos (ver Tabla 13):
+El agrupamiento revela dos perfiles territoriales consolidados y un tercer grupo que depende de una estimación inestable (ver Tabla 13):
 
 - **Conectividad alta** (10 provincias: Azuay, Cañar, Carchi, El Oro, Manabí, Pichincha,
   Tungurahua, Zamora Chinchipe, Sucumbíos y Santo Domingo de los Tsáchilas): acceso promedio
@@ -778,12 +778,7 @@ El agrupamiento revela tres perfiles territoriales nítidos (ver Tabla 13):
   Santa Elena): acceso promedio de 64,8 %, pero con un área rural claramente rezagada
   (52,6 %) y una brecha interna de 24,0 pp, más de tres veces la del primer grupo. Su avance
   (+15,6 pp) fue algo menor.
-- **Rezago crítico** (1 provincia: Pastaza): acceso de 20,3 %, área rural de 15,6 %, la
-  brecha interna más extrema del país (56,3 pp) y una variación **negativa** (−2,8 pp
-  desde 2022). Guayas también registra una baja menor (−0,8 pp), pero pertenece al perfil
-  intermedio por sus otros indicadores. El algoritmo aísla a Pastaza en un grupo
-  propio: su perfil no es una versión más pobre del grupo intermedio, sino un caso
-  cualitativamente distinto.
+- **Perfil atípico por estimación inestable** (1 provincia: Pastaza): el algoritmo la aísla en un grupo propio por una estimación de 2025 con acceso de 20,3 %, área rural de 15,6 %, brecha interna de 56,3 pp y variación **negativa** (−2,8 pp desde 2022). Estos valores descansan en un solo sector censal, de siete hogares, que concentra el 61,6 % del peso de expansión provincial (§4.2.5); sin ese sector, la estimación provincial sería de 52,8 %. Guayas también registra una baja menor (−0,8 pp), pero pertenece al perfil intermedio por sus otros indicadores.
 
 > **Tabla 13.** *Perfiles territoriales de brecha digital identificados por K-means
 > (promedios por grupo, 2025).*
@@ -792,22 +787,18 @@ El agrupamiento revela tres perfiles territoriales nítidos (ver Tabla 13):
 |---|---|---|---|---|---|
 | Conectividad alta | 10 | 78,0 | 73,5 | 6,9 | +18,7 |
 | Conectividad media / rezago rural | 13 | 64,8 | 52,6 | 24,0 | +15,6 |
-| Rezago crítico | 1 (Pastaza) | 20,3 | 15,6 | 56,3 | −2,8 |
+| Perfil atípico (estimación inestable) | 1 (Pastaza) | 20,3 | 15,6 | 56,3 | −2,8 |
 
 *Nota.* Elaboración propia a partir de la re-agregación de microdatos ENEMDU-TIC (INEC,
 2025). K-means sobre rasgos estandarizados (k-means++, 10 inicializaciones); k = 3
 seleccionado por coeficiente de silueta (0,35) frente a k = 2 (0,34), k = 4 (0,32) y k = 5
-(0,33). Se excluyen las zonas no delimitadas.
+(0,33). Se excluyen las zonas no delimitadas. Pastaza se agrupa con una estimación marcada como inestable (§3.4); véase la verificación de sensibilidad en el texto.
 
-Dos implicaciones se desprenden de esta tipología. La primera es que **la brecha relevante
+Para valorar la dependencia del tercer grupo respecto de la estimación inestable, se repitió el agrupamiento sin Pastaza como verificación de sensibilidad, sin modificar los resultados reportados en la Tabla 13. Con 23 provincias, el criterio de silueta selecciona k = 2 (silueta = 0,42) y los dos grupos resultantes reproducen exactamente la composición de los perfiles de conectividad alta (10 provincias) y media (13 provincias). El tercer perfil existe, por tanto, únicamente por la estimación inestable de Pastaza y no constituye evidencia independiente de un rezago crítico; la provincia requiere una estimación mejor medida, por ejemplo con una submuestra mayor o con la consolidación de varios años. Dos implicaciones se desprenden de la tipología consolidada. La primera es que **la brecha relevante
 dentro de la mayoría del territorio es la urbano-rural interna**: 13 provincias que
 concentran a la mayor parte de la población —incluida Guayas, la más poblada del país—
 pertenecen al perfil intermedio, cuyo problema característico no es el acceso urbano sino el
-rezago de sus zonas rurales. La segunda es que la política pública no enfrenta un continuo
-homogéneo sino **tres problemas distintos**: mantener y universalizar en el primer grupo,
-cerrar la brecha rural interna en el segundo, e intervenir de forma integral y prioritaria
-en Pastaza, cuyo bajo acceso, amplia brecha interna y retroceso quedan formalizados como un
-perfil territorial propio. Esta tipología, visualizada como mapa
+rezago de sus zonas rurales. La segunda es que la política pública no enfrenta un continuo homogéneo sino **dos problemas establecidos**: mantener y universalizar en el primer grupo y cerrar la brecha rural interna en el segundo; en Pastaza, en cambio, la decisión de intervenir debe esperar a una estimación mejor medida, pues su perfil propio no se sostiene al excluir el sector que concentra su peso. Esta tipología, visualizada como mapa
 coroplético en la página *Modelo IA* del sistema, ofrece un criterio de focalización
 directamente accionable que el promedio nacional oculta.
 
@@ -916,9 +907,7 @@ del capital humano que Chinn y Fairlie (2007) sitúan entre los principales dete
 
 La dimensión provincial (§4.2.5) amplía la literatura previa, que rara vez desciende a este
 nivel de desagregación para el Ecuador: la brecha territorial de 30,9 pp entre Azuay y Napo, las provincias extremas con estimación estable en 2025, y la volatilidad de las estimaciones de las provincias amazónicas (§4.2.5) matizan el optimismo de la mejora nacional y muestran que el crecimiento agregado puede coexistir con rezagos territoriales persistentes. La tipología territorial obtenida por aprendizaje no supervisado (§4.6) precisa
-este diagnóstico: las 24 provincias no forman un continuo homogéneo sino tres perfiles
-cualitativamente distintos —conectividad alta con área rural integrada, conectividad media con
-rezago rural marcado, y el rezago crítico de Pastaza, que presenta el mayor retroceso—.
+este diagnóstico: las 24 provincias no forman un continuo homogéneo sino dos perfiles consolidados —conectividad alta con área rural integrada y conectividad media con rezago rural marcado— y un caso atípico, Pastaza, cuyo perfil de rezago depende de una estimación inestable y desaparece al excluirla (§4.6).
 Este hallazgo dialoga con Vicente y López (2011), quienes advirtieron que la brecha regional no
 se reduce a la dicotomía urbano-rural: en efecto, el rasgo que separa a los dos grupos
 mayoritarios no es su nivel de acceso urbano —relativamente alto en ambos— sino la integración

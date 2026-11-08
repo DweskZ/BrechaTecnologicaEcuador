@@ -20,13 +20,10 @@ in the indigenous population (28.9 pp compared to the mestizo population), and i
 educational level (up to 61.3 pp). The disaggregation by sex, on the other hand, shows a small and variable gap—favorable to male-headed households in household access (5.4 pp), but favorable to women in individual Internet use—which distinguishes it from the other dimensions. The profile of the digitally excluded corresponds to those who accumulate
 disadvantages—rural households, from the poorest quintile, indigenous and with low level of
 instruction—and is also reproduced territorially: the gap between the most connected (Azuay) and the least connected with a stable estimate (Napo) reached 30.9 pp in 2025; a point estimate that includes Pastaza reaches 66.0 pp, but it rests on a single census sector holding 61.6% of its expansion weight (§4.2.5), and the provincial subsamples call for caution. The territorial typology constructed by unsupervised learning specifies this
-diagnosis by identifying three qualitatively different provincial profiles: ten
-provinces with high connectivity with an integrated rural area, thirteen with medium connectivity whose
-characteristic problem is the backwardness of its internal rural areas, and the critical case of
-Pastaza, the only territory that retreats while the rest advances. At the regional level, the
+diagnosis by identifying two consolidated provincial profiles: ten provinces with high connectivity with an integrated rural area and thirteen with medium connectivity whose characteristic problem is the backwardness of their internal rural areas. Pastaza is isolated as an atypical case, but its profile depends on an unstable estimate (§4.2.5) and disappears when it is excluded. At the regional level, the
 Ecuador lags behind its peers in internet use. It is concluded that the
 aggregate growth of access coexists with persistent structural inequalities and that
-Public policy faces three different territorial problems, not a homogeneous continuum.
+Public policy faces two established territorial problems (the internal rural gap and the universalization of access), not a homogeneous continuum, and one case, Pastaza, that requires better measurement.
 
 **C3 (responds to OE3 — socioeconomic relationship).** The null hypothesis is rejected: the factors
 Socioeconomic backgrounds are statistically significantly associated with Internet access.
@@ -86,8 +83,7 @@ proposed data analysis and visualization.
 **To public policy (MINTEL and connectivity entities).** Focus investment on
 connectivity in the groups and territories identified as most excluded: rural areas,
 households from the lowest income quintile, the indigenous population and, as a priority,
-the Amazonian and central highland provinces with the greatest lag (particularly Pastaza, Napo
-and Morona Santiago). Given that the educational level is the main axis of inequality, the
+the Amazonian and central highland provinces with the greatest lag (particularly Napo and Morona Santiago, which lag on stable estimates, and the other Amazonian provinces; Pastaza first requires a better-measured estimate). Given that the educational level is the main axis of inequality, the
 Connectivity policies must be accompanied by literacy and skills programs
 digital, thus addressing not only the first level of the gap, but also the second. The
 territorial typology of §4.6 allows this recommendation to be translated into a **strategy of
@@ -101,13 +97,12 @@ profile of each territory.
 | Territorial profile | Provinces (n) | Dominant diagnosis | Suggested intervention priority |
 |---|---|---|---|
 | High connectivity | 10 | Relatively integrated urban and rural access (U-R gap ≈ 7 pp) | Universalize the final stretch and consolidate the second level of gap: digital skills and uses, quality and affordability of the service. |
-| Average connectivity / rural lag | 13 | Acceptable urban access but lagging rural area (U-R gap ≈ 24 pp) | Extension of fixed broadband infrastructure to rural parishes; targeted subsidy to low-income rural households. |
-| Critical lag | 1 (Pasta) | Very low and receding access; extreme U-R gap (56 pp) | Comprehensive and priority intervention (core infrastructure + last mile + affordability), with specific monitoring due to its negative trend. |
+| Average connectivity / rural lag | 13 | Acceptable urban access but lagging rural area (U-R gap ≈ 24 pp) | Extension of fixed broadband infrastructure to rural parishes; targeted subsidy to low-income rural households. Within the group, prioritize the Amazonian provinces with a stable estimate (Napo, Morona Santiago and Orellana). |
+| Atypical profile (unstable estimate) | 1 (Pastaza) | Unstable 2025 estimate (one sector holds 61.6% of the weight); the low access and the 56 pp U-R gap are inconclusive | Improve measurement before intervening (enlarge the subsample or pool several years) and, meanwhile, include it in the targeting of the Amazonian provinces. |
 
 *Note.* Own elaboration based on the profiles in §4.6. The strategy assumes that the
 Profile targeting is more cost-efficient than uniform allocation, given that the
-characteristic problem differs between groups (universalization vs. internal rural gap vs.
-structural lag).
+characteristic problem differs between groups (universalization vs. internal rural gap); the case of Pastaza depends on an unstable estimate (§4.6).
 
 **To academia.** Extend the home-level modeling initiated in this study toward designs
 longitudinal panel studies that follow the same households over time and allow us to approximate

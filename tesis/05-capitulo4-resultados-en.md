@@ -709,9 +709,9 @@ using the K-means algorithm (unsupervised learning) on four standardized traits
 of its digital divide profile in 2025: total home internet access, access in the
 rural area, the internal urban-rural gap and the variation in total access between 2022 and 2025.
 The number of groups was selected by maximizing the silhouette coefficient—a measure of the
-clustering quality—in the range of 2 to 5, with k = 3 (silhouette = 0.35) being optimal.
+clustering quality—in the range of 2 to 5, with k = 3 (silhouette = 0.35) being optimal. It should be noted that the grouping uses the 2025 estimate for Pastaza, which is flagged as unstable under the criterion in §3.4; its effect is assessed below.
 
-The grouping reveals three clear territorial profiles (see Table 13):
+The grouping reveals two consolidated territorial profiles and a third group that depends on an unstable estimate (see Table 13):
 
 - **High connectivity** (10 provinces: Azuay, Cañar, Carchi, El Oro, Manabí, Pichincha,
   Tungurahua, Zamora Chinchipe, Sucumbíos and Santo Domingo de los Tsáchilas): average access
@@ -723,11 +723,7 @@ The grouping reveals three clear territorial profiles (see Table 13):
   Santa Elena): average access of 64.8%, but with a rural area clearly lagging behind
   (52.6%) and an internal gap of 24.0 pp, more than three times that of the first group. Your progress
   (+15.6 pp) was somewhat lower.
-- **Critical lag** (1 province: Pastaza): access of 20.3%, rural area of 15.6%,
-  most extreme internal gap in the country (56.3 pp) and, contrary to everything else, a
-  **negative** variation (−2.8 pp from 2022). The algorithm isolates Pastaza in a group
-  own: his profile is not a poorer version of the intermediate group, but a case
-  qualitatively different.
+- **Atypical profile due to an unstable estimate** (1 province: Pastaza): the algorithm isolates it in a group of its own because its 2025 estimate combines access of 20.3%, a rural area of 15.6%, an internal gap of 56.3 pp and a **negative** variation (−2.8 pp from 2022). These values rest on a single census sector of seven households that holds 61.6% of the provincial expansion weight (§4.2.5); without that sector, the provincial estimate would be 52.8%. Guayas also records a smaller decline (−0.8 pp), but belongs to the intermediate profile because of its other indicators.
 
 > **Table 13.** *Territorial profiles of digital divide identified by K-means
 > (group averages, 2025).*
@@ -736,22 +732,18 @@ The grouping reveals three clear territorial profiles (see Table 13):
 |---|---|---|---|---|---|
 | High connectivity | 10 | 78.0 | 73.5 | 6.9 | +18.7 |
 | Average connectivity / rural lag | 13 | 64.8 | 52.6 | 24.0 | +15.6 |
-| Critical lag | 1 (Pasta) | 20.3 | 15.6 | 56.3 | −2.8 |
+| Atypical profile (unstable estimate) | 1 (Pastaza) | 20.3 | 15.6 | 56.3 | −2.8 |
 
 *Note.* Own elaboration based on the re-aggregation of ENEMDU-TIC microdata (INEC,
 2025). K-means on standardized traits (k-means++, 10 initializations); k = 3
 selected by silhouette coefficient (0.35) vs k = 2 (0.34), k = 4 (0.32) and k = 5
-(0.33). Undefined areas are excluded.
+(0.33). Undefined areas are excluded. Pastaza is grouped on the basis of an estimate flagged as unstable (§3.4); see the sensitivity check in the text.
 
-Two implications emerge from this typology. The first is that **the relevant gap
+To assess how far the third group depends on the unstable estimate, the clustering was repeated without Pastaza as a sensitivity check, without modifying the results reported in Table 13. With 23 provinces, the silhouette criterion selects k = 2 (silhouette = 0.42) and the two resulting groups exactly reproduce the composition of the high-connectivity (10 provinces) and medium-connectivity (13 provinces) profiles. The third profile therefore exists only because of the unstable estimate for Pastaza and is not independent evidence of critical lag; the province requires a better-measured estimate, for example from a larger subsample or by pooling several years. Two implications emerge from the consolidated typology. The first is that **the relevant gap
 within the majority of the territory is the internal urban-rural**: 13 provinces that
 concentrate the majority of the population—including Guayas, the most populated in the country—
 They belong to the intermediate profile, whose characteristic problem is not urban access but rather
-backwardness of their rural areas. The second is that public policy does not face a continuous
-homogeneous but **three different problems**: maintaining and universalizing in the first group,
-close the internal rural gap in the second, and intervene in a comprehensive and priority manner
-in Pastaza, whose decline while the rest of the country advances (already indicated in §4.2.5) remains
-here formalized as its own territorial profile. This typology, visualized as a map
+backwardness of their rural areas. The second is that public policy does not face a homogeneous continuum but **two established problems**: maintaining and universalizing access in the first group and closing the internal rural gap in the second; in Pastaza, by contrast, the decision to intervene should wait for a better-measured estimate, since its own profile does not hold once the sector that concentrates its weight is excluded. This typology, visualized as a map
 choropleth on the *IA Model* page of the system, offers a targeting criterion
 directly actionable that the national average hides.
 

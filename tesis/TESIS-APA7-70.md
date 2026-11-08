@@ -1305,9 +1305,7 @@ El agrupamiento K-means de las 24 provincias utilizó acceso total y rural a int
 urbano-rural interna y cambio entre 2022 y 2025. La selección por coeficiente de silueta produjo
 tres grupos (k = 3; silueta = 0,35). Diez provincias conforman el perfil de **conectividad alta**
 (78,0 % de acceso promedio y 6,9 pp de brecha interna); trece integran el perfil de
-**conectividad media con rezago rural** (64,8 % y 24,0 pp); y Pastaza forma por sí sola un perfil
-de **rezago crítico** (20,3 % de acceso y 56,3 pp de brecha). Esta clasificación sugiere
-focalizar la intervención rural y priorizar Pastaza, sin interpretar la agrupación como una
+**conectividad media con rezago rural** (64,8 % y 24,0 pp); y Pastaza forma por sí sola un tercer grupo (20,3 % de acceso y 56,3 pp de brecha), pero ese perfil descansa en una estimación inestable (§4.2.5) y desaparece al repetir el agrupamiento sin ella (k = 2; silueta = 0,42). Esta clasificación sugiere focalizar la intervención rural y mejorar la medición en Pastaza, sin interpretar la agrupación como una
 explicación causal (INEC, 2025b). Por tratarse de 24 unidades y un coeficiente de silueta
 moderado, la tipología es exploratoria.
 
@@ -1402,11 +1400,8 @@ respecto a la mestiza), y su eje de mayor desigualdad es el nivel educativo (has
 desagregación por sexo, en cambio, muestra una brecha reducida y de sentido variable. El perfil
 del excluido digital corresponde a quienes acumulan desventajas y se reproduce territorialmente:
 la brecha entre Azuay y Napo, extremas con estimación estable, alcanza 30,9 pp en 2025; incluir a Pastaza la elevaría a 66,0 pp, pero esa estimación descansa en un solo sector censal (§4.2.5), y las submuestras provinciales exigen cautela. La
-tipología territorial identifica tres perfiles provinciales distintos: diez provincias de
-conectividad alta, trece de conectividad media cuyo problema característico es el rezago de sus
-zonas rurales internas y el caso crítico de Pastaza. Se concluye que el crecimiento agregado
-convive con desigualdades estructurales persistentes y que la política pública enfrenta tres
-problemas territoriales distintos, no un continuo homogéneo.
+tipología territorial identifica dos perfiles provinciales consolidados, diez provincias de conectividad alta y trece de conectividad media cuyo problema característico es el rezago de sus zonas rurales internas, y un caso atípico, Pastaza, cuyo perfil depende de una estimación inestable. Se concluye que el crecimiento agregado
+convive con desigualdades estructurales persistentes y que la política pública enfrenta dos problemas territoriales establecidos y un caso por medir mejor, no un continuo homogéneo.
 
 **C3 (cumplimiento del OE3 — relación socioeconómica).** El objetivo de determinar la relación
 estadística se cumplió y permitió contrastar la hipótesis: **se rechaza la hipótesis nula**. El
@@ -1451,7 +1446,7 @@ Capítulo IV se verificó consultando los *endpoints* (§3.5).
 ## 5.2 Limitaciones del estudio
 
 La serie TIC tiene once observaciones anuales y un vacío en 2021; el período pandémico puede
-alterar la tendencia y aumentar la incertidumbre de las proyecciones. Las estimaciones provinciales, en especial las rurales, proceden de submuestras pequeñas y, en cuatro de 96 estimaciones provincia-año, un solo sector censal concentra más del 40 % del peso de expansión. El INEC está migrando el marco muestral de la ENEMDU del censo de 2010 al de 2022, lo que podría afectar la comparabilidad futura de la serie, y las cifras de empleo de junio a octubre de 2026 fueron reprogramadas para el 22 de diciembre de 2026 (Sánchez Pazmiño, 2026). La regresión múltiple usa
+alterar la tendencia y aumentar la incertidumbre de las proyecciones. Las estimaciones provinciales, en especial las rurales, proceden de submuestras pequeñas y, en cuatro de 96 estimaciones provincia-año, un solo sector censal concentra más del 40 % del peso de expansión. Aun sin marca, las provincias con submuestras pequeñas siguen siendo ruidosas; por ejemplo, Napo en 2025 se estima con n = 131 hogares y Morona Santiago con n = 94. El INEC está migrando el marco muestral de la ENEMDU del censo de 2010 al de 2022, lo que podría afectar la comparabilidad futura de la serie, y las cifras de empleo de junio a octubre de 2026 fueron reprogramadas para el 22 de diciembre de 2026 (Sánchez Pazmiño, 2026). La regresión múltiple usa
 17 años y presenta multicolinealidad; además, las series con tendencia común pueden producir
 correlaciones espurias. Los errores estándar y valores *p* no se corrigieron por la
 estratificación y conglomeración del diseño muestral, por lo que la significación estadística debe
@@ -1479,7 +1474,7 @@ programada, y todavía no cuenta con evaluación de adopción institucional.
 **A la política pública (MINTEL y entidades de conectividad).** Focalizar la inversión en los
 grupos y territorios más excluidos: zonas rurales, hogares del quintil de ingresos más bajo,
 población indígena y, de forma prioritaria, las provincias amazónicas y de la sierra central con
-mayor rezago (Pastaza, Napo y Morona Santiago). Dado que el nivel educativo es el principal eje
+mayor rezago (Napo y Morona Santiago, con estimaciones estables; Pastaza requiere antes una estimación mejor medida). Dado que el nivel educativo es el principal eje
 de desigualdad, las políticas de conectividad deben acompañarse de programas de alfabetización y
 competencias digitales, abordando no solo el primer nivel de la brecha sino también el segundo.
 La tipología territorial de §4.5.2 permite traducir esta recomendación en una **estrategia de
@@ -1491,10 +1486,10 @@ focalización diferenciada por perfil**, sintetizada en la Tabla 12.
 | Perfil territorial | n | Diagnóstico dominante | Prioridad de intervención |
 |---|---|---|---|
 | Conectividad alta | 10 | Acceso urbano y rural integrados (brecha U-R ≈ 7 pp) | Universalizar acceso y reforzar habilidades, calidad y asequibilidad. |
-| Conectividad media / rezago rural | 13 | Área rural rezagada (brecha U-R ≈ 24 pp) | Extender banda ancha y subsidiar hogares rurales de bajo ingreso. |
-| Rezago crítico | 1 | Menor acceso y descenso estimado; brecha U-R de 56 pp | Priorizar infraestructura y asequibilidad con seguimiento específico. |
+| Conectividad media / rezago rural | 13 | Área rural rezagada (brecha U-R ≈ 24 pp) | Extender banda ancha y subsidiar hogares rurales de bajo ingreso; priorizar Napo y Morona Santiago. |
+| Perfil atípico (estimación inestable) | 1 | Estimación inestable; acceso bajo y brecha U-R de 56 pp no concluyentes | Mejorar la medición antes de intervenir; incluirla en la focalización amazónica. |
 
-*Nota.* Elaboración propia a partir de los perfiles de §4.5.2. U-R = urbano-rural; Pastaza integra el perfil crítico.
+*Nota.* Elaboración propia a partir de los perfiles de §4.5.2. U-R = urbano-rural; Pastaza integra el perfil atípico, que depende de una estimación inestable.
 
 **A la academia.** Extender el modelado a nivel de hogar hacia diseños longitudinales de panel
 que permitan aproximarse a relaciones causales; incorporar las dimensiones de habilidades y de

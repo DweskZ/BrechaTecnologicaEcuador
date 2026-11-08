@@ -375,6 +375,8 @@ def figura5():
 
     colores_cluster = {0: "#2464a4", 1: "#82acd8", 2: RED}
     etiquetas = {cl["cluster"]: f"{cl['perfil']} ({cl['n_provincias']})" for cl in data["clusters"]}
+    # Pastaza queda aislada por una estimación inestable (§3.4); no se rotula como rezago crítico.
+    etiquetas[2] = f"Perfil atípico (estimación inestable) ({data['clusters'][-1]['n_provincias']})"
 
     def rings(geometry):
         if geometry["type"] == "Polygon":

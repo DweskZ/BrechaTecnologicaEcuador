@@ -170,8 +170,7 @@ poverty (r = −0.71); the multiple regression model was significant (R² = 0.86
 p < 0.001), so the null hypothesis was rejected. At the household level, the variables
 Socioeconomic variables alone predict Internet access with an AUC close to 0.80, with the
 per capita income, the education of the head of the household and the composition of the household as
-main determinants, and the territorial grouping identifies three provincial profiles
-digital divide; own projections are consistent with the IMF forecast and
+main determinants, and the territorial grouping identifies two consolidated provincial profiles of the digital divide and one atypical case (Pastaza) that depends on an unstable estimate; own projections are consistent with the IMF forecast and
 with the ITU 2030 connectivity goals. It is concluded that the socioeconomic factors
 —especially income, education and territory— are significantly associated with the
 technological access, and that closing the urban-rural gap requires focused policies,
@@ -203,8 +202,7 @@ associated with GDP per capita (r = 0.93) and negatively with poverty (r = −0.
 regression model was significant (R² = 0.86; p < 0.001), so the null hypothesis was rejected.
 At the household level, socioeconomic variables alone predict internet access with an AUC close
 to 0.80 —with per capita income, the household head's education, and household composition as
-the main determinants—and territorial clustering identifies three provincial profiles of the
-digital divide; the study's own projections are consistent with the IMF forecast and with the
+the main determinants—and territorial clustering identifies two consolidated provincial profiles of the digital divide and one atypical case (Pastaza) that depends on an unstable estimate; the study's own projections are consistent with the IMF forecast and with the
 ITU 2030 connectivity targets. It is concluded that socioeconomic factors—especially income,
 education, and territory— are significantly associated with technological access, and that closing the
 urban-rural gap requires targeted policies, since it would not occur through the mere
@@ -1929,9 +1927,9 @@ using the K-means algorithm (unsupervised learning) on four standardized traits
 of its digital divide profile in 2025: total home internet access, access in the
 rural area, the internal urban-rural gap and the variation in total access between 2022 and 2025.
 The number of groups was selected by maximizing the silhouette coefficient—a measure of the
-clustering quality—in the range of 2 to 5, with k = 3 (silhouette = 0.35) being optimal.
+clustering quality—in the range of 2 to 5, with k = 3 (silhouette = 0.35) being optimal. It should be noted that the grouping uses the 2025 estimate for Pastaza, which is flagged as unstable under the criterion in §3.4; its effect is assessed below.
 
-The grouping reveals three clear territorial profiles (see Table 13):
+The grouping reveals two consolidated territorial profiles and a third group that depends on an unstable estimate (see Table 13):
 
 - **High connectivity** (10 provinces: Azuay, Cañar, Carchi, El Oro, Manabí, Pichincha,
   Tungurahua, Zamora Chinchipe, Sucumbíos and Santo Domingo de los Tsáchilas): average access
@@ -1943,11 +1941,7 @@ The grouping reveals three clear territorial profiles (see Table 13):
   Santa Elena): average access of 64.8%, but with a rural area clearly lagging behind
   (52.6%) and an internal gap of 24.0 pp, more than three times that of the first group. Your progress
   (+15.6 pp) was somewhat lower.
-- **Critical lag** (1 province: Pastaza): access of 20.3%, rural area of 15.6%,
-  most extreme internal gap in the country (56.3 pp) and, contrary to everything else, a
-  **negative** variation (−2.8 pp from 2022). The algorithm isolates Pastaza in a group
-  own: his profile is not a poorer version of the intermediate group, but a case
-  qualitatively different.
+- **Atypical profile due to an unstable estimate** (1 province: Pastaza): the algorithm isolates it in a group of its own because its 2025 estimate combines access of 20.3%, a rural area of 15.6%, an internal gap of 56.3 pp and a **negative** variation (−2.8 pp from 2022). These values rest on a single census sector of seven households that holds 61.6% of the provincial expansion weight (§4.2.5); without that sector, the provincial estimate would be 52.8%. Guayas also records a smaller decline (−0.8 pp), but belongs to the intermediate profile because of its other indicators.
 
 > **Table 13.** *Territorial profiles of digital divide identified by K-means
 > (group averages, 2025).*
@@ -1956,22 +1950,18 @@ The grouping reveals three clear territorial profiles (see Table 13):
 |---|---|---|---|---|---|
 | High connectivity | 10 | 78.0 | 73.5 | 6.9 | +18.7 |
 | Average connectivity / rural lag | 13 | 64.8 | 52.6 | 24.0 | +15.6 |
-| Critical lag | 1 (Pasta) | 20.3 | 15.6 | 56.3 | −2.8 |
+| Atypical profile (unstable estimate) | 1 (Pastaza) | 20.3 | 15.6 | 56.3 | −2.8 |
 
 *Note.* Own elaboration based on the re-aggregation of ENEMDU-TIC microdata (INEC,
 2025). K-means on standardized traits (k-means++, 10 initializations); k = 3
 selected by silhouette coefficient (0.35) vs k = 2 (0.34), k = 4 (0.32) and k = 5
-(0.33). Undefined areas are excluded.
+(0.33). Undefined areas are excluded. Pastaza is grouped on the basis of an estimate flagged as unstable (§3.4); see the sensitivity check in the text.
 
-Two implications emerge from this typology. The first is that **the relevant gap
+To assess how far the third group depends on the unstable estimate, the clustering was repeated without Pastaza as a sensitivity check, without modifying the results reported in Table 13. With 23 provinces, the silhouette criterion selects k = 2 (silhouette = 0.42) and the two resulting groups exactly reproduce the composition of the high-connectivity (10 provinces) and medium-connectivity (13 provinces) profiles. The third profile therefore exists only because of the unstable estimate for Pastaza and is not independent evidence of critical lag; the province requires a better-measured estimate, for example from a larger subsample or by pooling several years. Two implications emerge from the consolidated typology. The first is that **the relevant gap
 within the majority of the territory is the internal urban-rural**: 13 provinces that
 concentrate the majority of the population—including Guayas, the most populated in the country—
 They belong to the intermediate profile, whose characteristic problem is not urban access but rather
-backwardness of their rural areas. The second is that public policy does not face a continuous
-homogeneous but **three different problems**: maintaining and universalizing in the first group,
-close the internal rural gap in the second, and intervene in a comprehensive and priority manner
-in Pastaza, whose decline while the rest of the country advances (already indicated in §4.2.5) remains
-here formalized as its own territorial profile. This typology, visualized as a map
+backwardness of their rural areas. The second is that public policy does not face a homogeneous continuum but **two established problems**: maintaining and universalizing access in the first group and closing the internal rural gap in the second; in Pastaza, by contrast, the decision to intervene should wait for a better-measured estimate, since its own profile does not hold once the sector that concentrates its weight is excluded. This typology, visualized as a map
 choropleth on the *IA Model* page of the system, offers a targeting criterion
 directly actionable that the national average hides.
 
@@ -2103,9 +2093,7 @@ of human capital that Chinn and Fairlie (2007) place among the main determinants
 
 The provincial dimension (§4.2.5) expands previous literature, which rarely descends to this
 level of disaggregation for Ecuador: the territorial gap of 30.9 pp between Azuay and Napo, the extreme provinces with a stable estimate in 2025, and the volatility of the Amazonian estimates (§4.2.5) qualify the optimism of national improvement and show that aggregate growth can coexist with persistent territorial lags The territorial typology obtained by unsupervised learning (§4.6) specifies
-this diagnosis: the 24 provinces do not form a homogeneous continuum but three profiles
-qualitatively different —high connectivity with integrated rural area, medium connectivity with
-marked rural backwardness, and the critical backwardness of Pastaza, which recedes while the rest advances.
+this diagnosis: the 24 provinces do not form a homogeneous continuum but two consolidated profiles —high connectivity with an integrated rural area and medium connectivity with marked rural backwardness— and one atypical case, Pastaza, whose lag profile depends on an unstable estimate and disappears when it is excluded (§4.6).
 This finding is in dialogue with Vicente and López (2011), who warned that the regional gap does not
 is reduced to the urban-rural dichotomy: in effect, the feature that separates the two groups
 majority is not their level of urban access—relatively high in both—but the integration
@@ -2239,9 +2227,8 @@ The findings should be interpreted considering the following limitations:
   satisfactory but not high (AUC ≈ 0.80) and is more accurate in identifying connected households than
   excluded, due to class imbalance. The provincial typology, for its part, groups only
   24 units with moderate clustering quality (silhouette = 0.35), so it should
-  be read as a descriptive targeting instrument and not as a classification
-  definitive.
-- **Provincial estimates with small subsamples.** The figures by province, especially the rural section, are based on small samples and carry a greater margin of error; moreover, in four of the 96 province-year estimates a single census sector holds more than 40 % of the expansion weight (§3.4), so they are flagged as unstable.
+  be read as a descriptive targeting instrument and not as a definitive classification; moreover, the profile of Pastaza depends on an unstable estimate and disappears when it is excluded.
+- **Provincial estimates with small subsamples.** The figures by province, especially the rural section, are based on small samples and carry a greater margin of error; moreover, in four of the 96 province-year estimates a single census sector holds more than 40 % of the expansion weight (§3.4), so they are flagged as unstable. Even when not flagged, provinces with small subsamples remain noisy; for example, Napo in 2025 is estimated from n = 131 households and Morona Santiago from n = 94.
 - **Transition of the ENEMDU sampling frame.** INEC is migrating the ENEMDU sampling frame from the 2010 census to the 2022 census, which may affect the future comparability of the series, and the employment figures for June to October 2026 were rescheduled to 22 December 2026 (Sánchez Pazmiño, 2026).
 - **Conceptual differences between sources.** Poverty by INEC national line is not
   directly comparable with the international poverty of the World Bank ($2.15/day), and the
@@ -2429,13 +2416,10 @@ in the indigenous population (28.9 pp compared to the mestizo population), and i
 educational level (up to 61.3 pp). The disaggregation by sex, on the other hand, shows a small and variable gap—favorable to male-headed households in household access (5.4 pp), but favorable to women in individual Internet use—which distinguishes it from the other dimensions. The profile of the digitally excluded corresponds to those who accumulate
 disadvantages—rural households, from the poorest quintile, indigenous and with low level of
 instruction—and is also reproduced territorially: the gap between the most connected (Azuay) and the least connected with a stable estimate (Napo) reached 30.9 pp in 2025; a point estimate that includes Pastaza reaches 66.0 pp, but it rests on a single census sector holding 61.6% of its expansion weight (§4.2.5), and the provincial subsamples call for caution. The territorial typology constructed by unsupervised learning specifies this
-diagnosis by identifying three qualitatively different provincial profiles: ten
-provinces with high connectivity with an integrated rural area, thirteen with medium connectivity whose
-characteristic problem is the backwardness of its internal rural areas, and the critical case of
-Pastaza, the only territory that retreats while the rest advances. At the regional level, the
+diagnosis by identifying two consolidated provincial profiles: ten provinces with high connectivity with an integrated rural area and thirteen with medium connectivity whose characteristic problem is the backwardness of their internal rural areas. Pastaza is isolated as an atypical case, but its profile depends on an unstable estimate (§4.2.5) and disappears when it is excluded. At the regional level, the
 Ecuador lags behind its peers in internet use. It is concluded that the
 aggregate growth of access coexists with persistent structural inequalities and that
-Public policy faces three different territorial problems, not a homogeneous continuum.
+Public policy faces two established territorial problems (the internal rural gap and the universalization of access), not a homogeneous continuum, and one case, Pastaza, that requires better measurement.
 
 **C3 (responds to OE3 — socioeconomic relationship).** The null hypothesis is rejected: the factors
 Socioeconomic backgrounds are statistically significantly associated with Internet access.
@@ -2495,8 +2479,7 @@ proposed data analysis and visualization.
 **To public policy (MINTEL and connectivity entities).** Focus investment on
 connectivity in the groups and territories identified as most excluded: rural areas,
 households from the lowest income quintile, the indigenous population and, as a priority,
-the Amazonian and central highland provinces with the greatest lag (particularly Pastaza, Napo
-and Morona Santiago). Given that the educational level is the main axis of inequality, the
+the Amazonian and central highland provinces with the greatest lag (particularly Napo and Morona Santiago, which lag on stable estimates, and the other Amazonian provinces; Pastaza first requires a better-measured estimate). Given that the educational level is the main axis of inequality, the
 Connectivity policies must be accompanied by literacy and skills programs
 digital, thus addressing not only the first level of the gap, but also the second. The
 territorial typology of §4.6 allows this recommendation to be translated into a **strategy of
@@ -2510,13 +2493,12 @@ profile of each territory.
 | Territorial profile | Provinces (n) | Dominant diagnosis | Suggested intervention priority |
 |---|---|---|---|
 | High connectivity | 10 | Relatively integrated urban and rural access (U-R gap ≈ 7 pp) | Universalize the final stretch and consolidate the second level of gap: digital skills and uses, quality and affordability of the service. |
-| Average connectivity / rural lag | 13 | Acceptable urban access but lagging rural area (U-R gap ≈ 24 pp) | Extension of fixed broadband infrastructure to rural parishes; targeted subsidy to low-income rural households. |
-| Critical lag | 1 (Pasta) | Very low and receding access; extreme U-R gap (56 pp) | Comprehensive and priority intervention (core infrastructure + last mile + affordability), with specific monitoring due to its negative trend. |
+| Average connectivity / rural lag | 13 | Acceptable urban access but lagging rural area (U-R gap ≈ 24 pp) | Extension of fixed broadband infrastructure to rural parishes; targeted subsidy to low-income rural households. Within the group, prioritize the Amazonian provinces with a stable estimate (Napo, Morona Santiago and Orellana). |
+| Atypical profile (unstable estimate) | 1 (Pastaza) | Unstable 2025 estimate (one sector holds 61.6% of the weight); the low access and the 56 pp U-R gap are inconclusive | Improve measurement before intervening (enlarge the subsample or pool several years) and, meanwhile, include it in the targeting of the Amazonian provinces. |
 
 *Note.* Own elaboration based on the profiles in §4.6. The strategy assumes that the
 Profile targeting is more cost-efficient than uniform allocation, given that the
-characteristic problem differs between groups (universalization vs. internal rural gap vs.
-structural lag).
+characteristic problem differs between groups (universalization vs. internal rural gap); the case of Pastaza depends on an unstable estimate (§4.6).
 
 **To academia.** Extend the home-level modeling initiated in this study toward designs
 longitudinal panel studies that follow the same households over time and allow us to approximate

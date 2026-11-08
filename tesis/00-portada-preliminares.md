@@ -169,8 +169,7 @@ la pobreza (r = −0,71); el modelo de regresión múltiple resultó significati
 p < 0,001), por lo que se rechazó la hipótesis nula. A nivel de hogar, las variables
 socioeconómicas por sí solas predicen el acceso a internet con un AUC cercano a 0,80, con el
 ingreso per cápita, la instrucción del jefe de hogar y la composición del hogar como
-principales determinantes, y el agrupamiento territorial identifica tres perfiles provinciales
-de brecha digital; las proyecciones propias resultan consistentes con el pronóstico del FMI y
+principales determinantes, y el agrupamiento territorial identifica dos perfiles provinciales consolidados de brecha digital y un caso atípico (Pastaza) que depende de una estimación inestable; las proyecciones propias resultan consistentes con el pronóstico del FMI y
 con las metas de conectividad 2030 de la UIT. Se concluye que los factores socioeconómicos
 —en especial el ingreso, la educación y el territorio— se asocian significativamente con el
 acceso tecnológico, y que el cierre de la brecha urbano-rural requiere políticas focalizadas,
