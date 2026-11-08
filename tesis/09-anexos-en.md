@@ -48,7 +48,7 @@
 | 21 | Emeralds | 62.6 | 67.0 | 55.2 | 11.9 |
 | 22 | Morona Santiago | 61.8 | 90.5 | 52.8 | 37.6 |
 | 23 | Napo | 55.4 | 76.3 | 48.5 | 27.8 |
-| 24 | Pasta | 20.3 | 71.9 | 15.6 | 56.3 |
+| 24 | Pastaza (unstable estimate) | 20.3 | 71.9 | 15.6 | 56.3 |
 | — | **National** | **71.3** | **76.6** | **58.7** | **17.9** |
 
 *Note.* Own elaboration based on the re-aggregation of the ENEMDU-TIC microdata for July

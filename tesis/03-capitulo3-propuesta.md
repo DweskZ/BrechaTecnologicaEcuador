@@ -72,8 +72,9 @@ aplicando el propio `fexp` publicado por el INEC —nunca un conteo simple de en
 como se documenta en el diccionario de variables (Anexo A). Omitir el factor de expansión al
 reagregar microdatos habría subestimado sistemáticamente a las provincias con sectores rurales
 sobre-muestreados por razones de precisión estadística, un error que se detectó y corrigió durante
-la construcción de `data/processed/inec_tic_provincias.csv` (ver nota metodológica del mismo
-anexo).
+la construcción de `data/processed/inec_tic_provincias.csv` (ver nota metodológica del mismo anexo).
+
+**Criterio de estabilidad de las estimaciones provinciales.** Las submuestras provinciales son pequeñas y, en algunos casos, el peso de expansión se concentra en pocos hogares. Para cada provincia y año se calculó la proporción del peso de expansión (`fexp`) provincial que concentra su sector censal más pesado —la unidad primaria de muestreo, identificada por la combinación de los campos `ciudad` y `conglomerado` del microdato— y se definió como **inestable** toda estimación en la que un solo sector supere el 40 % de ese peso, porque entonces el valor ponderado depende de unos pocos hogares y no del conjunto de la submuestra (script `data/scripts/concentracion_peso_provincial.py`, salida `data/processed/concentracion_peso_provincial.csv`). De las 96 estimaciones provincia-año de 2022 a 2025, cuatro superan el umbral (Morona Santiago 2023, 44,9 %; Napo 2024, 60,2 %; Pastaza 2024, 69,7 %; y Pastaza 2025, 61,6 %), y la mayor concentración restante es de 32,6 %, de modo que el umbral separa casos claramente distintos. Las estimaciones inestables se publican con su cifra, pero se excluyen al determinar las provincias extremas y la brecha territorial. El tamaño de la submuestra (*n*) se informa como dato complementario y no se usa como criterio de exclusión.
 
 **Submuestra analítica del modelo de nivel de hogar.** Para el componente de aprendizaje
 automático (§3.6.3) se construyó un dataset consolidado con las cuatro olas del módulo TIC

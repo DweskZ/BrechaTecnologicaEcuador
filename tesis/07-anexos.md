@@ -48,13 +48,13 @@
 | 21 | Esmeraldas | 62,6 | 67,0 | 55,2 | 11,9 |
 | 22 | Morona Santiago | 61,8 | 90,5 | 52,8 | 37,6 |
 | 23 | Napo | 55,4 | 76,3 | 48,5 | 27,8 |
-| 24 | Pastaza | 20,3 | 71,9 | 15,6 | 56,3 |
+| 24 | Pastaza (estimación inestable) | 20,3 | 71,9 | 15,6 | 56,3 |
 | — | **Nacional** | **71,3** | **76,6** | **58,7** | **17,9** |
 
 *Nota.* Elaboración propia a partir de la re-agregación de los microdatos ENEMDU-TIC de julio
 de 2025 (INEC, 2025b), aplicando el factor de expansión (`fexp`). La muestra del módulo
 comprende 8.607 hogares. Las estimaciones del corte rural en provincias con submuestras
-reducidas conllevan mayor margen de error.
+reducidas conllevan mayor margen de error. Se marca como inestable la estimación de Pastaza porque un solo sector censal concentra el 61,6 % de su peso de expansión (umbral: 40 %; §3.4).
 
 ---
 

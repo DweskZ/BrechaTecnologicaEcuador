@@ -22,8 +22,7 @@ por sexo se comporta distinto del resto: la brecha es reducida y de sentido vari
 los hogares de jefatura masculina en el acceso del hogar (5,4 pp) pero favorable a las mujeres en
 el uso individual de internet. El perfil del excluido digital corresponde a quienes acumulan
 desventajas —hogares rurales, del quintil más pobre, indígenas y con bajo nivel de instrucción— y
-se reproduce en el territorio: la brecha entre la provincia más conectada (Azuay) y la menos
-conectada (Pastaza) alcanza 66,0 pp en las estimaciones puntuales de 2025 y supera la de 2022; el cambio requiere cautela por el tamaño de las submuestras. La tipología
+se reproduce en el territorio: la brecha entre la provincia más conectada (Azuay) y la menos conectada con estimación estable (Napo) alcanza 30,9 pp en 2025; una estimación puntual que incluye a Pastaza llega a 66,0 pp, pero descansa en un solo sector censal que concentra el 61,6 % de su peso de expansión (§4.2.5), y las submuestras provinciales exigen cautela. La tipología
 territorial construida por aprendizaje no supervisado precisa ese diagnóstico al identificar tres
 perfiles provinciales cualitativamente distintos: diez provincias de conectividad alta con área
 rural integrada, trece de conectividad media cuyo problema característico es el rezago de sus
@@ -140,8 +139,8 @@ Los hallazgos deben interpretarse considerando las siguientes limitaciones:
   24 unidades con una calidad de agrupamiento moderada (silueta = 0,35), por lo que debe
   leerse como un instrumento descriptivo de focalización y no como una clasificación
   definitiva.
-- **Estimaciones provinciales con submuestras pequeñas.** Las cifras por provincia, en especial
-  el corte rural, se basan en muestras reducidas y conllevan mayor margen de error.
+- **Estimaciones provinciales con submuestras pequeñas.** Las cifras por provincia, en especial el corte rural, se basan en muestras reducidas y conllevan mayor margen de error; además, en cuatro de las 96 estimaciones provincia-año un solo sector censal concentra más del 40 % del peso de expansión (§3.4), por lo que se marcan como inestables.
+- **Transición del marco muestral de la ENEMDU.** El INEC está migrando el marco muestral de la ENEMDU del censo de 2010 al censo de 2022, lo que podría afectar la comparabilidad futura de la serie, y las cifras de empleo de junio a octubre de 2026 fueron reprogramadas para el 22 de diciembre de 2026 (Sánchez Pazmiño, 2026).
 - **Diferencias conceptuales entre fuentes.** La pobreza por línea nacional del INEC no es
   directamente comparable con la pobreza internacional del Banco Mundial ($2,15/día), y los
   indicadores del Banco Mundial presentan un rezago de uno a dos años respecto a los del INEC;

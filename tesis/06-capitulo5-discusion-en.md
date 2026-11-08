@@ -40,10 +40,7 @@ education as the axis of greatest inequality (up to 61.3 pp in individual use) r
 of human capital that Chinn and Fairlie (2007) place among the main determinants.
 
 The provincial dimension (§4.2.5) expands previous literature, which rarely descends to this
-level of disaggregation for Ecuador: the territorial gap of 66.0 pp between Azuay and Pastaza
-and, above all, its expansion between 2022 and 2025, qualify the optimism of national improvement and
-show that aggregate growth can coexist with stagnation in the most
-stragglers The territorial typology obtained by unsupervised learning (§4.6) specifies
+level of disaggregation for Ecuador: the territorial gap of 30.9 pp between Azuay and Napo, the extreme provinces with a stable estimate in 2025, and the volatility of the Amazonian estimates (§4.2.5) qualify the optimism of national improvement and show that aggregate growth can coexist with persistent territorial lags The territorial typology obtained by unsupervised learning (§4.6) specifies
 this diagnosis: the 24 provinces do not form a homogeneous continuum but three profiles
 qualitatively different —high connectivity with integrated rural area, medium connectivity with
 marked rural backwardness, and the critical backwardness of Pastaza, which recedes while the rest advances.
@@ -182,8 +179,8 @@ The findings should be interpreted considering the following limitations:
   24 units with moderate clustering quality (silhouette = 0.35), so it should
   be read as a descriptive targeting instrument and not as a classification
   definitive.
-- **Provincial estimates with small subsamples.** The figures by province, especially
-  the rural section, are based on small samples and carry a greater margin of error.
+- **Provincial estimates with small subsamples.** The figures by province, especially the rural section, are based on small samples and carry a greater margin of error; moreover, in four of the 96 province-year estimates a single census sector holds more than 40 % of the expansion weight (§3.4), so they are flagged as unstable.
+- **Transition of the ENEMDU sampling frame.** INEC is migrating the ENEMDU sampling frame from the 2010 census to the 2022 census, which may affect the future comparability of the series, and the employment figures for June to October 2026 were rescheduled to 22 December 2026 (Sánchez Pazmiño, 2026).
 - **Conceptual differences between sources.** Poverty by INEC national line is not
   directly comparable with the international poverty of the World Bank ($2.15/day), and the
   World Bank indicators lag one to two years behind those of INEC;

@@ -162,7 +162,7 @@ ENEMDU-TIC microdata 2022–2025 and K-means clustering of the 24 provinces). Th
 Results show that household internet access grew from 32.4% (2014) to 71.3%
 (2025) and individual use from 45.6% to 80.1%, although pronounced inequalities persist: a
 urban-rural gap of 17.9 percentage points, a gap by income quintile of 33.5
-points and a territorial gap of 66.0 points between the most and least connected province. The
+points and a territorial gap of 30.9 points between the most and least connected province with a stable estimate (Azuay and Napo; a point estimate that includes Pastaza reaches 66.0 points but rests on a single census sector holding 61.6 % of its expansion weight). The
 Internet use is very strongly associated with GDP per capita (r = 0.93) and negatively associated with
 poverty (r = −0.71); the multiple regression model was significant (R² = 0.86;
 p < 0.001), so the null hypothesis was rejected. At the household level, the variables
@@ -196,7 +196,7 @@ machine learning techniques (supervised classification on 34,766 households from
 that household internet access grew from 32.4% (2014) to 71.3% (2025) and
 individual use from 45.6 % to 80.1 %, although pronounced inequalities persist: an urban-rural
 gap of 17.9 percentage points, an income-quintile gap of 33.5 points, and a territorial gap of
-66.0 points between the most and least connected provinces. Internet use is very strongly
+30.9 points between the most and least connected provinces with a stable estimate (Azuay and Napo; a point estimate that includes Pastaza reaches 66.0 points but rests on a single census sector holding 61.6 % of its expansion weight). Internet use is very strongly
 associated with GDP per capita (r = 0.93) and negatively with poverty (r = −0.71); the multiple
 regression model was significant (R² = 0.86; p < 0.001), so the null hypothesis was rejected.
 At the household level, socioeconomic variables alone predict internet access with an AUC close

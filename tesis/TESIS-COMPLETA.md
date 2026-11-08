@@ -179,7 +179,7 @@ microdatos ENEMDU-TIC 2022–2025 y agrupamiento K-means de las 24 provincias). 
 resultados muestran que el acceso a internet de los hogares creció de 32,4 % (2014) a 71,3 %
 (2025) y el uso individual de 45,6 % a 80,1 %, aunque persisten desigualdades pronunciadas: una
 brecha urbano-rural de 17,9 puntos porcentuales, una brecha por quintil de ingreso de 33,5
-puntos y una brecha territorial de 66,0 puntos entre la provincia más y la menos conectada. El
+puntos y una brecha territorial de 30,9 puntos entre la provincia más y la menos conectada con estimación estable (Azuay y Napo; una estimación puntual que incluye a Pastaza alcanza 66,0 puntos, pero descansa en un solo sector censal que concentra el 61,6 % de su peso de expansión). El
 uso de internet se asocia de forma muy fuerte con el PIB per cápita (r = 0,93) y negativa con
 la pobreza (r = −0,71); el modelo de regresión múltiple resultó significativo (R² = 0,86;
 p < 0,001), por lo que se rechazó la hipótesis nula. A nivel de hogar, las variables
@@ -213,7 +213,7 @@ machine learning techniques (supervised classification on 34,766 households from
 that household internet access grew from 32.4 % (2014) to 71.3 % (2025) and
 individual use from 45.6 % to 80.1 %, although pronounced inequalities persist: an urban-rural
 gap of 17.9 percentage points, an income-quintile gap of 33.5 points, and a territorial gap of
-66.0 points between the most and least connected provinces. Internet use is very strongly
+30.9 points between the most and least connected provinces with a stable estimate (Azuay and Napo; a point estimate that includes Pastaza reaches 66.0 points but rests on a single census sector holding 61.6 % of its expansion weight). Internet use is very strongly
 associated with GDP per capita (r = 0.93) and negatively with poverty (r = −0.71); the multiple
 regression model was significant (R² = 0.86; p < 0.001), so the null hypothesis was rejected.
 At the household level, socioeconomic variables alone predict internet access with an AUC close
@@ -1137,8 +1137,9 @@ aplicando el propio `fexp` publicado por el INEC —nunca un conteo simple de en
 como se documenta en el diccionario de variables (Anexo A). Omitir el factor de expansión al
 reagregar microdatos habría subestimado sistemáticamente a las provincias con sectores rurales
 sobre-muestreados por razones de precisión estadística, un error que se detectó y corrigió durante
-la construcción de `data/processed/inec_tic_provincias.csv` (ver nota metodológica del mismo
-anexo).
+la construcción de `data/processed/inec_tic_provincias.csv` (ver nota metodológica del mismo anexo).
+
+**Criterio de estabilidad de las estimaciones provinciales.** Las submuestras provinciales son pequeñas y, en algunos casos, el peso de expansión se concentra en pocos hogares. Para cada provincia y año se calculó la proporción del peso de expansión (`fexp`) provincial que concentra su sector censal más pesado —la unidad primaria de muestreo, identificada por la combinación de los campos `ciudad` y `conglomerado` del microdato— y se definió como **inestable** toda estimación en la que un solo sector supere el 40 % de ese peso, porque entonces el valor ponderado depende de unos pocos hogares y no del conjunto de la submuestra (script `data/scripts/concentracion_peso_provincial.py`, salida `data/processed/concentracion_peso_provincial.csv`). De las 96 estimaciones provincia-año de 2022 a 2025, cuatro superan el umbral (Morona Santiago 2023, 44,9 %; Napo 2024, 60,2 %; Pastaza 2024, 69,7 %; y Pastaza 2025, 61,6 %), y la mayor concentración restante es de 32,6 %, de modo que el umbral separa casos claramente distintos. Las estimaciones inestables se publican con su cifra, pero se excluyen al determinar las provincias extremas y la brecha territorial. El tamaño de la submuestra (*n*) se informa como dato complementario y no se usa como criterio de exclusión.
 
 **Submuestra analítica del modelo de nivel de hogar.** Para el componente de aprendizaje
 automático (§3.6.3) se construyó un dataset consolidado con las cuatro olas del módulo TIC
@@ -1701,16 +1702,10 @@ expresión tecnológica de desigualdades socioeconómicas estructurales preexist
 
 El análisis territorial por provincia —construido a partir de la re-agregación de los
 microdatos ENEMDU-TIC con factor de expansión— revela una desigualdad espacial considerable
-que la lectura nacional o urbano-rural no captura. En 2025, el acceso a internet de los
-hogares osciló entre 86,3 % en Azuay (la provincia mejor conectada), seguida de Pichincha
-(84,7 %), y apenas 20,3 % en Pastaza (la de menor acceso), lo que arroja una **brecha
-territorial de 66,0 pp** entre la provincia más y la menos conectada (ver Tabla 4). Las
-provincias amazónicas concentran los valores más bajos (Pastaza 20,3 %; Napo 55,4 %; Morona
-Santiago 61,8 %; Orellana 62,8 %).
+que la lectura nacional o urbano-rural no captura. En 2025, el acceso a internet de los hogares osciló entre 86,3 % en Azuay (la provincia mejor conectada), seguida de Pichincha (84,7 %), y 55,4 % en Napo, la de menor acceso entre las provincias con estimación estable, lo que arroja una **brecha territorial de 30,9 pp** entre la provincia más y la menos conectada (ver Tabla 4). Pastaza registra un valor aún menor (20,3 %), pero su estimación es inestable según el criterio definido en §3.4: un solo sector censal concentra el 61,6 % del peso de expansión provincial, por encima del umbral de 40 %. Una estimación puntual que incluyera a Pastaza arrojaría una brecha de 66,0 pp, cifra que no se adopta porque descansa en esa estimación. Las provincias amazónicas concentran los valores más bajos (Napo 55,4 %; Morona Santiago 61,8 %; Orellana 62,8 %; y Pastaza, 20,3 %, de estimación inestable).
 
 A la desigualdad entre provincias se suma una marcada desigualdad **interna** urbano-rural en
-varias de ellas. Pastaza presenta la brecha intraprovincial más extrema (área urbana 71,9 %
-frente a rural 15,6 %; 56,3 pp), seguida de Chimborazo (39,2 pp) y Morona Santiago
+varias de ellas. Pastaza presenta la brecha intraprovincial más extrema (área urbana 71,9 % frente a rural 15,6 %; 56,3 pp, cifra afectada por la misma inestabilidad), seguida de Chimborazo (39,2 pp) y Morona Santiago
 (37,6 pp). Esto indica que, en buena parte del país, el rezago se concentra en las zonas
 rurales de provincias amazónicas y de la sierra central.
 
@@ -1724,21 +1719,15 @@ rurales de provincias amazónicas y de la sierra central.
 | … | | | | |
 | Napo | 55,4 | 76,3 | 48,5 | 27,8 |
 | Morona Santiago | 61,8 | 90,5 | 52,8 | 37,6 |
-| Pastaza | 20,3 | 71,9 | 15,6 | 56,3 |
+| Pastaza (estimación inestable) | 20,3 | 71,9 | 15,6 | 56,3 |
 | **Promedio nacional** | **71,3** | **76,6** | **58,7** | **17,9** |
 
 *Nota.* Elaboración propia a partir de la re-agregación de microdatos ENEMDU-TIC (INEC,
 2025). El ranking completo de las 24 provincias se presenta en el Anexo F. Las estimaciones
 provinciales se basan en submuestras de menor tamaño (del orden de 100 a 160 hogares por
-provincia, y menos en el corte rural), por lo que deben interpretarse con mayor margen de
-error que las cifras nacionales.
+provincia, y menos en el corte rural), por lo que deben interpretarse con mayor margen de error que las cifras nacionales. Una estimación provincial se considera inestable cuando un solo sector censal concentra más del 40 % del peso de expansión de la provincia (§3.4). En Pastaza, siete hogares rurales de un mismo sector censal, ninguno con internet, concentran el 67,2 % del peso rural y el 61,6 % del peso provincial: sin ponderar, el 62,0 % de los hogares rurales muestreados tiene acceso, y al excluir ese sector la estimación provincial sería de 52,8 % en lugar de 20,3 %. Por ello Pastaza se excluye de la brecha territorial de 30,9 pp (Azuay–Napo), cuyo valor incluyéndola sería de 66,0 pp.
 
-Hay un dato que matiza el optimismo de la mejora nacional. Entre 2022 y 2025 el promedio nacional
-subió de 60,4 % a 71,3 %, pero la brecha territorial entre la provincia extrema superior y la
-inferior pasó de 56,5 pp en 2022 a 66,0 pp en 2025. La estimación puntual de Pastaza bajó de
-23,1 % a 20,3 %; Guayas también presentó una baja menor (69,1 % a 68,2 %). Dado el tamaño de las
-submuestras provinciales, estas diferencias no prueban por sí solas un cambio estadísticamente
-significativo. El crecimiento agregado puede coexistir con rezagos territoriales persistentes.
+Hay un dato que matiza el optimismo de la mejora nacional. Entre 2022 y 2025 el promedio nacional subió de 60,4 % a 71,3 %. La brecha entre las provincias extremas con estimación estable fue de 56,5 pp en 2022 (Pichincha, 79,6 %, y Pastaza, 23,1 %; ninguna estimación de ese año supera el umbral), de 42,9 pp en 2023 (Pichincha y Napo), de 46,2 pp en 2024 (Pichincha y Morona Santiago) y de 30,9 pp en 2025 (Azuay y Napo). Como las provincias extremas cambian de un año a otro y las estimaciones amazónicas fluctúan mucho (Napo pasó de 29,4 % en 2022 a 33,0 %, 20,4 % —estimación inestable— y 55,4 % en 2025), la serie no permite afirmar que la brecha territorial se haya ampliado ni que se haya reducido. Guayas presentó una baja menor (69,1 % a 68,2 %). Dado el tamaño de las submuestras provinciales, estas diferencias no prueban por sí solas un cambio estadísticamente significativo. El crecimiento agregado puede coexistir con rezagos territoriales persistentes.
 
 ### 4.2.6 Posición regional del Ecuador
 
@@ -2443,10 +2432,7 @@ educativo como eje de mayor desigualdad (hasta 61,3 pp en el uso individual) ref
 del capital humano que Chinn y Fairlie (2007) sitúan entre los principales determinantes.
 
 La dimensión provincial (§4.2.5) amplía la literatura previa, que rara vez desciende a este
-nivel de desagregación para el Ecuador: la brecha territorial de 66,0 pp entre Azuay y Pastaza
-y, sobre todo, su ampliación entre 2022 y 2025, matizan el optimismo de la mejora nacional y
-muestran que el crecimiento agregado puede coexistir con el estancamiento de las provincias más
-rezagadas. La tipología territorial obtenida por aprendizaje no supervisado (§4.6) precisa
+nivel de desagregación para el Ecuador: la brecha territorial de 30,9 pp entre Azuay y Napo, las provincias extremas con estimación estable en 2025, y la volatilidad de las estimaciones de las provincias amazónicas (§4.2.5) matizan el optimismo de la mejora nacional y muestran que el crecimiento agregado puede coexistir con rezagos territoriales persistentes. La tipología territorial obtenida por aprendizaje no supervisado (§4.6) precisa
 este diagnóstico: las 24 provincias no forman un continuo homogéneo sino tres perfiles
 cualitativamente distintos —conectividad alta con área rural integrada, conectividad media con
 rezago rural marcado, y el rezago crítico de Pastaza, que presenta el mayor retroceso—.
@@ -2582,8 +2568,7 @@ por sexo se comporta distinto del resto: la brecha es reducida y de sentido vari
 los hogares de jefatura masculina en el acceso del hogar (5,4 pp) pero favorable a las mujeres en
 el uso individual de internet. El perfil del excluido digital corresponde a quienes acumulan
 desventajas —hogares rurales, del quintil más pobre, indígenas y con bajo nivel de instrucción— y
-se reproduce en el territorio: la brecha entre la provincia más conectada (Azuay) y la menos
-conectada (Pastaza) alcanza 66,0 pp en las estimaciones puntuales de 2025 y supera la de 2022; el cambio requiere cautela por el tamaño de las submuestras. La tipología
+se reproduce en el territorio: la brecha entre la provincia más conectada (Azuay) y la menos conectada con estimación estable (Napo) alcanza 30,9 pp en 2025; una estimación puntual que incluye a Pastaza llega a 66,0 pp, pero descansa en un solo sector censal que concentra el 61,6 % de su peso de expansión (§4.2.5), y las submuestras provinciales exigen cautela. La tipología
 territorial construida por aprendizaje no supervisado precisa ese diagnóstico al identificar tres
 perfiles provinciales cualitativamente distintos: diez provincias de conectividad alta con área
 rural integrada, trece de conectividad media cuyo problema característico es el rezago de sus
@@ -2700,8 +2685,8 @@ Los hallazgos deben interpretarse considerando las siguientes limitaciones:
   24 unidades con una calidad de agrupamiento moderada (silueta = 0,35), por lo que debe
   leerse como un instrumento descriptivo de focalización y no como una clasificación
   definitiva.
-- **Estimaciones provinciales con submuestras pequeñas.** Las cifras por provincia, en especial
-  el corte rural, se basan en muestras reducidas y conllevan mayor margen de error.
+- **Estimaciones provinciales con submuestras pequeñas.** Las cifras por provincia, en especial el corte rural, se basan en muestras reducidas y conllevan mayor margen de error; además, en cuatro de las 96 estimaciones provincia-año un solo sector censal concentra más del 40 % del peso de expansión (§3.4), por lo que se marcan como inestables.
+- **Transición del marco muestral de la ENEMDU.** El INEC está migrando el marco muestral de la ENEMDU del censo de 2010 al censo de 2022, lo que podría afectar la comparabilidad futura de la serie, y las cifras de empleo de junio a octubre de 2026 fueron reprogramadas para el 22 de diciembre de 2026 (Sánchez Pazmiño, 2026).
 - **Diferencias conceptuales entre fuentes.** La pobreza por línea nacional del INEC no es
   directamente comparable con la pobreza internacional del Banco Mundial ($2,15/día), y los
   indicadores del Banco Mundial presentan un rezago de uno a dos años respecto a los del INEC;
@@ -2881,6 +2866,8 @@ Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and 
 
 Runfola, D., Anderson, A., Baier, H., Crittenden, M., Dowker, E., Fuhrig, S., Goodman, S., Grimsley, G., Layko, R., Melville, G., Mulder, M., Oberman, R., Panganiban, J., Peck, A., Seitz, L., Shea, S., Slevin, H., Youngerman, R., & Hobbs, L. (2020). geoBoundaries: A global database of political administrative boundaries. *PLOS ONE, 15*(4), Article e0231866. https://doi.org/10.1371/journal.pone.0231866
 
+Sánchez Pazmiño, D. (2026, 9 de octubre). *Apagón estadístico: ¿qué está pasando en el INEC en 2026?* El Quantificador. https://elquantificador.org/post/economia/2026-10-09-apagon-estadistico-inec/
+
 Saputra, N. D., Aziz, A., & Harjito, B. (2016). Parameter optimization of Brown's and Holt's double exponential smoothing using golden section method for predicting Indonesian Crude Oil Price (ICP). En *2016 3rd International Conference on Information Technology, Computer, and Electrical Engineering (ICITACEE)* (pp. 356–360). IEEE. https://doi.org/10.1109/ICITACEE.2016.7892471
 
 Scheerder, A., van Deursen, A. J. A. M., & van Dijk, J. A. G. M. (2017). Determinants of Internet skills, uses and outcomes. A systematic review of the second- and third-level digital divide. *Telematics and Informatics, 34*(8), 1607–1624. https://doi.org/10.1016/j.tele.2017.07.007
@@ -2951,13 +2938,13 @@ Wickham, H. (2014). Tidy data. *Journal of Statistical Software, 59*(10), 1–23
 | 21 | Esmeraldas | 62,6 | 67,0 | 55,2 | 11,9 |
 | 22 | Morona Santiago | 61,8 | 90,5 | 52,8 | 37,6 |
 | 23 | Napo | 55,4 | 76,3 | 48,5 | 27,8 |
-| 24 | Pastaza | 20,3 | 71,9 | 15,6 | 56,3 |
+| 24 | Pastaza (estimación inestable) | 20,3 | 71,9 | 15,6 | 56,3 |
 | — | **Nacional** | **71,3** | **76,6** | **58,7** | **17,9** |
 
 *Nota.* Elaboración propia a partir de la re-agregación de los microdatos ENEMDU-TIC de julio
 de 2025 (INEC, 2025b), aplicando el factor de expansión (`fexp`). La muestra del módulo
 comprende 8.607 hogares. Las estimaciones del corte rural en provincias con submuestras
-reducidas conllevan mayor margen de error.
+reducidas conllevan mayor margen de error. Se marca como inestable la estimación de Pastaza porque un solo sector censal concentra el 61,6 % de su peso de expansión (umbral: 40 %; §3.4).
 
 ---
 

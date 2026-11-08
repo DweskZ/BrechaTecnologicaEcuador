@@ -59,8 +59,9 @@ applying the 'fexp' itself published by INEC - never a simple count of responden
 as documented in the variable dictionary (Annex A, §6.1). Ignore the expansion factor when
 reaggregating microdata would have systematically underestimated provinces with rural sectors
 oversampled for reasons of statistical precision, an error that was detected and corrected during
-the construction of `data/processed/inec_tic_provincias.csv` (see methodological note of the same
-annex).
+the construction of `data/processed/inec_tic_provincias.csv` (see methodological note of the same annex).
+
+**Stability criterion for provincial estimates.** Provincial subsamples are small and, in some cases, the expansion weight is concentrated in a few households. For each province and year, the share of the provincial expansion weight (`fexp`) held by its heaviest census sector—the primary sampling unit, identified by the combination of the `ciudad` and `conglomerado` fields of the microdata—was computed, and an estimate was defined as **unstable** when a single sector holds more than 40 % of that weight, because the weighted value then depends on a few households rather than on the whole subsample (script `data/scripts/concentracion_peso_provincial.py`, output `data/processed/concentracion_peso_provincial.csv`). Of the 96 province-year estimates for 2022 to 2025, four exceed the threshold (Morona Santiago 2023, 44.9 %; Napo 2024, 60.2 %; Pastaza 2024, 69.7 %; and Pastaza 2025, 61.6 %), and the highest remaining concentration is 32.6 %, so the threshold separates clearly different cases. Unstable estimates are published with their figure but are excluded when determining the extreme provinces and the territorial gap. The subsample size (*n*) is reported as complementary information and is not used as an exclusion criterion.
 
 **Analytical subsample of the household level model.** For the learning component
 automatic (§3.6.3) a consolidated dataset was built with the four waves of the ICT module

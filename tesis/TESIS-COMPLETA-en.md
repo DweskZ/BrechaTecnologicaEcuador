@@ -164,7 +164,7 @@ ENEMDU-TIC microdata 2022–2025 and K-means clustering of the 24 provinces). Th
 Results show that household internet access grew from 32.4% (2014) to 71.3%
 (2025) and individual use from 45.6% to 80.1%, although pronounced inequalities persist: a
 urban-rural gap of 17.9 percentage points, a gap by income quintile of 33.5
-points and a territorial gap of 66.0 points between the most and least connected province. The
+points and a territorial gap of 30.9 points between the most and least connected province with a stable estimate (Azuay and Napo; a point estimate that includes Pastaza reaches 66.0 points but rests on a single census sector holding 61.6 % of its expansion weight). The
 Internet use is very strongly associated with GDP per capita (r = 0.93) and negatively associated with
 poverty (r = −0.71); the multiple regression model was significant (R² = 0.86;
 p < 0.001), so the null hypothesis was rejected. At the household level, the variables
@@ -198,7 +198,7 @@ machine learning techniques (supervised classification on 34,766 households from
 that household internet access grew from 32.4% (2014) to 71.3% (2025) and
 individual use from 45.6 % to 80.1 %, although pronounced inequalities persist: an urban-rural
 gap of 17.9 percentage points, an income-quintile gap of 33.5 points, and a territorial gap of
-66.0 points between the most and least connected provinces. Internet use is very strongly
+30.9 points between the most and least connected provinces with a stable estimate (Azuay and Napo; a point estimate that includes Pastaza reaches 66.0 points but rests on a single census sector holding 61.6 % of its expansion weight). Internet use is very strongly
 associated with GDP per capita (r = 0.93) and negatively with poverty (r = −0.71); the multiple
 regression model was significant (R² = 0.86; p < 0.001), so the null hypothesis was rejected.
 At the household level, socioeconomic variables alone predict internet access with an AUC close
@@ -1025,8 +1025,9 @@ applying the 'fexp' itself published by INEC - never a simple count of responden
 as documented in the variable dictionary (Annex A, §6.1). Ignore the expansion factor when
 reaggregating microdata would have systematically underestimated provinces with rural sectors
 oversampled for reasons of statistical precision, an error that was detected and corrected during
-the construction of `data/processed/inec_tic_provincias.csv` (see methodological note of the same
-annex).
+the construction of `data/processed/inec_tic_provincias.csv` (see methodological note of the same annex).
+
+**Stability criterion for provincial estimates.** Provincial subsamples are small and, in some cases, the expansion weight is concentrated in a few households. For each province and year, the share of the provincial expansion weight (`fexp`) held by its heaviest census sector—the primary sampling unit, identified by the combination of the `ciudad` and `conglomerado` fields of the microdata—was computed, and an estimate was defined as **unstable** when a single sector holds more than 40 % of that weight, because the weighted value then depends on a few households rather than on the whole subsample (script `data/scripts/concentracion_peso_provincial.py`, output `data/processed/concentracion_peso_provincial.csv`). Of the 96 province-year estimates for 2022 to 2025, four exceed the threshold (Morona Santiago 2023, 44.9 %; Napo 2024, 60.2 %; Pastaza 2024, 69.7 %; and Pastaza 2025, 61.6 %), and the highest remaining concentration is 32.6 %, so the threshold separates clearly different cases. Unstable estimates are published with their figure but are excluded when determining the extreme provinces and the territorial gap. The subsample size (*n*) is reported as complementary information and is not used as an exclusion criterion.
 
 **Analytical subsample of the household level model.** For the learning component
 automatic (§3.6.3) a consolidated dataset was built with the four waves of the ICT module
@@ -1402,16 +1403,11 @@ technological expression of pre-existing structural socioeconomic inequalities.
 
 The territorial analysis by province—built from the re-aggregation of the
 ENEMDU-TIC microdata with expansion factor—reveals considerable spatial inequality
-that the national or urban-rural reading does not capture. In 2025, internet access for
-households ranged between 86.3% in Azuay (the best connected province), followed by Pichincha
-(84.7%), and only 20.3% in Pastaza (the one with the least access), which shows a **gap
-territorial of 66.0 pp** between the most and least connected province (see Table 4). The
-Amazonian provinces concentrate the lowest values (Pastaza 20.3%; Napo 55.4%; Morona
-Santiago 61.8%; Orellana 62.8%).
+that the national or urban-rural reading does not capture. In 2025, internet access for households ranged between 86.3% in Azuay (the best connected province), followed by Pichincha (84.7%), and 55.4% in Napo, the province with the least access among those with a stable estimate, which yields a **territorial gap of 30.9 pp** between the most and least connected province (see Table 4). Pastaza records a lower value (20.3%), but its estimate is unstable under the criterion defined in §3.4: a single census sector concentrates 61.6% of the provincial expansion weight, above the 40% threshold. A point estimate that included Pastaza would yield a gap of 66.0 pp, a figure that is not adopted because it rests on that estimate. The Amazonian provinces concentrate the lowest values (Napo 55.4%; Morona Santiago 61.8%; Orellana 62.8%; and Pastaza, 20.3%, an unstable estimate).
 
 Added to the inequality between provinces is a marked **internal** urban-rural inequality in
 several of them. Pastaza presents the most extreme intraprovincial gap (urban area 71.9%
-versus rural 15.6%; 56.3 pp), followed by Chimborazo (39.2 pp) and Morona Santiago
+versus rural 15.6%; 56.3 pp, a figure affected by the same instability), followed by Chimborazo (39.2 pp) and Morona Santiago
 (37.6 pp). This indicates that, in a large part of the country, the gap is concentrated in the areas
 rural areas of the Amazonian provinces and the central highlands.
 
@@ -1425,21 +1421,15 @@ rural areas of the Amazonian provinces and the central highlands.
 | … | | | | |
 | Napo | 55.4 | 76.3 | 48.5 | 27.8 |
 | Morona Santiago | 61.8 | 90.5 | 52.8 | 37.6 |
-| Pasta | 20.3 | 71.9 | 15.6 | 56.3 |
+| Pastaza (unstable estimate) | 20.3 | 71.9 | 15.6 | 56.3 |
 | **National average** | **71.3** | **76.6** | **58.7** | **17.9** |
 
 *Note.* Own elaboration based on the re-aggregation of ENEMDU-TIC microdata (INEC,
 2025). The complete ranking of the 24 provinces is presented in Annex F. The estimates
 provincial are based on smaller subsamples (of the order of 100 to 160 households per
-province, and less in the rural section), so they must be interpreted with greater margin of
-error than the national figures.
+province, and less in the rural section), so they must be interpreted with greater margin of error than the national figures. A provincial estimate is considered unstable when a single census sector holds more than 40% of the province's expansion weight (§3.4). In Pastaza, seven rural households from the same census sector, none with internet, hold 67.2% of the rural weight and 61.6% of the provincial weight: unweighted, 62.0% of the sampled rural households have access, and excluding that sector the provincial estimate would be 52.8% instead of 20.3%. Pastaza is therefore excluded from the 30.9 pp territorial gap (Azuay–Napo), which would be 66.0 pp if it were included.
 
-It should be noted that, between 2022 and 2025, while the national average rose from 60.4% to 71.3%,
-The territorial gap between the extreme upper province and the lower one increased (from 56.5 pp
-in 2022 to 66.0 pp in 2025), because Pastaza not only did not advance but also regressed
-(23.1% in 2022 vs. 20.3% in 2025). This finding qualifies the optimism of the improvement
-national: aggregate growth can coexist with stagnation or decline in
-most lagging provinces.
+It should be noted that, between 2022 and 2025, the national average rose from 60.4% to 71.3%. The gap between the extreme provinces with a stable estimate was 56.5 pp in 2022 (Pichincha, 79.6%, and Pastaza, 23.1%; no estimate that year exceeds the threshold), 42.9 pp in 2023 (Pichincha and Napo), 46.2 pp in 2024 (Pichincha and Morona Santiago) and 30.9 pp in 2025 (Azuay and Napo). Because the extreme provinces change from one year to the next and the Amazonian estimates fluctuate widely (Napo went from 29.4% in 2022 to 33.0%, 20.4%—an unstable estimate—and 55.4% in 2025), the series does not allow concluding that the territorial gap has widened or narrowed. Aggregate growth can coexist with persistent territorial lags.
 
 ### 4.2.6 Regional position of Ecuador
 
@@ -2112,10 +2102,7 @@ education as the axis of greatest inequality (up to 61.3 pp in individual use) r
 of human capital that Chinn and Fairlie (2007) place among the main determinants.
 
 The provincial dimension (§4.2.5) expands previous literature, which rarely descends to this
-level of disaggregation for Ecuador: the territorial gap of 66.0 pp between Azuay and Pastaza
-and, above all, its expansion between 2022 and 2025, qualify the optimism of national improvement and
-show that aggregate growth can coexist with stagnation in the most
-stragglers The territorial typology obtained by unsupervised learning (§4.6) specifies
+level of disaggregation for Ecuador: the territorial gap of 30.9 pp between Azuay and Napo, the extreme provinces with a stable estimate in 2025, and the volatility of the Amazonian estimates (§4.2.5) qualify the optimism of national improvement and show that aggregate growth can coexist with persistent territorial lags The territorial typology obtained by unsupervised learning (§4.6) specifies
 this diagnosis: the 24 provinces do not form a homogeneous continuum but three profiles
 qualitatively different —high connectivity with integrated rural area, medium connectivity with
 marked rural backwardness, and the critical backwardness of Pastaza, which recedes while the rest advances.
@@ -2254,8 +2241,8 @@ The findings should be interpreted considering the following limitations:
   24 units with moderate clustering quality (silhouette = 0.35), so it should
   be read as a descriptive targeting instrument and not as a classification
   definitive.
-- **Provincial estimates with small subsamples.** The figures by province, especially
-  the rural section, are based on small samples and carry a greater margin of error.
+- **Provincial estimates with small subsamples.** The figures by province, especially the rural section, are based on small samples and carry a greater margin of error; moreover, in four of the 96 province-year estimates a single census sector holds more than 40 % of the expansion weight (§3.4), so they are flagged as unstable.
+- **Transition of the ENEMDU sampling frame.** INEC is migrating the ENEMDU sampling frame from the 2010 census to the 2022 census, which may affect the future comparability of the series, and the employment figures for June to October 2026 were rescheduled to 22 December 2026 (Sánchez Pazmiño, 2026).
 - **Conceptual differences between sources.** Poverty by INEC national line is not
   directly comparable with the international poverty of the World Bank ($2.15/day), and the
   World Bank indicators lag one to two years behind those of INEC;
@@ -2441,9 +2428,7 @@ income quintile (gap of 33.5 pp between Q1 and Q5), is lower in rural areas (17.
 in the indigenous population (28.9 pp compared to the mestizo population), and its axis of greatest inequality is
 educational level (up to 61.3 pp). The disaggregation by sex, on the other hand, shows a small and variable gap—favorable to male-headed households in household access (5.4 pp), but favorable to women in individual Internet use—which distinguishes it from the other dimensions. The profile of the digitally excluded corresponds to those who accumulate
 disadvantages—rural households, from the poorest quintile, indigenous and with low level of
-instruction—and is also reproduced territorially: the gap between the most
-connected (Azuay) and the least connected (Pastaza) reached 66.0 pp and even expanded between
-2022 and 2025. The territorial typology constructed by unsupervised learning specifies this
+instruction—and is also reproduced territorially: the gap between the most connected (Azuay) and the least connected with a stable estimate (Napo) reached 30.9 pp in 2025; a point estimate that includes Pastaza reaches 66.0 pp, but it rests on a single census sector holding 61.6% of its expansion weight (§4.2.5), and the provincial subsamples call for caution. The territorial typology constructed by unsupervised learning specifies this
 diagnosis by identifying three qualitatively different provincial profiles: ten
 provinces with high connectivity with an integrated rural area, thirteen with medium connectivity whose
 characteristic problem is the backwardness of its internal rural areas, and the critical case of
@@ -2640,6 +2625,8 @@ Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and 
 
 Runfola, D., Anderson, A., Baier, H., Crittenden, M., Dowker, E., Fuhrig, S., Goodman, S., Grimsley, G., Layko, R., Melville, G., Mulder, M., Oberman, R., Panganiban, J., Peck, A., Seitz, L., Shea, S., Slevin, H., Youngerman, R., & Hobbs, L. (2020). geoBoundaries: A global database of political administrative boundaries. *PLOS ONE, 15*(4), Article e0231866. https://doi.org/10.1371/journal.pone.0231866
 
+Sánchez Pazmiño, D. (2026, 9 de octubre). *Apagón estadístico: ¿qué está pasando en el INEC en 2026?* El Quantificador. https://elquantificador.org/post/economia/2026-10-09-apagon-estadistico-inec/
+
 Scheerder, A., van Deursen, A. J. A. M., & van Dijk, J. A. G. M. (2017). Determinants of Internet skills, uses and outcomes. A systematic review of the second- and third-level digital divide. *Telematics and Informatics, 34*(8), 1607–1624. https://doi.org/10.1016/j.tele.2017.07.007
 
 "Eloy Alfaro" Secular University of Manabí. (s.f.). *Systems Engineering* [Institutional repository collection]. ULEAM Digital Repository. https://repositorio.uleam.edu.ec/handle/123456789/17
@@ -2702,7 +2689,7 @@ Wickham, H. (2014). Tidy date. *Journal of Statistical Software, 59*(10), 1–23
 | 21 | Emeralds | 62.6 | 67.0 | 55.2 | 11.9 |
 | 22 | Morona Santiago | 61.8 | 90.5 | 52.8 | 37.6 |
 | 23 | Napo | 55.4 | 76.3 | 48.5 | 27.8 |
-| 24 | Pasta | 20.3 | 71.9 | 15.6 | 56.3 |
+| 24 | Pastaza (unstable estimate) | 20.3 | 71.9 | 15.6 | 56.3 |
 | — | **National** | **71.3** | **76.6** | **58.7** | **17.9** |
 
 *Note.* Own elaboration based on the re-aggregation of the ENEMDU-TIC microdata for July

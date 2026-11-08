@@ -183,16 +183,11 @@ technological expression of pre-existing structural socioeconomic inequalities.
 
 The territorial analysis by province—built from the re-aggregation of the
 ENEMDU-TIC microdata with expansion factor—reveals considerable spatial inequality
-that the national or urban-rural reading does not capture. In 2025, internet access for
-households ranged between 86.3% in Azuay (the best connected province), followed by Pichincha
-(84.7%), and only 20.3% in Pastaza (the one with the least access), which shows a **gap
-territorial of 66.0 pp** between the most and least connected province (see Table 4). The
-Amazonian provinces concentrate the lowest values (Pastaza 20.3%; Napo 55.4%; Morona
-Santiago 61.8%; Orellana 62.8%).
+that the national or urban-rural reading does not capture. In 2025, internet access for households ranged between 86.3% in Azuay (the best connected province), followed by Pichincha (84.7%), and 55.4% in Napo, the province with the least access among those with a stable estimate, which yields a **territorial gap of 30.9 pp** between the most and least connected province (see Table 4). Pastaza records a lower value (20.3%), but its estimate is unstable under the criterion defined in §3.4: a single census sector concentrates 61.6% of the provincial expansion weight, above the 40% threshold. A point estimate that included Pastaza would yield a gap of 66.0 pp, a figure that is not adopted because it rests on that estimate. The Amazonian provinces concentrate the lowest values (Napo 55.4%; Morona Santiago 61.8%; Orellana 62.8%; and Pastaza, 20.3%, an unstable estimate).
 
 Added to the inequality between provinces is a marked **internal** urban-rural inequality in
 several of them. Pastaza presents the most extreme intraprovincial gap (urban area 71.9%
-versus rural 15.6%; 56.3 pp), followed by Chimborazo (39.2 pp) and Morona Santiago
+versus rural 15.6%; 56.3 pp, a figure affected by the same instability), followed by Chimborazo (39.2 pp) and Morona Santiago
 (37.6 pp). This indicates that, in a large part of the country, the gap is concentrated in the areas
 rural areas of the Amazonian provinces and the central highlands.
 
@@ -206,21 +201,15 @@ rural areas of the Amazonian provinces and the central highlands.
 | … | | | | |
 | Napo | 55.4 | 76.3 | 48.5 | 27.8 |
 | Morona Santiago | 61.8 | 90.5 | 52.8 | 37.6 |
-| Pasta | 20.3 | 71.9 | 15.6 | 56.3 |
+| Pastaza (unstable estimate) | 20.3 | 71.9 | 15.6 | 56.3 |
 | **National average** | **71.3** | **76.6** | **58.7** | **17.9** |
 
 *Note.* Own elaboration based on the re-aggregation of ENEMDU-TIC microdata (INEC,
 2025). The complete ranking of the 24 provinces is presented in Annex F. The estimates
 provincial are based on smaller subsamples (of the order of 100 to 160 households per
-province, and less in the rural section), so they must be interpreted with greater margin of
-error than the national figures.
+province, and less in the rural section), so they must be interpreted with greater margin of error than the national figures. A provincial estimate is considered unstable when a single census sector holds more than 40% of the province's expansion weight (§3.4). In Pastaza, seven rural households from the same census sector, none with internet, hold 67.2% of the rural weight and 61.6% of the provincial weight: unweighted, 62.0% of the sampled rural households have access, and excluding that sector the provincial estimate would be 52.8% instead of 20.3%. Pastaza is therefore excluded from the 30.9 pp territorial gap (Azuay–Napo), which would be 66.0 pp if it were included.
 
-It should be noted that, between 2022 and 2025, while the national average rose from 60.4% to 71.3%,
-The territorial gap between the extreme upper province and the lower one increased (from 56.5 pp
-in 2022 to 66.0 pp in 2025), because Pastaza not only did not advance but also regressed
-(23.1% in 2022 vs. 20.3% in 2025). This finding qualifies the optimism of the improvement
-national: aggregate growth can coexist with stagnation or decline in
-most lagging provinces.
+It should be noted that, between 2022 and 2025, the national average rose from 60.4% to 71.3%. The gap between the extreme provinces with a stable estimate was 56.5 pp in 2022 (Pichincha, 79.6%, and Pastaza, 23.1%; no estimate that year exceeds the threshold), 42.9 pp in 2023 (Pichincha and Napo), 46.2 pp in 2024 (Pichincha and Morona Santiago) and 30.9 pp in 2025 (Azuay and Napo). Because the extreme provinces change from one year to the next and the Amazonian estimates fluctuate widely (Napo went from 29.4% in 2022 to 33.0%, 20.4%—an unstable estimate—and 55.4% in 2025), the series does not allow concluding that the territorial gap has widened or narrowed. Aggregate growth can coexist with persistent territorial lags.
 
 ### 4.2.6 Regional position of Ecuador
 

@@ -19,9 +19,7 @@ income quintile (gap of 33.5 pp between Q1 and Q5), is lower in rural areas (17.
 in the indigenous population (28.9 pp compared to the mestizo population), and its axis of greatest inequality is
 educational level (up to 61.3 pp). The disaggregation by sex, on the other hand, shows a small and variable gap—favorable to male-headed households in household access (5.4 pp), but favorable to women in individual Internet use—which distinguishes it from the other dimensions. The profile of the digitally excluded corresponds to those who accumulate
 disadvantages—rural households, from the poorest quintile, indigenous and with low level of
-instruction—and is also reproduced territorially: the gap between the most
-connected (Azuay) and the least connected (Pastaza) reached 66.0 pp and even expanded between
-2022 and 2025. The territorial typology constructed by unsupervised learning specifies this
+instruction—and is also reproduced territorially: the gap between the most connected (Azuay) and the least connected with a stable estimate (Napo) reached 30.9 pp in 2025; a point estimate that includes Pastaza reaches 66.0 pp, but it rests on a single census sector holding 61.6% of its expansion weight (§4.2.5), and the provincial subsamples call for caution. The territorial typology constructed by unsupervised learning specifies this
 diagnosis by identifying three qualitatively different provincial profiles: ten
 provinces with high connectivity with an integrated rural area, thirteen with medium connectivity whose
 characteristic problem is the backwardness of its internal rural areas, and the critical case of
