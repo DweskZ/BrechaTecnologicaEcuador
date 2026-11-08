@@ -1,0 +1,17 @@
+# Propuesta de redacción: Resumen y conclusiones (para revisión del tutor)
+
+> Estos párrafos **no** se han incorporado al Resumen, al *Abstract* ni a las conclusiones generales de la tesis. Se proponen para que los autores los consulten con su tutor antes de reencuadrar el trabajo en torno a la pregunta de si la brecha digital del Ecuador responde principalmente a las características socioeconómicas de los hogares o a algo que estas no explican (§4.8). Todas las cifras provienen de `data/processed/descomposicion_fairlie.csv`.
+
+## Párrafo propuesto para el Resumen
+
+Una descomposición no lineal de Fairlie de la brecha de acceso a internet del hogar, aplicada a 34 766 hogares de la ENEMDU-TIC 2022–2025, indica que la respuesta depende del contraste. Entre el quintil 5 y el quintil 1 de ingreso, las características observadas de los hogares —sobre todo el ingreso, que define los quintiles, y la educación del jefe— se asocian con casi toda la brecha (98 % de 37,3 pp; IC 95 %: 95–102 %). Entre hogares urbanos y rurales, en cambio, solo el 60 % de la brecha agrupada (15,0 de 24,9 pp; IC 95 %: 54–67 %) se asocia con diferencias en esas características, y 9,9 pp (IC 95 %: 7,4–12,4 pp) permanecen sin explicar; ese componente, que reúne la oferta territorial, la infraestructura, los precios, las diferencias de coeficientes y factores no observados, se redujo de 15,4 pp en 2022 a 6,1 pp en 2025. Los resultados describen asociaciones y no identifican efectos causales.
+
+## Párrafo propuesto para las conclusiones
+
+La descomposición de Fairlie (§4.8) matiza la lectura puramente socioeconómica de la brecha digital. Entre grupos de ingreso, la brecha es, en términos estadísticos, una brecha de características de los hogares: ingreso, educación y variables laborales dan cuenta del 98 % de la diferencia entre el quintil 5 y el quintil 1, aunque este resultado es en parte mecánico porque el ingreso define los quintiles. Entre áreas, una parte considerable de la brecha (alrededor de 40 % en la muestra agrupada, con un rango de 35 % a 52 % según los coeficientes empleados) persiste entre hogares con características observadas comparables. Esto es compatible con un papel de la oferta territorial y de la infraestructura, pero los datos disponibles no permiten demostrarlo ni separarlo de los precios, de las diferencias de coeficientes o de factores no observados. En consecuencia, las políticas de conectividad podrían combinar medidas sobre las condiciones socioeconómicas de los hogares con medidas sobre la oferta en las zonas rurales, y la evidencia sobre la contribución relativa de cada una requiere información adicional, por ejemplo, datos de cobertura de red a nivel de sector censal.
+
+## Notas para los autores
+
+- Si se reencuadra la tesis en torno a esta pregunta, convendría reformular también la pregunta de investigación (§1.2) y la discusión (§4.9), que aún no incorporan la descomposición.
+- La parte explicada en el contraste de quintiles depende de la especificación del indicador de grupo (98 % sin indicador y 90 % con indicador en la muestra agrupada); por eso se adoptó la versión sin indicador (véase §4.8).
+- Los intervalos por *bootstrap* remuestrean sectores dentro de cada año; en la muestra agrupada no se modela la correlación de un mismo sector entre años (321 sectores se repiten entre 2022 y 2023), de modo que los intervalos agrupados podrían ser algo estrechos.

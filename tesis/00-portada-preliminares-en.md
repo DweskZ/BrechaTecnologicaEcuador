@@ -97,7 +97,8 @@ those parts that are duly cited.
 - Table 12. Probability of internet access predicted by the model for contrasting household profiles (§4.5.2).
 - Table 13. Territorial profiles of digital divide identified by K-means (§4.6).
 - Table 14. Cost of an AI subscription as a proportion of per capita income by quintile (§4.7).
-- Table 15. Policy targeting strategy according to the territorial profile (Recommendations).
+- Table 15. Fairlie decomposition of the household internet access gap, 2022–2025 (§4.8).
+- Table 16. Policy targeting strategy according to the territorial profile (Recommendations).
 
 ## Index of figures
 
@@ -110,6 +111,7 @@ those parts that are duly cited.
 - Figure 5. ROC curve of the home internet access model (§4.5).
 - Figure 6. Socioeconomic determinants of home Internet access according to both models (§4.5).
 - Figure 7. Map of the territorial profiles of the digital divide identified by K-means (§4.6).
+- Figure 8. Decomposition of the household internet access gap by variable group (§4.8).
 
 ---
 

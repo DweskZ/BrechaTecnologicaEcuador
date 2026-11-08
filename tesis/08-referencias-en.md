@@ -3,6 +3,12 @@
 > APA 7, alphabetical order by personal or institutional author, hanging indentation. **Only
 > effectively cited in the text**; and everything mentioned should be here.
 
+Blinder, A. S. (1973). Wage discrimination: Reduced form and structural estimates. *The Journal of Human Resources, 8*(4), 436–455. https://doi.org/10.2307/144855
+
+Fairlie, R. W. (2005). An extension of the Blinder-Oaxaca decomposition technique to logit and probit models. *Journal of Economic and Social Measurement, 30*(4), 305–316. https://doi.org/10.3233/JEM-2005-0259
+
+Oaxaca, R. (1973). Male-female wage differentials in urban labor markets. *International Economic Review, 14*(3), 693–709. https://doi.org/10.2307/2525981
+
 World Bank. (2024). *Digital economy for Latin America and the Caribbean: Country diagnosis, Ecuador*. https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099028101262416449
 
 World Bank. (2026). *World Development Indicators* [Data set]. https://data.worldbank.org/indicator

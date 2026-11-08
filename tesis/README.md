@@ -23,7 +23,7 @@ integra en el Cap. IV y sus limitaciones pasan al Cap. V—.
 | `01-capitulo1-introduccion-problema.md` | Cap. I — Introducción y planteamiento del problema (objetivos e hipótesis **definidos**) | 🟢 Completo |
 | `02-capitulo2-marco-teorico.md` | Cap. II — Marco teórico / estado del arte | 🟢 Redactado con literatura verificada (incluye literatura IEEE en §2.2) |
 | `03-capitulo3-propuesta.md` | Cap. III — Propuesta: diseño metodológico (§3.1–§3.7) y sistema de analítica (§3.8–§3.12) | 🟢 Completo, con el diagrama de arquitectura (§3.10, Figura 1) |
-| `04-capitulo4-resultados.md` | Cap. IV — Resultados y discusión (§4.5 ML, §4.6 clustering, §4.8 discusión) | 🟢 Completo con datos reales |
+| `04-capitulo4-resultados.md` | Cap. IV — Resultados y discusión (§4.5 ML, §4.6 clustering, §4.9 discusión) | 🟢 Completo con datos reales |
 | `05-capitulo5-conclusiones.md` | Cap. V — Conclusiones, limitaciones, recomendaciones y líneas futuras | 🟢 Redactado |
 | `06-referencias.md` | Referencias con estructura APA 7 | Auditoría documentada en `AUDITORIA-APA-7.md` |
 | `07-anexos.md` | Anexos | 🟢 Anexo F con datos; Anexo G con 7 capturas |

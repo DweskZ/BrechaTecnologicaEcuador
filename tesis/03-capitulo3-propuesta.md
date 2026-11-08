@@ -219,6 +219,22 @@ completo en `data/metadata/PROCESO_LIMPIEZA.md`.
   sobre cuatro rasgos estandarizados de su perfil de brecha digital (acceso total, acceso
   rural, brecha urbano-rural interna y variación 2022–2025); el número de grupos se
   selecciona maximizando el coeficiente de silueta (Rousseeuw, 1987) en el rango k = 2–5.
+- **Descomposición no lineal de la brecha (Fairlie, 2005):** extensión de la descomposición de
+  Blinder (1973) y Oaxaca (1973) a resultados binarios, aplicada al acceso a internet del hogar
+  (§4.8). Compara urbano frente a rural y quintil 5 frente a quintil 1 de ingreso per cápita
+  (cortes ponderados por año) en cada ola 2022–2025 y en la muestra agrupada con efectos fijos
+  de año. Se estima un logit ponderado por el factor de expansión con el logaritmo del ingreso
+  per cápita, la instrucción, la edad (y su cuadrado), el sexo, la ocupación y la afiliación a
+  seguro del jefe, el tamaño del hogar, el número de menores, la presencia de estudiantes y la
+  tenencia de la vivienda, sin incluir el área ni la provincia; la parte explicada se calcula con
+  coeficientes agrupados mediante sustitución secuencial de las variables de un grupo por las del
+  otro, emparejando hogares por rango de probabilidad predicha y promediando 1 000 ordenamientos
+  aleatorios de las variables; la parte no explicada es el resto de la brecha. Los intervalos del
+  95 % son percentiles de un *bootstrap* de 1 000 réplicas por conglomerados (sector = ciudad +
+  conglomerado). La sensibilidad se evalúa con otros ordenamientos de grupos, sin las
+  provincias-año inestables y con los coeficientes de cada grupo, y se valida con la
+  descomposición lineal de Oaxaca-Blinder (modelo de probabilidad lineal). Esta descomposición
+  describe asociaciones y no identifica efectos causales.
 - **Contraste externo de proyecciones:** la proyección propia del PIB per cápita se
   contrasta con el *World Economic Outlook* del FMI (abril de 2026, descargado de su API
   pública mediante `data/scripts/download_fmi_weo.py`) y las proyecciones de uso y acceso a
@@ -441,5 +457,5 @@ las fuentes oficiales, ejecuta el análisis y permite verificar los resultados d
 repetir a mano el proceso de integración. También delimitan lo que el sistema todavía no hace. No
 cuenta con autenticación, ni con gestión de varios usuarios, ni con actualización automática
 programada: son límites propios de un artefacto de investigación reproducible y no de una
-plataforma institucional en producción, y se retoman como líneas de trabajo futuro (§4.8.5
+plataforma institucional en producción, y se retoman como líneas de trabajo futuro (§4.9.5
 y §5.4).

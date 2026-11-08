@@ -110,10 +110,14 @@ Los hallazgos deben interpretarse considerando las siguientes limitaciones:
   atraviesan.
 - **Multicolinealidad en el modelo explicativo.** La alta correlación entre los factores
   socioeconómicos limita la interpretación de los coeficientes individuales de la regresión
-  múltiple, como se discutió en §4.8.3.
+  múltiple, como se discutió en §4.9.3.
 - **Naturaleza observacional y secundaria de los datos.** Tanto el análisis agregado como el
   modelo de nivel de hogar se basan en datos observacionales oficiales; describen asociaciones,
   no efectos causales, y se asume el diseño muestral del INEC.
+- **Alcance de la descomposición de Fairlie.** La descomposición de la brecha (§4.8) es
+  asociacional y sensible a la especificación: el componente no explicado reúne oferta
+  territorial, infraestructura, precios, diferencias de coeficientes y factores no observados, y
+  su magnitud cambia según los coeficientes y el ordenamiento empleados.
 - **Inferencia sin corrección por el diseño muestral complejo.** Las estimaciones puntuales se
   ponderan con el factor de expansión de la ENEMDU, pero las pruebas de significancia
   (correlaciones, regresión múltiple y regresión logística) no ajustan los errores estándar por
@@ -159,11 +163,11 @@ las provincias amazónicas y de la sierra central con mayor rezago (en particula
 políticas de conectividad deben acompañarse de programas de alfabetización y competencias
 digitales, abordando así no solo el primer nivel de la brecha, sino también el segundo. La
 tipología territorial de §4.6 permite traducir esta recomendación en una **estrategia de
-focalización diferenciada por perfil**, que se sintetiza en la Tabla 15: no todas las provincias
+focalización diferenciada por perfil**, que se sintetiza en la Tabla 16: no todas las provincias
 enfrentan el mismo problema, por lo que el mismo presupuesto rinde más si se asigna según el
 perfil de cada territorio.
 
-> **Tabla 15.** *Estrategia de focalización de política sugerida según el perfil territorial
+> **Tabla 16.** *Estrategia de focalización de política sugerida según el perfil territorial
 > identificado (§4.6).*
 
 | Perfil territorial | Provincias (n) | Diagnóstico dominante | Prioridad de intervención sugerida |

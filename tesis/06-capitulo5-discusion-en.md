@@ -157,6 +157,10 @@ The findings should be interpreted considering the following limitations:
 - **Observational and secondary nature of the data.** Both the aggregate analysis and the
   household level model are based on official observational data; describe associations,
   no causal effects, and the INEC sampling design is assumed.
+- **Scope of the Fairlie decomposition.** The decomposition of the gap (§4.8) is associational
+  and sensitive to specification: the unexplained component gathers territorial supply,
+  infrastructure, prices, coefficient differences and unobserved factors, and its size changes
+  with the coefficients and ordering used.
 - **Inference without correction for the complex sample design.** The point estimates are
   weighted with the ENEMDU expansion factor, but the significance tests
   (correlations, multiple regression and logistic regression) do not adjust the standard errors for

@@ -113,7 +113,8 @@ aquellas partes que se encuentran debidamente citadas.
 - Tabla 12. Probabilidad de acceso a internet predicha por el modelo para perfiles de hogar contrastantes (§4.5.2).
 - Tabla 13. Perfiles territoriales de brecha digital identificados por K-means (§4.6).
 - Tabla 14. Costo de una suscripción de IA como proporción del ingreso per cápita por quintil (§4.7).
-- Tabla 15. Estrategia de focalización de política según el perfil territorial (§5.3).
+- Tabla 15. Descomposición de Fairlie de la brecha de acceso a internet del hogar, 2022–2025 (§4.8).
+- Tabla 16. Estrategia de focalización de política según el perfil territorial (§5.3).
 
 ## Índice de figuras
 
@@ -127,6 +128,7 @@ aquellas partes que se encuentran debidamente citadas.
 - Figura 6. Curva ROC del modelo de acceso a internet del hogar (§4.5).
 - Figura 7. Determinantes socioeconómicos del acceso a internet del hogar según ambos modelos (§4.5).
 - Figura 8. Mapa de los perfiles territoriales de brecha digital identificados por K-means (§4.6).
+- Figura 9. Descomposición de la brecha de acceso a internet del hogar por grupo de variables (§4.8).
 
 ---
 
@@ -1052,7 +1054,7 @@ y justifica en el Capítulo III (§3.8–§3.12).
 > **Cierre de coherencia:** las bases teóricas de §2.2 definen las variables y técnicas que
 > operacionaliza el Capítulo III y que producen los resultados del Capítulo IV; los
 > antecedentes de §2.1 son el referente con el que se contrastan dichos resultados en la
-> discusión (§4.8); y las conclusiones de §2.4 anticipan la propuesta tecnológica del
+> discusión (§4.9); y las conclusiones de §2.4 anticipan la propuesta tecnológica del
 > Capítulo III.
 
 
@@ -1282,6 +1284,22 @@ completo en `data/metadata/PROCESO_LIMPIEZA.md`.
   sobre cuatro rasgos estandarizados de su perfil de brecha digital (acceso total, acceso
   rural, brecha urbano-rural interna y variación 2022–2025); el número de grupos se
   selecciona maximizando el coeficiente de silueta (Rousseeuw, 1987) en el rango k = 2–5.
+- **Descomposición no lineal de la brecha (Fairlie, 2005):** extensión de la descomposición de
+  Blinder (1973) y Oaxaca (1973) a resultados binarios, aplicada al acceso a internet del hogar
+  (§4.8). Compara urbano frente a rural y quintil 5 frente a quintil 1 de ingreso per cápita
+  (cortes ponderados por año) en cada ola 2022–2025 y en la muestra agrupada con efectos fijos
+  de año. Se estima un logit ponderado por el factor de expansión con el logaritmo del ingreso
+  per cápita, la instrucción, la edad (y su cuadrado), el sexo, la ocupación y la afiliación a
+  seguro del jefe, el tamaño del hogar, el número de menores, la presencia de estudiantes y la
+  tenencia de la vivienda, sin incluir el área ni la provincia; la parte explicada se calcula con
+  coeficientes agrupados mediante sustitución secuencial de las variables de un grupo por las del
+  otro, emparejando hogares por rango de probabilidad predicha y promediando 1 000 ordenamientos
+  aleatorios de las variables; la parte no explicada es el resto de la brecha. Los intervalos del
+  95 % son percentiles de un *bootstrap* de 1 000 réplicas por conglomerados (sector = ciudad +
+  conglomerado). La sensibilidad se evalúa con otros ordenamientos de grupos, sin las
+  provincias-año inestables y con los coeficientes de cada grupo, y se valida con la
+  descomposición lineal de Oaxaca-Blinder (modelo de probabilidad lineal). Esta descomposición
+  describe asociaciones y no identifica efectos causales.
 - **Contraste externo de proyecciones:** la proyección propia del PIB per cápita se
   contrasta con el *World Economic Outlook* del FMI (abril de 2026, descargado de su API
   pública mediante `data/scripts/download_fmi_weo.py`) y las proyecciones de uso y acceso a
@@ -1504,7 +1522,7 @@ las fuentes oficiales, ejecuta el análisis y permite verificar los resultados d
 repetir a mano el proceso de integración. También delimitan lo que el sistema todavía no hace. No
 cuenta con autenticación, ni con gestión de varios usuarios, ni con actualización automática
 programada: son límites propios de un artefacto de investigación reproducible y no de una
-plataforma institucional en producción, y se retoman como líneas de trabajo futuro (§4.8.5
+plataforma institucional en producción, y se retoman como líneas de trabajo futuro (§4.9.5
 y §5.4).
 
 
@@ -2378,10 +2396,45 @@ brecha— y comparan el costo de una suscripción individual con el ingreso per 
 La distribución del ingreso permite mostrar cuánto pesaría esa suscripción bajo los supuestos
 elegidos; la existencia y magnitud de una brecha de uso de IA quedan como preguntas empíricas
 abiertas. Por su carácter exploratorio,
-esta proyección no se incorpora a la discusión por objetivos de §4.8 y se retoma entre las líneas
+esta proyección no se incorpora a la discusión por objetivos de §4.9 y se retoma entre las líneas
 de investigación futura (§5.4).
 
-## 4.8 Discusión de los resultados
+## 4.8 Descomposición de la brecha: características de los hogares frente a factores no observados
+
+**Fuente de datos:** `ml_hogares_tic.csv`; `descomposicion_fairlie.csv`; `descomposicion_fairlie_contribuciones.csv`.
+
+Los modelos de §4.5 muestran que el ingreso, la educación y otras características del hogar se asocian con el acceso a internet, pero no responden cuánto de la *diferencia* de acceso entre dos grupos corresponde a que sus hogares son distintos en esas características y cuánto persiste una vez que se las iguala. Esta sección aborda esa pregunta con una descomposición no lineal de Fairlie (2005), extensión de la descomposición de Blinder (1973) y Oaxaca (1973) a resultados binarios. La brecha entre un grupo de mayor acceso (A) y uno de referencia (B) se separa en una parte **explicada**, atribuible a diferencias en las características observadas, y una parte **no explicada**, que agrupa la oferta territorial, la infraestructura, los precios, las diferencias en los coeficientes y los factores no observados. Se comparan dos contrastes: urbano frente a rural y quintil 5 frente a quintil 1 de ingreso per cápita, en cada ola 2022–2025 y en la muestra agrupada con efectos fijos de año (n = 34 766 hogares). El procedimiento se describe en §3.6.3.
+
+Los resultados responden a la pregunta de si la brecha se debe principalmente a las características socioeconómicas de los hogares o a algo que estas no explican, y la respuesta depende del contraste (Tabla 15). Entre quintiles extremos de ingreso, las características observadas dan cuenta de casi toda la brecha: en la muestra agrupada, 36,7 pp de 37,3 pp (98 %; IC 95 %: 95–102 %), y el componente no explicado no se distingue de cero en ninguna ola, salvo un valor pequeño en 2022 (2,9 pp). Este resultado es en buena medida mecánico, porque el ingreso per cápita es la variable que define los quintiles: el grupo de ingreso aporta 26,4 pp (71 % de la brecha agrupada), la educación del jefe 6,0 pp (16 %) y las variables laborales 4,7 pp (13 %). El contraste urbano-rural, en cambio, deja un componente no explicado material y significativo: en la muestra agrupada, 15,0 pp de 24,9 pp (60 %; IC 95 %: 54–67 %) se asocian con diferencias en las características de los hogares, y 9,9 pp (IC 95 %: 7,4–12,4 pp) permanecen sin explicar. Esa parte residual es mayor en 2022 (15,4 pp) y menor en 2025 (6,1 pp; IC 95 %: 1,1–10,6 pp), en línea con el cierre de la brecha urbano-rural documentado en §4.1.2, aunque los intervalos de las olas individuales se solapan y no permiten afirmar que la reducción sea estadísticamente distinta entre años.
+
+> **Tabla 15.** *Descomposición de Fairlie de la brecha de acceso a internet del hogar (puntos
+> porcentuales y porcentaje de la brecha), 2022–2025.*
+
+| Contraste | Muestra | Brecha total (pp) | Explicada (pp) [IC 95 %] | Explicada (% de la brecha) [IC 95 %] | No explicada (pp) [IC 95 %] |
+|---|---|---|---|---|---|
+| Urbano frente a rural | 2022 | 32,0 | 16,6 [13,7; 19,9] | 52 [43; 63] | 15,4 [10,8; 20,2] |
+| Urbano frente a rural | 2023 | 25,0 | 15,5 [11,6; 20,0] | 62 [52; 74] | 9,5 [5,7; 13,4] |
+| Urbano frente a rural | 2024 | 25,2 | 15,9 [11,9; 21,2] | 63 [54; 81] | 9,2 [3,6; 13,6] |
+| Urbano frente a rural | 2025 | 17,7 | 11,6 [6,8; 17,7] | 66 [51; 90] | 6,1 [1,1; 10,6] |
+| Urbano frente a rural | Agrupado | 24,9 | 15,0 [12,9; 17,4] | 60 [54; 67] | 9,9 [7,4; 12,4] |
+| Quintil 5 frente a quintil 1 | 2022 | 39,9 | 36,9 [30,8; 43,9] | 93 [88; 98] | 2,9 [0,8; 4,7] |
+| Quintil 5 frente a quintil 1 | 2023 | 35,8 | 36,0 [27,0; 47,9] | 101 [93; 107] | −0,2 [−2,4; 2,4] |
+| Quintil 5 frente a quintil 1 | 2024 | 40,3 | 42,0 [31,0; 53,2] | 104 [100; 109] | −1,7 [−3,1; 0,1] |
+| Quintil 5 frente a quintil 1 | 2025 | 33,4 | 32,4 [21,5; 45,6] | 97 [90; 104] | 1,0 [−1,1; 3,4] |
+| Quintil 5 frente a quintil 1 | Agrupado | 37,3 | 36,7 [31,6; 41,9] | 98 [95; 102] | 0,6 [−0,7; 1,9] |
+*Nota.* Elaboración propia a partir de los microdatos ENEMDU-TIC 2022–2025 (INEC, 2025b), ponderados por el factor de expansión. Descomposición no lineal de Fairlie (2005) con coeficientes logit agrupados (con indicador de grupo en el contraste urbano-rural y sin él en el de quintiles; véase el texto), promedio de 1 000 ordenamientos aleatorios de las variables. Intervalos de confianza percentil del 95 % por *bootstrap* de 1 000 réplicas por conglomerados (sector = ciudad + conglomerado). El quintil se construye por año con el ingreso per cápita del hogar ponderado; el acceso resultante en julio de 2025 (Q1 = 50,8 %; Q5 = 84,3 %) coincide con las cifras publicadas por el INEC (Tabla 2). Variables explicativas: logaritmo del ingreso per cápita, nivel de instrucción, edad (y su cuadrado), sexo, ocupación y afiliación a seguro del jefe, tamaño del hogar, número de menores, presencia de estudiantes y tenencia de la vivienda; no se incluyen el área ni la provincia.
+
+> **Figura 9.** *Descomposición de la brecha de acceso a internet del hogar: contribución de cada grupo de variables y componente no explicado, por contraste y año.* *Nota. Elaboración propia a partir de los microdatos ENEMDU-TIC 2022–2025 (INEC, 2025b).*
+
+![Figura 9. Descomposición de la brecha de acceso a internet del hogar por grupo de variables](figuras/figura_fairlie.png)
+
+Dentro del contraste urbano-rural, la parte explicada de la muestra agrupada se reparte entre el ingreso (6,7 pp; 27 % de la brecha), la educación del jefe (3,8 pp; 15 %) y las variables demográficas del hogar (4,4 pp; 18 %), mientras que las variables laborales (0,6 pp) y la tenencia de la vivienda (−0,7 pp) contribuyen poco (Figura 9). Es decir, el rezago de los hogares rurales se asocia con menores ingresos y menor educación del jefe, pero también con una composición distinta del hogar, y no con una sola característica. La contribución demográfica suma contribuciones de signo opuesto (por ejemplo, número de menores y tamaño del hogar), que se compensan en parte, por lo que conviene leerla como un conjunto y no por variable.
+
+El componente no explicado no debe interpretarse como discriminación ni como efecto causal del territorio. Reúne todo lo que las variables incluidas no capturan: disponibilidad y calidad de la oferta de conectividad (cobertura de redes, infraestructura), precios y competencia entre proveedores, factores no medidos del hogar (por ejemplo, habilidades digitales o preferencias) y diferencias en cómo las mismas características se asocian con el acceso en cada grupo. Con los datos disponibles no es posible repartir ese residuo entre esas explicaciones; lo que la descomposición muestra es que, en el contraste urbano-rural, una parte considerable de la brecha persiste entre hogares con características observadas comparables, lo que es compatible con un papel de la oferta territorial, pero no lo demuestra. Esta lectura es coherente con la tipología de §4.6, que muestra un rezago rural interno en 13 de las 24 provincias.
+
+Se evaluó la sensibilidad de estos resultados en tres frentes (estimaciones puntuales de la muestra agrupada; detalle por ola en `descomposicion_fairlie.csv`). Primero, el reparto entre grupos depende del orden de sustitución de las variables, no así la parte explicada total: con órdenes de grupos aleatorio, fijo e inverso, el ingreso aporta entre 7,4 y 7,8 pp en el contraste urbano-rural y entre 28,1 y 32,5 pp entre quintiles, y el resto de los grupos varía en magnitud pero no en signo. Segundo, al excluir las cuatro estimaciones provincia-año marcadas como inestables en §3.4 (554 hogares), la parte explicada del contraste urbano-rural pasa de 60 % a 63 % y la del contraste entre quintiles de 98 % a 97 %. Tercero, la elección de los coeficientes importa más: con los coeficientes del grupo de referencia (B) la parte explicada urbano-rural es de 64 % y la de quintiles de 97 %, y con los del grupo de mayor acceso (A) baja a 48 % y 66 %, respectivamente, porque las características se asocian de forma distinta con el acceso en cada grupo; en el contraste entre quintiles, la especificación con indicador de grupo, casi colineal con el ingreso por construcción, reduce la parte explicada a 90 %, y por ello no se adopta como principal. Como validación, la descomposición lineal de Oaxaca-Blinder (modelo de probabilidad lineal) con la misma especificación arroja una parte explicada de 54 % en el contraste urbano-rural y de 98 % entre quintiles, de modo que coincide en dirección y magnitud con la versión no lineal. En conjunto, la conclusión cualitativa —parte explicada predominante entre quintiles y un residuo no despreciable entre áreas— se mantiene en todas las especificaciones, aunque la magnitud exacta del residuo urbano-rural, entre 35 % y 52 % de la brecha agrupada según los coeficientes empleados, depende de la especificación.
+
+## 4.9 Discusión de los resultados
 
 Esta sección interpreta los resultados anteriores —y la propuesta tecnológica del Capítulo III— a
 la luz del marco teórico y los antecedentes del Capítulo II. La discusión se organiza por objetivo
@@ -2390,7 +2443,7 @@ general que recorre el capítulo es que los hallazgos empíricos del caso ecuato
 matices, el modelo teórico según el cual la brecha digital es una expresión tecnológica de
 desigualdades socioeconómicas estructurales.
 
-### 4.8.1 Sobre la evolución histórica (OE1)
+### 4.9.1 Sobre la evolución histórica (OE1)
 
 Los resultados muestran un crecimiento sostenido y estadísticamente robusto del acceso a
 internet —de 32,4 % a 71,3 % de los hogares y de 45,6 % a 80,1 % de las personas entre 2014 y
@@ -2405,7 +2458,7 @@ recomponen antes que cerrarse de manera mecánica. Asimismo, el salto de adopci�
 pandemia de COVID-19, que aceleró la incorporación digital pero sobre una estructura de
 desigualdad preexistente.
 
-### 4.8.2 Sobre el diagnóstico actual (OE2)
+### 4.9.2 Sobre el diagnóstico actual (OE2)
 
 El diagnóstico de 2025 confirma que la brecha digital ecuatoriana reproduce las desigualdades
 socioeconómicas, en línea con el marco de Hilbert (2011) y la evidencia regional de la CEPAL
@@ -2431,7 +2484,7 @@ promedio provincial hacia la brecha *dentro* de cada provincia. Finalmente, la p
 rezagada del Ecuador frente a la región (§4.2.6) es consistente con la brecha global descrita
 por Norris (2001) y con el diagnóstico del Banco Mundial (2024).
 
-### 4.8.3 Sobre la relación socioeconómica (OE3)
+### 4.9.3 Sobre la relación socioeconómica (OE3)
 
 El contraste de hipótesis (§4.3) respalda el modelo teórico de determinantes: la fuerte
 correlación del uso de internet con el PIB per cápita (*r* = 0,93) y con la pobreza
@@ -2465,7 +2518,7 @@ permite descartar interacciones o relaciones no lineales. Finalmente, el AUC cae
 del acceso, pero también depende de la prevalencia de la clase y de la composición de cada
 ola; no permite atribuir por sí solo la caída a un cambio estructural.
 
-### 4.8.4 Sobre las proyecciones (OE4)
+### 4.9.4 Sobre las proyecciones (OE4)
 
 Las proyecciones (§4.4) sugieren que, de mantenerse las tendencias, el uso de internet
 superaría el 95 % y el acceso de los hogares rondaría el 91 % hacia 2030. Estos escenarios son
@@ -2489,7 +2542,7 @@ individual es orientativa porque la meta se refiere a personas de 15 años o má
 diferencia entre uso individual y acceso del hogar no identifica por sí sola la tecnología de
 conexión ni su causa territorial; ambas requieren datos adicionales.
 
-### 4.8.5 Sobre el producto tecnológico del proyecto integrador
+### 4.9.5 Sobre el producto tecnológico del proyecto integrador
 
 El sistema de analítica desarrollado cumple una función metodológica y aplicada: integra
 fuentes oficiales dispersas, automatiza los cálculos principales y presenta los resultados en
@@ -2517,7 +2570,7 @@ futuros orientados a despliegue institucional.
 > y alimenta su conclusión (C1–C4); §4.5 profundiza el OE3 a nivel de microdato, §4.6
 > profundiza la dimensión territorial del OE2 y §4.7 constituye una proyección prospectiva
 > complementaria, ajena a los objetivos específicos. Toda cifra que aparezca en el resumen, en
-> la discusión de §4.8 o en las conclusiones del Capítulo V debe aparecer primero en §4.1–§4.7,
+> la discusión de §4.9 o en las conclusiones del Capítulo V debe aparecer primero en §4.1–§4.8,
 > con su fuente.
 
 > El resultado tecnológico del proyecto integrador —el sistema de analítica que produce,
@@ -2643,10 +2696,14 @@ Los hallazgos deben interpretarse considerando las siguientes limitaciones:
   atraviesan.
 - **Multicolinealidad en el modelo explicativo.** La alta correlación entre los factores
   socioeconómicos limita la interpretación de los coeficientes individuales de la regresión
-  múltiple, como se discutió en §4.8.3.
+  múltiple, como se discutió en §4.9.3.
 - **Naturaleza observacional y secundaria de los datos.** Tanto el análisis agregado como el
   modelo de nivel de hogar se basan en datos observacionales oficiales; describen asociaciones,
   no efectos causales, y se asume el diseño muestral del INEC.
+- **Alcance de la descomposición de Fairlie.** La descomposición de la brecha (§4.8) es
+  asociacional y sensible a la especificación: el componente no explicado reúne oferta
+  territorial, infraestructura, precios, diferencias de coeficientes y factores no observados, y
+  su magnitud cambia según los coeficientes y el ordenamiento empleados.
 - **Inferencia sin corrección por el diseño muestral complejo.** Las estimaciones puntuales se
   ponderan con el factor de expansión de la ENEMDU, pero las pruebas de significancia
   (correlaciones, regresión múltiple y regresión logística) no ajustan los errores estándar por
@@ -2692,11 +2749,11 @@ las provincias amazónicas y de la sierra central con mayor rezago (en particula
 políticas de conectividad deben acompañarse de programas de alfabetización y competencias
 digitales, abordando así no solo el primer nivel de la brecha, sino también el segundo. La
 tipología territorial de §4.6 permite traducir esta recomendación en una **estrategia de
-focalización diferenciada por perfil**, que se sintetiza en la Tabla 15: no todas las provincias
+focalización diferenciada por perfil**, que se sintetiza en la Tabla 16: no todas las provincias
 enfrentan el mismo problema, por lo que el mismo presupuesto rinde más si se asigna según el
 perfil de cada territorio.
 
-> **Tabla 15.** *Estrategia de focalización de política sugerida según el perfil territorial
+> **Tabla 16.** *Estrategia de focalización de política sugerida según el perfil territorial
 > identificado (§4.6).*
 
 | Perfil territorial | Provincias (n) | Diagnóstico dominante | Prioridad de intervención sugerida |
@@ -2756,6 +2813,8 @@ Banco Mundial. (2024). *Economía digital para América Latina y el Caribe: Diag
 
 Banco Mundial. (2026). *World Development Indicators* [Conjunto de datos]. https://data.worldbank.org/indicator
 
+Blinder, A. S. (1973). Wage discrimination: Reduced form and structural estimates. *The Journal of Human Resources, 8*(4), 436–455. https://doi.org/10.2307/144855
+
 Botello-Peñaloza, H. A. (2015). Determinantes del acceso al internet: Evidencia de los hogares del Ecuador. *Entramado, 11*(2), 12–19. https://dialnet.unirioja.es/descarga/articulo/5466451.pdf
 
 Breiman, L. (2001). Random forests. *Machine Learning, 45*(1), 5–32. https://doi.org/10.1023/A:1010933404324
@@ -2781,6 +2840,8 @@ Cruz-Jesus, F., Vicente, M. R., Bacao, F., & Oliveira, T. (2016). The education-
 De La Hoz-Rosales, B., Camacho Ballesta, J. A., Tamayo-Torres, I., & Buelvas-Ferreira, K. (2019). Effects of information and communication technology usage by individuals, businesses, and government on human development: An international analysis. *IEEE Access, 7*, 129225–129243. https://doi.org/10.1109/ACCESS.2019.2939404
 
 Draper, N. R., & Smith, H. (1998). *Applied regression analysis* (3.ª ed.). Wiley. https://doi.org/10.1002/9781118625590
+
+Fairlie, R. W. (2005). An extension of the Blinder-Oaxaca decomposition technique to logit and probit models. *Journal of Economic and Social Measurement, 30*(4), 305–316. https://doi.org/10.3233/JEM-2005-0259
 
 Ferreira, G. O., Ravazzi, C., Dabbene, F., Calafiore, G. C., & Fiore, M. (2023). Forecasting network traffic: A survey and tutorial with open-source comparative evaluation. *IEEE Access, 11*, 6018–6044. https://doi.org/10.1109/ACCESS.2023.3236261
 
@@ -2835,6 +2896,8 @@ Nalawade, N. S., & Pawar, M. M. (2015). Forecasting telecommunications data with
 Norris, P. (2001). *Digital divide: Civic engagement, information poverty, and the Internet worldwide*. Cambridge University Press. https://doi.org/10.1017/CBO9781139164887
 
 Núñez-Bernal, Y., Camargo-Hernríquez, I., Isaza-Gonzalez, J., & Castillo, J. (2022). Availability and use of ICTs in rural areas in Panamá: Tulú case study. En *2022 8th International Engineering, Sciences and Technology Conference (IESTEC)* (pp. 273–278). IEEE. https://doi.org/10.1109/IESTEC54539.2022.00048
+
+Oaxaca, R. (1973). Male-female wage differentials in urban labor markets. *International Economic Review, 14*(3), 693–709. https://doi.org/10.2307/2525981
 
 OpenAI. (2026). *ChatGPT pricing* [plan Plus, 20 USD al mes]. Recuperado el 24 de septiembre de 2026, de https://openai.com/chatgpt/pricing/
 

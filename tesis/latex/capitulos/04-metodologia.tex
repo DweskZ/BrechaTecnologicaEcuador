@@ -312,6 +312,29 @@ publicaciones oficiales correspondientes. Detalle completo en
   de grupos se selecciona maximizando el coeficiente de silueta
   \parencite{rousseeuw1987} en el rango k = 2--5.
 \item
+  \textbf{Descomposición no lineal de la brecha:}
+  descomposición de \textcite{fairlie2005}, extensión de la de
+  \textcite{blinder1973} y \textcite{oaxaca1973} a resultados binarios, aplicada al acceso a
+  internet del hogar. Compara urbano frente a rural y quintil 5 frente a
+  quintil 1 de ingreso per cápita (cortes ponderados por año) en cada ola
+  2022--2025 y en la muestra agrupada con efectos fijos de año. Se
+  estima un logit ponderado por el factor de expansión con el logaritmo
+  del ingreso per cápita, la instrucción, la edad (y su cuadrado), el sexo,
+  la ocupación y la afiliación a seguro del jefe, el tamaño del hogar, el
+  número de menores, la presencia de estudiantes y la tenencia de la
+  vivienda, sin incluir el área ni la provincia; la parte explicada se
+  calcula con coeficientes agrupados mediante sustitución secuencial de las
+  variables de un grupo por las del otro, emparejando hogares por rango
+  de probabilidad predicha y promediando 1\,000 ordenamientos aleatorios de
+  las variables; la parte no explicada es el resto de la brecha. Los
+  intervalos del 95~\% son percentiles de un \emph{bootstrap} de 1\,000
+  réplicas por conglomerados (sector = ciudad + conglomerado). La
+  sensibilidad se evalúa con otros ordenamientos de grupos, sin las
+  provincias-año inestables y con coeficientes de cada grupo, y se valida
+  con la descomposición lineal de Oaxaca-Blinder (modelo de probabilidad
+  lineal). Esta descomposición describe asociaciones y no identifica
+  efectos causales.
+\item
   \textbf{Validación externa de proyecciones:} la proyección propia del
   PIB per cápita se contrasta con el \emph{World Economic Outlook} del
   FMI (abril de 2026, descargado de su API pública mediante

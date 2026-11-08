@@ -87,11 +87,11 @@ the Amazonian and central highland provinces with the greatest lag (particularly
 Connectivity policies must be accompanied by literacy and skills programs
 digital, thus addressing not only the first level of the gap, but also the second. The
 territorial typology of §4.6 allows this recommendation to be translated into a **strategy of
-differentiated targeting by profile**, which is summarized in Table 15: not all provinces
+differentiated targeting by profile**, which is summarized in Table 16: not all provinces
 face the same problem, so the same budget performs more if it is allocated according to the
 profile of each territory.
 
-> **Table 15.** *Suggested policy targeting strategy according to the territorial profile
+> **Table 16.** *Suggested policy targeting strategy according to the territorial profile
 > identified (§4.6).*
 
 | Territorial profile | Provinces (n) | Dominant diagnosis | Suggested intervention priority |

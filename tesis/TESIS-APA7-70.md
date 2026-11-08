@@ -633,6 +633,15 @@ de cifras contra las publicaciones oficiales (`data/metadata/PROCESO_LIMPIEZA.md
   semilla fija) de las 24 provincias sobre cuatro rasgos estandarizados de su perfil de brecha
   digital; el número de grupos se selecciona maximizando el coeficiente de silueta (Rousseeuw,
   1987) en el rango k = 2–5.
+- **Descomposición no lineal de la brecha.** Descomposición de Fairlie (2005), extensión de la de
+  Blinder (1973) y Oaxaca (1973) a resultados binarios, del acceso a internet del hogar: urbano
+  frente a rural y quintil 5 frente a quintil 1 de ingreso per cápita, por ola 2022–2025 y
+  agrupado. Logit ponderado por el factor de expansión con ingreso (log), instrucción, edad, sexo,
+  ocupación, seguro, tamaño del hogar, menores, estudiantes y tenencia de vivienda (sin área ni
+  provincia); coeficientes agrupados, 1 000 ordenamientos aleatorios de las variables e intervalos
+  del 95 % por *bootstrap* de 1 000 réplicas por conglomerados (ciudad + conglomerado). Sensibilidad
+  con otros ordenamientos, sin provincias-año inestables y con coeficientes por grupo, validada con
+  Oaxaca-Blinder lineal. Describe asociaciones, no efectos causales.
 - **Contraste externo de proyecciones.** La proyección propia del PIB per cápita se contrasta
   con el *World Economic Outlook* del FMI (abril de 2026) y las proyecciones de uso y acceso a
   internet con las metas de conectividad universal al 2030 de la UIT y la ONU (umbral del 95 %),
@@ -1309,6 +1318,34 @@ tres grupos (k = 3; silueta = 0,35). Diez provincias conforman el perfil de **co
 explicación causal (INEC, 2025b). Por tratarse de 24 unidades y un coeficiente de silueta
 moderado, la tipología es exploratoria.
 
+### 4.5.3 Descomposición de la brecha: características de los hogares frente a factores no observados
+
+Para valorar cuánto de la brecha se asocia con las características de los hogares y cuánto
+permanece sin explicar, se aplicó la descomposición de Fairlie (2005) (§3.1.5; Tabla 12). Entre los
+quintiles extremos de ingreso, las características observadas explican casi toda la brecha (36,7 de
+37,3 pp; 98 %; IC 95 %: 95–102 %), sobre todo por el ingreso (26,4 pp), que define los quintiles, y por
+la educación del jefe (6,0 pp). Entre áreas, en cambio, solo el 60 % de la brecha agrupada (15,0 de
+24,9 pp; IC 95 %: 54–67 %) se asocia con diferencias en ingreso (6,7 pp), educación (3,8 pp) y
+composición del hogar (4,4 pp), y quedan 9,9 pp sin explicar (IC 95 %: 7,4–12,4 pp), de 15,4 pp en
+2022 a 6,1 pp en 2025. Ese residuo reúne oferta territorial, infraestructura, precios, diferencias
+de coeficientes y factores no observados; no es discriminación ni efecto causal, y los datos no
+permiten repartirlo entre esas explicaciones. Es sensible a la especificación: entre 35 % y 52 % de la
+brecha agrupada según los coeficientes empleados; excluir las provincias-año inestables lo deja
+en 37 %, y la descomposición lineal de Oaxaca-Blinder arroja 54 % explicado.
+
+> **Tabla 12.** *Descomposición de Fairlie de la brecha de acceso a internet del hogar (pp).*
+
+| Contraste | Muestra | Brecha | Explicada [IC 95 %] | No explicada [IC 95 %] |
+|---|---|---|---|---|
+| Urbano frente a rural | 2025 | 17,7 | 11,6 [6,8; 17,7] | 6,1 [1,1; 10,6] |
+| Urbano frente a rural | Agrupado | 24,9 | 15,0 [12,9; 17,4] | 9,9 [7,4; 12,4] |
+| Quintil 5 frente a quintil 1 | 2025 | 33,4 | 32,4 [21,5; 45,6] | 1,0 [−1,1; 3,4] |
+| Quintil 5 frente a quintil 1 | Agrupado | 37,3 | 36,7 [31,6; 41,9] | 0,6 [−0,7; 1,9] |
+
+*Nota.* Elaboración propia a partir de INEC (2025b). Coeficientes logit agrupados, 1 000
+ordenamientos aleatorios e IC percentil por *bootstrap* de 1 000 réplicas por conglomerados.
+Detalle por ola, grupos de variables y sensibilidad en la Tabla 15 y la Figura 9 del texto completo.
+
 ## 4.6 Discusión de los resultados
 
 Esta sección interpreta los resultados anteriores a la luz del marco teórico y los antecedentes
@@ -1460,7 +1497,7 @@ lineal, por lo que no constituyen una distribución probabilística calibrada al
 recomendado. Los métodos empleados extrapolan la tendencia histórica y no incorporan choques
 externos ni cambios de política.
 
-El estudio es observacional: las asociaciones no prueban causalidad. El clasificador de hogares
+El estudio es observacional: las asociaciones no prueban causalidad. La descomposición de Fairlie (§4.5.3) es asociacional y sensible a la especificación. El clasificador de hogares
 tiene discriminación moderada (AUC cercano a 0,80) y la tipología de 24 provincias es
 exploratoria (silueta = 0,35). Los indicadores del INEC y del Banco Mundial difieren en
 definición y calendario. El análisis se centra en acceso y uso, sin medir habilidades ni
@@ -1478,9 +1515,9 @@ mayor rezago (Napo y Morona Santiago, con estimaciones estables; Pastaza requier
 de desigualdad, las políticas de conectividad deben acompañarse de programas de alfabetización y
 competencias digitales, abordando no solo el primer nivel de la brecha sino también el segundo.
 La tipología territorial de §4.5.2 permite traducir esta recomendación en una **estrategia de
-focalización diferenciada por perfil**, sintetizada en la Tabla 12.
+focalización diferenciada por perfil**, sintetizada en la Tabla 13.
 
-> **Tabla 12.** *Estrategia de focalización de política sugerida según el perfil territorial
+> **Tabla 13.** *Estrategia de focalización de política sugerida según el perfil territorial
 > identificado (§4.5.2).*
 
 | Perfil territorial | n | Diagnóstico dominante | Prioridad de intervención |
@@ -1515,6 +1552,8 @@ Banco Mundial. (2024). *Economía digital para América Latina y el Caribe: Diag
 
 Banco Mundial. (2026). *World Development Indicators* [Conjunto de datos]. https://data.worldbank.org/indicator
 
+Blinder, A. S. (1973). Wage discrimination: Reduced form and structural estimates. *The Journal of Human Resources, 8*(4), 436–455. https://doi.org/10.2307/144855
+
 Botello-Peñaloza, H. A. (2015). Determinantes del acceso al internet: Evidencia de los hogares del Ecuador. *Entramado, 11*(2), 12–19. https://dialnet.unirioja.es/descarga/articulo/5466451.pdf
 
 Breiman, L. (2001). Random forests. *Machine Learning, 45*(1), 5–32. https://doi.org/10.1023/A:1010933404324
@@ -1538,6 +1577,8 @@ Cruz-Jesus, F., Vicente, M. R., Bacao, F., & Oliveira, T. (2016). The education-
 De La Hoz-Rosales, B., Camacho Ballesta, J. A., Tamayo-Torres, I., & Buelvas-Ferreira, K. (2019). Effects of information and communication technology usage by individuals, businesses, and government on human development: An international analysis. *IEEE Access, 7*, 129225–129243. https://doi.org/10.1109/ACCESS.2019.2939404
 
 Draper, N. R., & Smith, H. (1998). *Applied regression analysis* (3.ª ed.). Wiley. https://doi.org/10.1002/9781118625590
+
+Fairlie, R. W. (2005). An extension of the Blinder-Oaxaca decomposition technique to logit and probit models. *Journal of Economic and Social Measurement, 30*(4), 305–316. https://doi.org/10.3233/JEM-2005-0259
 
 Ferreira, G. O., Ravazzi, C., Dabbene, F., Calafiore, G. C., & Fiore, M. (2023). Forecasting network traffic: A survey and tutorial with open-source comparative evaluation. *IEEE Access, 11*, 6018–6044. https://doi.org/10.1109/ACCESS.2023.3236261
 
@@ -1590,6 +1631,8 @@ Nalawade, N. S., & Pawar, M. M. (2015). Forecasting telecommunications data with
 Norris, P. (2001). *Digital divide: Civic engagement, information poverty, and the Internet worldwide*. Cambridge University Press. https://doi.org/10.1017/CBO9781139164887
 
 Núñez-Bernal, Y., Camargo-Hernríquez, I., Isaza-Gonzalez, J., & Castillo, J. (2022). Availability and use of ICTs in rural areas in Panamá: Tulú case study. En *2022 8th International Engineering, Sciences and Technology Conference (IESTEC)* (pp. 273–278). IEEE. https://doi.org/10.1109/IESTEC54539.2022.00048
+
+Oaxaca, R. (1973). Male-female wage differentials in urban labor markets. *International Economic Review, 14*(3), 693–709. https://doi.org/10.2307/2525981
 
 Pressman, R. S., & Maxim, B. R. (2015). *Software engineering: A practitioner's approach* (8.ª ed.). McGraw-Hill Education. https://glencoe.mheducation.com/sites/0078022126/information_center_view0/table_of_contents.html
 

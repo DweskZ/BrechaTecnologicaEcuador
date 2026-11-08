@@ -97,7 +97,8 @@ aquellas partes que se encuentran debidamente citadas.
 - Tabla 12. Probabilidad de acceso a internet predicha por el modelo para perfiles de hogar contrastantes (§4.5.2).
 - Tabla 13. Perfiles territoriales de brecha digital identificados por K-means (§4.6).
 - Tabla 14. Costo de una suscripción de IA como proporción del ingreso per cápita por quintil (§4.7).
-- Tabla 15. Estrategia de focalización de política según el perfil territorial (§5.3).
+- Tabla 15. Descomposición de Fairlie de la brecha de acceso a internet del hogar, 2022–2025 (§4.8).
+- Tabla 16. Estrategia de focalización de política según el perfil territorial (§5.3).
 
 ## Índice de figuras
 
@@ -111,6 +112,7 @@ aquellas partes que se encuentran debidamente citadas.
 - Figura 6. Curva ROC del modelo de acceso a internet del hogar (§4.5).
 - Figura 7. Determinantes socioeconómicos del acceso a internet del hogar según ambos modelos (§4.5).
 - Figura 8. Mapa de los perfiles territoriales de brecha digital identificados por K-means (§4.6).
+- Figura 9. Descomposición de la brecha de acceso a internet del hogar por grupo de variables (§4.8).
 
 ---
 

@@ -1,0 +1,41 @@
+{
+  "fecha_ejecucion": "2026-11-08 17:26:24",
+  "semilla": 20260515,
+  "n_hogares": 34766,
+  "anios": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "n_por_anio": {
+    "2022": 8855,
+    "2023": 8525,
+    "2024": 8860,
+    "2025": 8526
+  },
+  "n_sectores_por_anio": {
+    "2022": 1288,
+    "2023": 1288,
+    "2024": 1288,
+    "2025": 1288
+  },
+  "replicas_bootstrap": 1000,
+  "replicas_bootstrap_validas_min": 1000,
+  "permutaciones_estimacion_puntual": 1000,
+  "permutaciones_por_replica_bootstrap": 40,
+  "conglomerado": "ciudad + conglomerado (UPM), remuestreo dentro de cada año",
+  "quintiles": "cortes ponderados por fexp_n del ingreso per cápita, por año",
+  "acceso_q1_q5_2025_propio_pct": {
+    "1": 50.83,
+    "5": 84.26
+  },
+  "acceso_q1_q5_2025_inec_pct": {
+    "1": 50.8,
+    "5": 84.3
+  },
+  "max_dif_coef_logit_propio_vs_statsmodels": 7.657545708639191e-10,
+  "provincias_anio_inestables_excluidas": 4,
+  "hogares_excluidos_sensibilidad_inestables": 554,
+  "segundos": 63.4
+}

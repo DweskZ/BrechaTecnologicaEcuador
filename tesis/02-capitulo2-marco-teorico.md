@@ -500,5 +500,5 @@ y justifica en el Capítulo III (§3.8–§3.12).
 > **Cierre de coherencia:** las bases teóricas de §2.2 definen las variables y técnicas que
 > operacionaliza el Capítulo III y que producen los resultados del Capítulo IV; los
 > antecedentes de §2.1 son el referente con el que se contrastan dichos resultados en la
-> discusión (§4.8); y las conclusiones de §2.4 anticipan la propuesta tecnológica del
+> discusión (§4.9); y las conclusiones de §2.4 anticipan la propuesta tecnológica del
 > Capítulo III.

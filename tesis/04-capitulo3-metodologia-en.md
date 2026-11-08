@@ -198,6 +198,21 @@ complete in `data/metadata/PROCESO_LIMPIEZA.md`.
   on four standardized features of their digital divide profile (full access, access
   rural, internal urban-rural gap and variation 2022–2025); the number of groups
   selects by maximizing the silhouette coefficient (Rousseeuw, 1987) in the range k = 2–5.
+- **Non-linear gap decomposition (Fairlie, 2005):** extension of the Blinder (1973) and Oaxaca
+  (1973) decomposition to binary outcomes, applied to household internet access (§4.8). It
+  compares urban versus rural and income-per-capita quintile 5 versus quintile 1 (weighted
+  cut-offs by year) in each 2022–2025 wave and in the pooled sample with year fixed effects. A
+  logit weighted by the expansion factor is estimated with log income per capita, the head's
+  education, age (and its square), sex, employment and social-security affiliation, household
+  size, number of minors, presence of students and home ownership, excluding area and province;
+  the explained part is computed with pooled coefficients through sequential substitution of one
+  group's variables by the other's, matching households by rank of predicted probability and
+  averaging 1,000 random orderings of the variables; the unexplained part is the remainder of the
+  gap. The 95% intervals are percentiles from a 1,000-replication cluster bootstrap (sector = city
+  + cluster). Sensitivity is assessed with other group orderings, excluding unstable
+  province-years and using each group's coefficients, and the method is validated against the
+  linear Oaxaca-Blinder decomposition (linear probability model). This decomposition describes
+  associations and does not identify causal effects.
 - **External validation of projections:** the own projection of GDP per capita is
   contrasts with the IMF's *World Economic Outlook* (April 2026, downloaded from its API
 public through `data/scripts/download_fmi_weo.py`) and the projections of use and access to

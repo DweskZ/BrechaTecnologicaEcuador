@@ -1,0 +1,571 @@
+comparacion,muestra,especificacion,nivel,componente,grupo,contribucion_pp,pct_de_brecha,ic95_inf_pp,ic95_sup_pp,ic95_inf_pct,ic95_sup_pct
+urbano_rural,2022,principal,grupo,Ingreso,Ingreso,7.3319,22.8891,5.6962,9.4205,17.4591,30.0485
+urbano_rural,2022,principal,grupo,Educación,Educación,4.7869,14.9440,3.1589,6.2177,9.4119,20.2099
+urbano_rural,2022,principal,grupo,Laboral,Laboral,0.3900,1.2176,-0.2551,1.1297,-0.8311,3.3478
+urbano_rural,2022,principal,grupo,Demografía,Demografía,4.7416,14.8026,2.7273,6.6769,9.1534,20.2537
+urbano_rural,2022,principal,grupo,Vivienda,Vivienda,-0.6230,-1.9448,-1.2978,0.0308,-4.1406,0.0921
+urbano_rural,2022,principal,variable,Ingreso per cápita (log),Ingreso,7.3319,22.8891,5.6962,9.4205,17.4591,30.0485
+urbano_rural,2022,principal,variable,Educación del jefe,Educación,4.7869,14.9440,3.1589,6.2177,9.4119,20.2099
+urbano_rural,2022,principal,variable,Jefe ocupado,Laboral,-0.0083,-0.0259,-0.4496,0.4645,-1.4535,1.5490
+urbano_rural,2022,principal,variable,Jefe afiliado a seguro,Laboral,0.3983,1.2436,-0.1263,0.9757,-0.4275,2.9022
+urbano_rural,2022,principal,variable,Edad del jefe (y cuadrado),Demografía,0.5907,1.8442,0.1235,1.1439,0.3871,3.6372
+urbano_rural,2022,principal,variable,Jefe mujer,Demografía,0.3611,1.1273,0.0040,0.7655,0.0122,2.3541
+urbano_rural,2022,principal,variable,Tamaño del hogar,Demografía,-1.3825,-4.3158,-3.8085,0.9091,-11.8308,2.9272
+urbano_rural,2022,principal,variable,Número de menores,Demografía,4.2296,13.2041,1.6855,7.0130,5.5559,21.8751
+urbano_rural,2022,principal,variable,Alguien estudia,Demografía,0.9427,2.9429,-0.1293,2.0687,-0.4079,6.4762
+urbano_rural,2022,principal,variable,Vivienda propia,Vivienda,-0.6230,-1.9448,-1.2978,0.0308,-4.1406,0.0921
+urbano_rural,2022,grupos_orden_aleatorio,grupo,Ingreso,Ingreso,8.0485,25.1261,,,,
+urbano_rural,2022,grupos_orden_aleatorio,grupo,Educación,Educación,5.0864,15.8789,,,,
+urbano_rural,2022,grupos_orden_aleatorio,grupo,Laboral,Laboral,0.4420,1.3800,,,,
+urbano_rural,2022,grupos_orden_aleatorio,grupo,Demografía,Demografía,3.7294,11.6426,,,,
+urbano_rural,2022,grupos_orden_aleatorio,grupo,Vivienda,Vivienda,-0.6788,-2.1191,,,,
+urbano_rural,2022,grupos_orden_fijo,grupo,Ingreso,Ingreso,9.0269,28.1807,,,,
+urbano_rural,2022,grupos_orden_fijo,grupo,Educación,Educación,4.3669,13.6327,,,,
+urbano_rural,2022,grupos_orden_fijo,grupo,Laboral,Laboral,0.1150,0.3591,,,,
+urbano_rural,2022,grupos_orden_fijo,grupo,Demografía,Demografía,3.8383,11.9826,,,,
+urbano_rural,2022,grupos_orden_fijo,grupo,Vivienda,Vivienda,-0.7196,-2.2466,,,,
+urbano_rural,2022,grupos_orden_inverso,grupo,Ingreso,Ingreso,7.6203,23.7896,,,,
+urbano_rural,2022,grupos_orden_inverso,grupo,Educación,Educación,5.1698,16.1395,,,,
+urbano_rural,2022,grupos_orden_inverso,grupo,Laboral,Laboral,0.2076,0.6481,,,,
+urbano_rural,2022,grupos_orden_inverso,grupo,Demografía,Demografía,4.2794,13.3597,,,,
+urbano_rural,2022,grupos_orden_inverso,grupo,Vivienda,Vivienda,-0.6497,-2.0284,,,,
+urbano_rural,2022,lpm,grupo,Ingreso,Ingreso,7.1991,22.4747,,,,
+urbano_rural,2022,lpm,grupo,Educación,Educación,4.3746,13.6570,,,,
+urbano_rural,2022,lpm,grupo,Laboral,Laboral,0.3350,1.0458,,,,
+urbano_rural,2022,lpm,grupo,Demografía,Demografía,2.9132,9.0946,,,,
+urbano_rural,2022,lpm,grupo,Vivienda,Vivienda,-0.5363,-1.6742,,,,
+urbano_rural,2022,sin_inestables,grupo,Ingreso,Ingreso,7.3291,22.8803,,,,
+urbano_rural,2022,sin_inestables,grupo,Educación,Educación,4.7893,14.9515,,,,
+urbano_rural,2022,sin_inestables,grupo,Laboral,Laboral,0.3839,1.1985,,,,
+urbano_rural,2022,sin_inestables,grupo,Demografía,Demografía,4.7429,14.8066,,,,
+urbano_rural,2022,sin_inestables,grupo,Vivienda,Vivienda,-0.6177,-1.9284,,,,
+urbano_rural,2022,coef_agrupado_sin_indicador,grupo,Ingreso,Ingreso,8.1495,25.4415,,,,
+urbano_rural,2022,coef_agrupado_sin_indicador,grupo,Educación,Educación,5.5919,17.4570,,,,
+urbano_rural,2022,coef_agrupado_sin_indicador,grupo,Laboral,Laboral,0.5391,1.6831,,,,
+urbano_rural,2022,coef_agrupado_sin_indicador,grupo,Demografía,Demografía,5.3655,16.7502,,,,
+urbano_rural,2022,coef_agrupado_sin_indicador,grupo,Vivienda,Vivienda,-0.1967,-0.6141,,,,
+urbano_rural,2022,coef_grupo_A,grupo,Ingreso,Ingreso,6.8566,21.4055,,,,
+urbano_rural,2022,coef_grupo_A,grupo,Educación,Educación,4.7930,14.9632,,,,
+urbano_rural,2022,coef_grupo_A,grupo,Laboral,Laboral,0.0417,0.1302,,,,
+urbano_rural,2022,coef_grupo_A,grupo,Demografía,Demografía,2.8564,8.9172,,,,
+urbano_rural,2022,coef_grupo_A,grupo,Vivienda,Vivienda,-0.7864,-2.4549,,,,
+urbano_rural,2022,coef_grupo_B,grupo,Ingreso,Ingreso,6.5853,20.5584,,,,
+urbano_rural,2022,coef_grupo_B,grupo,Educación,Educación,3.3296,10.3947,,,,
+urbano_rural,2022,coef_grupo_B,grupo,Laboral,Laboral,0.8301,2.5913,,,,
+urbano_rural,2022,coef_grupo_B,grupo,Demografía,Demografía,6.7760,21.1537,,,,
+urbano_rural,2022,coef_grupo_B,grupo,Vivienda,Vivienda,-0.4738,-1.4791,,,,
+urbano_rural,2023,principal,grupo,Ingreso,Ingreso,7.9976,31.9867,5.2223,11.5519,23.1591,41.4244
+urbano_rural,2023,principal,grupo,Educación,Educación,4.2606,17.0407,2.9039,5.6939,10.0921,25.0175
+urbano_rural,2023,principal,grupo,Laboral,Laboral,0.7263,2.9049,0.0059,1.6773,0.0251,5.7994
+urbano_rural,2023,principal,grupo,Demografía,Demografía,3.5548,14.2175,1.7965,5.3638,7.5292,22.3951
+urbano_rural,2023,principal,grupo,Vivienda,Vivienda,-1.0294,-4.1173,-1.7937,-0.2999,-7.5830,-1.3190
+urbano_rural,2023,principal,variable,Ingreso per cápita (log),Ingreso,7.9976,31.9867,5.2223,11.5519,23.1591,41.4244
+urbano_rural,2023,principal,variable,Educación del jefe,Educación,4.2606,17.0407,2.9039,5.6939,10.0921,25.0175
+urbano_rural,2023,principal,variable,Jefe ocupado,Laboral,0.1501,0.6003,-0.2392,0.5899,-1.0033,2.4038
+urbano_rural,2023,principal,variable,Jefe afiliado a seguro,Laboral,0.5762,2.3046,0.0295,1.3912,0.1428,4.6790
+urbano_rural,2023,principal,variable,Edad del jefe (y cuadrado),Demografía,1.1195,4.4776,0.4235,1.8744,1.7749,7.9923
+urbano_rural,2023,principal,variable,Jefe mujer,Demografía,0.2922,1.1688,-0.0653,0.7102,-0.2307,2.9605
+urbano_rural,2023,principal,variable,Tamaño del hogar,Demografía,-2.5187,-10.0736,-4.5679,-0.3210,-17.9882,-1.4463
+urbano_rural,2023,principal,variable,Número de menores,Demografía,3.4575,13.8283,1.1202,6.0815,4.8947,21.8520
+urbano_rural,2023,principal,variable,Alguien estudia,Demografía,1.2042,4.8164,0.3192,2.1758,1.1605,9.6160
+urbano_rural,2023,principal,variable,Vivienda propia,Vivienda,-1.0294,-4.1173,-1.7937,-0.2999,-7.5830,-1.3190
+urbano_rural,2023,grupos_orden_aleatorio,grupo,Ingreso,Ingreso,8.6112,34.4410,,,,
+urbano_rural,2023,grupos_orden_aleatorio,grupo,Educación,Educación,4.4682,17.8707,,,,
+urbano_rural,2023,grupos_orden_aleatorio,grupo,Laboral,Laboral,0.8096,3.2379,,,,
+urbano_rural,2023,grupos_orden_aleatorio,grupo,Demografía,Demografía,2.7156,10.8614,,,,
+urbano_rural,2023,grupos_orden_aleatorio,grupo,Vivienda,Vivienda,-1.0947,-4.3784,,,,
+urbano_rural,2023,grupos_orden_fijo,grupo,Ingreso,Ingreso,9.2568,37.0233,,,,
+urbano_rural,2023,grupos_orden_fijo,grupo,Educación,Educación,3.7690,15.0742,,,,
+urbano_rural,2023,grupos_orden_fijo,grupo,Laboral,Laboral,0.2723,1.0890,,,,
+urbano_rural,2023,grupos_orden_fijo,grupo,Demografía,Demografía,3.3636,13.4528,,,,
+urbano_rural,2023,grupos_orden_fijo,grupo,Vivienda,Vivienda,-1.1518,-4.6068,,,,
+urbano_rural,2023,grupos_orden_inverso,grupo,Ingreso,Ingreso,8.3226,33.2866,,,,
+urbano_rural,2023,grupos_orden_inverso,grupo,Educación,Educación,4.7610,19.0421,,,,
+urbano_rural,2023,grupos_orden_inverso,grupo,Laboral,Laboral,0.8399,3.3590,,,,
+urbano_rural,2023,grupos_orden_inverso,grupo,Demografía,Demografía,2.6379,10.5506,,,,
+urbano_rural,2023,grupos_orden_inverso,grupo,Vivienda,Vivienda,-1.0516,-4.2058,,,,
+urbano_rural,2023,lpm,grupo,Ingreso,Ingreso,8.6146,34.4548,,,,
+urbano_rural,2023,lpm,grupo,Educación,Educación,4.2767,17.1050,,,,
+urbano_rural,2023,lpm,grupo,Laboral,Laboral,0.7791,3.1159,,,,
+urbano_rural,2023,lpm,grupo,Demografía,Demografía,2.0386,8.1534,,,,
+urbano_rural,2023,lpm,grupo,Vivienda,Vivienda,-1.1288,-4.5146,,,,
+urbano_rural,2023,sin_inestables,grupo,Ingreso,Ingreso,6.5186,29.5306,,,,
+urbano_rural,2023,sin_inestables,grupo,Educación,Educación,4.7662,21.5916,,,,
+urbano_rural,2023,sin_inestables,grupo,Laboral,Laboral,0.4331,1.9622,,,,
+urbano_rural,2023,sin_inestables,grupo,Demografía,Demografía,3.6963,16.7452,,,,
+urbano_rural,2023,sin_inestables,grupo,Vivienda,Vivienda,-1.0319,-4.6746,,,,
+urbano_rural,2023,coef_agrupado_sin_indicador,grupo,Ingreso,Ingreso,8.4042,33.6130,,,,
+urbano_rural,2023,coef_agrupado_sin_indicador,grupo,Educación,Educación,4.6169,18.4657,,,,
+urbano_rural,2023,coef_agrupado_sin_indicador,grupo,Laboral,Laboral,0.7083,2.8329,,,,
+urbano_rural,2023,coef_agrupado_sin_indicador,grupo,Demografía,Demografía,4.0317,16.1250,,,,
+urbano_rural,2023,coef_agrupado_sin_indicador,grupo,Vivienda,Vivienda,-0.8366,-3.3461,,,,
+urbano_rural,2023,coef_grupo_A,grupo,Ingreso,Ingreso,7.9128,31.6477,,,,
+urbano_rural,2023,coef_grupo_A,grupo,Educación,Educación,4.1471,16.5868,,,,
+urbano_rural,2023,coef_grupo_A,grupo,Laboral,Laboral,0.5166,2.0662,,,,
+urbano_rural,2023,coef_grupo_A,grupo,Demografía,Demografía,2.7545,11.0170,,,,
+urbano_rural,2023,coef_grupo_A,grupo,Vivienda,Vivienda,-1.2401,-4.9599,,,,
+urbano_rural,2023,coef_grupo_B,grupo,Ingreso,Ingreso,7.3346,29.3353,,,,
+urbano_rural,2023,coef_grupo_B,grupo,Educación,Educación,4.6117,18.4448,,,,
+urbano_rural,2023,coef_grupo_B,grupo,Laboral,Laboral,0.7901,3.1599,,,,
+urbano_rural,2023,coef_grupo_B,grupo,Demografía,Demografía,4.5533,18.2113,,,,
+urbano_rural,2023,coef_grupo_B,grupo,Vivienda,Vivienda,-0.3637,-1.4548,,,,
+urbano_rural,2024,principal,grupo,Ingreso,Ingreso,7.5309,29.9335,4.7176,10.4526,22.2837,38.0366
+urbano_rural,2024,principal,grupo,Educación,Educación,3.4472,13.7019,2.1442,5.0829,7.8117,25.8628
+urbano_rural,2024,principal,grupo,Laboral,Laboral,0.5550,2.2060,-0.4180,1.7609,-2.1127,5.5089
+urbano_rural,2024,principal,grupo,Demografía,Demografía,4.6469,18.4703,2.5884,7.2836,11.6127,29.5160
+urbano_rural,2024,principal,grupo,Vivienda,Vivienda,-0.2526,-1.0041,-1.0104,0.4582,-4.3557,1.8768
+urbano_rural,2024,principal,variable,Ingreso per cápita (log),Ingreso,7.5309,29.9335,4.7176,10.4526,22.2837,38.0366
+urbano_rural,2024,principal,variable,Educación del jefe,Educación,3.4472,13.7019,2.1442,5.0829,7.8117,25.8628
+urbano_rural,2024,principal,variable,Jefe ocupado,Laboral,0.1515,0.6021,-0.1685,0.5668,-0.7107,2.1978
+urbano_rural,2024,principal,variable,Jefe afiliado a seguro,Laboral,0.4035,1.6039,-0.4884,1.3562,-2.6352,4.5142
+urbano_rural,2024,principal,variable,Edad del jefe (y cuadrado),Demografía,1.1400,4.5314,0.4902,1.8968,2.0180,8.4475
+urbano_rural,2024,principal,variable,Jefe mujer,Demografía,0.2642,1.0500,-0.0873,0.6329,-0.3814,2.5982
+urbano_rural,2024,principal,variable,Tamaño del hogar,Demografía,-1.3238,-5.2619,-5.3309,3.1966,-17.3967,16.8149
+urbano_rural,2024,principal,variable,Número de menores,Demografía,2.7906,11.0918,-1.9145,8.6585,-10.3051,27.5123
+urbano_rural,2024,principal,variable,Alguien estudia,Demografía,1.7760,7.0591,0.6728,2.8711,2.3197,13.8396
+urbano_rural,2024,principal,variable,Vivienda propia,Vivienda,-0.2526,-1.0041,-1.0104,0.4582,-4.3557,1.8768
+urbano_rural,2024,grupos_orden_aleatorio,grupo,Ingreso,Ingreso,8.3539,33.2046,,,,
+urbano_rural,2024,grupos_orden_aleatorio,grupo,Educación,Educación,3.5473,14.0996,,,,
+urbano_rural,2024,grupos_orden_aleatorio,grupo,Laboral,Laboral,0.6422,2.5526,,,,
+urbano_rural,2024,grupos_orden_aleatorio,grupo,Demografía,Demografía,3.6570,14.5355,,,,
+urbano_rural,2024,grupos_orden_aleatorio,grupo,Vivienda,Vivienda,-0.2729,-1.0846,,,,
+urbano_rural,2024,grupos_orden_fijo,grupo,Ingreso,Ingreso,8.4647,33.6451,,,,
+urbano_rural,2024,grupos_orden_fijo,grupo,Educación,Educación,2.7384,10.8846,,,,
+urbano_rural,2024,grupos_orden_fijo,grupo,Laboral,Laboral,-0.1063,-0.4225,,,,
+urbano_rural,2024,grupos_orden_fijo,grupo,Demografía,Demografía,5.1083,20.3042,,,,
+urbano_rural,2024,grupos_orden_fijo,grupo,Vivienda,Vivienda,-0.2777,-1.1038,,,,
+urbano_rural,2024,grupos_orden_inverso,grupo,Ingreso,Ingreso,8.5871,34.1315,,,,
+urbano_rural,2024,grupos_orden_inverso,grupo,Educación,Educación,4.1211,16.3802,,,,
+urbano_rural,2024,grupos_orden_inverso,grupo,Laboral,Laboral,0.8515,3.3845,,,,
+urbano_rural,2024,grupos_orden_inverso,grupo,Demografía,Demografía,2.6529,10.5444,,,,
+urbano_rural,2024,grupos_orden_inverso,grupo,Vivienda,Vivienda,-0.2850,-1.1330,,,,
+urbano_rural,2024,lpm,grupo,Ingreso,Ingreso,7.7661,30.8682,,,,
+urbano_rural,2024,lpm,grupo,Educación,Educación,2.9836,11.8592,,,,
+urbano_rural,2024,lpm,grupo,Laboral,Laboral,0.6865,2.7288,,,,
+urbano_rural,2024,lpm,grupo,Demografía,Demografía,3.1048,12.3407,,,,
+urbano_rural,2024,lpm,grupo,Vivienda,Vivienda,-0.1117,-0.4441,,,,
+urbano_rural,2024,sin_inestables,grupo,Ingreso,Ingreso,5.6379,29.2202,,,,
+urbano_rural,2024,sin_inestables,grupo,Educación,Educación,4.2805,22.1847,,,,
+urbano_rural,2024,sin_inestables,grupo,Laboral,Laboral,-0.1424,-0.7379,,,,
+urbano_rural,2024,sin_inestables,grupo,Demografía,Demografía,4.6915,24.3148,,,,
+urbano_rural,2024,sin_inestables,grupo,Vivienda,Vivienda,-0.4266,-2.2109,,,,
+urbano_rural,2024,coef_agrupado_sin_indicador,grupo,Ingreso,Ingreso,7.5988,30.2034,,,,
+urbano_rural,2024,coef_agrupado_sin_indicador,grupo,Educación,Educación,3.6465,14.4940,,,,
+urbano_rural,2024,coef_agrupado_sin_indicador,grupo,Laboral,Laboral,0.4592,1.8251,,,,
+urbano_rural,2024,coef_agrupado_sin_indicador,grupo,Demografía,Demografía,5.1734,20.5630,,,,
+urbano_rural,2024,coef_agrupado_sin_indicador,grupo,Vivienda,Vivienda,0.0075,0.0297,,,,
+urbano_rural,2024,coef_grupo_A,grupo,Ingreso,Ingreso,5.5304,21.9822,,,,
+urbano_rural,2024,coef_grupo_A,grupo,Educación,Educación,3.3929,13.4860,,,,
+urbano_rural,2024,coef_grupo_A,grupo,Laboral,Laboral,0.3003,1.1936,,,,
+urbano_rural,2024,coef_grupo_A,grupo,Demografía,Demografía,1.9463,7.7361,,,,
+urbano_rural,2024,coef_grupo_A,grupo,Vivienda,Vivienda,-0.2747,-1.0918,,,,
+urbano_rural,2024,coef_grupo_B,grupo,Ingreso,Ingreso,8.6314,34.3076,,,,
+urbano_rural,2024,coef_grupo_B,grupo,Educación,Educación,2.3058,9.1648,,,,
+urbano_rural,2024,coef_grupo_B,grupo,Laboral,Laboral,0.2406,0.9563,,,,
+urbano_rural,2024,coef_grupo_B,grupo,Demografía,Demografía,6.7154,26.6921,,,,
+urbano_rural,2024,coef_grupo_B,grupo,Vivienda,Vivienda,-0.4264,-1.6948,,,,
+urbano_rural,2025,principal,grupo,Ingreso,Ingreso,4.4399,25.0550,2.6804,6.8916,15.9704,41.5322
+urbano_rural,2025,principal,grupo,Educación,Educación,2.8683,16.1862,1.2602,4.7778,6.3032,39.4383
+urbano_rural,2025,principal,grupo,Laboral,Laboral,0.6012,3.3927,-0.8169,1.9474,-7.6541,8.4095
+urbano_rural,2025,principal,grupo,Demografía,Demografía,4.5750,25.8175,1.5679,8.8974,11.0042,42.0448
+urbano_rural,2025,principal,grupo,Vivienda,Vivienda,-0.8700,-4.9095,-1.8525,-0.0868,-15.8444,-0.3942
+urbano_rural,2025,principal,variable,Ingreso per cápita (log),Ingreso,4.4399,25.0550,2.6804,6.8916,15.9704,41.5322
+urbano_rural,2025,principal,variable,Educación del jefe,Educación,2.8683,16.1862,1.2602,4.7778,6.3032,39.4383
+urbano_rural,2025,principal,variable,Jefe ocupado,Laboral,0.0893,0.5037,-0.4410,0.5137,-2.9188,2.8796
+urbano_rural,2025,principal,variable,Jefe afiliado a seguro,Laboral,0.5119,2.8890,-0.7657,1.8068,-8.0218,7.4278
+urbano_rural,2025,principal,variable,Edad del jefe (y cuadrado),Demografía,1.8297,10.3254,0.6062,2.9975,3.5564,22.7757
+urbano_rural,2025,principal,variable,Jefe mujer,Demografía,-0.1247,-0.7040,-0.5855,0.2587,-4.7240,1.3140
+urbano_rural,2025,principal,variable,Tamaño del hogar,Demografía,-1.8307,-10.3307,-4.4563,1.2776,-23.5011,8.8565
+urbano_rural,2025,principal,variable,Número de menores,Demografía,2.9662,16.7389,-1.3328,9.1952,-9.7354,39.2290
+urbano_rural,2025,principal,variable,Alguien estudia,Demografía,1.7345,9.7878,0.6215,2.8605,3.0920,21.3218
+urbano_rural,2025,principal,variable,Vivienda propia,Vivienda,-0.8700,-4.9095,-1.8525,-0.0868,-15.8444,-0.3942
+urbano_rural,2025,grupos_orden_aleatorio,grupo,Ingreso,Ingreso,4.9851,28.1318,,,,
+urbano_rural,2025,grupos_orden_aleatorio,grupo,Educación,Educación,2.9837,16.8375,,,,
+urbano_rural,2025,grupos_orden_aleatorio,grupo,Laboral,Laboral,0.6581,3.7135,,,,
+urbano_rural,2025,grupos_orden_aleatorio,grupo,Demografía,Demografía,3.9421,22.2461,,,,
+urbano_rural,2025,grupos_orden_aleatorio,grupo,Vivienda,Vivienda,-0.9546,-5.3869,,,,
+urbano_rural,2025,grupos_orden_fijo,grupo,Ingreso,Ingreso,4.8854,27.5692,,,,
+urbano_rural,2025,grupos_orden_fijo,grupo,Educación,Educación,2.5633,14.4648,,,,
+urbano_rural,2025,grupos_orden_fijo,grupo,Laboral,Laboral,-0.3069,-1.7318,,,,
+urbano_rural,2025,grupos_orden_fijo,grupo,Demografía,Demografía,5.3468,30.1729,,,,
+urbano_rural,2025,grupos_orden_fijo,grupo,Vivienda,Vivienda,-0.8742,-4.9331,,,,
+urbano_rural,2025,grupos_orden_inverso,grupo,Ingreso,Ingreso,5.2411,29.5766,,,,
+urbano_rural,2025,grupos_orden_inverso,grupo,Educación,Educación,3.3009,18.6275,,,,
+urbano_rural,2025,grupos_orden_inverso,grupo,Laboral,Laboral,1.4056,7.9320,,,,
+urbano_rural,2025,grupos_orden_inverso,grupo,Demografía,Demografía,2.7346,15.4319,,,,
+urbano_rural,2025,grupos_orden_inverso,grupo,Vivienda,Vivienda,-1.0678,-6.0260,,,,
+urbano_rural,2025,lpm,grupo,Ingreso,Ingreso,4.5278,25.5510,,,,
+urbano_rural,2025,lpm,grupo,Educación,Educación,2.6259,14.8186,,,,
+urbano_rural,2025,lpm,grupo,Laboral,Laboral,0.9729,5.4902,,,,
+urbano_rural,2025,lpm,grupo,Demografía,Demografía,2.9974,16.9146,,,,
+urbano_rural,2025,lpm,grupo,Vivienda,Vivienda,-0.7218,-4.0733,,,,
+urbano_rural,2025,sin_inestables,grupo,Ingreso,Ingreso,3.4132,25.5944,,,,
+urbano_rural,2025,sin_inestables,grupo,Educación,Educación,3.6981,27.7311,,,,
+urbano_rural,2025,sin_inestables,grupo,Laboral,Laboral,-0.0893,-0.6693,,,,
+urbano_rural,2025,sin_inestables,grupo,Demografía,Demografía,3.1630,23.7182,,,,
+urbano_rural,2025,sin_inestables,grupo,Vivienda,Vivienda,-1.0808,-8.1044,,,,
+urbano_rural,2025,coef_agrupado_sin_indicador,grupo,Ingreso,Ingreso,4.5753,25.8192,,,,
+urbano_rural,2025,coef_agrupado_sin_indicador,grupo,Educación,Educación,3.0949,17.4651,,,,
+urbano_rural,2025,coef_agrupado_sin_indicador,grupo,Laboral,Laboral,0.4967,2.8032,,,,
+urbano_rural,2025,coef_agrupado_sin_indicador,grupo,Demografía,Demografía,4.7175,26.6217,,,,
+urbano_rural,2025,coef_agrupado_sin_indicador,grupo,Vivienda,Vivienda,-0.6745,-3.8062,,,,
+urbano_rural,2025,coef_grupo_A,grupo,Ingreso,Ingreso,3.8428,21.6858,,,,
+urbano_rural,2025,coef_grupo_A,grupo,Educación,Educación,4.1649,23.5032,,,,
+urbano_rural,2025,coef_grupo_A,grupo,Laboral,Laboral,0.0573,0.3236,,,,
+urbano_rural,2025,coef_grupo_A,grupo,Demografía,Demografía,1.7882,10.0908,,,,
+urbano_rural,2025,coef_grupo_A,grupo,Vivienda,Vivienda,-1.0895,-6.1484,,,,
+urbano_rural,2025,coef_grupo_B,grupo,Ingreso,Ingreso,5.1153,28.8666,,,,
+urbano_rural,2025,coef_grupo_B,grupo,Educación,Educación,0.5487,3.0965,,,,
+urbano_rural,2025,coef_grupo_B,grupo,Laboral,Laboral,1.1370,6.4162,,,,
+urbano_rural,2025,coef_grupo_B,grupo,Demografía,Demografía,5.7982,32.7200,,,,
+urbano_rural,2025,coef_grupo_B,grupo,Vivienda,Vivienda,-0.7492,-4.2280,,,,
+urbano_rural,agrupado,principal,grupo,Ingreso,Ingreso,6.7313,27.0268,5.5021,8.1489,23.1173,31.8641
+urbano_rural,agrupado,principal,grupo,Educación,Educación,3.7827,15.1879,2.9743,4.5921,11.4601,19.8043
+urbano_rural,agrupado,principal,grupo,Laboral,Laboral,0.6205,2.4912,0.1332,1.1722,0.5766,4.1637
+urbano_rural,agrupado,principal,grupo,Demografía,Demografía,4.4299,17.7862,3.1903,5.7553,13.3249,22.1390
+urbano_rural,agrupado,principal,grupo,Vivienda,Vivienda,-0.7058,-2.8339,-1.0983,-0.3301,-4.6664,-1.2720
+urbano_rural,agrupado,principal,grupo,Efectos de año,Efectos de año,0.1079,0.4332,-0.3707,0.6352,-1.5816,2.6262
+urbano_rural,agrupado,principal,variable,Ingreso per cápita (log),Ingreso,6.7313,27.0268,5.5021,8.1489,23.1173,31.8641
+urbano_rural,agrupado,principal,variable,Educación del jefe,Educación,3.7827,15.1879,2.9743,4.5921,11.4601,19.8043
+urbano_rural,agrupado,principal,variable,Jefe ocupado,Laboral,0.1234,0.4955,-0.1145,0.3473,-0.4599,1.4112
+urbano_rural,agrupado,principal,variable,Jefe afiliado a seguro,Laboral,0.4970,1.9956,0.0495,0.9388,0.2165,3.4254
+urbano_rural,agrupado,principal,variable,Edad del jefe (y cuadrado),Demografía,1.1586,4.6519,0.7623,1.5673,3.0240,6.6212
+urbano_rural,agrupado,principal,variable,Jefe mujer,Demografía,0.1925,0.7730,0.0085,0.3933,0.0354,1.5883
+urbano_rural,agrupado,principal,variable,Tamaño del hogar,Demografía,-1.6846,-6.7636,-3.3112,-0.1235,-12.6312,-0.5592
+urbano_rural,agrupado,principal,variable,Número de menores,Demografía,3.2827,13.1804,1.2241,5.8403,5.7146,21.4459
+urbano_rural,agrupado,principal,variable,Alguien estudia,Demografía,1.4806,5.9445,0.9179,2.0643,3.4149,8.6931
+urbano_rural,agrupado,principal,variable,Vivienda propia,Vivienda,-0.7058,-2.8339,-1.0983,-0.3301,-4.6664,-1.2720
+urbano_rural,agrupado,principal,variable,Efectos fijos de año,Efectos de año,0.1079,0.4332,-0.3707,0.6352,-1.5816,2.6262
+urbano_rural,agrupado,grupos_orden_aleatorio,grupo,Ingreso,Ingreso,7.4163,29.7768,,,,
+urbano_rural,agrupado,grupos_orden_aleatorio,grupo,Educación,Educación,3.9464,15.8451,,,,
+urbano_rural,agrupado,grupos_orden_aleatorio,grupo,Laboral,Laboral,0.6944,2.7882,,,,
+urbano_rural,agrupado,grupos_orden_aleatorio,grupo,Demografía,Demografía,3.5471,14.2417,,,,
+urbano_rural,agrupado,grupos_orden_aleatorio,grupo,Vivienda,Vivienda,-0.7636,-3.0660,,,,
+urbano_rural,agrupado,grupos_orden_aleatorio,grupo,Efectos de año,Efectos de año,0.1259,0.5055,,,,
+urbano_rural,agrupado,grupos_orden_fijo,grupo,Ingreso,Ingreso,7.8090,31.3536,,,,
+urbano_rural,agrupado,grupos_orden_fijo,grupo,Educación,Educación,3.2363,12.9939,,,,
+urbano_rural,agrupado,grupos_orden_fijo,grupo,Laboral,Laboral,0.0824,0.3310,,,,
+urbano_rural,agrupado,grupos_orden_fijo,grupo,Demografía,Demografía,4.3689,17.5412,,,,
+urbano_rural,agrupado,grupos_orden_fijo,grupo,Vivienda,Vivienda,-0.7715,-3.0975,,,,
+urbano_rural,agrupado,grupos_orden_fijo,grupo,Efectos de año,Efectos de año,0.2413,0.9690,,,,
+urbano_rural,agrupado,grupos_orden_inverso,grupo,Ingreso,Ingreso,7.4255,29.8140,,,,
+urbano_rural,agrupado,grupos_orden_inverso,grupo,Educación,Educación,4.3589,17.5012,,,,
+urbano_rural,agrupado,grupos_orden_inverso,grupo,Laboral,Laboral,0.8319,3.3401,,,,
+urbano_rural,agrupado,grupos_orden_inverso,grupo,Demografía,Demografía,3.0402,12.2065,,,,
+urbano_rural,agrupado,grupos_orden_inverso,grupo,Vivienda,Vivienda,-0.7734,-3.1051,,,,
+urbano_rural,agrupado,grupos_orden_inverso,grupo,Efectos de año,Efectos de año,0.0833,0.3345,,,,
+urbano_rural,agrupado,lpm,grupo,Ingreso,Ingreso,6.9804,28.0269,,,,
+urbano_rural,agrupado,lpm,grupo,Educación,Educación,3.5161,14.1172,,,,
+urbano_rural,agrupado,lpm,grupo,Laboral,Laboral,0.7265,2.9169,,,,
+urbano_rural,agrupado,lpm,grupo,Demografía,Demografía,2.7692,11.1184,,,,
+urbano_rural,agrupado,lpm,grupo,Vivienda,Vivienda,-0.6301,-2.5298,,,,
+urbano_rural,agrupado,lpm,grupo,Efectos de año,Efectos de año,0.0360,0.1447,,,,
+urbano_rural,agrupado,sin_inestables,grupo,Ingreso,Ingreso,5.7980,26.4386,,,,
+urbano_rural,agrupado,sin_inestables,grupo,Educación,Educación,4.3474,19.8240,,,,
+urbano_rural,agrupado,sin_inestables,grupo,Laboral,Laboral,0.2080,0.9484,,,,
+urbano_rural,agrupado,sin_inestables,grupo,Demografía,Demografía,4.0061,18.2676,,,,
+urbano_rural,agrupado,sin_inestables,grupo,Vivienda,Vivienda,-0.8011,-3.6530,,,,
+urbano_rural,agrupado,sin_inestables,grupo,Efectos de año,Efectos de año,0.2912,1.3281,,,,
+urbano_rural,agrupado,coef_agrupado_sin_indicador,grupo,Ingreso,Ingreso,7.0718,28.3937,,,,
+urbano_rural,agrupado,coef_agrupado_sin_indicador,grupo,Educación,Educación,4.1046,16.4802,,,,
+urbano_rural,agrupado,coef_agrupado_sin_indicador,grupo,Laboral,Laboral,0.5617,2.2553,,,,
+urbano_rural,agrupado,coef_agrupado_sin_indicador,grupo,Demografía,Demografía,4.8106,19.3151,,,,
+urbano_rural,agrupado,coef_agrupado_sin_indicador,grupo,Vivienda,Vivienda,-0.4262,-1.7113,,,,
+urbano_rural,agrupado,coef_agrupado_sin_indicador,grupo,Efectos de año,Efectos de año,0.1176,0.4722,,,,
+urbano_rural,agrupado,coef_grupo_A,grupo,Ingreso,Ingreso,6.0347,24.2298,,,,
+urbano_rural,agrupado,coef_grupo_A,grupo,Educación,Educación,4.0767,16.3683,,,,
+urbano_rural,agrupado,coef_grupo_A,grupo,Laboral,Laboral,0.2510,1.0078,,,,
+urbano_rural,agrupado,coef_grupo_A,grupo,Demografía,Demografía,2.3070,9.2626,,,,
+urbano_rural,agrupado,coef_grupo_A,grupo,Vivienda,Vivienda,-0.8623,-3.4621,,,,
+urbano_rural,agrupado,coef_grupo_A,grupo,Efectos de año,Efectos de año,0.0652,0.2616,,,,
+urbano_rural,agrupado,coef_grupo_B,grupo,Ingreso,Ingreso,6.8333,27.4360,,,,
+urbano_rural,agrupado,coef_grupo_B,grupo,Educación,Educación,2.6254,10.5413,,,,
+urbano_rural,agrupado,coef_grupo_B,grupo,Laboral,Laboral,0.8146,3.2707,,,,
+urbano_rural,agrupado,coef_grupo_B,grupo,Demografía,Demografía,5.9023,23.6983,,,,
+urbano_rural,agrupado,coef_grupo_B,grupo,Vivienda,Vivienda,-0.5699,-2.2883,,,,
+urbano_rural,agrupado,coef_grupo_B,grupo,Efectos de año,Efectos de año,0.2616,1.0502,,,,
+q5_q1,2022,principal,grupo,Ingreso,Ingreso,27.3929,68.7331,22.1172,34.7694,56.4884,86.2802
+q5_q1,2022,principal,grupo,Educación,Educación,8.0375,20.1674,4.9637,10.5731,12.2549,26.3911
+q5_q1,2022,principal,grupo,Laboral,Laboral,3.1526,7.9104,-0.1142,6.4746,-0.2758,17.1635
+q5_q1,2022,principal,grupo,Demografía,Demografía,-1.6720,-4.1953,-6.5382,3.7504,-18.3212,8.3930
+q5_q1,2022,principal,grupo,Vivienda,Vivienda,-0.0037,-0.0094,-0.3479,0.3628,-0.8799,0.8990
+q5_q1,2022,principal,variable,Ingreso per cápita (log),Ingreso,27.3929,68.7331,22.1172,34.7694,56.4884,86.2802
+q5_q1,2022,principal,variable,Educación del jefe,Educación,8.0375,20.1674,4.9637,10.5731,12.2549,26.3911
+q5_q1,2022,principal,variable,Jefe ocupado,Laboral,0.0512,0.1284,-0.2193,0.4642,-0.5999,1.2637
+q5_q1,2022,principal,variable,Jefe afiliado a seguro,Laboral,3.1014,7.7820,-0.2069,6.4040,-0.5346,16.9710
+q5_q1,2022,principal,variable,Edad del jefe (y cuadrado),Demografía,-0.6050,-1.5180,-1.5611,0.2345,-4.0275,0.5722
+q5_q1,2022,principal,variable,Jefe mujer,Demografía,0.0126,0.0315,-0.3051,0.3821,-0.8052,0.9706
+q5_q1,2022,principal,variable,Tamaño del hogar,Demografía,-14.8163,-37.1765,-19.2718,-10.9530,-52.8258,-26.0176
+q5_q1,2022,principal,variable,Número de menores,Demografía,21.8752,54.8881,16.0599,27.2531,39.9329,71.2021
+q5_q1,2022,principal,variable,Alguien estudia,Demografía,-8.1384,-20.4206,-10.2988,-5.9453,-27.7541,-13.9063
+q5_q1,2022,principal,variable,Vivienda propia,Vivienda,-0.0037,-0.0094,-0.3479,0.3628,-0.8799,0.8990
+q5_q1,2022,grupos_orden_aleatorio,grupo,Ingreso,Ingreso,30.6124,76.8111,,,,
+q5_q1,2022,grupos_orden_aleatorio,grupo,Educación,Educación,9.0140,22.6176,,,,
+q5_q1,2022,grupos_orden_aleatorio,grupo,Laboral,Laboral,3.5349,8.8696,,,,
+q5_q1,2022,grupos_orden_aleatorio,grupo,Demografía,Demografía,-6.2496,-15.6813,,,,
+q5_q1,2022,grupos_orden_aleatorio,grupo,Vivienda,Vivienda,-0.0044,-0.0109,,,,
+q5_q1,2022,grupos_orden_fijo,grupo,Ingreso,Ingreso,33.7258,84.6232,,,,
+q5_q1,2022,grupos_orden_fijo,grupo,Educación,Educación,5.4308,13.6267,,,,
+q5_q1,2022,grupos_orden_fijo,grupo,Laboral,Laboral,2.0980,5.2641,,,,
+q5_q1,2022,grupos_orden_fijo,grupo,Demografía,Demografía,-4.3423,-10.8955,,,,
+q5_q1,2022,grupos_orden_fijo,grupo,Vivienda,Vivienda,-0.0049,-0.0124,,,,
+q5_q1,2022,grupos_orden_inverso,grupo,Ingreso,Ingreso,29.5221,74.0754,,,,
+q5_q1,2022,grupos_orden_inverso,grupo,Educación,Educación,10.1247,25.4045,,,,
+q5_q1,2022,grupos_orden_inverso,grupo,Laboral,Laboral,3.4560,8.6716,,,,
+q5_q1,2022,grupos_orden_inverso,grupo,Demografía,Demografía,-6.1919,-15.5364,,,,
+q5_q1,2022,grupos_orden_inverso,grupo,Vivienda,Vivienda,-0.0036,-0.0089,,,,
+q5_q1,2022,lpm,grupo,Ingreso,Ingreso,29.5874,74.2392,,,,
+q5_q1,2022,lpm,grupo,Educación,Educación,8.7694,22.0038,,,,
+q5_q1,2022,lpm,grupo,Laboral,Laboral,3.4908,8.7588,,,,
+q5_q1,2022,lpm,grupo,Demografía,Demografía,-5.0200,-12.5959,,,,
+q5_q1,2022,lpm,grupo,Vivienda,Vivienda,0.0363,0.0910,,,,
+q5_q1,2022,sin_inestables,grupo,Ingreso,Ingreso,27.6698,69.4277,,,,
+q5_q1,2022,sin_inestables,grupo,Educación,Educación,8.1052,20.3372,,,,
+q5_q1,2022,sin_inestables,grupo,Laboral,Laboral,3.1312,7.8567,,,,
+q5_q1,2022,sin_inestables,grupo,Demografía,Demografía,-1.9951,-5.0061,,,,
+q5_q1,2022,sin_inestables,grupo,Vivienda,Vivienda,-0.0038,-0.0094,,,,
+q5_q1,2022,coef_agrupado_con_indicador,grupo,Ingreso,Ingreso,15.1780,38.0840,,,,
+q5_q1,2022,coef_agrupado_con_indicador,grupo,Educación,Educación,8.3274,20.8947,,,,
+q5_q1,2022,coef_agrupado_con_indicador,grupo,Laboral,Laboral,2.8639,7.1861,,,,
+q5_q1,2022,coef_agrupado_con_indicador,grupo,Demografía,Demografía,-5.7395,-14.4012,,,,
+q5_q1,2022,coef_agrupado_con_indicador,grupo,Vivienda,Vivienda,-0.0287,-0.0719,,,,
+q5_q1,2022,coef_grupo_A,grupo,Ingreso,Ingreso,29.1699,73.1918,,,,
+q5_q1,2022,coef_grupo_A,grupo,Educación,Educación,4.0480,10.1570,,,,
+q5_q1,2022,coef_grupo_A,grupo,Laboral,Laboral,1.1948,2.9979,,,,
+q5_q1,2022,coef_grupo_A,grupo,Demografía,Demografía,-3.5334,-8.8659,,,,
+q5_q1,2022,coef_grupo_A,grupo,Vivienda,Vivienda,-0.1050,-0.2635,,,,
+q5_q1,2022,coef_grupo_B,grupo,Ingreso,Ingreso,11.4564,28.7459,,,,
+q5_q1,2022,coef_grupo_B,grupo,Educación,Educación,10.7541,26.9837,,,,
+q5_q1,2022,coef_grupo_B,grupo,Laboral,Laboral,3.9397,9.8853,,,,
+q5_q1,2022,coef_grupo_B,grupo,Demografía,Demografía,-4.9549,-12.4327,,,,
+q5_q1,2022,coef_grupo_B,grupo,Vivienda,Vivienda,0.0034,0.0085,,,,
+q5_q1,2023,principal,grupo,Ingreso,Ingreso,33.6064,93.9075,24.4319,42.2514,72.0028,112.7767
+q5_q1,2023,principal,grupo,Educación,Educación,5.7680,16.1177,2.8170,9.2701,7.2496,27.6180
+q5_q1,2023,principal,grupo,Laboral,Laboral,4.3920,12.2728,1.3288,7.5622,3.8103,20.8674
+q5_q1,2023,principal,grupo,Demografía,Demografía,-7.0176,-19.6095,-12.1060,-0.2250,-40.1129,-0.5099
+q5_q1,2023,principal,grupo,Vivienda,Vivienda,-0.7282,-2.0349,-1.3705,-0.0416,-3.9570,-0.1089
+q5_q1,2023,principal,variable,Ingreso per cápita (log),Ingreso,33.6064,93.9075,24.4319,42.2514,72.0028,112.7767
+q5_q1,2023,principal,variable,Educación del jefe,Educación,5.7680,16.1177,2.8170,9.2701,7.2496,27.6180
+q5_q1,2023,principal,variable,Jefe ocupado,Laboral,-0.1257,-0.3513,-0.4239,0.1707,-1.2647,0.4599
+q5_q1,2023,principal,variable,Jefe afiliado a seguro,Laboral,4.5178,12.6241,1.4316,7.6562,4.1658,20.9391
+q5_q1,2023,principal,variable,Edad del jefe (y cuadrado),Demografía,-0.6817,-1.9049,-1.9610,-0.0294,-6.3209,-0.0757
+q5_q1,2023,principal,variable,Jefe mujer,Demografía,-0.4273,-1.1941,-0.9517,0.0629,-2.8934,0.1680
+q5_q1,2023,principal,variable,Tamaño del hogar,Demografía,-16.1174,-45.0373,-20.4070,-12.1997,-68.4015,-29.8837
+q5_q1,2023,principal,variable,Número de menores,Demografía,16.3413,45.6629,11.1238,22.9204,30.5955,65.7621
+q5_q1,2023,principal,variable,Alguien estudia,Demografía,-6.1324,-17.1361,-8.3083,-3.7870,-26.8955,-8.8231
+q5_q1,2023,principal,variable,Vivienda propia,Vivienda,-0.7282,-2.0349,-1.3705,-0.0416,-3.9570,-0.1089
+q5_q1,2023,grupos_orden_aleatorio,grupo,Ingreso,Ingreso,35.6288,99.5587,,,,
+q5_q1,2023,grupos_orden_aleatorio,grupo,Educación,Educación,6.0777,16.9832,,,,
+q5_q1,2023,grupos_orden_aleatorio,grupo,Laboral,Laboral,4.6733,13.0588,,,,
+q5_q1,2023,grupos_orden_aleatorio,grupo,Demografía,Demografía,-9.5985,-26.8215,,,,
+q5_q1,2023,grupos_orden_aleatorio,grupo,Vivienda,Vivienda,-0.7607,-2.1257,,,,
+q5_q1,2023,grupos_orden_fijo,grupo,Ingreso,Ingreso,38.4775,107.5190,,,,
+q5_q1,2023,grupos_orden_fijo,grupo,Educación,Educación,3.0745,8.5912,,,,
+q5_q1,2023,grupos_orden_fijo,grupo,Laboral,Laboral,2.1273,5.9444,,,,
+q5_q1,2023,grupos_orden_fijo,grupo,Demografía,Demografía,-6.9840,-19.5156,,,,
+q5_q1,2023,grupos_orden_fijo,grupo,Vivienda,Vivienda,-0.6747,-1.8854,,,,
+q5_q1,2023,grupos_orden_inverso,grupo,Ingreso,Ingreso,34.5957,96.6719,,,,
+q5_q1,2023,grupos_orden_inverso,grupo,Educación,Educación,7.7557,21.6720,,,,
+q5_q1,2023,grupos_orden_inverso,grupo,Laboral,Laboral,5.0976,14.2443,,,,
+q5_q1,2023,grupos_orden_inverso,grupo,Demografía,Demografía,-10.6176,-29.6690,,,,
+q5_q1,2023,grupos_orden_inverso,grupo,Vivienda,Vivienda,-0.8108,-2.2657,,,,
+q5_q1,2023,lpm,grupo,Ingreso,Ingreso,37.1184,103.7211,,,,
+q5_q1,2023,lpm,grupo,Educación,Educación,5.7217,15.9883,,,,
+q5_q1,2023,lpm,grupo,Laboral,Laboral,4.4891,12.5441,,,,
+q5_q1,2023,lpm,grupo,Demografía,Demografía,-10.5914,-29.5959,,,,
+q5_q1,2023,lpm,grupo,Vivienda,Vivienda,-0.8874,-2.4798,,,,
+q5_q1,2023,sin_inestables,grupo,Ingreso,Ingreso,29.6677,95.7740,,,,
+q5_q1,2023,sin_inestables,grupo,Educación,Educación,7.0340,22.7072,,,,
+q5_q1,2023,sin_inestables,grupo,Laboral,Laboral,3.6024,11.6295,,,,
+q5_q1,2023,sin_inestables,grupo,Demografía,Demografía,-9.3988,-30.3416,,,,
+q5_q1,2023,sin_inestables,grupo,Vivienda,Vivienda,-0.6894,-2.2257,,,,
+q5_q1,2023,coef_agrupado_con_indicador,grupo,Ingreso,Ingreso,34.5751,96.6142,,,,
+q5_q1,2023,coef_agrupado_con_indicador,grupo,Educación,Educación,5.9133,16.5237,,,,
+q5_q1,2023,coef_agrupado_con_indicador,grupo,Laboral,Laboral,4.4082,12.3180,,,,
+q5_q1,2023,coef_agrupado_con_indicador,grupo,Demografía,Demografía,-6.9832,-19.5134,,,,
+q5_q1,2023,coef_agrupado_con_indicador,grupo,Vivienda,Vivienda,-0.7273,-2.0323,,,,
+q5_q1,2023,coef_grupo_A,grupo,Ingreso,Ingreso,46.8857,131.0142,,,,
+q5_q1,2023,coef_grupo_A,grupo,Educación,Educación,4.9220,13.7536,,,,
+q5_q1,2023,coef_grupo_A,grupo,Laboral,Laboral,2.5661,7.1706,,,,
+q5_q1,2023,coef_grupo_A,grupo,Demografía,Demografía,-13.4015,-37.4481,,,,
+q5_q1,2023,coef_grupo_A,grupo,Vivienda,Vivienda,-0.8071,-2.2554,,,,
+q5_q1,2023,coef_grupo_B,grupo,Ingreso,Ingreso,32.9672,92.1213,,,,
+q5_q1,2023,coef_grupo_B,grupo,Educación,Educación,5.9727,16.6898,,,,
+q5_q1,2023,coef_grupo_B,grupo,Laboral,Laboral,5.1017,14.2560,,,,
+q5_q1,2023,coef_grupo_B,grupo,Demografía,Demografía,-5.7793,-16.1492,,,,
+q5_q1,2023,coef_grupo_B,grupo,Vivienda,Vivienda,-0.3458,-0.9663,,,,
+q5_q1,2024,principal,grupo,Ingreso,Ingreso,32.0530,79.4733,24.2218,37.7610,55.7824,103.3887
+q5_q1,2024,principal,grupo,Educación,Educación,6.8968,17.1001,4.2984,9.9826,10.4724,27.2285
+q5_q1,2024,principal,grupo,Laboral,Laboral,3.7434,9.2816,1.1073,7.6919,3.0689,18.6797
+q5_q1,2024,principal,grupo,Demografía,Demografía,-0.3953,-0.9802,-8.9822,9.2512,-28.6037,17.9943
+q5_q1,2024,principal,grupo,Vivienda,Vivienda,-0.2739,-0.6792,-0.9122,0.4505,-2.4112,1.0545
+q5_q1,2024,principal,variable,Ingreso per cápita (log),Ingreso,32.0530,79.4733,24.2218,37.7610,55.7824,103.3887
+q5_q1,2024,principal,variable,Educación del jefe,Educación,6.8968,17.1001,4.2984,9.9826,10.4724,27.2285
+q5_q1,2024,principal,variable,Jefe ocupado,Laboral,-0.0571,-0.1417,-0.5213,0.6185,-1.4535,1.2782
+q5_q1,2024,principal,variable,Jefe afiliado a seguro,Laboral,3.8006,9.4233,1.2352,7.6750,3.7010,18.7070
+q5_q1,2024,principal,variable,Edad del jefe (y cuadrado),Demografía,-0.5291,-1.3118,-1.5308,0.9796,-4.0423,2.8000
+q5_q1,2024,principal,variable,Jefe mujer,Demografía,-0.1877,-0.4654,-0.7317,0.1606,-2.0212,0.3736
+q5_q1,2024,principal,variable,Tamaño del hogar,Demografía,-14.6407,-36.3006,-18.9167,-10.6199,-58.2704,-23.1377
+q5_q1,2024,principal,variable,Número de menores,Demografía,20.4713,50.7573,10.4864,31.0456,31.8261,67.0296
+q5_q1,2024,principal,variable,Alguien estudia,Demografía,-5.5092,-13.6598,-8.4606,-2.8886,-21.5277,-8.1023
+q5_q1,2024,principal,variable,Vivienda propia,Vivienda,-0.2739,-0.6792,-0.9122,0.4505,-2.4112,1.0545
+q5_q1,2024,grupos_orden_aleatorio,grupo,Ingreso,Ingreso,35.2264,87.3416,,,,
+q5_q1,2024,grupos_orden_aleatorio,grupo,Educación,Educación,7.3794,18.2968,,,,
+q5_q1,2024,grupos_orden_aleatorio,grupo,Laboral,Laboral,4.2679,10.5821,,,,
+q5_q1,2024,grupos_orden_aleatorio,grupo,Demografía,Demografía,-4.5485,-11.2777,,,,
+q5_q1,2024,grupos_orden_aleatorio,grupo,Vivienda,Vivienda,-0.3013,-0.7470,,,,
+q5_q1,2024,grupos_orden_fijo,grupo,Ingreso,Ingreso,38.6433,95.8137,,,,
+q5_q1,2024,grupos_orden_fijo,grupo,Educación,Educación,3.5452,8.7902,,,,
+q5_q1,2024,grupos_orden_fijo,grupo,Laboral,Laboral,2.2018,5.4593,,,,
+q5_q1,2024,grupos_orden_fijo,grupo,Demografía,Demografía,-2.0683,-5.1282,,,,
+q5_q1,2024,grupos_orden_fijo,grupo,Vivienda,Vivienda,-0.2981,-0.7392,,,,
+q5_q1,2024,grupos_orden_inverso,grupo,Ingreso,Ingreso,33.4189,82.8600,,,,
+q5_q1,2024,grupos_orden_inverso,grupo,Educación,Educación,9.9434,24.6540,,,,
+q5_q1,2024,grupos_orden_inverso,grupo,Laboral,Laboral,4.4040,10.9196,,,,
+q5_q1,2024,grupos_orden_inverso,grupo,Demografía,Demografía,-5.4313,-13.4667,,,,
+q5_q1,2024,grupos_orden_inverso,grupo,Vivienda,Vivienda,-0.3110,-0.7712,,,,
+q5_q1,2024,lpm,grupo,Ingreso,Ingreso,35.4644,87.9318,,,,
+q5_q1,2024,lpm,grupo,Educación,Educación,5.5751,13.8232,,,,
+q5_q1,2024,lpm,grupo,Laboral,Laboral,4.1157,10.2047,,,,
+q5_q1,2024,lpm,grupo,Demografía,Demografía,-3.4037,-8.4392,,,,
+q5_q1,2024,lpm,grupo,Vivienda,Vivienda,-0.2002,-0.4964,,,,
+q5_q1,2024,sin_inestables,grupo,Ingreso,Ingreso,30.6340,95.4332,,,,
+q5_q1,2024,sin_inestables,grupo,Educación,Educación,7.0811,22.0596,,,,
+q5_q1,2024,sin_inestables,grupo,Laboral,Laboral,3.2412,10.0973,,,,
+q5_q1,2024,sin_inestables,grupo,Demografía,Demografía,-7.0470,-21.9532,,,,
+q5_q1,2024,sin_inestables,grupo,Vivienda,Vivienda,-0.3096,-0.9646,,,,
+q5_q1,2024,coef_agrupado_con_indicador,grupo,Ingreso,Ingreso,40.4125,100.2003,,,,
+q5_q1,2024,coef_agrupado_con_indicador,grupo,Educación,Educación,6.0412,14.9787,,,,
+q5_q1,2024,coef_agrupado_con_indicador,grupo,Laboral,Laboral,3.4844,8.6393,,,,
+q5_q1,2024,coef_agrupado_con_indicador,grupo,Demografía,Demografía,0.5854,1.4515,,,,
+q5_q1,2024,coef_agrupado_con_indicador,grupo,Vivienda,Vivienda,-0.2513,-0.6232,,,,
+q5_q1,2024,coef_grupo_A,grupo,Ingreso,Ingreso,37.7124,93.5054,,,,
+q5_q1,2024,coef_grupo_A,grupo,Educación,Educación,4.4310,10.9863,,,,
+q5_q1,2024,coef_grupo_A,grupo,Laboral,Laboral,1.4149,3.5081,,,,
+q5_q1,2024,coef_grupo_A,grupo,Demografía,Demografía,-19.8586,-49.2382,,,,
+q5_q1,2024,coef_grupo_A,grupo,Vivienda,Vivienda,0.1339,0.3319,,,,
+q5_q1,2024,coef_grupo_B,grupo,Ingreso,Ingreso,41.0477,101.7751,,,,
+q5_q1,2024,coef_grupo_B,grupo,Educación,Educación,6.4473,15.9856,,,,
+q5_q1,2024,coef_grupo_B,grupo,Laboral,Laboral,3.7920,9.4021,,,,
+q5_q1,2024,coef_grupo_B,grupo,Demografía,Demografía,1.1979,2.9701,,,,
+q5_q1,2024,coef_grupo_B,grupo,Vivienda,Vivienda,-0.5214,-1.2928,,,,
+q5_q1,2025,principal,grupo,Ingreso,Ingreso,17.5057,52.3564,10.2140,25.5395,29.3195,83.7097
+q5_q1,2025,principal,grupo,Educación,Educación,3.7953,11.3510,1.2570,8.0920,3.9131,28.8314
+q5_q1,2025,principal,grupo,Laboral,Laboral,6.6887,20.0047,2.5482,10.6531,8.2284,35.0922
+q5_q1,2025,principal,grupo,Demografía,Demografía,4.4697,13.3680,-5.9468,15.9465,-22.8851,37.2417
+q5_q1,2025,principal,grupo,Vivienda,Vivienda,-0.0156,-0.0467,-0.5607,0.7018,-2.0620,1.7720
+q5_q1,2025,principal,variable,Ingreso per cápita (log),Ingreso,17.5057,52.3564,10.2140,25.5395,29.3195,83.7097
+q5_q1,2025,principal,variable,Educación del jefe,Educación,3.7953,11.3510,1.2570,8.0920,3.9131,28.8314
+q5_q1,2025,principal,variable,Jefe ocupado,Laboral,-0.2441,-0.7300,-1.0498,0.8097,-3.8055,2.8463
+q5_q1,2025,principal,variable,Jefe afiliado a seguro,Laboral,6.9328,20.7347,2.4522,10.9015,7.4028,36.5096
+q5_q1,2025,principal,variable,Edad del jefe (y cuadrado),Demografía,0.0222,0.0664,-0.7776,1.5302,-2.3446,5.1669
+q5_q1,2025,principal,variable,Jefe mujer,Demografía,-0.0538,-0.1608,-0.6628,0.8033,-2.0006,2.8444
+q5_q1,2025,principal,variable,Tamaño del hogar,Demografía,-11.9790,-35.8271,-16.1082,-7.1188,-58.1496,-21.6719
+q5_q1,2025,principal,variable,Número de menores,Demografía,21.6761,64.8292,7.7334,34.8225,26.7696,88.4201
+q5_q1,2025,principal,variable,Alguien estudia,Demografía,-5.1958,-15.5396,-7.8942,-2.3246,-27.6025,-6.7608
+q5_q1,2025,principal,variable,Vivienda propia,Vivienda,-0.0156,-0.0467,-0.5607,0.7018,-2.0620,1.7720
+q5_q1,2025,grupos_orden_aleatorio,grupo,Ingreso,Ingreso,19.4216,58.0864,,,,
+q5_q1,2025,grupos_orden_aleatorio,grupo,Educación,Educación,4.0948,12.2468,,,,
+q5_q1,2025,grupos_orden_aleatorio,grupo,Laboral,Laboral,7.4086,22.1578,,,,
+q5_q1,2025,grupos_orden_aleatorio,grupo,Demografía,Demografía,1.5367,4.5960,,,,
+q5_q1,2025,grupos_orden_aleatorio,grupo,Vivienda,Vivienda,-0.0179,-0.0536,,,,
+q5_q1,2025,grupos_orden_fijo,grupo,Ingreso,Ingreso,21.6820,64.8469,,,,
+q5_q1,2025,grupos_orden_fijo,grupo,Educación,Educación,3.4677,10.3711,,,,
+q5_q1,2025,grupos_orden_fijo,grupo,Laboral,Laboral,4.8921,14.6313,,,,
+q5_q1,2025,grupos_orden_fijo,grupo,Demografía,Demografía,2.4201,7.2380,,,,
+q5_q1,2025,grupos_orden_fijo,grupo,Vivienda,Vivienda,-0.0180,-0.0540,,,,
+q5_q1,2025,grupos_orden_inverso,grupo,Ingreso,Ingreso,17.6427,52.7662,,,,
+q5_q1,2025,grupos_orden_inverso,grupo,Educación,Educación,4.5920,13.7340,,,,
+q5_q1,2025,grupos_orden_inverso,grupo,Laboral,Laboral,9.0575,27.0893,,,,
+q5_q1,2025,grupos_orden_inverso,grupo,Demografía,Demografía,1.1680,3.4932,,,,
+q5_q1,2025,grupos_orden_inverso,grupo,Vivienda,Vivienda,-0.0165,-0.0493,,,,
+q5_q1,2025,lpm,grupo,Ingreso,Ingreso,19.4979,58.3148,,,,
+q5_q1,2025,lpm,grupo,Educación,Educación,3.2251,9.6457,,,,
+q5_q1,2025,lpm,grupo,Laboral,Laboral,6.6794,19.9769,,,,
+q5_q1,2025,lpm,grupo,Demografía,Demografía,3.1870,9.5318,,,,
+q5_q1,2025,lpm,grupo,Vivienda,Vivienda,0.1008,0.3015,,,,
+q5_q1,2025,sin_inestables,grupo,Ingreso,Ingreso,16.6025,62.2380,,,,
+q5_q1,2025,sin_inestables,grupo,Educación,Educación,5.2983,19.8619,,,,
+q5_q1,2025,sin_inestables,grupo,Laboral,Laboral,6.1752,23.1492,,,,
+q5_q1,2025,sin_inestables,grupo,Demografía,Demografía,-2.5246,-9.4638,,,,
+q5_q1,2025,sin_inestables,grupo,Vivienda,Vivienda,-0.1429,-0.5356,,,,
+q5_q1,2025,coef_agrupado_con_indicador,grupo,Ingreso,Ingreso,13.2098,39.5081,,,,
+q5_q1,2025,coef_agrupado_con_indicador,grupo,Educación,Educación,4.0089,11.9900,,,,
+q5_q1,2025,coef_agrupado_con_indicador,grupo,Laboral,Laboral,7.1105,21.2662,,,,
+q5_q1,2025,coef_agrupado_con_indicador,grupo,Demografía,Demografía,3.6955,11.0526,,,,
+q5_q1,2025,coef_agrupado_con_indicador,grupo,Vivienda,Vivienda,-0.0327,-0.0978,,,,
+q5_q1,2025,coef_grupo_A,grupo,Ingreso,Ingreso,7.2408,21.6558,,,,
+q5_q1,2025,coef_grupo_A,grupo,Educación,Educación,3.3840,10.1210,,,,
+q5_q1,2025,coef_grupo_A,grupo,Laboral,Laboral,2.6575,7.9481,,,,
+q5_q1,2025,coef_grupo_A,grupo,Demografía,Demografía,-4.9331,-14.7540,,,,
+q5_q1,2025,coef_grupo_A,grupo,Vivienda,Vivienda,-0.2687,-0.8037,,,,
+q5_q1,2025,coef_grupo_B,grupo,Ingreso,Ingreso,14.4498,43.2167,,,,
+q5_q1,2025,coef_grupo_B,grupo,Educación,Educación,5.1044,15.2664,,,,
+q5_q1,2025,coef_grupo_B,grupo,Laboral,Laboral,9.2446,27.6490,,,,
+q5_q1,2025,coef_grupo_B,grupo,Demografía,Demografía,4.2471,12.7022,,,,
+q5_q1,2025,coef_grupo_B,grupo,Vivienda,Vivienda,0.1931,0.5776,,,,
+q5_q1,agrupado,principal,grupo,Ingreso,Ingreso,26.4237,70.8224,22.4309,30.9377,59.9058,85.1837
+q5_q1,agrupado,principal,grupo,Educación,Educación,5.9902,16.0554,4.6789,7.8043,12.2885,21.7938
+q5_q1,agrupado,principal,grupo,Laboral,Laboral,4.6505,12.4646,3.0336,6.6254,8.2795,18.0681
+q5_q1,agrupado,principal,grupo,Demografía,Demografía,-0.2738,-0.7339,-5.1146,3.6229,-14.8237,9.2445
+q5_q1,agrupado,principal,grupo,Vivienda,Vivienda,-0.1955,-0.5240,-0.4809,0.1447,-1.3420,0.3960
+q5_q1,agrupado,principal,grupo,Efectos de año,Efectos de año,0.0696,0.1867,-0.0219,0.1922,-0.0566,0.5490
+q5_q1,agrupado,principal,variable,Ingreso per cápita (log),Ingreso,26.4237,70.8224,22.4309,30.9377,59.9058,85.1837
+q5_q1,agrupado,principal,variable,Educación del jefe,Educación,5.9902,16.0554,4.6789,7.8043,12.2885,21.7938
+q5_q1,agrupado,principal,variable,Jefe ocupado,Laboral,-0.1707,-0.4576,-0.3685,0.0057,-1.0342,0.0167
+q5_q1,agrupado,principal,variable,Jefe afiliado a seguro,Laboral,4.8212,12.9222,3.1522,6.8249,8.5929,18.6011
+q5_q1,agrupado,principal,variable,Edad del jefe (y cuadrado),Demografía,-0.5442,-1.4587,-1.0046,0.0643,-2.7036,0.1857
+q5_q1,agrupado,principal,variable,Jefe mujer,Demografía,-0.2495,-0.6688,-0.4835,-0.0666,-1.3558,-0.1701
+q5_q1,agrupado,principal,variable,Tamaño del hogar,Demografía,-14.2369,-38.1586,-17.1466,-12.1883,-48.7034,-31.2556
+q5_q1,agrupado,principal,variable,Número de menores,Demografía,20.7881,55.7175,15.2505,25.6830,43.3515,66.5267
+q5_q1,agrupado,principal,variable,Alguien estudia,Demografía,-6.0312,-16.1653,-7.7820,-4.6961,-22.0090,-12.0637
+q5_q1,agrupado,principal,variable,Vivienda propia,Vivienda,-0.1955,-0.5240,-0.4809,0.1447,-1.3420,0.3960
+q5_q1,agrupado,principal,variable,Efectos fijos de año,Efectos de año,0.0696,0.1867,-0.0219,0.1922,-0.0566,0.5490
+q5_q1,agrupado,grupos_orden_aleatorio,grupo,Ingreso,Ingreso,29.7483,79.7333,,,,
+q5_q1,agrupado,grupos_orden_aleatorio,grupo,Educación,Educación,6.3827,17.1073,,,,
+q5_q1,agrupado,grupos_orden_aleatorio,grupo,Laboral,Laboral,5.1825,13.8905,,,,
+q5_q1,agrupado,grupos_orden_aleatorio,grupo,Demografía,Demografía,-4.5259,-12.1305,,,,
+q5_q1,agrupado,grupos_orden_aleatorio,grupo,Vivienda,Vivienda,-0.2166,-0.5805,,,,
+q5_q1,agrupado,grupos_orden_aleatorio,grupo,Efectos de año,Efectos de año,0.0936,0.2510,,,,
+q5_q1,agrupado,grupos_orden_fijo,grupo,Ingreso,Ingreso,32.5154,87.1499,,,,
+q5_q1,agrupado,grupos_orden_fijo,grupo,Educación,Educación,4.0716,10.9130,,,,
+q5_q1,agrupado,grupos_orden_fijo,grupo,Laboral,Laboral,2.9576,7.9270,,,,
+q5_q1,agrupado,grupos_orden_fijo,grupo,Demografía,Demografía,-2.9069,-7.7911,,,,
+q5_q1,agrupado,grupos_orden_fijo,grupo,Vivienda,Vivienda,-0.2148,-0.5758,,,,
+q5_q1,agrupado,grupos_orden_fijo,grupo,Efectos de año,Efectos de año,0.2419,0.6483,,,,
+q5_q1,agrupado,grupos_orden_inverso,grupo,Ingreso,Ingreso,28.0605,75.2095,,,,
+q5_q1,agrupado,grupos_orden_inverso,grupo,Educación,Educación,8.1063,21.7269,,,,
+q5_q1,agrupado,grupos_orden_inverso,grupo,Laboral,Laboral,5.8211,15.6020,,,,
+q5_q1,agrupado,grupos_orden_inverso,grupo,Demografía,Demografía,-5.1784,-13.8794,,,,
+q5_q1,agrupado,grupos_orden_inverso,grupo,Vivienda,Vivienda,-0.2119,-0.5678,,,,
+q5_q1,agrupado,grupos_orden_inverso,grupo,Efectos de año,Efectos de año,0.0672,0.1801,,,,
+q5_q1,agrupado,lpm,grupo,Ingreso,Ingreso,29.5663,79.2455,,,,
+q5_q1,agrupado,lpm,grupo,Educación,Educación,5.6844,15.2358,,,,
+q5_q1,agrupado,lpm,grupo,Laboral,Laboral,4.8860,13.0957,,,,
+q5_q1,agrupado,lpm,grupo,Demografía,Demografía,-3.4404,-9.2212,,,,
+q5_q1,agrupado,lpm,grupo,Vivienda,Vivienda,-0.1210,-0.3242,,,,
+q5_q1,agrupado,lpm,grupo,Efectos de año,Efectos de año,0.0043,0.0115,,,,
+q5_q1,agrupado,sin_inestables,grupo,Ingreso,Ingreso,25.1710,77.9242,,,,
+q5_q1,agrupado,sin_inestables,grupo,Educación,Educación,6.8636,21.2482,,,,
+q5_q1,agrupado,sin_inestables,grupo,Laboral,Laboral,4.1620,12.8846,,,,
+q5_q1,agrupado,sin_inestables,grupo,Demografía,Demografía,-4.6961,-14.5380,,,,
+q5_q1,agrupado,sin_inestables,grupo,Vivienda,Vivienda,-0.2465,-0.7631,,,,
+q5_q1,agrupado,sin_inestables,grupo,Efectos de año,Efectos de año,0.0655,0.2029,,,,
+q5_q1,agrupado,coef_agrupado_con_indicador,grupo,Ingreso,Ingreso,23.7190,63.5732,,,,
+q5_q1,agrupado,coef_agrupado_con_indicador,grupo,Educación,Educación,6.0381,16.1837,,,,
+q5_q1,agrupado,coef_agrupado_con_indicador,grupo,Laboral,Laboral,4.7376,12.6980,,,,
+q5_q1,agrupado,coef_agrupado_con_indicador,grupo,Demografía,Demografía,-0.8571,-2.2973,,,,
+q5_q1,agrupado,coef_agrupado_con_indicador,grupo,Vivienda,Vivienda,-0.2037,-0.5460,,,,
+q5_q1,agrupado,coef_agrupado_con_indicador,grupo,Efectos de año,Efectos de año,0.0638,0.1709,,,,
+q5_q1,agrupado,coef_grupo_A,grupo,Ingreso,Ingreso,28.9628,77.6279,,,,
+q5_q1,agrupado,coef_grupo_A,grupo,Educación,Educación,4.5898,12.3020,,,,
+q5_q1,agrupado,coef_grupo_A,grupo,Laboral,Laboral,2.3801,6.3794,,,,
+q5_q1,agrupado,coef_grupo_A,grupo,Demografía,Demografía,-11.0973,-29.7437,,,,
+q5_q1,agrupado,coef_grupo_A,grupo,Vivienda,Vivienda,-0.2250,-0.6029,,,,
+q5_q1,agrupado,coef_grupo_A,grupo,Efectos de año,Efectos de año,0.0265,0.0711,,,,
+q5_q1,agrupado,coef_grupo_B,grupo,Ingreso,Ingreso,23.0907,61.8892,,,,
+q5_q1,agrupado,coef_grupo_B,grupo,Educación,Educación,7.7276,20.7119,,,,
+q5_q1,agrupado,coef_grupo_B,grupo,Laboral,Laboral,6.0133,16.1173,,,,
+q5_q1,agrupado,coef_grupo_B,grupo,Demografía,Demografía,-0.6347,-1.7010,,,,
+q5_q1,agrupado,coef_grupo_B,grupo,Vivienda,Vivienda,-0.0861,-0.2308,,,,
+q5_q1,agrupado,coef_grupo_B,grupo,Efectos de año,Efectos de año,0.1114,0.2985,,,,

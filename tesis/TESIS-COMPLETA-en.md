@@ -99,7 +99,8 @@ those parts that are duly cited.
 - Table 12. Probability of internet access predicted by the model for contrasting household profiles (§4.5.2).
 - Table 13. Territorial profiles of digital divide identified by K-means (§4.6).
 - Table 14. Cost of an AI subscription as a proportion of per capita income by quintile (§4.7).
-- Table 15. Policy targeting strategy according to the territorial profile (Recommendations).
+- Table 15. Fairlie decomposition of the household internet access gap, 2022–2025 (§4.8).
+- Table 16. Policy targeting strategy according to the territorial profile (Recommendations).
 
 ## Index of figures
 
@@ -112,6 +113,7 @@ those parts that are duly cited.
 - Figure 5. ROC curve of the home internet access model (§4.5).
 - Figure 6. Socioeconomic determinants of home Internet access according to both models (§4.5).
 - Figure 7. Map of the territorial profiles of the digital divide identified by K-means (§4.6).
+- Figure 8. Decomposition of the household internet access gap by variable group (§4.8).
 
 ---
 
@@ -1162,6 +1164,21 @@ complete in `data/metadata/PROCESO_LIMPIEZA.md`.
   on four standardized features of their digital divide profile (full access, access
   rural, internal urban-rural gap and variation 2022–2025); the number of groups
   selects by maximizing the silhouette coefficient (Rousseeuw, 1987) in the range k = 2–5.
+- **Non-linear gap decomposition (Fairlie, 2005):** extension of the Blinder (1973) and Oaxaca
+  (1973) decomposition to binary outcomes, applied to household internet access (§4.8). It
+  compares urban versus rural and income-per-capita quintile 5 versus quintile 1 (weighted
+  cut-offs by year) in each 2022–2025 wave and in the pooled sample with year fixed effects. A
+  logit weighted by the expansion factor is estimated with log income per capita, the head's
+  education, age (and its square), sex, employment and social-security affiliation, household
+  size, number of minors, presence of students and home ownership, excluding area and province;
+  the explained part is computed with pooled coefficients through sequential substitution of one
+  group's variables by the other's, matching households by rank of predicted probability and
+  averaging 1,000 random orderings of the variables; the unexplained part is the remainder of the
+  gap. The 95% intervals are percentiles from a 1,000-replication cluster bootstrap (sector = city
+  + cluster). Sensitivity is assessed with other group orderings, excluding unstable
+  province-years and using each group's coefficients, and the method is validated against the
+  linear Oaxaca-Blinder decomposition (linear probability model). This decomposition describes
+  associations and does not identify causal effects.
 - **External validation of projections:** the own projection of GDP per capita is
   contrasts with the IMF's *World Economic Outlook* (April 2026, downloaded from its API
 public through `data/scripts/download_fmi_weo.py`) and the projections of use and access to
@@ -2045,6 +2062,41 @@ lines of continuity of the study.
 > deepens the territorial dimension of SO2; §4.7 constitutes a complementary prospective projection, unrelated to the specific objectives. Any figure that appears in the summary, the
 > discussion or conclusions should appear first here, with its source.
 
+## 4.8 Decomposition of the gap: household characteristics versus unobserved factors
+
+**Data source:** `ml_hogares_tic.csv`; `descomposicion_fairlie.csv`; `descomposicion_fairlie_contribuciones.csv`.
+
+The models in §4.5 show that income, education and other household characteristics are associated with internet access, but they do not say how much of the *difference* in access between two groups reflects the fact that their households differ in those characteristics and how much persists once those characteristics are equalized. This section addresses that question with a non-linear Fairlie (2005) decomposition, an extension of the Blinder (1973) and Oaxaca (1973) decomposition to binary outcomes. The gap between a higher-access group (A) and a reference group (B) is split into an **explained** part, attributable to differences in observed characteristics, and an **unexplained** part, which pools territorial supply, infrastructure, prices, differences in coefficients and unobserved factors. Two contrasts are compared: urban versus rural, and income-per-capita quintile 5 versus quintile 1, in each 2022–2025 wave and in the pooled sample with year fixed effects (n = 34,766 households). The procedure is described in §3.6.3.
+
+The results address whether the gap is mainly due to the socioeconomic characteristics of households or to something they do not explain, and the answer depends on the contrast (Table 15). Between the extreme income quintiles, observed characteristics account for almost the entire gap: in the pooled sample, 36.7 pp of 37.3 pp (98%; 95% CI: 95–102%), and the unexplained component is indistinguishable from zero in every wave except a small value in 2022 (2.9 pp). This result is largely mechanical, because per capita income is the variable that defines the quintiles: the income group contributes 26.4 pp (71% of the pooled gap), the head's education 6.0 pp (16%) and the labor variables 4.7 pp (13%). The urban-rural contrast, by contrast, leaves a material and significant unexplained component: in the pooled sample, 15.0 pp of 24.9 pp (60%; 95% CI: 54–67%) is associated with differences in household characteristics, and 9.9 pp (95% CI: 7.4–12.4 pp) remains unexplained. That residual is larger in 2022 (15.4 pp) and smaller in 2025 (6.1 pp; 95% CI: 1.1–10.6 pp), in line with the narrowing of the urban-rural gap documented in §4.1.2, although the intervals of the individual waves overlap and do not allow us to claim that the reduction differs statistically between years.
+
+> **Table 15.** *Fairlie decomposition of the household internet access gap (percentage points and percentage of the gap), 2022–2025.*
+
+| Contrast | Sample | Total gap (pp) | Explained (pp) [95% CI] | Explained (% of gap) [95% CI] | Unexplained (pp) [95% CI] |
+|---|---|---|---|---|---|
+| Urban vs. rural | 2022 | 32.0 | 16.6 [13.7, 19.9] | 52 [43, 63] | 15.4 [10.8, 20.2] |
+| Urban vs. rural | 2023 | 25.0 | 15.5 [11.6, 20.0] | 62 [52, 74] | 9.5 [5.7, 13.4] |
+| Urban vs. rural | 2024 | 25.2 | 15.9 [11.9, 21.2] | 63 [54, 81] | 9.2 [3.6, 13.6] |
+| Urban vs. rural | 2025 | 17.7 | 11.6 [6.8, 17.7] | 66 [51, 90] | 6.1 [1.1, 10.6] |
+| Urban vs. rural | Pooled | 24.9 | 15.0 [12.9, 17.4] | 60 [54, 67] | 9.9 [7.4, 12.4] |
+| Quintile 5 vs. quintile 1 | 2022 | 39.9 | 36.9 [30.8, 43.9] | 93 [88, 98] | 2.9 [0.8, 4.7] |
+| Quintile 5 vs. quintile 1 | 2023 | 35.8 | 36.0 [27.0, 47.9] | 101 [93, 107] | −0.2 [−2.4, 2.4] |
+| Quintile 5 vs. quintile 1 | 2024 | 40.3 | 42.0 [31.0, 53.2] | 104 [100, 109] | −1.7 [−3.1, 0.1] |
+| Quintile 5 vs. quintile 1 | 2025 | 33.4 | 32.4 [21.5, 45.6] | 97 [90, 104] | 1.0 [−1.1, 3.4] |
+| Quintile 5 vs. quintile 1 | Pooled | 37.3 | 36.7 [31.6, 41.9] | 98 [95, 102] | 0.6 [−0.7, 1.9] |
+
+*Note.* Authors' elaboration based on ENEMDU-TIC microdata 2022–2025 (INEC, 2025), weighted by the expansion factor. Non-linear Fairlie (2005) decomposition with pooled logit coefficients (with a group indicator in the urban-rural contrast and without it in the quintile contrast; see text), averaged over 1,000 random orderings of the variables. 95% percentile confidence intervals from a 1,000-replication cluster bootstrap (sector = city + cluster). Quintiles are built by year from weighted household income per capita; the resulting access in July 2025 (Q1 = 50.8%; Q5 = 84.3%) matches the figures published by INEC. Explanatory variables: log income per capita, head's education level, age (and its square), sex, employment and social-security affiliation of the head, household size, number of minors, presence of students and home ownership; neither area nor province is included.
+
+> **Figure 8.** *Decomposition of the household internet access gap: contribution of each variable group and unexplained component, by contrast and year.* *Note. Authors' elaboration based on ENEMDU-TIC microdata 2022–2025 (INEC, 2025).*
+
+![Figure 8. Decomposition of the household internet access gap by variable group](figures/figura_fairlie.png)
+
+Within the urban-rural contrast, the explained part of the pooled sample is distributed among income (6.7 pp; 27% of the gap), the head's education (3.8 pp; 15%) and the household's demographic variables (4.4 pp; 18%), while the labor variables (0.6 pp) and home ownership (−0.7 pp) contribute little (Figure 8). That is, the lag of rural households is associated with lower income and lower education of the head, but also with a different household composition, and not with a single characteristic. The demographic contribution adds terms of opposite sign (for example, number of minors and household size) that partly offset each other, so it is best read as a set rather than variable by variable.
+
+The unexplained component must not be interpreted as discrimination or as a causal effect of territory. It gathers everything the included variables do not capture: availability and quality of connectivity supply (network coverage, infrastructure), prices and competition among providers, unmeasured household factors (for example, digital skills or preferences) and differences in how the same characteristics relate to access in each group. With the available data this residual cannot be allocated among those explanations; what the decomposition shows is that, in the urban-rural contrast, a considerable part of the gap persists among households with comparable observed characteristics, which is compatible with a role for territorial supply but does not demonstrate it. This reading is consistent with the typology of §4.6, which shows an internal rural lag in 13 of the 24 provinces.
+
+The sensitivity of these results was assessed on three fronts (point estimates for the pooled sample; wave-level detail in `descomposicion_fairlie.csv`). First, the split among groups depends on the order in which variables are substituted, whereas the total explained part does not: under random, fixed and reverse group orderings, income contributes between 7.4 and 7.8 pp in the urban-rural contrast and between 28.1 and 32.5 pp between quintiles, and the remaining groups vary in magnitude but not in sign. Second, excluding the four province-year estimates flagged as unstable in §3.4 (554 households), the explained part of the urban-rural contrast moves from 60% to 63% and that of the quintile contrast from 98% to 97%. Third, the choice of coefficients matters more: with the coefficients of the reference group (B), the explained part is 64% for urban-rural and 97% for quintiles, and with those of the higher-access group (A) it falls to 48% and 66%, respectively, because characteristics relate differently to access in each group; in the quintile contrast, the specification with a group indicator, nearly collinear with income by construction, reduces the explained part to 90%, which is why it is not adopted as the main one. As a validation, the linear Oaxaca-Blinder decomposition (linear probability model) with the same specification yields an explained part of 54% in the urban-rural contrast and 98% between quintiles, matching the non-linear version in direction and magnitude. Overall, the qualitative conclusion —a predominant explained part between quintiles and a non-negligible residual between areas— holds in all specifications, although the exact size of the urban-rural residual, between 35% and 52% of the pooled gap depending on the coefficients used, depends on the specification.
+
 > The technological result of the integrative project—the analytics system that produces,
 > integrates and visualizes the data presented in this chapter—is prepared and validated as
 > proposed in Chapter V — Proposal Framework, which documents its description, the
@@ -2209,6 +2261,10 @@ The findings should be interpreted considering the following limitations:
 - **Observational and secondary nature of the data.** Both the aggregate analysis and the
   household level model are based on official observational data; describe associations,
   no causal effects, and the INEC sampling design is assumed.
+- **Scope of the Fairlie decomposition.** The decomposition of the gap (§4.8) is associational
+  and sensitive to specification: the unexplained component gathers territorial supply,
+  infrastructure, prices, coefficient differences and unobserved factors, and its size changes
+  with the coefficients and ordering used.
 - **Inference without correction for the complex sample design.** The point estimates are
   weighted with the ENEMDU expansion factor, but the significance tests
   (correlations, multiple regression and logistic regression) do not adjust the standard errors for
@@ -2483,11 +2539,11 @@ the Amazonian and central highland provinces with the greatest lag (particularly
 Connectivity policies must be accompanied by literacy and skills programs
 digital, thus addressing not only the first level of the gap, but also the second. The
 territorial typology of §4.6 allows this recommendation to be translated into a **strategy of
-differentiated targeting by profile**, which is summarized in Table 15: not all provinces
+differentiated targeting by profile**, which is summarized in Table 16: not all provinces
 face the same problem, so the same budget performs more if it is allocated according to the
 profile of each territory.
 
-> **Table 15.** *Suggested policy targeting strategy according to the territorial profile
+> **Table 16.** *Suggested policy targeting strategy according to the territorial profile
 > identified (§4.6).*
 
 | Territorial profile | Provinces (n) | Dominant diagnosis | Suggested intervention priority |
@@ -2534,6 +2590,12 @@ Reproducible academic artifact to institutional consultation and decision suppor
 
 > APA 7, alphabetical order by personal or institutional author, hanging indentation. **Only
 > effectively cited in the text**; and everything mentioned should be here.
+
+Blinder, A. S. (1973). Wage discrimination: Reduced form and structural estimates. *The Journal of Human Resources, 8*(4), 436–455. https://doi.org/10.2307/144855
+
+Fairlie, R. W. (2005). An extension of the Blinder-Oaxaca decomposition technique to logit and probit models. *Journal of Economic and Social Measurement, 30*(4), 305–316. https://doi.org/10.3233/JEM-2005-0259
+
+Oaxaca, R. (1973). Male-female wage differentials in urban labor markets. *International Economic Review, 14*(3), 693–709. https://doi.org/10.2307/2525981
 
 World Bank. (2024). *Digital economy for Latin America and the Caribbean: Country diagnosis, Ecuador*. https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099028101262416449
 
