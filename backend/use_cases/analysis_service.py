@@ -19,6 +19,10 @@ from use_cases.data_port import DataPort
 class AnalysisService:
     """Servicio central de análisis estadístico."""
 
+    # Un solo indicador por año: "internet" también coincide con "Personas que
+    # utilizan internet" y duplicaba cada año con una serie de otra unidad.
+    INDICADOR_HOGARES_INTERNET = "Hogares con acceso a internet"
+
     def __init__(self, repo: DataPort):
         self._repo = repo
 
@@ -37,7 +41,7 @@ class AnalysisService:
         pob_nac = self._repo.pobreza[
             (self._repo.pobreza["tipo"] == "Pobreza") &
             (self._repo.pobreza["area"] == "Nacional")
-        ].sort_values("anio")
+        ].assign(_orden_mes=lambda d: (d["mes"] == "dic").astype(int)).sort_values(["anio", "_orden_mes"])
         if len(pob_nac) > 0:
             latest = pob_nac.iloc[-1]
             kpis["pobreza"] = {"valor": latest["valor"], "anio": int(latest["anio"]), "indicador": "Pobreza por ingresos (%)"}
@@ -169,7 +173,9 @@ class AnalysisService:
 
         for ind in etnia["indicador"].unique():
             sub = etnia[etnia["indicador"] == ind]
-            periodo = sub["periodo"].iloc[0] if "periodo" in sub.columns and len(sub["periodo"]) else None
+            periodo = self._periodo_mas_reciente(sub["periodo"]) if "periodo" in sub.columns else None
+            if periodo is not None:
+                sub = sub[sub["periodo"] == periodo]
             row = {"indicador": ind, "periodo": periodo}
             for _, r in sub.iterrows():
                 row[r["categoria_valor"].lower()] = r["valor"]
@@ -247,7 +253,7 @@ class AnalysisService:
         ][["anio", "valor"]].rename(columns={"valor": "pobreza"})
 
         internet = self._repo.tic_series[
-            (self._repo.tic_series["indicador"].str.contains("internet", case=False)) &
+            (self._repo.tic_series["indicador"].str.contains(self.INDICADOR_HOGARES_INTERNET, case=False, regex=False)) &
             (self._repo.tic_series["area"] == "Total")
         ][["anio", "valor"]].rename(columns={"valor": "internet"})
 
@@ -265,7 +271,7 @@ class AnalysisService:
         ][["anio", "valor"]].rename(columns={"valor": "empleo_adecuado"})
 
         internet = self._repo.tic_series[
-            (self._repo.tic_series["indicador"].str.contains("internet", case=False)) &
+            (self._repo.tic_series["indicador"].str.contains(self.INDICADOR_HOGARES_INTERNET, case=False, regex=False)) &
             (self._repo.tic_series["area"] == "Total")
         ][["anio", "valor"]].rename(columns={"valor": "internet"})
 
@@ -719,7 +725,7 @@ class AnalysisService:
             anio_sub = sub[sub["anio"] == anio].sort_values("valor", ascending=False)
 
             paises = [
-                {"pais_codigo": r["pais_codigo"], "pais": r["pais"], "valor": round(float(r["valor"]), 2)}
+                {"pais_codigo": r["pais_codigo"], "pais": r["pais"], "valor": round(float(r["valor"]), 4)}
                 for _, r in anio_sub.iterrows()
             ]
             posicion_ecuador = next(

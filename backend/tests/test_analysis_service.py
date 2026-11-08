@@ -61,6 +61,36 @@ def test_brecha_por_etnia(service):
     assert all("indicador" in r for r in resultados)
 
 
+def test_brecha_por_etnia_usa_solo_el_periodo_mas_reciente(service):
+    resultados = service.brecha_por_etnia()
+    periodos = service._repo.tic_porcentajes
+    for r in resultados:
+        sub = periodos[(periodos["categoria_tipo"] == "Etnia") & (periodos["indicador"] == r["indicador"])]
+        assert r["periodo"] == service._periodo_mas_reciente(sub["periodo"])
+        esperado = sub[sub["periodo"] == r["periodo"]].set_index(sub[sub["periodo"] == r["periodo"]]["categoria_valor"].str.lower())["valor"]
+        for etnia, valor in esperado.items():
+            assert r[etnia] == valor
+
+
+def test_kpi_pobreza_toma_el_ultimo_anio_y_mes(service):
+    pobreza = service._repo.pobreza
+    nac = pobreza[(pobreza["tipo"] == "Pobreza") & (pobreza["area"] == "Nacional")]
+    ultimo = nac["anio"].max()
+    esperado = nac[(nac["anio"] == ultimo) & (nac["mes"] == "dic")]
+    if esperado.empty:
+        esperado = nac[nac["anio"] == ultimo]
+    kpi = service.calcular_kpis()["pobreza"]
+    assert kpi["anio"] == int(ultimo)
+    assert kpi["valor"] == float(esperado["valor"].iloc[0])
+
+
+def test_comparacion_regional_conserva_cuatro_decimales(service):
+    resultado = service.comparacion_regional()
+    for ranking in resultado["ranking_actual"]:
+        for pais in ranking["paises"]:
+            assert pais["valor"] == round(pais["valor"], 4)
+
+
 # ── Comparaciones temporales ────────────────────────────────────────
 
 
@@ -70,6 +100,13 @@ def test_evolucion_pobreza_vs_internet(service):
     assert len(resultados) > 0
     for r in resultados:
         assert set(r.keys()) == {"anio", "pobreza", "internet"}
+    # Un solo punto por año y solo el indicador de hogares (no "personas").
+    anios = [r["anio"] for r in resultados]
+    assert len(anios) == len(set(anios))
+    hogares = service._repo.tic_series
+    hogares = hogares[(hogares["indicador"].str.startswith("Hogares con acceso a internet")) & (hogares["area"] == "Total")]
+    esperado = dict(zip(hogares["anio"], hogares["valor"]))
+    assert all(r["internet"] == esperado[r["anio"]] for r in resultados)
 
 
 def test_evolucion_empleo_vs_internet(service):
@@ -78,6 +115,8 @@ def test_evolucion_empleo_vs_internet(service):
     assert len(resultados) > 0
     for r in resultados:
         assert set(r.keys()) == {"anio", "empleo_adecuado", "internet"}
+    anios = [r["anio"] for r in resultados]
+    assert len(anios) == len(set(anios))
 
 
 # ── Tendencias (Pasado) ──────────────────────────────────────────────
