@@ -1,0 +1,271 @@
+{
+  "fuente_url": "https://www.censoecuador.gob.ec/wp-content/uploads/2023/12/03_2022_CPV_TIC.xlsx",
+  "pagina_resultados": "https://www.censoecuador.gob.ec/resultados-censo/",
+  "fecha_descarga": "2026-11-08",
+  "archivo": "data/raw/censo_2022/03_2022_CPV_TIC.xlsx",
+  "sha256": "ecd5e6d33e688f9865e80a919dae806ae19b583d4a27d37f62ec27fd888a1e89",
+  "hojas_usadas": {
+    "3": "provincia x area, filas Excel 13+, columna J/K = Internet fijo Si/No",
+    "3.1": "canton x area, filas Excel 13+, columna K/L = Internet fijo Si/No"
+  },
+  "indicador": "% hogares con internet = Si/(Si+No), columna 'Internet fijo' del tabulado",
+  "n_provincias": 24,
+  "n_cantones": 221,
+  "nacional": {
+    "hogares": 5188827,
+    "con_internet": 3159588,
+    "pct": 60.89,
+    "pct_urbana": 68.8,
+    "pct_rural": 47.08
+  },
+  "chequeos": {
+    "suma_provincias_igual_nacional": true,
+    "suma_cantones_igual_nacional": true
+  },
+  "resumen_comparacion_2022": {
+    "todas": {
+      "n": 24,
+      "mae_pp": 7.71,
+      "sesgo_medio_pp": -2.91,
+      "rmse_pp": 10.52,
+      "max_abs_pp": 30.63,
+      "correlacion_pearson": 0.715
+    },
+    "sin_inestables": {
+      "n": 24,
+      "mae_pp": 7.71,
+      "sesgo_medio_pp": -2.91,
+      "rmse_pp": 10.52,
+      "max_abs_pp": 30.63,
+      "correlacion_pearson": 0.715
+    },
+    "n_inestables_2022": 0,
+    "mayor_diferencia": {
+      "provincia": "Pastaza",
+      "dif_pp": -30.63
+    },
+    "sin_foco": {
+      "n": 21,
+      "mae_pp": 6.24,
+      "sesgo_medio_pp": -1.28,
+      "rmse_pp": 8.08,
+      "max_abs_pp": 18.45,
+      "correlacion_pearson": 0.787
+    },
+    "foco_inestables": {
+      "n": 4,
+      "dist_media_censo_a_encuesta_pp": 27.4,
+      "dist_media_censo_a_sin_sector_pp": 6.06,
+      "mas_cercano_a_sin_sector": 4,
+      "filas": [
+        {
+          "provincia": "Pastaza",
+          "anio": 2024,
+          "censo_2022_pct": 53.71,
+          "encuesta_pct": 19.83,
+          "valor_sin_sector_mayor": 65.44,
+          "dist_censo_a_encuesta_pp": 33.88,
+          "dist_censo_a_sin_sector_pp": 11.73
+        },
+        {
+          "provincia": "Pastaza",
+          "anio": 2025,
+          "censo_2022_pct": 53.71,
+          "encuesta_pct": 20.29,
+          "valor_sin_sector_mayor": 52.82,
+          "dist_censo_a_encuesta_pp": 33.42,
+          "dist_censo_a_sin_sector_pp": 0.89
+        },
+        {
+          "provincia": "Napo",
+          "anio": 2024,
+          "censo_2022_pct": 47.28,
+          "encuesta_pct": 20.42,
+          "valor_sin_sector_mayor": 51.36,
+          "dist_censo_a_encuesta_pp": 26.86,
+          "dist_censo_a_sin_sector_pp": 4.08
+        },
+        {
+          "provincia": "Morona Santiago",
+          "anio": 2023,
+          "censo_2022_pct": 43.63,
+          "encuesta_pct": 28.19,
+          "valor_sin_sector_mayor": 51.16,
+          "dist_censo_a_encuesta_pp": 15.44,
+          "dist_censo_a_sin_sector_pp": 7.53
+        }
+      ]
+    }
+  },
+  "foco_pastaza_napo_morona": [
+    {
+      "provincia": "Pastaza",
+      "anio": 2022,
+      "censo_2022_pct": 53.71,
+      "encuesta_pct": 23.08,
+      "valor_sin_sector_mayor": 31.17,
+      "peso_max_sector_pct": 25.9,
+      "n_muestra": 162,
+      "inestable": false,
+      "dist_censo_a_encuesta_pp": 30.63,
+      "dist_censo_a_sin_sector_pp": 22.54
+    },
+    {
+      "provincia": "Pastaza",
+      "anio": 2023,
+      "censo_2022_pct": 53.71,
+      "encuesta_pct": 51.95,
+      "valor_sin_sector_mayor": 37.53,
+      "peso_max_sector_pct": 23.1,
+      "n_muestra": 150,
+      "inestable": false,
+      "dist_censo_a_encuesta_pp": 1.76,
+      "dist_censo_a_sin_sector_pp": 16.18
+    },
+    {
+      "provincia": "Pastaza",
+      "anio": 2024,
+      "censo_2022_pct": 53.71,
+      "encuesta_pct": 19.83,
+      "valor_sin_sector_mayor": 65.44,
+      "peso_max_sector_pct": 69.7,
+      "n_muestra": 161,
+      "inestable": true,
+      "dist_censo_a_encuesta_pp": 33.88,
+      "dist_censo_a_sin_sector_pp": 11.73
+    },
+    {
+      "provincia": "Pastaza",
+      "anio": 2025,
+      "censo_2022_pct": 53.71,
+      "encuesta_pct": 20.29,
+      "valor_sin_sector_mayor": 52.82,
+      "peso_max_sector_pct": 61.6,
+      "n_muestra": 158,
+      "inestable": true,
+      "dist_censo_a_encuesta_pp": 33.42,
+      "dist_censo_a_sin_sector_pp": 0.89
+    },
+    {
+      "provincia": "Napo",
+      "anio": 2022,
+      "censo_2022_pct": 47.28,
+      "encuesta_pct": 29.43,
+      "valor_sin_sector_mayor": 42.94,
+      "peso_max_sector_pct": 31.5,
+      "n_muestra": 135,
+      "inestable": false,
+      "dist_censo_a_encuesta_pp": 17.85,
+      "dist_censo_a_sin_sector_pp": 4.34
+    },
+    {
+      "provincia": "Napo",
+      "anio": 2023,
+      "censo_2022_pct": 47.28,
+      "encuesta_pct": 32.95,
+      "valor_sin_sector_mayor": 43.08,
+      "peso_max_sector_pct": 23.5,
+      "n_muestra": 129,
+      "inestable": false,
+      "dist_censo_a_encuesta_pp": 14.33,
+      "dist_censo_a_sin_sector_pp": 4.2
+    },
+    {
+      "provincia": "Napo",
+      "anio": 2024,
+      "censo_2022_pct": 47.28,
+      "encuesta_pct": 20.42,
+      "valor_sin_sector_mayor": 51.36,
+      "peso_max_sector_pct": 60.2,
+      "n_muestra": 137,
+      "inestable": true,
+      "dist_censo_a_encuesta_pp": 26.86,
+      "dist_censo_a_sin_sector_pp": 4.08
+    },
+    {
+      "provincia": "Napo",
+      "anio": 2025,
+      "censo_2022_pct": 47.28,
+      "encuesta_pct": 55.4,
+      "valor_sin_sector_mayor": 54.43,
+      "peso_max_sector_pct": 17.4,
+      "n_muestra": 131,
+      "inestable": false,
+      "dist_censo_a_encuesta_pp": 8.12,
+      "dist_censo_a_sin_sector_pp": 7.15
+    },
+    {
+      "provincia": "Morona Santiago",
+      "anio": 2022,
+      "censo_2022_pct": 43.63,
+      "encuesta_pct": 49.18,
+      "valor_sin_sector_mayor": 45.5,
+      "peso_max_sector_pct": 31.6,
+      "n_muestra": 111,
+      "inestable": false,
+      "dist_censo_a_encuesta_pp": 5.55,
+      "dist_censo_a_sin_sector_pp": 1.87
+    },
+    {
+      "provincia": "Morona Santiago",
+      "anio": 2023,
+      "censo_2022_pct": 43.63,
+      "encuesta_pct": 28.19,
+      "valor_sin_sector_mayor": 51.16,
+      "peso_max_sector_pct": 44.9,
+      "n_muestra": 104,
+      "inestable": true,
+      "dist_censo_a_encuesta_pp": 15.44,
+      "dist_censo_a_sin_sector_pp": 7.53
+    },
+    {
+      "provincia": "Morona Santiago",
+      "anio": 2024,
+      "censo_2022_pct": 43.63,
+      "encuesta_pct": 34.56,
+      "valor_sin_sector_mayor": 44.25,
+      "peso_max_sector_pct": 21.9,
+      "n_muestra": 110,
+      "inestable": false,
+      "dist_censo_a_encuesta_pp": 9.07,
+      "dist_censo_a_sin_sector_pp": 0.62
+    },
+    {
+      "provincia": "Morona Santiago",
+      "anio": 2025,
+      "censo_2022_pct": 43.63,
+      "encuesta_pct": 61.8,
+      "valor_sin_sector_mayor": 59.48,
+      "peso_max_sector_pct": 19.4,
+      "n_muestra": 94,
+      "inestable": false,
+      "dist_censo_a_encuesta_pp": 18.17,
+      "dist_censo_a_sin_sector_pp": 15.85
+    }
+  ],
+  "manabi": {
+    "provincia_pct": 47.37,
+    "cantones": [
+      {
+        "canton": "Manta",
+        "hogares_total": 80868.0,
+        "pct_internet_total": 64.95,
+        "pct_internet_urbana": 66.56,
+        "pct_internet_rural": 33.12
+      },
+      {
+        "canton": "Portoviejo",
+        "hogares_total": 96613.0,
+        "pct_internet_total": 58.21,
+        "pct_internet_urbana": 62.08,
+        "pct_internet_rural": 46.09
+      }
+    ],
+    "n_cantones_manabi": 22
+  },
+  "caveats": [
+    "Censo: nov-2022 a 2023; ENEMDU-TIC: jul-2022.",
+    "Censo reporta 'Internet fijo' en el hogar; ENEMDU 'acceso a internet' (puede incluir otras formas).",
+    "No hay estimaciones inestables en 2022; la comparacion con 2023-2025 es de nivel, no de punto."
+  ]
+}
