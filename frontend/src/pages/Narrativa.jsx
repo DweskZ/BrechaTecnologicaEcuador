@@ -47,7 +47,7 @@ export default function Narrativa() {
   const catchUp = gapLast ? gapRows.find((r) => r.Urbana >= gapLast.Rural) : null;
 
   return (
-    <div className="page-enter">
+    <div>
       <header className="page-head">
         <div className="kicker">{t("home_kicker", { year: last?.anio ?? "" })}</div>
         {tic.error ? (

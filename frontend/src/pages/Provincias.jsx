@@ -18,7 +18,7 @@ import { useTranslation } from "../i18n/useTranslation";
 
 export default function Provincias() {
   const [anio, setAnio] = useState(null);
-  const { data, loading, error } = useApi(() => api.brechaProvincia(anio), [anio]);
+  const { data, loading, refreshing, error } = useApi(() => api.brechaProvincia(anio), [anio]);
 
   return (
     <div>
@@ -29,12 +29,16 @@ export default function Provincias() {
       />
       {loading && <Loading />}
       {error && <ErrorMsg message={error} />}
-      {data && !loading && !error && <Contenido data={data} setAnio={setAnio} />}
+      {data && !loading && !error && (
+        <div className="refreshable" data-refreshing={refreshing || undefined} aria-busy={refreshing}>
+          <Contenido data={data} anio={anio} setAnio={setAnio} />
+        </div>
+      )}
     </div>
   );
 }
 
-function Contenido({ data, setAnio }) {
+function Contenido({ data, anio, setAnio }) {
   const { text } = useTranslation();
   const { provincias, resumen, nacional, anios_disponibles, anio: anioActual, indicador } = data;
   const valores = provincias.map((p) => p.total);
@@ -57,7 +61,7 @@ function Contenido({ data, setAnio }) {
         </p>
         <SegmentedControl
           items={anios_disponibles.map((y) => ({ id: y, label: String(y) }))}
-          value={anioActual}
+          value={anio ?? anioActual}
           onChange={setAnio}
           ariaLabel={text("Año de la encuesta")}
         />

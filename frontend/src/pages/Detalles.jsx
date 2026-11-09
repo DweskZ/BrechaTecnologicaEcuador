@@ -33,7 +33,7 @@ export default function Detalles() {
   const models = buildModels({ tic, porc, pobreza, empleo, t });
 
   return (
-    <div className="page-enter">
+    <div>
       <PageHeader kicker={t("details_kicker")} title={t("details_title")} subtitle={t("details_dek")} />
       <p style={{ textAlign: "center", marginTop: -8, marginBottom: 8 }}>
         <Link to="/" className="link-cta"><BookOpen size={15} aria-hidden="true" /> {t("back_to_story")}</Link>

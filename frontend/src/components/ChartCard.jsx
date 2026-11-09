@@ -11,7 +11,7 @@ export default function ChartCard({ id, eyebrow, title, description, preview, lo
       <span className="eyebrow blk">{text(eyebrow)}</span>
       <span className="blk" style={{ fontSize: 18, fontWeight: 800, color: "var(--ec-headline)", marginTop: 6, letterSpacing: "-0.01em", lineHeight: 1.25 }}>{text(title)}</span>
       {loading ? (
-        <span className="blk" style={{ marginTop: 14 }}><Skeleton height={90} /></span>
+        <span className="blk" style={{ marginTop: 14 }}><Skeleton height={140} /></span>
       ) : error ? (
         <span className="blk warning" style={{ marginTop: 12 }}>{t("load_failed")}: {text(error)}</span>
       ) : (

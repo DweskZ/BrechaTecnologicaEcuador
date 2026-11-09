@@ -30,7 +30,9 @@ export default function Masthead({ section }) {
         <span>ULEAM · Manta</span>
         <span className={`fresh fresh-${state}`} role="status">
           <i className="fresh-dot" aria-hidden="true" />
-          {state === "offline" ? t("api_offline") : periodo ? t("data_as_of", { date: monthYear(periodo, language) }) : t("loading")}
+          {state === "offline" ? t("api_offline") : periodo ? t("data_as_of", { date: monthYear(periodo, language) }) : (
+            <><span className="skeleton fresh-skel" aria-hidden="true" /><span className="sr-only">{t("loading")}</span></>
+          )}
           <span className="sr-only">{state === "online" ? ` · ${t("api_online")}` : ""}</span>
         </span>
       </div>

@@ -81,7 +81,7 @@ export default function Correlaciones() {
       </div>
 
       {corr.loading ? <Loading /> : corr.error ? <ErrorMsg message={corr.error} /> : (
-        <div className="analysis-two-column">
+        <div className="analysis-two-column refreshable" data-refreshing={corr.refreshing || undefined} aria-busy={corr.refreshing}>
           <Card title={`${text(INDICATOR_LABELS[varX])} vs ${text(INDICATOR_LABELS[varY])}`}>
             <ChartNote>
               Cada punto es un año (su tamaño indica cuál); si los puntos se alinean en diagonal, las dos variables se relacionan. Mira el panel derecho para la fuerza y significancia.

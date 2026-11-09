@@ -124,6 +124,7 @@ export default function EcuadorMap({ valueByCode, colorFor, hatchFor, labelFor, 
           tabIndex={0}
           aria-label={labelFor(text(p.name), datos)}
           aria-pressed={onSelect ? isSelected : undefined}
+          className="map-province"
           style={{ cursor: onSelect ? "pointer" : "default", outlineOffset: 1 }}
           onMouseEnter={() => setHover(p.code)}
           onMouseMove={placeAt}

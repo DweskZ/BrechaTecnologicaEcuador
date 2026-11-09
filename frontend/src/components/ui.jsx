@@ -1,9 +1,9 @@
 import { Link, useLocation } from "react-router-dom";
 import { Children, cloneElement, createContext, isValidElement, useContext, useEffect, useId, useState } from "react";
-import { flushSync } from "react-dom";
-import { ResponsiveContainer as RechartsResponsiveContainer } from "recharts";
 import { Maximize2, Minimize2, Link2, Download, Check } from "lucide-react";
 import Reveal from "./Reveal";
+import ChartFrame from "./ChartFrame";
+import { withViewTransition } from "../hooks/viewTransition";
 import { useInView } from "../hooks/useInView";
 import { useCountUp } from "../hooks/useCountUp";
 import { colors, font } from "../theme";
@@ -75,7 +75,7 @@ export function ResponsiveContainer({ children, height, ...props }) {
   const scale = useContext(FigureScaleContext);
   const visual = isValidElement(children) ? cloneElement(children, { accessibilityLayer: false }) : children;
   const h = typeof height === "number" ? Math.round(height * scale) : height;
-  return <div aria-hidden="true"><RechartsResponsiveContainer {...props} height={h}>{visual}</RechartsResponsiveContainer></div>;
+  return <div aria-hidden="true"><ChartFrame {...props} height={h}>{visual}</ChartFrame></div>;
 }
 
 // APA-style footnote: "Nota. Fuente: ... · Periodo: ..."
@@ -145,17 +145,6 @@ export function SelectControl({ label, value, onChange, children, style = {} }) 
   );
 }
 
-// Morph a figure to its new size with the View Transitions API when available
-// (unique names per figure via useId; skipped under reduced motion).
-function withViewTransition(update) {
-  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  if (!reduce && document.startViewTransition) {
-    document.startViewTransition(() => flushSync(update));
-  } else {
-    update();
-  }
-}
-
 // Figure/table block: red small-caps "Figura N" label (CSS counter), bold title, content,
 // and an "Ampliar" toggle that makes the block span the full grid and enlarges its charts.
 export function Card({ title, children, style = {}, kind = "figure", expandable = true, endpoint }) {
@@ -167,6 +156,7 @@ export function Card({ title, children, style = {}, kind = "figure", expandable 
   const slug = title ? String(title).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) : undefined;
   const chartDataSets = collectChartData(children);
   const titled = Boolean(title);
+  const revealHeight = Math.round((findChartHeight(children) ?? 260) * (wide ? EXPANDED_SCALE : 1));
   const canExpand = titled && expandable;
   const toggleWide = (next) => withViewTransition(() => setWide(typeof next === "boolean" ? next : !wide));
   useEffect(() => {
@@ -211,7 +201,7 @@ export function Card({ title, children, style = {}, kind = "figure", expandable 
             )}
           </div>
         )}
-        {chartDataSets.length > 0 ? <div key={wide ? "wide" : "normal"} className="fig-body"><Reveal minHeight={260}>{children}</Reveal></div> : children}
+        {chartDataSets.length > 0 ? <div key={wide ? "wide" : "normal"} className="fig-body"><Reveal minHeight={revealHeight}>{children}</Reveal></div> : children}
         {chartDataSets.map((data, index) => (
           <ChartDataTable key={index} data={data} caption={title ? `${text("Datos de")}: ${text(title)}` : text("Datos del gráfico")} />
         ))}
@@ -224,7 +214,7 @@ export function Skeleton({ height = 16, width = "100%", style = {} }) {
   return <div className="skeleton" aria-hidden="true" style={{ height, width, ...style }} />;
 }
 
-export function Loading({ height = 220 }) {
+export function Loading({ height = 300 }) {
   const { t } = useTranslation();
   return (
     <div role="status" aria-live="polite" style={{ display: "grid", gap: 12, padding: "8px 0" }}>
@@ -245,6 +235,18 @@ export function ErrorMsg({ message }) {
       {t("error")}: {text(message)}
     </div>
   );
+}
+
+// Height of the first chart inside the figure, so the placeholder reserves the real
+// space and nothing below it shifts when the chart mounts.
+function findChartHeight(children) {
+  let found = null;
+  Children.forEach(children, (child) => {
+    if (found != null || !isValidElement(child)) return;
+    if (child.type === ResponsiveContainer && typeof child.props.height === "number") { found = child.props.height; return; }
+    found = findChartHeight(child.props?.children);
+  });
+  return found;
 }
 
 function collectChartData(children) {

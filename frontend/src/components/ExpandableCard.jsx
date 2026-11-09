@@ -1,17 +1,15 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useTranslation } from "../i18n/useTranslation";
 
 // Card that expands in place to span the full grid width.
 // - The header is a real <button> (aria-expanded / aria-controls) so Enter/Space work natively.
-// - Expanded content is mounted only while open (charts measure correctly) and animated
-//   with a CSS grid-template-rows transition (no JS layout measuring).
+// - Expanded content is mounted only while open (charts measure correctly). The open/close
+//   morph between grid layouts is a View Transition driven by useOpenCard, not CSS height.
 // - `open` is controlled by the parent (URL hash), `onToggle` flips it.
 export default function ExpandableCard({ id, title, summary, open, onToggle, accent, children }) {
   const { t } = useTranslation();
   const triggerRef = useRef(null);
-  const [mounted, setMounted] = useState(open);
-  if (open && !mounted) setMounted(true);
   const panelId = `${id}-panel`;
 
   const collapse = () => {
@@ -43,10 +41,9 @@ export default function ExpandableCard({ id, title, summary, open, onToggle, acc
         aria-label={`${t("card_detail")}: ${title}`}
         data-open={open}
         inert={!open}
-        onTransitionEnd={(e) => { if (e.target === e.currentTarget && !open) setMounted(false); }}
       >
         <div className="xcard-panel-inner">
-          {mounted && (
+          {open && (
             <div className="xcard-body">
               {children}
               <div>

@@ -1,10 +1,10 @@
 import {
-  ComposedChart, Area, Line, XAxis, YAxis, CartesianGrid, ReferenceLine, Tooltip, ResponsiveContainer,
+  ComposedChart, Area, Line, XAxis, YAxis, CartesianGrid, ReferenceLine, Tooltip,
   BarChart, Bar, Cell, LabelList,
 } from "recharts";
+import ChartFrame from "./ChartFrame";
 import { series } from "../theme";
 import { fmt, fmtPct, fmtPp, round1 } from "../services/format";
-import { useReducedMotion } from "../hooks/useReducedMotion";
 import { useTranslation } from "../i18n/useTranslation";
 
 const GRID = { strokeDasharray: "3 3", stroke: "var(--ec-grid)" };
@@ -38,7 +38,6 @@ function GapTooltip({ active, payload, label, labels }) {
 
 // Story chart 1: urban vs rural, the gap shaded, direct labels instead of a legend.
 export function UrbanRuralGapChart({ rows, height = 400 }) {
-  const reduced = useReducedMotion();
   const { t } = useTranslation();
   if (!rows?.length) return null;
   const data = rows
@@ -77,22 +76,22 @@ export function UrbanRuralGapChart({ rows, height = 400 }) {
 
   return (
     <div role="img" aria-label={summary}>
-      <ResponsiveContainer width="100%" height={height}>
+      <ChartFrame width="100%" height={height}>
         <ComposedChart data={data} margin={{ top: 12, right: 112, left: 0, bottom: 4 }}>
           <CartesianGrid {...GRID} />
           <XAxis type="number" dataKey="anio" domain={[first.anio, last.anio]} ticks={ticks.filter((tick) => tick % 2 === first.anio % 2 || tick === last.anio)} tick={TICK} />
           <YAxis domain={[0, 100]} ticks={[0, 20, 40, 60, 80, 100]} tickFormatter={(v) => `${v}%`} tick={TICK} width={46} />
           <Tooltip content={<GapTooltip labels={labels} />} />
-          <Area dataKey="band" type="linear" stroke="none" fill="var(--ec-faint)" fillOpacity={0.2} tooltipType="none" isAnimationActive={!reduced} activeDot={false} />
+          <Area dataKey="band" type="linear" stroke="none" fill="var(--ec-faint)" fillOpacity={0.2} tooltipType="none" activeDot={false} />
           {jump && years.includes(jump.anio) && (
             <ReferenceLine x={jump.anio} stroke="var(--ec-ink)" strokeDasharray="4 4" strokeOpacity={0.7} label={jumpLabel} />
           )}
           <ReferenceLine segment={[{ x: first.anio, y: first.Rural }, { x: first.anio, y: first.Urbana }]} stroke="var(--ec-ink)" strokeWidth={2} label={gapLabel(fmtPp(first.Brecha).replace("+", ""))} />
           <ReferenceLine segment={[{ x: last.anio, y: last.Rural }, { x: last.anio, y: last.Urbana }]} stroke="var(--ec-ink)" strokeWidth={2} label={gapLabel(fmtPp(last.Brecha).replace("+", ""))} />
-          <Line dataKey="Urbana" type="linear" stroke={series.urbano} strokeWidth={3} dot={{ r: 3.5 }} isAnimationActive={!reduced} label={endLabel({ rows: data, dataKey: "Urbana", name: labels.urban, color: series.urbano })} />
-          <Line dataKey="Rural" type="linear" stroke={series.rural} strokeWidth={3} dot={{ r: 3.5 }} isAnimationActive={!reduced} label={endLabel({ rows: data, dataKey: "Rural", name: labels.rural, color: series.rural })} />
+          <Line dataKey="Urbana" type="linear" stroke={series.urbano} strokeWidth={3} dot={{ r: 3.5 }} label={endLabel({ rows: data, dataKey: "Urbana", name: labels.urban, color: series.urbano })} />
+          <Line dataKey="Rural" type="linear" stroke={series.rural} strokeWidth={3} dot={{ r: 3.5 }} label={endLabel({ rows: data, dataKey: "Rural", name: labels.rural, color: series.rural })} />
         </ComposedChart>
-      </ResponsiveContainer>
+      </ChartFrame>
     </div>
   );
 }
@@ -105,23 +104,22 @@ function CategoryLabel({ x, y, payload }) {
 }
 
 export function GroupsBarChart({ items, height }) {
-  const reduced = useReducedMotion();
   const { t, text } = useTranslation();
   if (!items?.length) return null;
   const h = height ?? items.length * 40 + 24;
   const summary = t("groups_chart_summary", { list: items.map((i) => `${text(i.name)} ${fmt(i.valor)} %`).join("; ") });
   return (
     <div role="img" aria-label={summary}>
-      <ResponsiveContainer width="100%" height={h}>
+      <ChartFrame width="100%" height={h}>
         <BarChart data={items} layout="vertical" margin={{ top: 4, right: 52, left: 0, bottom: 4 }} barCategoryGap={6}>
           <XAxis type="number" domain={[0, 100]} hide />
           <YAxis type="category" dataKey="name" width={118} tick={<CategoryLabel />} axisLine={false} tickLine={false} />
-          <Bar dataKey="valor" radius={[0, 2, 2, 0]} isAnimationActive={!reduced} background={{ fill: "var(--ec-control)" }}>
+          <Bar dataKey="valor" radius={[0, 2, 2, 0]} background={{ fill: "var(--ec-control)" }}>
             {items.map((it) => <Cell key={it.name} fill={barColor(it)} />)}
             <LabelList dataKey="valor" position="right" formatter={(v) => fmtPct(v)} style={{ fontSize: 13, fontWeight: 700, fill: "var(--ec-ink)" }} />
           </Bar>
         </BarChart>
-      </ResponsiveContainer>
+      </ChartFrame>
       <div className="legend-row">
         <span><i className="swatch" style={{ background: "var(--ec-chart-red)" }} /> {t("legend_lt60")}</span>
         <span><i className="swatch" style={{ background: "var(--ec-chart-slate)" }} /> {t("legend_60_79")}</span>
@@ -133,7 +131,6 @@ export function GroupsBarChart({ items, height }) {
 }
 
 export function RegionBarChart({ items, height }) {
-  const reduced = useReducedMotion();
   const { t, text } = useTranslation();
   if (!items?.length) return null;
   const h = height ?? items.length * 40 + 24;
@@ -141,16 +138,16 @@ export function RegionBarChart({ items, height }) {
   const summary = t("region_chart_summary", { list: items.map((i) => `${text(i.name)} ${fmt(i.valor)} %`).join("; ") });
   return (
     <div role="img" aria-label={summary}>
-      <ResponsiveContainer width="100%" height={h}>
+      <ChartFrame width="100%" height={h}>
         <BarChart data={items} layout="vertical" margin={{ top: 4, right: 52, left: 0, bottom: 4 }} barCategoryGap={6}>
           <XAxis type="number" domain={[0, 100]} hide />
           <YAxis type="category" dataKey="name" width={118} tick={<CategoryLabel />} axisLine={false} tickLine={false} />
-          <Bar dataKey="valor" radius={[0, 2, 2, 0]} isAnimationActive={!reduced} background={{ fill: "var(--ec-control)" }}>
+          <Bar dataKey="valor" radius={[0, 2, 2, 0]} background={{ fill: "var(--ec-control)" }}>
             {items.map((it) => <Cell key={it.name} fill={fill(it)} stroke={it.reference ? "var(--ec-faint)" : "none"} strokeDasharray={it.reference ? "4 3" : undefined} />)}
             <LabelList dataKey="valor" position="right" formatter={(v) => fmtPct(v)} style={{ fontSize: 13, fontWeight: 700, fill: "var(--ec-ink)" }} />
           </Bar>
         </BarChart>
-      </ResponsiveContainer>
+      </ChartFrame>
     </div>
   );
 }

@@ -24,7 +24,7 @@ export default function KpiExpandable({ def, model, porc, loading, open, onToggl
   if (loading || !firstRow) {
     return (
       <ExpandableCard id={def.id} title={title} accent={def.color} open={false} onToggle={() => {}}
-        summary={<span className="blk"><span className="eyebrow">{title}</span><Skeleton height={44} width="60%" style={{ marginTop: 12 }} /><Skeleton height={14} style={{ marginTop: 14 }} /></span>}>
+        summary={<span className="blk" style={{ minHeight: 196 }}><span className="eyebrow">{title}</span><Skeleton height={44} width="60%" style={{ marginTop: 12 }} /><Skeleton height={14} style={{ marginTop: 14 }} /><Skeleton height={14} width="80%" style={{ marginTop: 10 }} /></span>}>
         {null}
       </ExpandableCard>
     );

@@ -38,7 +38,8 @@ export default function Ticker() {
     return () => { cancelled = true; };
   }, []);
 
-  if (!items?.length) return null;
+  if (items === null) return <div className="ticker ticker-placeholder" aria-hidden="true" />;
+  if (!items.length) return null;
   const row = (suffix) => items.map((it) => {
     const tone = it.delta == null || it.delta === 0 ? "flat" : (it.lowerIsBetter ? it.delta < 0 : it.delta > 0) ? "up" : "down";
     return (

@@ -40,7 +40,9 @@ export default function ModeloIA() {
       {modelo.loading && <Loading />}
       {modelo.error && <ErrorMsg message={modelo.error} />}
       {modelo.data && !modelo.loading && !modelo.error && (
-        <ContenidoModelo data={modelo.data} setAnio={setAnio} />
+        <div className="refreshable" data-refreshing={modelo.refreshing || undefined} aria-busy={modelo.refreshing}>
+          <ContenidoModelo data={modelo.data} anio={anio} setAnio={setAnio} />
+        </div>
       )}
 
       <SectionTitle hint="Regresión logística reentrenada por ola anual">
@@ -64,7 +66,7 @@ export default function ModeloIA() {
   );
 }
 
-function ContenidoModelo({ data, setAnio }) {
+function ContenidoModelo({ data, anio, setAnio }) {
   const { text, formatNumber } = useTranslation();
   const logistica = data.modelos.regresion_logistica;
   const bosque = data.modelos.random_forest;
@@ -80,7 +82,7 @@ function ContenidoModelo({ data, setAnio }) {
         </p>
         <SegmentedControl
           items={data.anios_disponibles.map((y) => ({ id: y, label: String(y) }))}
-          value={data.anio}
+          value={anio ?? data.anio}
           onChange={setAnio}
           ariaLabel={text("Ola de la encuesta")}
         />

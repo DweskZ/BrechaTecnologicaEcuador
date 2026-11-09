@@ -88,7 +88,7 @@ export default function Proyecciones() {
       {pred.loading ? <Loading /> : pred.error ? <ErrorMsg message={pred.error} /> : pred.data?.error ? (
         <ErrorMsg message={pred.data.error} />
       ) : (
-        <div className="analysis-two-column projection-layout">
+        <div className="analysis-two-column projection-layout refreshable" data-refreshing={pred.refreshing || undefined} aria-busy={pred.refreshing}>
           {(() => {
             const ultimoAnio = pred.data.historico[pred.data.historico.length - 1].anio;
             const chartData = buildChartData(pred.data);

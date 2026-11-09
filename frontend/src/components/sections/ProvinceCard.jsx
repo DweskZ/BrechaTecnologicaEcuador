@@ -1,11 +1,11 @@
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, LabelList } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell, LabelList } from "recharts";
+import ChartFrame from "../ChartFrame";
 import { AlertTriangle } from "lucide-react";
 import ChartCard, { Notes } from "../ChartCard";
 import DataTable from "../DataTable";
 import { reliability, reliabilityOf } from "../../theme";
 import { fmt, fmtPct } from "../../services/format";
 import { isUnstable } from "../../services/mapScale";
-import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { useTranslation } from "../../i18n/useTranslation";
 
 function Tick({ x, y, payload, rows }) {
@@ -31,7 +31,6 @@ function buildProvinceRows(data) {
 }
 
 export default function ProvinceCard({ prov, openId, onToggle }) {
-  const reduced = useReducedMotion();
   const { t, text } = useTranslation();
   const rows = buildProvinceRows(prov.data);
   const counts = Object.values(reliability).map((r) => ({ ...r, n: rows.filter((p) => p.rel.key === r.key).length }));
@@ -69,18 +68,18 @@ export default function ProvinceCard({ prov, openId, onToggle }) {
       ))}
 
       <div role="img" aria-label={`${text("Hogares con internet por provincia")}, ${anio}. ${rows.map((r) => `${text(r.provincia)} ${fmt(r.total)} %, ${text(r.rel.label)}`).join("; ")}`}>
-        <ResponsiveContainer width="100%" height={rows.length * 30 + 20}>
+        <ChartFrame width="100%" height={rows.length * 30 + 20}>
           <BarChart data={rows} layout="vertical" margin={{ top: 0, right: 56, left: 0, bottom: 0 }} barCategoryGap={4}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--ec-grid)" horizontal={false} />
             <XAxis type="number" domain={[0, 100]} unit="%" tick={{ fontSize: 12.5, fill: "var(--ec-muted)" }} />
             <YAxis type="category" dataKey="provincia" width={176} tick={<Tick rows={rows} />} interval={0} axisLine={false} tickLine={false} />
             <Tooltip formatter={(v, _n, item) => [`${fmt(v)} % · n = ${item.payload.n_muestra} · ${text(item.payload.rel.label)}`, text("Hogares con internet")]} />
-            <Bar dataKey="total" radius={[0, 2, 2, 0]} isAnimationActive={!reduced}>
+            <Bar dataKey="total" radius={[0, 2, 2, 0]}>
               {rows.map((r) => <Cell key={r.provincia} fill={r.rel.color} fillOpacity={r.flagged ? 0.55 : 1} stroke={r.flagged ? r.rel.color : "none"} strokeDasharray={r.flagged ? "4 3" : undefined} strokeWidth={r.flagged ? 2 : 0} />)}
               <LabelList dataKey="total" position="right" formatter={(v) => fmt(v)} style={{ fontSize: 12.5, fontWeight: 700, fill: "var(--ec-ink)" }} />
             </Bar>
           </BarChart>
-        </ResponsiveContainer>
+        </ChartFrame>
       </div>
 
       <Notes

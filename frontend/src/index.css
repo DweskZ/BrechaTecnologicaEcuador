@@ -183,10 +183,8 @@ h3 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
 ::-webkit-scrollbar-thumb { background: var(--ec-border); border-radius: 5px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--ec-faint); }
 
-/* ---------- Cambio de tema suave ---------- */
-html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
-  transition: background-color 360ms ease, color 360ms ease, border-color 360ms ease, fill 360ms ease, stroke 360ms ease !important;
-}
+/* ---------- Cambio de tema: fundido único del documento (View Transitions) ---------- */
+html[data-vt="theme"]::view-transition-group(root) { animation-duration: 280ms; animation-timing-function: ease; }
 
 /* ---------- Estructura ---------- */
 .app-shell { display: flex; min-height: 100vh; background: var(--ec-bg); }
@@ -266,8 +264,9 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
 .page-head h1 em { font-weight: 700; font-style: italic; }
 .dek { font-family: var(--ff-serif); font-style: italic; font-size: clamp(1.05rem, 1.7vw, 1.25rem); line-height: 1.45; color: var(--ec-muted); max-width: 760px; margin: 0 auto; text-wrap: pretty; }
 
-.page-enter { animation: rise 520ms var(--m-ease) backwards; }
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.page-enter { animation: rise 320ms var(--m-ease) backwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---------- Secciones y figuras ---------- */
 .page-body { counter-reset: fig tab; }
@@ -295,8 +294,11 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
   transition: background-color var(--m-fast) ease, color var(--m-fast) ease, border-color var(--m-fast) ease;
 }
 .fig-expand:hover { background: var(--ec-hover); color: var(--ec-ink); border-color: var(--ec-faint); }
-.fig.is-wide { grid-column: 1 / -1; border-top: 3px solid var(--ec-ink); animation: widen 460ms var(--m-ease) backwards; }
-@keyframes widen { from { opacity: 0.4; transform: scale(0.985); } to { opacity: 1; transform: none; } }
+.fig.is-wide { grid-column: 1 / -1; border-top: 3px solid var(--ec-ink); }
+@supports not (view-transition-name: none) {
+  .fig.is-wide { animation: widen 460ms var(--m-ease) backwards; }
+  @keyframes widen { from { opacity: 0.4; transform: scale(0.985); } to { opacity: 1; transform: none; } }
+}
 
 .analysis-two-column > .fig + .fig, .two-col > .fig + .fig { border-left: 0; }
 @media (min-width: 861px) {
@@ -457,10 +459,9 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
 .xcard-cta svg { transition: transform var(--m-base) var(--m-ease); }
 .xcard.is-open .xcard-cta svg { transform: rotate(180deg); }
 .xcard.is-open { grid-column: 1 / -1; background: var(--ec-surface); border: 1.5px solid var(--ec-ink); border-top: 5px solid var(--accent, var(--ec-ink)); border-radius: 4px; box-shadow: 0 2px 0 var(--ec-ink), 0 24px 60px rgba(0, 0, 0, 0.16); padding: 0 clamp(16px, 2.6vw, 30px); margin-left: calc(-1 * clamp(16px, 2.6vw, 30px)); margin-right: calc(-1 * clamp(16px, 2.6vw, 30px)); }
-.xcard-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--m-base) var(--m-ease), opacity var(--m-base) ease; visibility: hidden; opacity: 0; }
-.xcard-panel[data-open="true"] { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
-.xcard-panel-inner { overflow: hidden; min-height: 0; }
-.xcard-body { padding: 20px 0 26px; border-top: 1px solid var(--ec-border); animation: rise var(--m-base) var(--m-ease) backwards; }
+.xcard-panel-inner { min-width: 0; }
+.xcard-body { padding: 20px 0 26px; border-top: 1px solid var(--ec-border); }
+@supports not (view-transition-name: none) { .xcard-body { animation: rise var(--m-base) var(--m-ease) backwards; } }
 .xcard-body > * + * { margin-top: 22px; }
 .xcard-desc { display: block; font-family: var(--ff-serif); font-size: 1rem; color: var(--ec-text); line-height: 1.5; margin-top: 10px; }
 .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ec-kicker); }
@@ -672,3 +673,52 @@ kbd { font-family: var(--ff-sans); font-size: 0.8em; border: 1px solid var(--ec-
   .fig-body { animation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* ---------- Movimiento: actualizaciones en sitio, estados de carga y paneles ---------- */
+/* Filters keep the previous chart on screen; a short, delayed dim signals the refetch. */
+.refreshable { transition: opacity 140ms ease; }
+.refreshable[data-refreshing] { opacity: 0.62; transition: opacity 200ms ease 160ms; }
+
+/* Reserves the masthead row so the page does not jump when the figures strip arrives. */
+.ticker-placeholder { min-height: 37px; mask-image: none; }
+.fresh-skel { display: inline-block; width: 150px; height: 10px; }
+
+/* Sidebar: labels fade while the rail resizes, instead of popping in and out. */
+.nav-label, .brand-name, .brand-sub, .palette-label-text { overflow: hidden; transition: opacity var(--m-fast) ease, max-width var(--m-base) var(--m-ease), visibility 0s; }
+.nav-label, .palette-label-text { white-space: nowrap; }
+.sidebar-collapsed .nav-label, .sidebar-collapsed .brand-name, .sidebar-collapsed .brand-sub, .sidebar-collapsed .palette-label-text { opacity: 0; max-width: 0; visibility: hidden; transition: opacity var(--m-fast) ease, max-width var(--m-base) var(--m-ease), visibility 0s var(--m-fast); }
+.sidebar-collapsed .brand-sub { max-height: 0; margin: 0; }
+.nav-label, .palette-label-text { max-width: 200px; }
+.brand-name, .brand-sub { max-width: 170px; }
+.sidebar-prefs-wrap { overflow: hidden; max-height: 64px; transition: opacity var(--m-fast) ease, max-height var(--m-base) var(--m-ease), visibility 0s; }
+.sidebar-collapsed .sidebar-prefs-wrap { opacity: 0; max-height: 0; visibility: hidden; transition: opacity var(--m-fast) ease, max-height var(--m-base) var(--m-ease), visibility 0s var(--m-fast); }
+.sidebar-collapsed .palette-trigger kbd { display: none; }
+.sidebar-collapsed .nav-link { gap: 0; }
+
+/* Map: province highlight and pinned state ease in; the tooltip only fades (no travel). */
+.map-province { transition: stroke-width 150ms ease, stroke 150ms ease, fill 320ms ease; }
+.map-tooltip { animation: fade 120ms ease-out backwards; }
+
+/* Command palette: short fade/rise in, matching fade out before unmount. */
+.palette[open] { animation: rise 180ms var(--m-ease) backwards; }
+.palette[open]::backdrop { animation: fade 180ms ease-out backwards; }
+.palette.is-closing { animation: palette-out 130ms ease-in forwards; }
+.palette.is-closing::backdrop { animation: palette-out 130ms ease-in forwards; }
+@keyframes palette-out { to { opacity: 0; } }
+
+/* Hover parity: every interactive control eases with the same 140 ms curve. */
+.palette-trigger, .sim-preset, .sim-reset, .sim-status button, .palette-list li, .link-cta, .fig-tool, .icon-btn, .language-button, .seg-btn, .field-select {
+  transition-property: background-color, color, border-color, box-shadow, gap;
+  transition-duration: var(--m-fast);
+  transition-timing-function: ease;
+}
+
+/* Cards unfold from their top-left corner: the new layout is revealed at its real size
+   (no stretched, ghosted snapshot of the old one) while the old one fades out. */
+::view-transition-group(.xcard) { overflow: clip; animation-duration: 340ms; animation-timing-function: var(--m-ease); }
+::view-transition-old(.xcard), ::view-transition-new(.xcard) { width: 100%; height: 100%; object-fit: none; object-position: left top; }
+::view-transition-old(.xcard) { animation-duration: 160ms; }
+
+/* Collapsed rail: logo above the expand button so the toggle never gets clipped. */
+.sidebar-collapsed .brand-row { flex-direction: column; align-items: center; gap: 0; }
+.sidebar-collapsed .icon-btn.sidebar-toggle { margin: 10px 0 0; }

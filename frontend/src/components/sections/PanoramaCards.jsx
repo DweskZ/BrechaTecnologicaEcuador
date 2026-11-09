@@ -1,4 +1,5 @@
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
+import ChartFrame from "../ChartFrame";
 import ChartCard, { Notes } from "../ChartCard";
 import TrendChart from "../TrendChart";
 import DataTable from "../DataTable";
@@ -7,7 +8,6 @@ import { UrbanRuralGapChart } from "../storyCharts";
 import { chart as PALETTE, series } from "../../theme";
 import { KEYS, seriesByArea, norm, longPeriod } from "../../services/ticData";
 import { fmt, fmtPp, round1 } from "../../services/format";
-import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { useTranslation } from "../../i18n/useTranslation";
 
 const SHORT = {
@@ -78,7 +78,6 @@ export function BrechaTerritorialCard({ tic, openId, onToggle }) {
 const cleanName = (s) => s.replace(/\s*\(.*/, "").replace(/\*/g, "").replace(/(?<=[a-zé])[a-c]$/, "").trim();
 
 export function QuintilCard({ quintil, openId, onToggle }) {
-  const reduced = useReducedMotion();
   const { t, text } = useTranslation();
   const rows = (quintil.data || [])
     .filter((d) => !norm(d.indicador).includes("analfab"))
@@ -93,17 +92,17 @@ export function QuintilCard({ quintil, openId, onToggle }) {
       loading={quintil.loading} error={quintil.error} open={openId === "brecha-quintil"} onToggle={() => onToggle("brecha-quintil")} color={series.quintilBajo}
     >
       <div role="img" aria-label={`${text("Acceso tecnológico por quintil")}, ${periodo}. ${rows.map((r) => `${text(r.name)}: Q1 ${fmt(r["Quintil 1"])}, Q5 ${fmt(r["Quintil 5"])}`).join("; ")}`}>
-        <ResponsiveContainer width="100%" height={Math.max(300, rows.length * 70)}>
+        <ChartFrame width="100%" height={Math.max(300, rows.length * 70)}>
           <BarChart data={rows} layout="vertical" margin={{ left: 0, right: 24 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--ec-grid)" />
             <XAxis type="number" domain={[0, 100]} unit="%" tick={TICK} />
             <YAxis type="category" dataKey="name" width={150} tick={{ fontSize: 12.5, fill: "var(--ec-text)" }} tickFormatter={(v) => text(v)} />
             <Tooltip formatter={(v) => `${fmt(v)} %`} />
             <Legend wrapperStyle={{ fontSize: 13 }} formatter={(v) => text(v)} />
-            <Bar dataKey="Quintil 1" fill={series.quintilBajo} radius={[0, 2, 2, 0]} isAnimationActive={!reduced} />
-            <Bar dataKey="Quintil 5" fill={series.quintilAlto} radius={[0, 2, 2, 0]} isAnimationActive={!reduced} />
+            <Bar dataKey="Quintil 1" fill={series.quintilBajo} radius={[0, 2, 2, 0]} />
+            <Bar dataKey="Quintil 5" fill={series.quintilAlto} radius={[0, 2, 2, 0]} />
           </BarChart>
-        </ResponsiveContainer>
+        </ChartFrame>
       </div>
       <Notes
         method="Los hogares se ordenan por ingreso y se dividen en cinco grupos iguales. El Quintil 1 es el 20 % más pobre; el Quintil 5, el 20 % más rico. La razón Q5/Q1 indica cuántas veces mayor es el acceso del grupo rico."
