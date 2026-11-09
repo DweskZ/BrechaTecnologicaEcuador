@@ -1,0 +1,23 @@
+{
+  "fecha_consulta": "2026-11-09",
+  "api": "https://api-cepalstat.cepal.org/cepalstat/api/v1/indicator/{id}/data?lang=es&format=json&in=1",
+  "indicadores": {
+    "4891": {
+      "nombre": "Hogares con acceso a Internet (banda ancha fija y/o móvil)  por zona geográfica como porcentaje del total de hogares en cada zona, países seleccionados América Latina y el Caribe.",
+      "last_update": "May 15 2025  4:46PM",
+      "unidad": "Porcentaje sobre el total de hogares en cada zona",
+      "fuentes": [
+        "Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG)."
+      ]
+    },
+    "4052": {
+      "nombre": "Hogares con acceso a Internet (banda ancha fija y/o móvil) por quintil de Ingreso como porcentaje del total de hogares en cada quintil.",
+      "last_update": "May 14 2025  6:03PM",
+      "unidad": "Porcentaje",
+      "fuentes": [
+        "Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG)."
+      ]
+    }
+  },
+  "filas": 844
+}

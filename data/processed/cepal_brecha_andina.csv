@@ -1,0 +1,845 @@
+indicador_id,pais,iso3,anio,desagregacion,valor,fuente
+4052,América Latina y el Caribe,LAC,2001,Quintil 1 (Menores ingresos),0.4337965,
+4052,América Latina y el Caribe,LAC,2002,Quintil 1 (Menores ingresos),0.4483636,
+4052,América Latina y el Caribe,LAC,2003,Quintil 1 (Menores ingresos),0.760899,
+4052,América Latina y el Caribe,LAC,2004,Quintil 1 (Menores ingresos),0.4977927,
+4052,América Latina y el Caribe,LAC,2005,Quintil 1 (Menores ingresos),0.6556295,
+4052,América Latina y el Caribe,LAC,2006,Quintil 1 (Menores ingresos),0.896286,
+4052,América Latina y el Caribe,LAC,2007,Quintil 1 (Menores ingresos),1.778038,
+4052,América Latina y el Caribe,LAC,2008,Quintil 1 (Menores ingresos),2.0036584,
+4052,América Latina y el Caribe,LAC,2009,Quintil 1 (Menores ingresos),3.4818933,
+4052,América Latina y el Caribe,LAC,2010,Quintil 1 (Menores ingresos),1.8361523,
+4052,América Latina y el Caribe,LAC,2011,Quintil 1 (Menores ingresos),8.1764246,
+4052,América Latina y el Caribe,LAC,2012,Quintil 1 (Menores ingresos),8.8151163,
+4052,América Latina y el Caribe,LAC,2013,Quintil 1 (Menores ingresos),12.771876,
+4052,América Latina y el Caribe,LAC,2014,Quintil 1 (Menores ingresos),10.728148,
+4052,América Latina y el Caribe,LAC,2015,Quintil 1 (Menores ingresos),13.920487,
+4052,América Latina y el Caribe,LAC,2016,Quintil 1 (Menores ingresos),32.583588,
+4052,América Latina y el Caribe,LAC,2017,Quintil 1 (Menores ingresos),41.130577,
+4052,América Latina y el Caribe,LAC,2018,Quintil 1 (Menores ingresos),36.063646,
+4052,América Latina y el Caribe,LAC,2019,Quintil 1 (Menores ingresos),48.422212,
+4052,América Latina y el Caribe,LAC,2020,Quintil 1 (Menores ingresos),32.014119,
+4052,América Latina y el Caribe,LAC,2021,Quintil 1 (Menores ingresos),38.787064,
+4052,América Latina y el Caribe,LAC,2022,Quintil 1 (Menores ingresos),51.34499,
+4052,América Latina y el Caribe,LAC,2001,Quintil 2,0.472245282,
+4052,América Latina y el Caribe,LAC,2002,Quintil 2,0.5021842,
+4052,América Latina y el Caribe,LAC,2003,Quintil 2,0.910497,
+4052,América Latina y el Caribe,LAC,2004,Quintil 2,0.9089929,
+4052,América Latina y el Caribe,LAC,2005,Quintil 2,1.1168686,
+4052,América Latina y el Caribe,LAC,2006,Quintil 2,1.896279,
+4052,América Latina y el Caribe,LAC,2007,Quintil 2,3.417626,
+4052,América Latina y el Caribe,LAC,2008,Quintil 2,4.7296604,
+4052,América Latina y el Caribe,LAC,2009,Quintil 2,7.6187399,
+4052,América Latina y el Caribe,LAC,2010,Quintil 2,4.1304818,
+4052,América Latina y el Caribe,LAC,2011,Quintil 2,16.015738,
+4052,América Latina y el Caribe,LAC,2012,Quintil 2,17.017353,
+4052,América Latina y el Caribe,LAC,2013,Quintil 2,22.671656,
+4052,América Latina y el Caribe,LAC,2014,Quintil 2,20.498687,
+4052,América Latina y el Caribe,LAC,2015,Quintil 2,24.753507,
+4052,América Latina y el Caribe,LAC,2016,Quintil 2,45.510799,
+4052,América Latina y el Caribe,LAC,2017,Quintil 2,54.183222,
+4052,América Latina y el Caribe,LAC,2018,Quintil 2,48.880227,
+4052,América Latina y el Caribe,LAC,2019,Quintil 2,61.483048,
+4052,América Latina y el Caribe,LAC,2020,Quintil 2,41.724762,
+4052,América Latina y el Caribe,LAC,2021,Quintil 2,48.828691,
+4052,América Latina y el Caribe,LAC,2022,Quintil 2,64.491745,
+4052,América Latina y el Caribe,LAC,2001,Quintil 3,1.02216046,
+4052,América Latina y el Caribe,LAC,2002,Quintil 3,1.4307251,
+4052,América Latina y el Caribe,LAC,2003,Quintil 3,2.414739,
+4052,América Latina y el Caribe,LAC,2004,Quintil 3,2.4499178,
+4052,América Latina y el Caribe,LAC,2005,Quintil 3,3.2918235,
+4052,América Latina y el Caribe,LAC,2006,Quintil 3,5.113416,
+4052,América Latina y el Caribe,LAC,2007,Quintil 3,9.097458,
+4052,América Latina y el Caribe,LAC,2008,Quintil 3,9.1806722,
+4052,América Latina y el Caribe,LAC,2009,Quintil 3,13.544041,
+4052,América Latina y el Caribe,LAC,2010,Quintil 3,9.5370205,
+4052,América Latina y el Caribe,LAC,2011,Quintil 3,23.075978,
+4052,América Latina y el Caribe,LAC,2012,Quintil 3,24.166243,
+4052,América Latina y el Caribe,LAC,2013,Quintil 3,30.254239,
+4052,América Latina y el Caribe,LAC,2014,Quintil 3,27.172524,
+4052,América Latina y el Caribe,LAC,2015,Quintil 3,30.412703,
+4052,América Latina y el Caribe,LAC,2016,Quintil 3,54.23776,
+4052,América Latina y el Caribe,LAC,2017,Quintil 3,61.812943,
+4052,América Latina y el Caribe,LAC,2018,Quintil 3,56.931412,
+4052,América Latina y el Caribe,LAC,2019,Quintil 3,62.583604,
+4052,América Latina y el Caribe,LAC,2020,Quintil 3,52.015725,
+4052,América Latina y el Caribe,LAC,2021,Quintil 3,57.258758,
+4052,América Latina y el Caribe,LAC,2022,Quintil 3,67.381727,
+4052,América Latina y el Caribe,LAC,2001,Quintil 4,4.170149601,
+4052,América Latina y el Caribe,LAC,2002,Quintil 4,5.2097745,
+4052,América Latina y el Caribe,LAC,2003,Quintil 4,7.574612,
+4052,América Latina y el Caribe,LAC,2004,Quintil 4,6.6046706,
+4052,América Latina y el Caribe,LAC,2005,Quintil 4,8.9575928,
+4052,América Latina y el Caribe,LAC,2006,Quintil 4,11.04876,
+4052,América Latina y el Caribe,LAC,2007,Quintil 4,16.47124,
+4052,América Latina y el Caribe,LAC,2008,Quintil 4,18.696099,
+4052,América Latina y el Caribe,LAC,2009,Quintil 4,25.32038,
+4052,América Latina y el Caribe,LAC,2010,Quintil 4,19.343846,
+4052,América Latina y el Caribe,LAC,2011,Quintil 4,36.887539,
+4052,América Latina y el Caribe,LAC,2012,Quintil 4,38.469431,
+4052,América Latina y el Caribe,LAC,2013,Quintil 4,44.459614,
+4052,América Latina y el Caribe,LAC,2014,Quintil 4,41.78627,
+4052,América Latina y el Caribe,LAC,2015,Quintil 4,45.034494,
+4052,América Latina y el Caribe,LAC,2016,Quintil 4,56.379141,
+4052,América Latina y el Caribe,LAC,2017,Quintil 4,62.004261,
+4052,América Latina y el Caribe,LAC,2018,Quintil 4,61.311307,
+4052,América Latina y el Caribe,LAC,2019,Quintil 4,74.007665,
+4052,América Latina y el Caribe,LAC,2020,Quintil 4,60.671158,
+4052,América Latina y el Caribe,LAC,2021,Quintil 4,66.803097,
+4052,América Latina y el Caribe,LAC,2022,Quintil 4,76.953311,
+4052,América Latina y el Caribe,LAC,2001,Quintil 5 (Mayores ingresos),24.87340124,
+4052,América Latina y el Caribe,LAC,2002,Quintil 5 (Mayores ingresos),25.392384,
+4052,América Latina y el Caribe,LAC,2003,Quintil 5 (Mayores ingresos),31.3267,
+4052,América Latina y el Caribe,LAC,2004,Quintil 5 (Mayores ingresos),29.104898,
+4052,América Latina y el Caribe,LAC,2005,Quintil 5 (Mayores ingresos),33.393662,
+4052,América Latina y el Caribe,LAC,2006,Quintil 5 (Mayores ingresos),35.885,
+4052,América Latina y el Caribe,LAC,2007,Quintil 5 (Mayores ingresos),43.55987,
+4052,América Latina y el Caribe,LAC,2008,Quintil 5 (Mayores ingresos),42.85076,
+4052,América Latina y el Caribe,LAC,2009,Quintil 5 (Mayores ingresos),49.436348,
+4052,América Latina y el Caribe,LAC,2010,Quintil 5 (Mayores ingresos),42.390166,
+4052,América Latina y el Caribe,LAC,2011,Quintil 5 (Mayores ingresos),59.587582,
+4052,América Latina y el Caribe,LAC,2012,Quintil 5 (Mayores ingresos),59.408525,
+4052,América Latina y el Caribe,LAC,2013,Quintil 5 (Mayores ingresos),63.953934,
+4052,América Latina y el Caribe,LAC,2014,Quintil 5 (Mayores ingresos),62.152204,
+4052,América Latina y el Caribe,LAC,2015,Quintil 5 (Mayores ingresos),65.061492,
+4052,América Latina y el Caribe,LAC,2016,Quintil 5 (Mayores ingresos),74.806384,
+4052,América Latina y el Caribe,LAC,2017,Quintil 5 (Mayores ingresos),78.657982,
+4052,América Latina y el Caribe,LAC,2018,Quintil 5 (Mayores ingresos),77.126902,
+4052,América Latina y el Caribe,LAC,2019,Quintil 5 (Mayores ingresos),83.428453,
+4052,América Latina y el Caribe,LAC,2020,Quintil 5 (Mayores ingresos),75.290026,
+4052,América Latina y el Caribe,LAC,2021,Quintil 5 (Mayores ingresos),79.263123,
+4052,América Latina y el Caribe,LAC,2022,Quintil 5 (Mayores ingresos),85.476008,
+4052,América Latina y el Caribe,LAC,2001,Total,7.416241252,
+4052,América Latina y el Caribe,LAC,2002,Total,7.8732723,
+4052,América Latina y el Caribe,LAC,2003,Total,10.18281,
+4052,América Latina y el Caribe,LAC,2004,Total,9.6015743,
+4052,América Latina y el Caribe,LAC,2005,Total,11.520044,
+4052,América Latina y el Caribe,LAC,2006,Total,13.18283,
+4052,América Latina y el Caribe,LAC,2007,Total,17.38184,
+4052,América Latina y el Caribe,LAC,2008,Total,17.855949,
+4052,América Latina y el Caribe,LAC,2009,Total,22.399132,
+4052,América Latina y el Caribe,LAC,2010,Total,17.977026,
+4052,América Latina y el Caribe,LAC,2011,Total,31.602742,
+4052,América Latina y el Caribe,LAC,2012,Total,32.395532,
+4052,América Latina y el Caribe,LAC,2013,Total,37.718083,
+4052,América Latina y el Caribe,LAC,2014,Total,35.429862,
+4052,América Latina y el Caribe,LAC,2015,Total,38.708184,
+4052,América Latina y el Caribe,LAC,2016,Total,55.013539,
+4052,América Latina y el Caribe,LAC,2017,Total,61.630143,
+4052,América Latina y el Caribe,LAC,2018,Total,58.445114,
+4052,América Latina y el Caribe,LAC,2019,Total,67.944175,
+4052,América Latina y el Caribe,LAC,2020,Total,55.288096,
+4052,América Latina y el Caribe,LAC,2021,Total,60.862972,
+4052,América Latina y el Caribe,LAC,2022,Total,71.179303,
+4052,Bolivia,BOL,2005,Quintil 1 (Menores ingresos),0.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2007,Quintil 1 (Menores ingresos),0.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2008,Quintil 1 (Menores ingresos),0.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2009,Quintil 1 (Menores ingresos),0.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2010,Quintil 1 (Menores ingresos),0.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2011,Quintil 1 (Menores ingresos),0.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2012,Quintil 1 (Menores ingresos),1.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2013,Quintil 1 (Menores ingresos),1.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2014,Quintil 1 (Menores ingresos),2.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2015,Quintil 1 (Menores ingresos),2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2016,Quintil 1 (Menores ingresos),2.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2017,Quintil 1 (Menores ingresos),1.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2018,Quintil 1 (Menores ingresos),2.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2019,Quintil 1 (Menores ingresos),4.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2020,Quintil 1 (Menores ingresos),35,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2021,Quintil 1 (Menores ingresos),35,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2007,Quintil 2,0.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2009,Quintil 2,0.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2010,Quintil 2,1.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2011,Quintil 2,1.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2012,Quintil 2,3.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2013,Quintil 2,3.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2014,Quintil 2,6.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2015,Quintil 2,7.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2016,Quintil 2,6.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2017,Quintil 2,4.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2018,Quintil 2,5.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2019,Quintil 2,10.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2020,Quintil 2,44.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2021,Quintil 2,46.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2005,Quintil 3,0.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2007,Quintil 3,0.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2008,Quintil 3,0.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2009,Quintil 3,1.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2010,Quintil 3,1.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2011,Quintil 3,2.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2012,Quintil 3,6.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2013,Quintil 3,7.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2014,Quintil 3,12.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2015,Quintil 3,12,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2016,Quintil 3,10.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2017,Quintil 3,7.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2018,Quintil 3,12.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2019,Quintil 3,18.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2020,Quintil 3,54.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2021,Quintil 3,56.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2005,Quintil 4,1.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2007,Quintil 4,1.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2008,Quintil 4,2.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2009,Quintil 4,4.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2010,Quintil 4,5.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2011,Quintil 4,6.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2012,Quintil 4,11,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2013,Quintil 4,15.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2014,Quintil 4,15.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2015,Quintil 4,18.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2016,Quintil 4,18.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2017,Quintil 4,13.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2018,Quintil 4,20.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2019,Quintil 4,26.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2020,Quintil 4,62.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2021,Quintil 4,64.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2005,Quintil 5 (Mayores ingresos),11.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2007,Quintil 5 (Mayores ingresos),10.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2008,Quintil 5 (Mayores ingresos),10.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2009,Quintil 5 (Mayores ingresos),15.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2010,Quintil 5 (Mayores ingresos),17.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2011,Quintil 5 (Mayores ingresos),19.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2012,Quintil 5 (Mayores ingresos),25.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2013,Quintil 5 (Mayores ingresos),29.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2014,Quintil 5 (Mayores ingresos),28.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2015,Quintil 5 (Mayores ingresos),27.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2016,Quintil 5 (Mayores ingresos),30.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2017,Quintil 5 (Mayores ingresos),27.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2018,Quintil 5 (Mayores ingresos),30.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2019,Quintil 5 (Mayores ingresos),41.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2020,Quintil 5 (Mayores ingresos),70.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2021,Quintil 5 (Mayores ingresos),70.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2005,Total,3.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2007,Total,3.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2008,Total,3.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2009,Total,5.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2010,Total,6.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2011,Total,7.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2012,Total,10.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2013,Total,13.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2014,Total,14.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2015,Total,14.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2016,Total,15.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2017,Total,12.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2018,Total,16.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2019,Total,23,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2020,Total,55.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Bolivia,BOL,2021,Total,56.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2000,Quintil 1 (Menores ingresos),0.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2003,Quintil 1 (Menores ingresos),1.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2006,Quintil 1 (Menores ingresos),4.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2009,Quintil 1 (Menores ingresos),9.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2011,Quintil 1 (Menores ingresos),20.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2013,Quintil 1 (Menores ingresos),34.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2015,Quintil 1 (Menores ingresos),51.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2017,Quintil 1 (Menores ingresos),66.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2022,Quintil 1 (Menores ingresos),93.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2000,Quintil 2,1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2003,Quintil 2,1.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2006,Quintil 2,6.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2009,Quintil 2,16.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2011,Quintil 2,28.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2013,Quintil 2,45.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2015,Quintil 2,60,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2017,Quintil 2,73,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2022,Quintil 2,94.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2000,Quintil 3,2.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2003,Quintil 3,4.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2006,Quintil 3,11.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2009,Quintil 3,22.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2011,Quintil 3,36,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2013,Quintil 3,49.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2015,Quintil 3,62.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2017,Quintil 3,72.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2022,Quintil 3,90.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2000,Quintil 4,6.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2003,Quintil 4,11.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2006,Quintil 4,20.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2009,Quintil 4,32.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2011,Quintil 4,41.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2013,Quintil 4,53.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2015,Quintil 4,67.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2017,Quintil 4,78.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2022,Quintil 4,94.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2000,Quintil 5 (Mayores ingresos),25.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2003,Quintil 5 (Mayores ingresos),35.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2006,Quintil 5 (Mayores ingresos),44.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2009,Quintil 5 (Mayores ingresos),60.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2011,Quintil 5 (Mayores ingresos),69.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2013,Quintil 5 (Mayores ingresos),78.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2015,Quintil 5 (Mayores ingresos),85.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2017,Quintil 5 (Mayores ingresos),90.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2022,Quintil 5 (Mayores ingresos),98,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2000,Total,8.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2003,Total,12.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2006,Total,19.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2009,Total,30.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2011,Total,42.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2013,Total,54.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2015,Total,67.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2017,Total,77.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Chile,CHL,2022,Total,94.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2008,Quintil 1 (Menores ingresos),1.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2009,Quintil 1 (Menores ingresos),1.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2010,Quintil 1 (Menores ingresos),2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2011,Quintil 1 (Menores ingresos),2.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2012,Quintil 1 (Menores ingresos),10.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2013,Quintil 1 (Menores ingresos),8.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2014,Quintil 1 (Menores ingresos),11.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2015,Quintil 1 (Menores ingresos),12.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2016,Quintil 1 (Menores ingresos),20.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2017,Quintil 1 (Menores ingresos),35.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2018,Quintil 1 (Menores ingresos),21.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2019,Quintil 1 (Menores ingresos),22.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2020,Quintil 1 (Menores ingresos),29.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2021,Quintil 1 (Menores ingresos),36.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2022,Quintil 1 (Menores ingresos),36.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2008,Quintil 2,1.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2009,Quintil 2,2.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2010,Quintil 2,4.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2011,Quintil 2,6.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2012,Quintil 2,13.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2013,Quintil 2,15.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2014,Quintil 2,19.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2015,Quintil 2,23.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2016,Quintil 2,26.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2017,Quintil 2,41.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2018,Quintil 2,32.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2019,Quintil 2,34.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2020,Quintil 2,39.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2021,Quintil 2,45,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2022,Quintil 2,43.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2008,Quintil 3,4.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2009,Quintil 3,6.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2010,Quintil 3,9.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2011,Quintil 3,14.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2012,Quintil 3,23.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2013,Quintil 3,27.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2014,Quintil 3,30.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2015,Quintil 3,37.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2016,Quintil 3,41.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2017,Quintil 3,55,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2018,Quintil 3,48.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2019,Quintil 3,48.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2020,Quintil 3,52.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2021,Quintil 3,56.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2022,Quintil 3,55,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2008,Quintil 4,10.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2009,Quintil 4,14.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2010,Quintil 4,21,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2011,Quintil 4,27.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2012,Quintil 4,36.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2013,Quintil 4,43.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2014,Quintil 4,45.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2015,Quintil 4,49,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2016,Quintil 4,53.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2017,Quintil 4,62.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2018,Quintil 4,63.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2019,Quintil 4,58.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2020,Quintil 4,63.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2021,Quintil 4,66.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2022,Quintil 4,65.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2008,Quintil 5 (Mayores ingresos),34.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2009,Quintil 5 (Mayores ingresos),38,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2010,Quintil 5 (Mayores ingresos),46,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2011,Quintil 5 (Mayores ingresos),50.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2012,Quintil 5 (Mayores ingresos),60.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2013,Quintil 5 (Mayores ingresos),62.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2014,Quintil 5 (Mayores ingresos),64,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2015,Quintil 5 (Mayores ingresos),68.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2016,Quintil 5 (Mayores ingresos),69.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2017,Quintil 5 (Mayores ingresos),79,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2018,Quintil 5 (Mayores ingresos),83.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2019,Quintil 5 (Mayores ingresos),78.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2020,Quintil 5 (Mayores ingresos),81.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2021,Quintil 5 (Mayores ingresos),83.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2022,Quintil 5 (Mayores ingresos),82.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2008,Total,12.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2009,Total,15,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2010,Total,19.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2011,Total,23.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2012,Total,31.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2013,Total,34.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2014,Total,37.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2015,Total,41.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2016,Total,45.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2017,Total,57.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2018,Total,54.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2019,Total,51.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2020,Total,56.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2021,Total,60.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Colombia,COL,2022,Total,59.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2008,Quintil 1 (Menores ingresos),0.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2009,Quintil 1 (Menores ingresos),1.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2010,Quintil 1 (Menores ingresos),1.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2011,Quintil 1 (Menores ingresos),3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2012,Quintil 1 (Menores ingresos),3.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2013,Quintil 1 (Menores ingresos),6.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2014,Quintil 1 (Menores ingresos),9.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2015,Quintil 1 (Menores ingresos),10.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2016,Quintil 1 (Menores ingresos),12.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2017,Quintil 1 (Menores ingresos),12,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2018,Quintil 1 (Menores ingresos),17.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2022,Quintil 1 (Menores ingresos),28.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2023,Quintil 1 (Menores ingresos),38.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2008,Quintil 2,0.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2009,Quintil 2,1.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2010,Quintil 2,2.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2011,Quintil 2,6.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2012,Quintil 2,9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2013,Quintil 2,13.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2014,Quintil 2,18.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2015,Quintil 2,17.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2016,Quintil 2,22,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2017,Quintil 2,22.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2018,Quintil 2,29.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2022,Quintil 2,49.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2023,Quintil 2,56.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2008,Quintil 3,2.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2009,Quintil 3,2.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2010,Quintil 3,5.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2011,Quintil 3,11.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2012,Quintil 3,16.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2013,Quintil 3,19.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2014,Quintil 3,26.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2015,Quintil 3,27.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2016,Quintil 3,30.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2017,Quintil 3,33.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2018,Quintil 3,36.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2022,Quintil 3,64.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2023,Quintil 3,65.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2008,Quintil 4,5.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2009,Quintil 4,6.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2010,Quintil 4,10.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2011,Quintil 4,18.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2012,Quintil 4,26.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2013,Quintil 4,33.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2014,Quintil 4,38.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2015,Quintil 4,38.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2016,Quintil 4,42,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2017,Quintil 4,44.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2018,Quintil 4,43.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2022,Quintil 4,82.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2023,Quintil 4,72.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2008,Quintil 5 (Mayores ingresos),20.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2009,Quintil 5 (Mayores ingresos),20.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2010,Quintil 5 (Mayores ingresos),30.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2011,Quintil 5 (Mayores ingresos),36.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2012,Quintil 5 (Mayores ingresos),46,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2013,Quintil 5 (Mayores ingresos),55.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2014,Quintil 5 (Mayores ingresos),55.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2015,Quintil 5 (Mayores ingresos),56.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2016,Quintil 5 (Mayores ingresos),59.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2017,Quintil 5 (Mayores ingresos),59.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2018,Quintil 5 (Mayores ingresos),53.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2022,Quintil 5 (Mayores ingresos),93.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2023,Quintil 5 (Mayores ingresos),83.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2008,Total,7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2009,Total,7.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2010,Total,11.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2011,Total,16.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2012,Total,22.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2013,Total,28.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2014,Total,32.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2015,Total,32.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2016,Total,36,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2017,Total,37.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2018,Total,37.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2022,Total,60.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Ecuador,ECU,2023,Total,62.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2001,Quintil 1 (Menores ingresos),0.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2002,Quintil 1 (Menores ingresos),0.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2003,Quintil 1 (Menores ingresos),0.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2004,Quintil 1 (Menores ingresos),0.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2005,Quintil 1 (Menores ingresos),0.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2006,Quintil 1 (Menores ingresos),0.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2007,Quintil 1 (Menores ingresos),0.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2008,Quintil 1 (Menores ingresos),0.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2009,Quintil 1 (Menores ingresos),0.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2010,Quintil 1 (Menores ingresos),0.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2011,Quintil 1 (Menores ingresos),0.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2012,Quintil 1 (Menores ingresos),1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2013,Quintil 1 (Menores ingresos),1.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2014,Quintil 1 (Menores ingresos),1.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2015,Quintil 1 (Menores ingresos),1.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2016,Quintil 1 (Menores ingresos),2.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2017,Quintil 1 (Menores ingresos),1.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2018,Quintil 1 (Menores ingresos),3.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2019,Quintil 1 (Menores ingresos),5.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2020,Quintil 1 (Menores ingresos),18.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2021,Quintil 1 (Menores ingresos),21.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2022,Quintil 1 (Menores ingresos),24.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2023,Quintil 1 (Menores ingresos),80.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2002,Quintil 2,0.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2005,Quintil 2,0.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2006,Quintil 2,0.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2007,Quintil 2,0.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2008,Quintil 2,0.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2009,Quintil 2,1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2010,Quintil 2,1.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2011,Quintil 2,3.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2012,Quintil 2,6.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2013,Quintil 2,6.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2014,Quintil 2,7.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2015,Quintil 2,7.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2016,Quintil 2,8.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2017,Quintil 2,9.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2018,Quintil 2,11.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2019,Quintil 2,16,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2020,Quintil 2,22.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2021,Quintil 2,34.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2022,Quintil 2,40.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2023,Quintil 2,87,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2001,Quintil 3,0.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2004,Quintil 3,0.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2005,Quintil 3,0.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2006,Quintil 3,0.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2007,Quintil 3,1.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2008,Quintil 3,2.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2009,Quintil 3,3.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2010,Quintil 3,6.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2011,Quintil 3,9.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2012,Quintil 3,13.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2013,Quintil 3,16.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2014,Quintil 3,19,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2015,Quintil 3,17.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2016,Quintil 3,20.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2017,Quintil 3,21.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2018,Quintil 3,23.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2019,Quintil 3,30.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2020,Quintil 3,31.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2021,Quintil 3,45.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2022,Quintil 3,54.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2023,Quintil 3,90.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2001,Quintil 4,0.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2003,Quintil 4,0.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2004,Quintil 4,0.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2005,Quintil 4,2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2006,Quintil 4,2.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2007,Quintil 4,4.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2008,Quintil 4,7.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2009,Quintil 4,9.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2010,Quintil 4,14.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2011,Quintil 4,20.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2012,Quintil 4,25.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2013,Quintil 4,28.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2014,Quintil 4,29.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2015,Quintil 4,28.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2016,Quintil 4,35.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2017,Quintil 4,37.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2018,Quintil 4,38.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2019,Quintil 4,47.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2020,Quintil 4,44.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2021,Quintil 4,58.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2022,Quintil 4,65.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2023,Quintil 4,92,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2001,Quintil 5 (Mayores ingresos),1.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2002,Quintil 5 (Mayores ingresos),3.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2003,Quintil 5 (Mayores ingresos),5.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2004,Quintil 5 (Mayores ingresos),8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2005,Quintil 5 (Mayores ingresos),12.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2006,Quintil 5 (Mayores ingresos),17.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2007,Quintil 5 (Mayores ingresos),22.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2008,Quintil 5 (Mayores ingresos),26.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2009,Quintil 5 (Mayores ingresos),33,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2010,Quintil 5 (Mayores ingresos),34,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2011,Quintil 5 (Mayores ingresos),39.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2012,Quintil 5 (Mayores ingresos),46,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2013,Quintil 5 (Mayores ingresos),47.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2014,Quintil 5 (Mayores ingresos),49.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2015,Quintil 5 (Mayores ingresos),50.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2016,Quintil 5 (Mayores ingresos),55.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2017,Quintil 5 (Mayores ingresos),59.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2018,Quintil 5 (Mayores ingresos),61.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2019,Quintil 5 (Mayores ingresos),67.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2020,Quintil 5 (Mayores ingresos),65.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2021,Quintil 5 (Mayores ingresos),73.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2022,Quintil 5 (Mayores ingresos),79.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2023,Quintil 5 (Mayores ingresos),95.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2001,Total,0.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2002,Total,0.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2003,Total,1.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2004,Total,2.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2005,Total,3.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2006,Total,5.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2007,Total,6.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2008,Total,8.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2009,Total,11,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2010,Total,13,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2011,Total,16.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2012,Total,20.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2013,Total,22.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2014,Total,23.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2015,Total,23.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2016,Total,26.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2017,Total,28.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2018,Total,29.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2019,Total,35.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2020,Total,38.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2021,Total,48.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2022,Total,55.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4052,Perú,PER,2023,Total,89.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,América Latina y el Caribe,LAC,2001,Rural,0.4919194,
+4891,América Latina y el Caribe,LAC,2002,Rural,0.7440275,
+4891,América Latina y el Caribe,LAC,2003,Rural,0.662739,
+4891,América Latina y el Caribe,LAC,2004,Rural,0.9926711,
+4891,América Latina y el Caribe,LAC,2005,Rural,0.8991742,
+4891,América Latina y el Caribe,LAC,2006,Rural,1.182535,
+4891,América Latina y el Caribe,LAC,2007,Rural,1.454034,
+4891,América Latina y el Caribe,LAC,2008,Rural,1.795892,
+4891,América Latina y el Caribe,LAC,2009,Rural,2.5223919,
+4891,América Latina y el Caribe,LAC,2010,Rural,1.826406,
+4891,América Latina y el Caribe,LAC,2011,Rural,4.6448895,
+4891,América Latina y el Caribe,LAC,2012,Rural,5.2472544,
+4891,América Latina y el Caribe,LAC,2013,Rural,7.8750274,
+4891,América Latina y el Caribe,LAC,2014,Rural,7.2098127,
+4891,América Latina y el Caribe,LAC,2015,Rural,9.764789,
+4891,América Latina y el Caribe,LAC,2016,Rural,15.334545,
+4891,América Latina y el Caribe,LAC,2017,Rural,15.254944,
+4891,América Latina y el Caribe,LAC,2018,Rural,21.222952,
+4891,América Latina y el Caribe,LAC,2019,Rural,29.085324,
+4891,América Latina y el Caribe,LAC,2020,Rural,20.544151,
+4891,América Latina y el Caribe,LAC,2021,Rural,25.11259,
+4891,América Latina y el Caribe,LAC,2022,Rural,39.330827,
+4891,América Latina y el Caribe,LAC,2001,Urbano,8.290492,
+4891,América Latina y el Caribe,LAC,2002,Urbano,9.1101572,
+4891,América Latina y el Caribe,LAC,2003,Urbano,11.38271,
+4891,América Latina y el Caribe,LAC,2004,Urbano,11.247953,
+4891,América Latina y el Caribe,LAC,2005,Urbano,13.4064,
+4891,América Latina y el Caribe,LAC,2006,Urbano,15.50122,
+4891,América Latina y el Caribe,LAC,2007,Urbano,19.92497,
+4891,América Latina y el Caribe,LAC,2008,Urbano,21.24114,
+4891,América Latina y el Caribe,LAC,2009,Urbano,26.374516,
+4891,América Latina y el Caribe,LAC,2010,Urbano,22.543247,
+4891,América Latina y el Caribe,LAC,2011,Urbano,36.556445,
+4891,América Latina y el Caribe,LAC,2012,Urbano,38.013609,
+4891,América Latina y el Caribe,LAC,2013,Urbano,43.070751,
+4891,América Latina y el Caribe,LAC,2014,Urbano,41.26105,
+4891,América Latina y el Caribe,LAC,2015,Urbano,43.764696,
+4891,América Latina y el Caribe,LAC,2016,Urbano,56.93945,
+4891,América Latina y el Caribe,LAC,2017,Urbano,52.940208,
+4891,América Latina y el Caribe,LAC,2018,Urbano,65.078489,
+4891,América Latina y el Caribe,LAC,2019,Urbano,72.53727,
+4891,América Latina y el Caribe,LAC,2020,Urbano,62.350872,
+4891,América Latina y el Caribe,LAC,2021,Urbano,67.788208,
+4891,América Latina y el Caribe,LAC,2022,Urbano,76.742788,
+4891,Bolivia,BOL,2009,Rural,0.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2011,Rural,0.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2012,Rural,0.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2013,Rural,1.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2014,Rural,1.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2015,Rural,4.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2016,Rural,1.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2017,Rural,1.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2018,Rural,0.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2019,Rural,1.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2020,Rural,21.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2021,Rural,25,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2005,Total,3.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2007,Total,3.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2008,Total,3.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2009,Total,5.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2011,Total,7.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2012,Total,10.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2013,Total,13.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2014,Total,14.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2015,Total,14.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2016,Total,15.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2017,Total,12.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2018,Total,16.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2019,Total,23,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2020,Total,55.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2021,Total,56.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2005,Urbano,5.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2007,Urbano,5.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2008,Urbano,5.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2009,Urbano,8.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2011,Urbano,10.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2012,Urbano,15.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2013,Urbano,19.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2014,Urbano,20.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2015,Urbano,20,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2016,Urbano,22,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2017,Urbano,18.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2018,Urbano,23.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2019,Urbano,32.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2020,Urbano,70.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Bolivia,BOL,2021,Urbano,71.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2000,Rural,0.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2003,Rural,1.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2006,Rural,3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2009,Rural,7.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2011,Rural,16.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2013,Rural,27.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2015,Rural,42.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2017,Rural,54.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2022,Rural,85.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2000,Total,8.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2003,Total,12.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2006,Total,19.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2009,Total,30.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2011,Total,42.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2013,Total,54.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2015,Total,67.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2017,Total,77.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2022,Total,94.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2000,Urbano,9.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2003,Urbano,14.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2006,Urbano,22.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2009,Urbano,34.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2011,Urbano,45.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2013,Urbano,58.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2015,Urbano,70.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2017,Urbano,80.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Chile,CHL,2022,Urbano,95.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2008,Rural,0.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2009,Rural,0.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2010,Rural,1.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2011,Rural,2.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2012,Rural,3.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2013,Rural,4.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2014,Rural,5.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2015,Rural,7.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2016,Rural,10.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2018,Rural,16,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2019,Rural,20.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2020,Rural,23.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2021,Rural,28.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2022,Rural,32.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2008,Total,12.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2009,Total,15,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2010,Total,19.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2011,Total,23.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2012,Total,31.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2013,Total,34.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2014,Total,37.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2015,Total,41.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2016,Total,45.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2018,Total,54.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2019,Total,51.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2020,Total,56.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2021,Total,60.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2022,Total,59.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2008,Urbano,16.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2009,Urbano,19.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2010,Urbano,24.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2011,Urbano,30,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2012,Urbano,36.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2013,Urbano,40,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2014,Urbano,42.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2015,Urbano,47.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2016,Urbano,51.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2017,Urbano,57.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2018,Urbano,65.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2019,Urbano,61.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2020,Urbano,66.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2021,Urbano,69.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Colombia,COL,2022,Urbano,67.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2008,Rural,0.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2009,Rural,0.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2010,Rural,1.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2011,Rural,3.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2012,Rural,4.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2013,Rural,9.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2014,Rural,14.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2015,Rural,13.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2016,Rural,16.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2017,Rural,16.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2018,Rural,16.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2019,Rural,21.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2020,Rural,33.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2022,Rural,38,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2023,Rural,44.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2008,Total,7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2009,Total,7.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2010,Total,11.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2011,Total,16.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2012,Total,22.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2013,Total,28.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2014,Total,32.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2015,Total,32.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2016,Total,36,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2017,Total,37.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2018,Total,37.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2019,Total,45.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2020,Total,53,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2022,Total,60.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2023,Total,62.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2008,Urbano,9.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2009,Urbano,11,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2010,Urbano,16.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2011,Urbano,23.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2012,Urbano,31.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2013,Urbano,37,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2014,Urbano,40.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2015,Urbano,41,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2016,Urbano,44.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2017,Urbano,46.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2018,Urbano,47.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2019,Urbano,56.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2020,Urbano,61.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2022,Urbano,70.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Ecuador,ECU,2023,Urbano,69.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2007,Rural,0,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2008,Rural,0.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2009,Rural,0.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2010,Rural,0.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2011,Rural,0.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2012,Rural,0.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2013,Rural,0.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2014,Rural,1.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2015,Rural,1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2016,Rural,1.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2017,Rural,1.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2018,Rural,2.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2019,Rural,4.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2020,Rural,8.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2021,Rural,17.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2022,Rural,20.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2023,Rural,76.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2001,Total,0.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2002,Total,0.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2003,Total,1.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2004,Total,2.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2005,Total,3.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2006,Total,5.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2007,Total,6.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2008,Total,8.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2009,Total,11,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2010,Total,13,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2011,Total,16.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2012,Total,20.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2013,Total,22.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2014,Total,23.5,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2015,Total,23.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2016,Total,26.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2017,Total,28.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2018,Total,29.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2019,Total,35.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2020,Total,38.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2021,Total,48.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2022,Total,55.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2023,Total,89.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2001,Urbano,0.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2002,Urbano,1.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2003,Urbano,2.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2004,Urbano,3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2005,Urbano,5.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2006,Urbano,7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2007,Urbano,9.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2008,Urbano,11.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2009,Urbano,14.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2010,Urbano,17.4,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2011,Urbano,21.8,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2012,Urbano,26.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2013,Urbano,28.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2014,Urbano,30.7,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2015,Urbano,30.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2016,Urbano,34.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2017,Urbano,36.3,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2018,Urbano,38.1,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2019,Urbano,45,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2020,Urbano,46.9,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2021,Urbano,57.2,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2022,Urbano,64.6,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
+4891,Perú,PER,2023,Urbano,93,Observatorio de Desarrollo Digital (ODD) sobre la base del Banco de Encuestas de Hogares (BADEHOG).
