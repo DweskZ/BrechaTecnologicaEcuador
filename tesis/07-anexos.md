@@ -97,9 +97,17 @@ reducidas conllevan mayor margen de error. Se marca como inestable la estimació
 > (regresión logística y Random Forest sobre microdatos ENEMDU-TIC): métricas de desempeño
 > (AUC, exactitud, precisión, sensibilidad, F1), determinantes e importancias de variables,
 > matrices de confusión, evolución de los determinantes 2022–2025 y mapa de los perfiles
-> territoriales identificados por K-means.
+> territoriales identificados por K-means. El simulador de hogar se describe a continuación.
 
 ![Anexo G7. Página Modelo IA](figuras/anexo_g/modelo_ia.png)
+
+*Simulador de hogar (página Modelo IA).* La misma página incluye un simulador que, para un hogar
+hipotético, devuelve la probabilidad de acceso a internet según la regresión logística de la ola
+2025 y la compara con la línea base nacional (71,4 %). Se alimenta de los *endpoints*
+`GET /api/ml/simulador/config` y `POST /api/ml/simular`; recorta las entradas numéricas al rango
+observado, ofrece perfiles predefinidos derivados de los datos (que omiten las provincias
+inestables) y declara en la interfaz que el resultado es asociativo y no causal. Su diseño se
+describe en §3.8.1. No se incluye captura propia del simulador en este anexo.
 
 *Nota.* Elaboración propia. Capturas generadas con el sistema en ejecución (backend FastAPI
 en `http://127.0.0.1:8000`, frontend React) el 2 y el 5 de julio de 2026; reproducibles

@@ -381,7 +381,7 @@ pregunta distinta; ninguna asociación o predicción, por sí sola, identifica u
 
 La elección del método de pronóstico merece fundamento propio, porque las series de este estudio
 son anuales y cortas: once observaciones en los indicadores TIC del INEC, hasta veintiséis en los
-del Banco Mundial y diecinueve en las de pobreza (§3.1.2). Bajo esas condiciones, el **suavizado
+del Banco Mundial y diecinueve en las de pobreza (§3.1.3). Bajo esas condiciones, el **suavizado
 exponencial doble de Holt** es el método central del componente prospectivo, pues modela nivel y
 tendencia sin requerir un componente estacional —ausente en datos anuales— ni la cantidad de
 observaciones que exige la identificación de un modelo autorregresivo (Holt, 1957/2004; Hyndman &
@@ -677,6 +677,18 @@ automático: un modelo predictivo del acceso a nivel de hogar y una tipología t
 por agrupamiento, visualizada como mapa coroplético (§4.5). El alcance se delimita
 deliberadamente a las siete vistas necesarias para sostener esos objetivos, en línea con el
 carácter instrumental del artefacto discutido en §2.1.3.
+
+### 3.2.1 Simulador de hogar de la página Modelo IA
+
+La página *Modelo IA* incluye un simulador que devuelve la probabilidad predicha de acceso a
+internet de un hogar hipotético según la regresión logística de la ola 2025 (8 526 hogares, 37
+predictores, AUC = 0,795), y la compara con la línea base nacional (71,4 %). Se alimenta de los
+*endpoints* `GET /api/ml/simulador/config` y `POST /api/ml/simular`. La regresión de cada ola se
+entrena una sola vez y se guarda en caché; las entradas numéricas se recortan al rango observado;
+los perfiles predefinidos se derivan de los datos (mediana y moda ponderadas), se descartan si el
+grupo tiene menos de 30 hogares y excluyen las provincias inestables (§3.1.3); y la interfaz
+advierte que el resultado es asociativo y no causal. Es una herramienta ilustrativa, sujeta al
+desempeño moderado del modelo, y no un instrumento de decisión sobre hogares individuales.
 
 ## 3.3 Arquitectura de la propuesta
 

@@ -184,7 +184,8 @@ acceso a internet del hogar (regresión logística y Random Forest sobre
 microdatos ENEMDU-TIC): métricas de desempeño (AUC, exactitud,
 precisión, sensibilidad, F1), determinantes e importancias de variables,
 matrices de confusión, evolución de los determinantes 2022--2025 y mapa
-de los perfiles territoriales identificados por K-means.
+de los perfiles territoriales identificados por K-means. El simulador de
+hogar se describe a continuación.
 \end{quote}
 
 \begin{figure}[H]
@@ -192,6 +193,17 @@ de los perfiles territoriales identificados por K-means.
 \pandocbounded{\includegraphics[keepaspectratio,alt={Anexo G7. Página Modelo IA}]{figuras/anexo_g/modelo_ia.png}}
 \caption*{Anexo G7. Página Modelo IA}\addcontentsline{lof}{figure}{Anexo G7. Página Modelo IA}
 \end{figure}
+
+\emph{Simulador de hogar (página Modelo IA).} La misma página incluye un
+simulador que, para un hogar hipotético, devuelve la probabilidad de
+acceso a internet según la regresión logística de la ola 2025 y la
+compara con la línea base nacional (71,4 \%). Se alimenta de los
+\emph{endpoints} \texttt{GET\ /\allowbreak{}api/\allowbreak{}ml/\allowbreak{}simulador/\allowbreak{}config} y
+\texttt{POST\ /\allowbreak{}api/\allowbreak{}ml/\allowbreak{}simular}; recorta las entradas numéricas al rango
+observado, ofrece perfiles predefinidos derivados de los datos (que
+omiten las provincias inestables) y declara en la interfaz que el
+resultado es asociativo y no causal. Su diseño se describe en §3.8.1. No
+se incluye captura propia del simulador en este anexo.
 
 \emph{Nota.} Elaboración propia. Capturas generadas con el sistema en
 ejecución (backend FastAPI en \texttt{http:/\allowbreak{}/\allowbreak{}127.\allowbreak{}0.\allowbreak{}0.\allowbreak{}1:8000}, frontend

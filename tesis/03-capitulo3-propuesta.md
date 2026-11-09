@@ -354,6 +354,42 @@ consecuencia, el alcance del producto se delimita deliberadamente a las siete vi
 para sostener esos objetivos y su profundización analítica, en línea con el carácter instrumental
 del artefacto discutido en §2.1.3 y §3.6.
 
+### 3.8.1 Simulador de hogar de la página Modelo IA
+
+La página *Modelo IA* incluye un simulador de hogar que devuelve la probabilidad predicha de
+acceso a internet de un hogar hipotético. Opera sobre la regresión logística penalizada de la ola
+ENEMDU-TIC más reciente (2025; 8 526 hogares y 37 predictores, con un AUC de 0,795 en la
+partición de prueba), la misma que se reporta en §4.5. El usuario fija el ingreso per cápita, el
+nivel de instrucción, la edad y el sexo del jefe del hogar, su condición de ocupación y de
+afiliación a un seguro, el número de miembros y de menores, si alguien estudia, la tenencia de la
+vivienda, el área y la provincia. La respuesta contiene la probabilidad del hogar, la línea base
+nacional de la misma ola (71,4 % de los hogares con acceso, ponderado por el factor de expansión)
+y la diferencia entre ambas en puntos porcentuales.
+
+El simulador se expone mediante dos *endpoints* de la API: `GET /api/ml/simulador/config`, que
+entrega los valores por defecto, los rangos observados, las categorías admisibles, la lista de
+provincias y los perfiles predefinidos, y `POST /api/ml/simular`, que valida el perfil y devuelve
+la probabilidad (`backend/presentation/api.py` y `backend/use_cases/ml_service.py`). Cuatro
+decisiones de diseño acotan su alcance:
+
+1. El modelo no se reentrena en cada consulta: la regresión logística de cada ola se ajusta una
+   sola vez y se conserva en memoria (caché), de modo que la respuesta solo aplica el modelo ya
+   ajustado.
+2. Los valores numéricos se recortan al rango observado en la muestra (el número de menores,
+   además, no puede exceder el de miembros), para que el simulador no extrapole más allá de los
+   datos con que se estimó el modelo.
+3. Los perfiles predefinidos se derivan de los datos —mediana y moda ponderadas por el factor de
+   expansión de los hogares del grupo— y se descartan si el grupo tiene menos de 30 hogares en la
+   muestra. El perfil rural amazónico excluye las provincias que el criterio de inestabilidad
+   (§3.6.3) marca como poco fiables, y las provincias inestables se señalan como tales en el
+   selector.
+4. La interfaz advierte que el resultado es asociativo y no causal: el modelo describe cómo se
+   relacionan las características del hogar con el acceso observado, no lo que ocurriría si un
+   hogar cambiara de ingreso o de instrucción.
+
+Por esa razón el simulador es una herramienta ilustrativa de las asociaciones del modelo, sujeta
+a su desempeño moderado, y no un instrumento de decisión sobre hogares individuales (§4.9.5).
+
 ## 3.9 Determinación de recursos
 
 El desarrollo de la propuesta empleó los siguientes recursos:

@@ -37,6 +37,30 @@ Consequently, the scope of the product is deliberately delimited to the seven ne
 to sustain these objectives and their analytical deepening, in line with the instrumental nature
 of the artifact discussed in §2.1.3 and §3.6.
 
+### 5.1.1 Household simulator (*AI Model* page)
+
+The *AI Model* page includes a household simulator that returns the predicted probability of
+internet access for a hypothetical household. It runs on the penalized logistic regression of the
+most recent ENEMDU-TIC wave (2025; 8,526 households and 37 predictors, with a test-partition AUC
+of 0.795), the same model reported in §4.5. The user sets the per capita income, the education
+level, age and sex of the household head, employment and insurance status, household size and
+number of minors, whether anyone attends school, housing tenure, area and province. The response
+contains the household probability, the national baseline of the same wave (71.4% of households
+with access, weighted by the expansion factor) and the difference between both in percentage
+points.
+
+The simulator is exposed through two API endpoints: `GET /api/ml/simulador/config`, which returns
+the default values, observed ranges, admissible categories, the province list and the preset
+profiles, and `POST /api/ml/simular`, which validates the profile and returns the probability.
+Four design decisions bound its scope: (1) the model is not retrained on each request, since the
+logistic regression of each wave is fitted once and cached; (2) numeric inputs are clipped to the
+observed range, so the simulator does not extrapolate beyond the data; (3) the preset profiles are
+derived from the data (weighted medians and modes) and discarded when the group has fewer than 30
+households, and the rural Amazonian preset excludes provinces flagged as unstable (§3.4); and (4)
+the interface warns that the result is associational and not causal. The simulator is therefore an
+illustrative tool for the model's associations, subject to its moderate performance, and not an
+instrument for deciding on individual households.
+
 ## 5.2 Resource determination
 
 The development of the proposal used the following resources:

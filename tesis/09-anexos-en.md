@@ -101,6 +101,14 @@ Smaller ones carry a greater margin of error.
 
 ![Annex G7. IA Model Page](figures/annex_g/ia_model.png)
 
+*Household simulator (AI Model page).* The same page includes a simulator that, for a hypothetical
+household, returns the probability of internet access according to the 2025 logistic regression
+and compares it with the national baseline (71.4%). It is fed by the endpoints
+`GET /api/ml/simulador/config` and `POST /api/ml/simular`; it clips numeric inputs to the observed
+range, offers data-derived preset profiles (which omit unstable provinces) and states in the
+interface that the result is associational and not causal. Its design is described in §5.1.1. No
+dedicated screenshot of the simulator is included in this annex.
+
 *Note.* Own elaboration. Captures generated with the system running (FastAPI backend
 at `http://127.0.0.1:8000`, React frontend) on July 2 and 5, 2026; reproducible
 following the instructions in `README.md`.
