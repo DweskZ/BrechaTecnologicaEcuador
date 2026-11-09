@@ -1,52 +1,68 @@
-\chapter*{Capítulo III --- Marco Investigativo (Diseño
-metodológico)}
-\addcontentsline{toc}{chapter}{Capítulo III --- Marco Investigativo (Diseño
-metodológico)}\label{capuxedtulo-iii-marco-investigativo-diseuxf1o-metodoluxf3gico}
+\chapter*{Capítulo III --- Propuesta}
+\addcontentsline{toc}{chapter}{Capítulo III --- Propuesta}\label{capuxedtulo-iii-propuesta}
+
+La propuesta de este trabajo de titulación tiene dos componentes que no
+pueden separarse. El primero es el \textbf{diseño metodológico} con el
+que se produce la evidencia: enfoque, tipo y alcance, diseño, población
+y muestra, operacionalización de variables y técnicas de recolección y
+análisis (§3.1--§3.7). El segundo es el \textbf{artefacto tecnológico}
+que materializa ese diseño y lo hace reproducible: un sistema de
+analítica formado por una API y un tablero, del que se describen su
+propósito (§3.8), sus recursos (§3.9), su arquitectura (§3.10), sus
+etapas de desarrollo (§3.11) y su validación funcional (§3.12). Esa
+doble estructura responde a la modalidad de proyecto integrador, en la
+que la investigación no termina en el análisis estadístico. El artefacto
+no sustituye a las fuentes oficiales ni a los resultados del Capítulo
+IV; lo que aporta es encadenar descarga, limpieza, análisis, predicción
+y visualización en un solo flujo, de modo que cada cifra citada en la
+tesis pueda rastrearse hasta una fuente, un script, un \emph{endpoint} y
+una vista.
 
 \section*{3.1 Enfoque y tipo de
 investigación}
 \addcontentsline{toc}{section}{3.1 Enfoque y tipo de
 investigación}\label{enfoque-y-tipo-de-investigaciuxf3n}
 
-Cuantitativo. El estudio mide variables numéricas (indicadores
-socioeconómicos y tecnológicos) y analiza sus relaciones mediante
-técnicas estadísticas, en línea con el marco teórico del Capítulo II
-(§2.2.3), que fundamenta cada técnica empleada. Se descarta un enfoque
-cualitativo o mixto porque las cuatro preguntas directrices (§1.2)
----evolución, estado actual, relación estadística y proyección--- exigen
-medir magnitudes, direcciones y significancia, no interpretar
-percepciones o discursos.
+El enfoque es cuantitativo. El estudio mide variables numéricas
+---indicadores socioeconómicos y tecnológicos--- y analiza sus
+relaciones con técnicas estadísticas, siguiendo el marco teórico del
+Capítulo II (§2.2.3), que fundamenta cada una de ellas. Se descartó un
+enfoque cualitativo o mixto porque las cuatro preguntas directrices
+(§1.2) ---evolución, estado actual, relación estadística y proyección---
+piden medir magnitudes, direcciones y significancia, no interpretar
+percepciones ni discursos.
 
 \section*{3.2 Tipo y alcance}
 \addcontentsline{toc}{section}{3.2 Tipo y alcance}\label{tipo-y-alcance}
 
-Descriptivo (caracteriza la evolución y el estado de la brecha digital),
-correlacional (mide la asociación entre factores socioeconómicos y
-acceso TIC) y con un componente explicativo y prospectivo (modelo de
-regresión múltiple y proyecciones). Este alcance combinado responde
-directamente a la estructura de cuatro objetivos específicos del
-Capítulo I: el alcance descriptivo atiende al OE1 (pasado) y parte del
-OE2 (presente); el correlacional y explicativo, al OE3; y el
-prospectivo, al OE4.
+El alcance es descriptivo, correlacional, explicativo y prospectivo a la
+vez, porque cada objetivo específico exige un nivel distinto de
+análisis. El componente descriptivo caracteriza la evolución y el estado
+de la brecha digital y atiende al OE1 (pasado) y a parte del OE2
+(presente); el correlacional mide la asociación entre los factores
+socioeconómicos y el acceso a las TIC y, junto con el explicativo ---el
+modelo de regresión múltiple---, responde al OE3; el prospectivo, basado
+en las proyecciones, corresponde al OE4.
 
 \section*{3.3 Diseño}
 \addcontentsline{toc}{section}{3.3 Diseño}\label{diseuxf1o}
 
-No experimental (no se manipulan variables; se observan datos
-secundarios ya producidos) y longitudinal (series temporales: Banco
-Mundial 2000--2025; INEC TIC 2014--2025; INEC empleo/pobreza
-2007--2025/2026), con un corte transversal para el diagnóstico del año
-más reciente (desagregaciones de 2025). La combinación
-longitudinal-transversal no es redundante: la serie longitudinal permite
-caracterizar tendencias y proyectar (OE1, OE4), mientras que el corte
-transversal más reciente permite desagregar la brecha con el mayor nivel
-de detalle disponible ---quintil, sexo, etnia y provincia--- en un único
-momento comparable (OE2). El diseño incorpora, además, un
-\textbf{componente de nivel micro}: los microdatos de hogar de las
-cuatro olas del módulo ENEMDU-TIC (2022--2025) se emplean para modelar
-la probabilidad de acceso a internet a escala de hogar individual
-(§3.6.3, OE3) y para replicar el modelo por ola y examinar la
-estabilidad temporal de sus determinantes.
+El diseño es no experimental y longitudinal. No experimental porque no
+se manipula ninguna variable: se observan datos secundarios ya
+producidos por las fuentes oficiales. Longitudinal porque trabaja con
+series temporales ---Banco Mundial 2000--2025, INEC TIC 2014--2025 e
+INEC de empleo y pobreza 2007--2025--- a las que se añade un corte
+transversal con las desagregaciones del año más reciente, 2025. Esa
+combinación no es redundante, sino que reparte el trabajo entre los
+objetivos: la serie longitudinal permite caracterizar tendencias y
+proyectar (OE1 y OE4), mientras que el corte transversal más reciente
+permite desagregar la brecha con el mayor detalle disponible ---quintil,
+sexo, etnia y provincia--- en un único momento comparable (OE2). A ello
+se suma un \textbf{componente de nivel micro}: los microdatos de hogar
+de las cuatro olas del módulo ENEMDU-TIC (2022--2025), con los que se
+modela la probabilidad de acceso a internet de cada hogar (§3.6.3, OE3)
+y se replica el modelo ola por ola para comprobar si sus determinantes
+se mantienen estables en el tiempo.
 
 \section*{3.4 Población y muestra}
 \addcontentsline{toc}{section}{3.4 Población y muestra}\label{poblaciuxf3n-y-muestra}
@@ -61,8 +77,12 @@ de Tecnologías de la Información y la Comunicación (TIC) de la ENEMDU
 correspondiente a julio de 2025 ---fuente del corte transversal de
 diagnóstico y de la desagregación provincial--- comprende 8.607 hogares
 encuestados, ponderados mediante el factor de expansión para producir
-estimaciones representativas a nivel nacional, urbano-rural y
-provincial.
+estimaciones representativas, por diseño, a nivel nacional y
+urbano-rural; las estimaciones provinciales de esta tesis son una
+reagregación propia de los microdatos, con submuestras de menor tamaño
+(de 94 a 1 276 hogares por provincia en 2025) que se interpretan con
+cautela (§4.2.5), y cuyos totales de peso no se mantienen estables entre
+olas.
 
 \textbf{Diseño muestral de la ENEMDU (heredado, no diseñado por este
 estudio).} La ENEMDU es una encuesta de hogares de tipo probabilístico,
@@ -81,15 +101,33 @@ INEC para las cifras nacionales (Capítulo IV, §4.1--§4.2) y, para la
 desagregación provincial (§4.2.5), reagrega los microdatos de
 persona/hogar del módulo TIC aplicando el propio \texttt{fexp} publicado
 por el INEC ---nunca un conteo simple de encuestados---, tal como se
-documenta en el diccionario de variables (Anexo A, §6.1). Omitir el
-factor de expansión al reagregar microdatos habría subestimado
-sistemáticamente a las provincias con sectores rurales sobre-muestreados
-por razones de precisión estadística, un error que se detectó y corrigió
-durante la construcción de
-\texttt{data/\allowbreak{}processed/\allowbreak{}inec\_\allowbreak{}tic\_\allowbreak{}provincias.\allowbreak{}csv} (ver nota metodológica
-del mismo anexo).
+documenta en el diccionario de variables (Anexo A). Omitir el factor de
+expansión al reagregar microdatos habría subestimado sistemáticamente a
+las provincias con sectores rurales sobre-muestreados por razones de
+precisión estadística, un error que se detectó y corrigió durante la
+construcción de \texttt{data/\allowbreak{}processed/\allowbreak{}inec\_\allowbreak{}tic\_\allowbreak{}provincias.\allowbreak{}csv} (ver
+nota metodológica del mismo anexo).
 
-\textbf{Criterio de estabilidad de las estimaciones provinciales.} Las submuestras provinciales son pequeñas y, en algunos casos, el peso de expansión se concentra en pocos hogares. Para cada provincia y año se calculó la proporción del peso de expansión (\texttt{fexp}) provincial que concentra su sector censal más pesado ---la unidad primaria de muestreo, identificada por la combinación de los campos \texttt{ciudad} y \texttt{conglomerado} del microdato--- y se definió como \textbf{inestable} toda estimación en la que un solo sector supere el 40 \% de ese peso, porque entonces el valor ponderado depende de unos pocos hogares y no del conjunto de la submuestra (script \texttt{data/\allowbreak{}scripts/\allowbreak{}concentracion\_\allowbreak{}peso\_\allowbreak{}provincial.\allowbreak{}py}, salida \texttt{data/\allowbreak{}processed/\allowbreak{}concentracion\_\allowbreak{}peso\_\allowbreak{}provincial.\allowbreak{}csv}). De las 96 estimaciones provincia-año de 2022 a 2025, cuatro superan el umbral (Morona Santiago 2023, 44,9 \%; Napo 2024, 60,2 \%; Pastaza 2024, 69,7 \%; y Pastaza 2025, 61,6 \%), y la mayor concentración restante es de 32,6 \%, de modo que el umbral separa casos claramente distintos. Las estimaciones inestables se publican con su cifra, pero se excluyen al determinar las provincias extremas y la brecha territorial. El tamaño de la submuestra (\emph{n}) se informa como dato complementario y no se usa como criterio de exclusión.
+\textbf{Criterio de estabilidad de las estimaciones provinciales.} Las
+submuestras provinciales son pequeñas y, en algunos casos, el peso de
+expansión se concentra en pocos hogares. Para cada provincia y año se
+calculó la proporción del peso de expansión (\texttt{fexp}) provincial
+que concentra su sector censal más pesado ---la unidad primaria de
+muestreo, identificada por la combinación de los campos \texttt{ciudad}
+y \texttt{conglomerado} del microdato--- y se definió como
+\textbf{inestable} toda estimación en la que un solo sector supere el 40
+\% de ese peso, porque entonces el valor ponderado depende de unos pocos
+hogares y no del conjunto de la submuestra (script
+\texttt{data/\allowbreak{}scripts/\allowbreak{}concentracion\_\allowbreak{}peso\_\allowbreak{}provincial.\allowbreak{}py}, salida
+\texttt{data/\allowbreak{}processed/\allowbreak{}concentracion\_\allowbreak{}peso\_\allowbreak{}provincial.\allowbreak{}csv}). De las 96
+estimaciones provincia-año de 2022 a 2025, cuatro superan el umbral
+(Morona Santiago 2023, 44,9 \%; Napo 2024, 60,2 \%; Pastaza 2024, 69,7
+\%; y Pastaza 2025, 61,6 \%), y la mayor concentración restante es de
+32,6 \%, de modo que el umbral separa casos claramente distintos. Las
+estimaciones inestables se publican con su cifra, pero se excluyen al
+determinar las provincias extremas y la brecha territorial. El tamaño de
+la submuestra (\emph{n}) se informa como dato complementario y no se usa
+como criterio de exclusión.
 
 \textbf{Submuestra analítica del modelo de nivel de hogar.} Para el
 componente de aprendizaje automático (§3.6.3) se construyó un dataset
@@ -185,8 +223,8 @@ script y su propio registro de trazabilidad:
 \subsection*{3.6.1 Recolección}
 \addcontentsline{toc}{subsection}{3.6.1 Recolección}\label{recolecciuxf3n}
 
-Datos secundarios obtenidos mediante scripts automatizados que consumen
-la API REST del Banco Mundial (WDI v2,
+Todos los datos son secundarios y se obtuvieron mediante scripts
+automatizados que consumen la API REST del Banco Mundial (WDI v2,
 \texttt{data/\allowbreak{}scripts/\allowbreak{}download\_\allowbreak{}banco\_\allowbreak{}mundial.\allowbreak{}py}) y rastrean el portal
 web del INEC (\texttt{data/\allowbreak{}scripts/\allowbreak{}download\_\allowbreak{}inec\_\allowbreak{}tic.\allowbreak{}py},
 \texttt{download\_\allowbreak{}inec\_\allowbreak{}socio\_\allowbreak{}v2.\allowbreak{}py}), dado que el INEC no ofrece una
@@ -225,7 +263,7 @@ ejemplo, un tabulado del INEC en formato ancho como:
 
 {\scriptsize\begin{verbatim}
 Encuesta | Periodo | Indicador            | Total | Urbana | Rural
-ENEMDU   | jul-25  | Hogares con internet | 71,3  | 64,3   | 48,3
+ENEMDU   | jul-25  | Hogares con internet | 71,3  | 76,6   | 58,7
 \end{verbatim}}
 
 se transforma en el formato largo utilizado por el sistema:
@@ -233,13 +271,13 @@ se transforma en el formato largo utilizado por el sistema:
 {\scriptsize\begin{verbatim}
 indicador,anio,area,valor,fuente
 Hogares con acceso a internet (%),2025,Total,71.3,INEC-ENEMDU-TIC
-Hogares con acceso a internet (%),2025,Urbana,64.3,INEC-ENEMDU-TIC
-Hogares con acceso a internet (%),2025,Rural,48.3,INEC-ENEMDU-TIC
+Hogares con acceso a internet (%),2025,Urbana,76.6,INEC-ENEMDU-TIC
+Hogares con acceso a internet (%),2025,Rural,58.7,INEC-ENEMDU-TIC
 \end{verbatim}}
 
 El resultado son cinco datasets analíticos consolidados en
 \texttt{data/\allowbreak{}processed/\allowbreak{}} ---indicadores del Banco Mundial, series y
-porcentajes TIC del INEC, tasas de empleo y pobreza---, que suman 8.050
+porcentajes TIC del INEC, tasas de empleo y pobreza---, que suman 8.400
 registros sin valores nulos, validados contrastando una muestra de
 cifras (PIB, uso de internet, desempleo, pobreza) contra las
 publicaciones oficiales correspondientes. Detalle completo en
@@ -273,19 +311,45 @@ publicaciones oficiales correspondientes. Detalle completo en
   simultáneo; se reporta el coeficiente, el error estándar, el valor
   \emph{p} y el factor de inflación de la varianza (VIF) de cada
   predictor (§2.2.3), además de la significancia global del modelo
-  (\emph{p} \textless{} 0,05).
+  (\emph{p} \textless{} 0,05). Como las series anuales comparten
+  tendencia, el contraste se acompaña de pruebas de robustez (§4.3.2):
+  el mismo modelo con el año como regresor de tendencia, las
+  correlaciones y el modelo en primeras diferencias entre años
+  consecutivos, el diagnóstico de influencia (distancia de Cook y
+  apalancamiento) y la estimación sin el año 2000 (script
+  \texttt{data/\allowbreak{}scripts/\allowbreak{}revision\_\allowbreak{}reestimaciones.\allowbreak{}py}). Cada correlación
+  se calcula sobre los años con dato simultáneo del par de series, por
+  lo que su \emph{n} varía y se informa en la Tabla 6.
 \item
-  \textbf{Prospectivo:} dos métodos independientes por serie
-  ---regresión lineal con intervalos de predicción al 80 \% y 95 \%
-  (fórmula de \parencite{drapersmith1998}) y suavizado exponencial doble de
-  Holt (\texttt{statsmodels.\allowbreak{}tsa.\allowbreak{}holtwinters.\allowbreak{}Holt})---, entre los que se
-  elige el de menor error en un \emph{backtesting}: se reentrena cada
-  modelo omitiendo los últimos dos años observados, se proyectan esos
-  años y se comparan contra el valor real mediante el error absoluto
-  medio (MAE) y el error porcentual absoluto medio (MAPE). Sobre el
-  método recomendado se construyen tres escenarios (tendencial,
-  optimista y pesimista) y, para la brecha urbano-rural, se estima el
-  año en que la tendencia lineal cruzaría cero. Detalle completo en
+  \textbf{Prospectivo:} el método central es el \textbf{suavizado
+  exponencial doble de Holt} (\texttt{statsmodels.\allowbreak{}tsa.\allowbreak{}holtwinters.\allowbreak{}Holt},
+  con parámetros estimados minimizando la suma de los cuadrados de los
+  errores de predicción a un paso), porque las series disponibles son
+  anuales, cortas y con tendencia pero sin estacionalidad (§2.2.3). Lo
+  acompañan dos contrastes independientes: la \textbf{regresión lineal
+  simple (OLS)} del indicador sobre el tiempo, con intervalos de
+  predicción al 80 \% y al 95 \% calculados con la fórmula de \textcite{drapersmith1998} ---de los que salen además los escenarios optimista y
+  pesimista---, y un modelo \textbf{ARIMA} cuyo orden se elige por
+  criterio de información de Akaike entre los candidatos (1,1,1),
+  (0,1,1), (1,1,0) y (0,2,1). Como esos candidatos tienen órdenes de
+  diferenciación distintos (\emph{d} = 1 y \emph{d} = 2), sus AIC no son
+  estrictamente comparables \parencite{hyndman2021}; por ello
+  la elección final entre métodos se basa en el MAPE fuera de muestra, y
+  §4.4.1 incluye una prueba de sensibilidad con \emph{d} fijado mediante
+  la prueba KPSS. Holt y ARIMA tratan 2020 y 2022 como años consecutivos
+  (la serie TIC carece de 2021), supuesto cuya sensibilidad también se
+  evalúa en §4.4.1. Una \textbf{media móvil de ventana 3} se calcula
+  solo como verificación de cordura del servicio de pronóstico: al no
+  poder extrapolar una tendencia, sirve de referente mínimo y no de
+  contraste metodológico. Los cuatro se validan mediante
+  \emph{backtesting} con retención de los dos últimos años observados:
+  se reentrena cada modelo sin ellos, se proyectan esos años y se
+  comparan contra el valor real mediante el error absoluto medio (MAE) y
+  el error porcentual absoluto medio (MAPE). El método recomendado por
+  serie es el de menor MAPE; sobre él se construyen tres escenarios
+  ---tendencial, optimista y pesimista--- con un horizonte acotado entre
+  uno y quince años, y para la brecha urbano-rural se estima el año en
+  que la tendencia lineal cruzaría cero. Detalle completo en
   \texttt{data/\allowbreak{}metadata/\allowbreak{}METODOLOGIA\_\allowbreak{}PREDICCION.\allowbreak{}md}.
 \item
   \textbf{Predictivo a nivel de hogar (aprendizaje supervisado):}
@@ -296,13 +360,24 @@ publicaciones oficiales correspondientes. Detalle completo en
   deliberadamente el equipamiento tecnológico para evitar fuga de
   información---. Partición 75 \% entrenamiento / 25 \% prueba,
   estratificada por la variable objetivo y con semilla fija;
-  entrenamiento y evaluación ponderados por el factor de expansión. Se
-  reportan AUC, exactitud, precisión, sensibilidad, F1 y matriz de
-  confusión sobre la partición de prueba, además de los coeficientes
-  estandarizados y \emph{odds ratios} (logística) y las importancias de
-  variables (bosque aleatorio). El modelo se reentrena por ola anual
-  (2022--2025) para examinar la estabilidad temporal de los
-  determinantes.
+  entrenamiento y evaluación ponderados por el factor de expansión. La
+  regresión logística (\texttt{scikit-learn}) está penalizada (L2, C =
+  1) y no produce errores estándar, por lo que sus coeficientes
+  describen asociaciones y no sirven para contrastar hipótesis; las
+  categorías de referencia son área rural, jefe hombre e instrucción
+  «Ninguno». Se reportan AUC, exactitud, precisión, sensibilidad,
+  especificidad, F1, exactitud balanceada, tasa sin información
+  (exactitud de predecir siempre la clase mayoritaria) y matriz de
+  confusión sobre la partición de prueba; la capacidad discriminativa
+  por ola se resume con la media y el intervalo percentil del AUC en 30
+  particiones estratificadas, y se verifica en 2025 con una validación
+  cruzada de cinco pliegues agrupada por sector (GroupKFold); la
+  calibración se examina por perfiles y por deciles de probabilidad
+  predicha sobre la partición de prueba (puntaje de Brier). Se reportan
+  además los coeficientes estandarizados y \emph{odds ratios}
+  (logística) y las importancias de variables (bosque aleatorio). El
+  modelo se reentrena por ola anual (2022--2025) para examinar la
+  estabilidad temporal de los determinantes.
 \item
   \textbf{Tipológico territorial (aprendizaje no supervisado):}
   agrupamiento K-means (\parencite{macqueen1967}; inicialización k-means++, 10
@@ -312,76 +387,96 @@ publicaciones oficiales correspondientes. Detalle completo en
   de grupos se selecciona maximizando el coeficiente de silueta
   \parencite{rousseeuw1987} en el rango k = 2--5.
 \item
-  \textbf{Descomposición no lineal de la brecha:}
-  descomposición de \textcite{fairlie2005}, extensión de la de
-  \textcite{blinder1973} y \textcite{oaxaca1973} a resultados binarios, aplicada al acceso a
-  internet del hogar. Compara urbano frente a rural y quintil 5 frente a
-  quintil 1 de ingreso per cápita (cortes ponderados por año) en cada ola
-  2022--2025 y en la muestra agrupada con efectos fijos de año. Se
-  estima un logit ponderado por el factor de expansión con el logaritmo
-  del ingreso per cápita, la instrucción, la edad (y su cuadrado), el sexo,
-  la ocupación y la afiliación a seguro del jefe, el tamaño del hogar, el
-  número de menores, la presencia de estudiantes y la tenencia de la
-  vivienda, sin incluir el área ni la provincia; la parte explicada se
-  calcula con coeficientes agrupados mediante sustitución secuencial de las
+  \textbf{Descomposición no lineal de la brecha \parencite{fairlie2005}:}
+  extensión de la descomposición de \textcite{blinder1973} y \textcite{oaxaca1973} a
+  resultados binarios, aplicada al acceso a internet del hogar (§4.8).
+  Compara urbano frente a rural y quintil 5 frente a quintil 1 de
+  ingreso per cápita (cortes ponderados por año) en cada ola 2022--2025
+  y en la muestra agrupada con efectos fijos de año. Se estima un logit
+  ponderado por el factor de expansión con el logaritmo del ingreso per
+  cápita, la instrucción, la edad (y su cuadrado), el sexo, la ocupación
+  y la afiliación a seguro del jefe, el tamaño del hogar, el número de
+  menores, la presencia de estudiantes y la tenencia de la vivienda, sin
+  incluir el área ni la provincia; la parte explicada se calcula con
+  coeficientes agrupados mediante sustitución secuencial de las
   variables de un grupo por las del otro, emparejando hogares por rango
-  de probabilidad predicha y promediando 1\,000 ordenamientos aleatorios de
-  las variables; la parte no explicada es el resto de la brecha. Los
-  intervalos del 95~\% son percentiles de un \emph{bootstrap} de 1\,000
+  de probabilidad predicha y promediando 1 000 ordenamientos aleatorios
+  de las variables; la parte no explicada es el resto de la brecha. Los
+  intervalos del 95 \% son percentiles de un \emph{bootstrap} de 1 000
   réplicas por conglomerados (sector = ciudad + conglomerado). La
   sensibilidad se evalúa con otros ordenamientos de grupos, sin las
-  provincias-año inestables y con coeficientes de cada grupo, y se valida
-  con la descomposición lineal de Oaxaca-Blinder (modelo de probabilidad
-  lineal). Esta descomposición describe asociaciones y no identifica
-  efectos causales.
+  provincias-año inestables y con los coeficientes de cada grupo, y se
+  valida con la descomposición lineal de Oaxaca-Blinder (modelo de
+  probabilidad lineal). Esta descomposición describe asociaciones y no
+  identifica efectos causales.
 \item
-  \textbf{Validación externa de proyecciones:} la proyección propia del
+  \textbf{Validación externa de las estimaciones provinciales (Censo
+  2022):} las estimaciones provinciales de la ENEMDU-TIC de 2022 se
+  contrastan con el porcentaje de hogares con internet fijo del Censo de
+  Población y Vivienda 2022 \parencite{inec2023censo}, calculado como Sí/(Sí + No) en
+  el tabulado «Uso de las Tecnologías de la Información y Comunicación»
+  (sin ponderación adicional, pues es un conteo censal). Se reportan el
+  error absoluto medio (EAM), el sesgo medio y la correlación de Pearson
+  por provincia y, en las estimaciones provincia-año marcadas como
+  inestables (§3.4), se compara el nivel censal con la estimación
+  publicada y con la estimación sin el sector censal dominante. La
+  comparación es una verificación de plausibilidad de nivel y no una
+  validación estricta: difieren la fecha de referencia (el censo se
+  levantó entre noviembre de 2022 y 2023; la ENEMDU-TIC, en julio) y la
+  definición (el censo registra internet fijo en el hogar y la encuesta,
+  acceso a internet del hogar, que puede incluir otras modalidades, de
+  modo que los hogares con acceso solo móvil podrían estar
+  subregistrados en el censo). Script:
+  \texttt{data/\allowbreak{}scripts/\allowbreak{}validacion\_\allowbreak{}censo\_\allowbreak{}2022.\allowbreak{}py}.
+\item
+  \textbf{Contraste externo de proyecciones:} la proyección propia del
   PIB per cápita se contrasta con el \emph{World Economic Outlook} del
   FMI (abril de 2026, descargado de su API pública mediante
   \texttt{data/\allowbreak{}scripts/\allowbreak{}download\_\allowbreak{}fmi\_\allowbreak{}weo.\allowbreak{}py}) y las proyecciones de uso
   y acceso a internet se contrastan con las metas de conectividad
   universal al 2030 de la UIT y la ONU (umbral del 95 \%), distinguiendo
-  entre validación de método (pronóstico contra pronóstico) y valoración
-  normativa (pronóstico contra meta).
+  entre contraste de plausibilidad (pronóstico contra pronóstico) y
+  valoración normativa (pronóstico contra meta).
 \end{itemize}
 
 \subsection*{3.6.4 Herramientas}
 \addcontentsline{toc}{subsection}{3.6.4 Herramientas}\label{herramientas}
 
-Python 3.12 (pandas para manipulación de datos; scipy para pruebas
-estadísticas y regresión simple; statsmodels para OLS, VIF y Holt;
-scikit-learn para regresión logística, bosque aleatorio y K-means;
-\parencite{pedregosa2011}) implementa los servicios de análisis
-(\texttt{AnalysisService}, \texttt{ForecastService} y
-\texttt{MLService}) expuestos mediante una API REST en FastAPI bajo
-arquitectura limpia (Clean Architecture: capas de dominio, casos de uso
-y presentación), y consumidos por un dashboard interactivo en React con
-siete páginas de visualización (\texttt{Inicio}, \texttt{Brechas},
+Todo el análisis se programó en Python 3.12: pandas para la manipulación
+de datos, scipy para las pruebas estadísticas y la regresión simple,
+statsmodels para OLS, el VIF y Holt, y scikit-learn para la regresión
+logística, el bosque aleatorio y K-means \parencite{pedregosa2011}. Esas
+bibliotecas sostienen los tres servicios de análisis del sistema
+---\texttt{AnalysisService}, \texttt{ForecastService} y
+\texttt{MLService}---, que se exponen mediante una API REST escrita en
+FastAPI bajo arquitectura limpia (\emph{Clean Architecture}, con capas
+de dominio, casos de uso y presentación). Un tablero interactivo en
+React consume esa API y presenta los resultados en siete páginas de
+visualización ---\texttt{Inicio}, \texttt{Brechas},
 \texttt{Correlaciones}, \texttt{Tendencias}, \texttt{Provincias},
-\texttt{Proyecciones} y \texttt{Modelo\ IA}), que incluye mapas
-coropléticos provinciales construidos sobre límites administrativos de
-geoBoundaries \parencite{runfola2020}. Esta decisión metodológica
-responde al propio carácter del trabajo de titulación de pregrado: en la
-colección institucional de Ingeniería en Sistemas de la ULEAM predominan
-soluciones aplicadas presentadas como trabajos de titulación o proyectos
-integradores, donde el artefacto tecnológico cumple una función
-instrumental y demostrativa respecto del problema abordado, antes que
-una lógica de expansión funcional propia de un producto comercial
-\parencite{uleam_sf}. En consecuencia,
-el tablero de esta investigación se restringe a las vistas estrictamente
-necesarias para sostener los cuatro objetivos específicos del estudio y
-su profundización mediante aprendizaje automático (página
-\texttt{Modelo\ IA}). La arquitectura completa del sistema se documenta
-en \texttt{data/\allowbreak{}metadata/\allowbreak{}ARQUITECTURA.\allowbreak{}md} y la metodología del
-componente de aprendizaje automático en
-\texttt{data/\allowbreak{}metadata/\allowbreak{}METODOLOGIA\_\allowbreak{}ML.\allowbreak{}md}.
+\texttt{Proyecciones} y \texttt{Modelo\ IA}---, entre ellas mapas
+coropléticos provinciales trazados sobre los límites administrativos de
+geoBoundaries \parencite{runfola2020}.
+
+Que el tablero tenga exactamente esas siete vistas, y no más, es una
+decisión deliberada de alcance. En la colección institucional de
+Ingeniería en Sistemas de la ULEAM predominan las soluciones aplicadas
+presentadas como trabajos de titulación o proyectos integradores, en las
+que el artefacto cumple una función instrumental y demostrativa frente
+al problema estudiado, no la lógica de expansión funcional de un
+producto comercial \parencite{uleam_sf}.
+Por eso el tablero se limita a las vistas que hacen falta para sostener
+los cuatro objetivos específicos del estudio y su profundización
+mediante aprendizaje automático (página \texttt{Modelo\ IA}). La
+arquitectura completa se documenta en
+\texttt{data/\allowbreak{}metadata/\allowbreak{}ARQUITECTURA.\allowbreak{}md} y la metodología del componente
+de aprendizaje automático, en \texttt{data/\allowbreak{}metadata/\allowbreak{}METODOLOGIA\_\allowbreak{}ML.\allowbreak{}md}.
 
 \begin{quote}
-El producto tecnológico (sistema de analítica: API REST y dashboard) y
-su validación funcional se desarrollan como propuesta del proyecto
-integrador en el Capítulo V --- Marco Propositivo. Este capítulo se
-limita al diseño investigativo que sustenta los resultados del Capítulo
-IV.
+Hasta aquí el capítulo ha expuesto el diseño investigativo que sustenta
+los resultados del Capítulo IV. El producto tecnológico que lo
+materializa ---la API REST y el tablero--- y su validación funcional se
+desarrollan en la segunda parte del capítulo (§3.8--§3.12).
 \end{quote}
 
 \section*{3.7 Consideraciones metodológicas y
@@ -423,3 +518,270 @@ IV.
   las cifras citadas en este documento pueden verificarse de manera
   independiente.
 \end{itemize}
+
+\section*{3.8 Descripción de la
+propuesta}
+\addcontentsline{toc}{section}{3.8 Descripción de la
+propuesta}\label{descripciuxf3n-de-la-propuesta}
+
+La propuesta es un \textbf{sistema de analítica de datos sobre la brecha
+digital del Ecuador}, compuesto por dos aplicaciones que operan de forma
+integrada: una \textbf{interfaz de programación de aplicaciones (API)
+REST} que ejecuta la lógica de análisis y predicción sobre los datos
+oficiales procesados, y un \textbf{tablero web interactivo (dashboard)}
+que consume esa API y presenta los resultados en visualizaciones
+consultables. El sistema atiende el problema de información planteado en
+§1.2: los datos del INEC y del Banco Mundial están dispersos en fuentes
+y formatos heterogéneos que impiden correlacionarlos directamente. El
+sistema reúne esas fuentes en un solo lugar, donde las series
+históricas, las desagregaciones sociales y territoriales, las
+correlaciones socioeconómicas y las proyecciones se calculan sobre un
+mismo conjunto de datos validado y conservan la referencia a su origen.
+
+El sistema se diseñó para tres perfiles de usuario: investigadores que
+necesitan verificar o extender el diagnóstico, estudiantes que quieran
+reutilizar el \emph{pipeline} de datos, y tomadores de decisión ---del
+MINTEL, por ejemplo--- que requieren un panorama focalizado de la brecha
+para priorizar intervenciones. Cada uno de los cuatro objetivos
+específicos del estudio tiene una representación operativa dentro del
+sistema: la evolución histórica (OE1) se observa en la vista de
+tendencias; el diagnóstico actual (OE2), en las vistas de brechas y
+provincias; la relación socioeconómica (OE3), en la vista de
+correlaciones; y la proyección (OE4), en la vista de proyecciones. A
+estas vistas se suma una séptima ---\textbf{Modelo IA}--- que profundiza
+los objetivos OE2 y OE3 mediante técnicas de aprendizaje automático: un
+modelo predictivo del acceso a internet a nivel de hogar (regresión
+logística y bosque aleatorio sobre microdatos ENEMDU-TIC) y una
+tipología territorial de la brecha digital obtenida por agrupamiento
+(K-means), visualizada como mapa coroplético (§4.5 y §4.6). En
+consecuencia, el alcance del producto se delimita deliberadamente a las
+siete vistas necesarias para sostener esos objetivos y su profundización
+analítica, en línea con el carácter instrumental del artefacto discutido
+en §2.1.3 y §3.6.
+
+\section*{3.9 Determinación de
+recursos}
+\addcontentsline{toc}{section}{3.9 Determinación de
+recursos}\label{determinaciuxf3n-de-recursos}
+
+El desarrollo de la propuesta empleó los siguientes recursos:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Recursos humanos.} El equipo de titulación en su rol de
+  análisis de datos y desarrollo de software (diseño de la arquitectura,
+  implementación del \emph{pipeline} de datos, de los servicios de
+  análisis y del \emph{frontend}), con el acompañamiento del tutor
+  asignado.
+\item
+  \textbf{Recursos de datos.} Fuentes oficiales de acceso libre: los
+  tabulados y microdatos del módulo TIC y de los módulos de empleo y
+  pobreza de la ENEMDU (INEC) y los \emph{World Development Indicators}
+  del Banco Mundial (§3.6.1), bajo licencia abierta con atribución. Para
+  el módulo de aprendizaje automático se construyó adicionalmente un
+  conjunto de 34 766 hogares a partir de los microdatos ENEMDU-TIC
+  2022--2025 y se incorporaron las proyecciones del \emph{World Economic
+  Outlook} del Fondo Monetario Internacional como referencia de
+  comparación externa (§4.4.5).
+\item
+  \textbf{Recursos tecnológicos (software).} Python 3.12 con las
+  bibliotecas pandas, SciPy y statsmodels para el procesamiento y el
+  análisis estadístico; scikit-learn para los modelos de aprendizaje
+  automático (regresión logística, bosque aleatorio y K-means); FastAPI
+  y Uvicorn para la API REST; Pydantic para la validación de datos;
+  pytest y httpx para las pruebas; y React 19 con Vite, Recharts,
+  react-router-dom y lucide-react para el \emph{dashboard}. Todo el
+  ecosistema es de código abierto y sin costo de licencia.
+\item
+  \textbf{Recursos de hardware.} Un equipo de desarrollo estándar; el
+  sistema no requiere infraestructura especializada, pues los cinco
+  datasets analíticos de §3.6.2 (8.400 registros) se mantienen en
+  memoria sin necesidad de una base de datos (§3.11).
+\end{itemize}
+
+\section*{3.10 Arquitectura de la
+propuesta}
+\addcontentsline{toc}{section}{3.10 Arquitectura de la
+propuesta}\label{arquitectura-de-la-propuesta}
+
+La Figura 1 resume la arquitectura como una sola cadena que va del dato
+oficial a la vista del tablero, y se lee de izquierda a derecha en cinco
+bloques. El primero es el \emph{pipeline} de datos ya descrito en §3.6.1
+y §3.6.2: descarga las series desde la API del Banco Mundial y el portal
+del INEC, las limpia y las consolida en los datasets analíticos de
+\texttt{data/\allowbreak{}processed/\allowbreak{}}. El segundo es el núcleo de pronóstico, donde
+el suavizado exponencial doble de Holt opera como método central y la
+regresión lineal (OLS) y ARIMA se ajustan en paralelo sobre la misma
+serie como contrastes (§3.6.3). El tercero es la validación por
+\emph{backtesting}, que retiene los dos últimos años observados, calcula
+el MAE y el MAPE de cada método y devuelve el recomendado para cada
+serie; de este bloque sale la Tabla 9 del Capítulo IV. El cuarto
+construye la proyección y los escenarios tendencial, optimista y
+pesimista, estima el cierre de la brecha urbano-rural y contrasta el
+resultado con las proyecciones del FMI y con la meta de conectividad
+2030 de la UIT. El quinto expone todo lo anterior en la API REST y en
+las siete vistas del tablero.
+
+Lo que el diagrama hace explícito es que ningún bloque puede producir
+una cifra que no provenga del anterior. Esa dependencia en un solo
+sentido es la cadena de trazabilidad que sostiene el capítulo: cuando el
+Capítulo IV reporta una proyección, el diagrama indica por qué método se
+calculó, con qué validación se eligió y en qué vista puede volver a
+consultarse.
+
+\begin{quote}
+\textbf{Figura 1.} \emph{Arquitectura de la propuesta: del dato oficial
+al escenario proyectado y a la vista del tablero.}\addcontentsline{lof}{figure}{\protect\numberline{1}Arquitectura de la propuesta: del dato oficial al escenario proyectado y a la vista del tablero}
+\end{quote}
+
+\begin{figure}[H]
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figura 1. Arquitectura de la propuesta: del dato oficial al escenario proyectado y a la vista del tablero}]{figuras/figura1_propuesta.png}}
+\end{figure}
+
+\emph{Nota.} MAE = error absoluto medio; MAPE = error porcentual
+absoluto medio; OLS = mínimos cuadrados ordinarios; FMI = Fondo
+Monetario Internacional; UIT = Unión Internacional de
+Telecomunicaciones. La media móvil de ventana 3 aparece en el segundo
+bloque como verificación de cordura y no como contraste metodológico
+(§3.6.3). Las Figuras 2 a 10 de este documento son salidas analíticas
+del sistema ---tendencias, brechas, validación censal, proyección, curva
+ROC, determinantes, mapa de perfiles y descomposición--- y no sustituyen
+a este diagrama de arquitectura. Elaboración propia; el diagrama se
+regenera con \texttt{data/\allowbreak{}scripts/\allowbreak{}generar\_\allowbreak{}figura\_\allowbreak{}propuesta.\allowbreak{}py} y su
+fuente editable en Mermaid está en
+\texttt{tesis/\allowbreak{}figuras/\allowbreak{}figura1\_\allowbreak{}propuesta.\allowbreak{}mmd}, de modo que ambos
+archivos deben actualizarse juntos.
+
+\section*{3.11 Etapas de acción para el desarrollo de la
+propuesta}
+\addcontentsline{toc}{section}{3.11 Etapas de acción para el desarrollo de la
+propuesta}\label{etapas-de-acciuxf3n-para-el-desarrollo-de-la-propuesta}
+
+El producto se construyó siguiendo un \textbf{modelo de desarrollo
+iterativo e incremental con construcción de prototipos} \parencite{pressman2015}, adecuado para un proyecto en el que los requisitos
+analíticos se precisan a medida que se exploran los datos: cada
+dimensión del análisis (tendencias, brechas, correlaciones,
+proyecciones) se implementó como un incremento funcional ---primero en
+el servicio de análisis, luego expuesto por la API y finalmente
+visualizado en el \emph{dashboard}--- y se refinó tras probarlo con
+datos reales. Sobre esa lógica incremental, la arquitectura del sistema
+adopta el patrón de \textbf{Clean Architecture} \parencite{martin2017}, que
+separa la lógica de negocio de los detalles de framework y de
+almacenamiento, de modo que las reglas de análisis no dependen de
+FastAPI ni del formato CSV y pueden probarse de forma aislada.
+
+El desarrollo se organizó en las siguientes etapas, que corresponden al
+\emph{pipeline} de seis fases descrito en §3.6:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Recolección e ingesta.} Scripts automatizados descargan los
+  datos desde la API del Banco Mundial y desde el portal del INEC,
+  registrando en cada descarga la fecha, la URL, el tamaño y el
+  \emph{hash} del archivo para garantizar la reproducibilidad (§3.6.1).
+\item
+  \textbf{Procesamiento y limpieza.} Los archivos crudos se homologan
+  (codificación, separadores, encabezados) y se reestructuran a formato
+  largo (\emph{tidy data}), produciendo cinco conjuntos de datos
+  analíticos consolidados en \texttt{data/\allowbreak{}processed/\allowbreak{}} (§3.6.2).
+\item
+  \textbf{Diseño de la arquitectura.} Se definieron las cuatro capas del
+  \emph{backend} ---dominio (las entidades \texttt{Indicador},
+  \texttt{BrechaDigital}, \texttt{ResultadoCorrelacion}, \texttt{KPI},
+  entre otras), casos de uso, infraestructura y presentación--- con
+  dependencias que apuntan siempre hacia la capa más interna \parencite{martin2017}.
+\item
+  \textbf{Implementación de los servicios de análisis.} Tres casos de
+  uso concentran la lógica de negocio: \texttt{AnalysisService}
+  (correlaciones de Pearson y Spearman, brechas urbano-rural, por
+  quintil y por etnia, tendencias históricas, matriz de correlaciones,
+  perfil de la brecha y comparación regional); \texttt{ForecastService}
+  (proyecciones con regresión lineal y suavizado de Holt,
+  \emph{backtesting}, cierre de la brecha urbano-rural, regresión
+  múltiple explicativa y contraste externo con el FMI y las metas UIT);
+  y \texttt{MLService} (modelo de acceso por regresión logística y
+  bosque aleatorio, evolución anual de los determinantes y agrupamiento
+  provincial por K-means). Los tres se apoyan en el repositorio de datos
+  y en SciPy, statsmodels y scikit-learn.
+\item
+  \textbf{Exposición mediante la API REST.} La capa de presentación
+  publica los resultados en \emph{endpoints} organizados por dominio
+  funcional (estado, Banco Mundial, TIC, empleo, pobreza, análisis,
+  predicción y aprendizaje automático), que devuelven los datos en
+  formato JSON y cuentan con documentación automática (OpenAPI/Swagger).
+\item
+  \textbf{Construcción del dashboard.} El \emph{frontend} en React
+  consume la API mediante una única capa de acceso
+  (\texttt{services/\allowbreak{}api.\allowbreak{}js}) y el \emph{hook} \texttt{useApi}, y
+  presenta los resultados en siete vistas con componentes reutilizables
+  y gráficos de Recharts, incluida la vista \emph{Modelo IA} y los mapas
+  coropléticos provinciales construidos sobre los límites
+  administrativos de geoBoundaries. Cada vista se corresponde con un
+  objetivo específico del estudio o con su profundización mediante
+  aprendizaje automático.
+\end{enumerate}
+
+La decisión de no emplear una base de datos relacional responde al
+volumen reducido de los datos procesados, que se cargan una sola vez en
+memoria al iniciar el servidor; de escalar el sistema, la arquitectura
+por capas permitiría migrar a PostgreSQL modificando únicamente la capa
+de infraestructura, sin alterar la lógica de análisis \parencite{martin2017}. El
+detalle completo de la arquitectura se documenta en el Anexo E.
+
+\section*{3.12 Validación funcional de la
+propuesta}
+\addcontentsline{toc}{section}{3.12 Validación funcional de la
+propuesta}\label{validaciuxf3n-funcional-de-la-propuesta}
+
+Al no tratarse de un despliegue en producción con usuarios finales, la
+propuesta se evaluó ---conforme a la guía de titulación--- mediante
+\textbf{experimentos de funcionalidad}, en tres niveles.
+
+Primero, la \textbf{verificación funcional automatizada}: la suite de
+pruebas \texttt{pytest} (\texttt{backend/\allowbreak{}tests/\allowbreak{}}) ejercita cada método
+público de los servicios de análisis y de predicción y cada
+\emph{endpoint} de la API de extremo a extremo, usando los datos reales
+de \texttt{data/\allowbreak{}processed/\allowbreak{}} con las mismas dependencias que ensambla el
+punto de entrada del sistema. El alcance de esa verificación es preciso
+y no debe sobreestimarse: las pruebas comprueban que los servicios se
+ejecuten sobre los datos reales y que sus salidas sean estructural e
+internamente consistentes, y contrastan el cálculo de los indicadores de
+error contra valores conocidos, pero no fijan las cifras de MAE y MAPE
+de la Tabla 9, que el servicio de pronóstico recalcula en cada ejecución
+a partir de las series. La correspondencia entre esas cifras y las que
+reporta el Capítulo IV se comprobó consultando los \emph{endpoints} de
+pronóstico, no mediante la suite de pruebas.
+
+Segundo, la \textbf{verificación de integración y compilación}: se
+generó el \emph{build} de producción del \emph{frontend} con Vite para
+comprobar que la interfaz compila sin errores y que consume
+correctamente los \emph{endpoints} de la API.
+
+Tercero, la \textbf{evidencia de funcionamiento}: se capturaron las
+siete vistas del sistema en ejecución (Anexo G). Cada captura demuestra
+que el \emph{dashboard} expone los mismos resultados del Capítulo IV de
+forma interactiva y trazable: los KPIs nacionales y la evolución de los
+indicadores TIC (Figura G1), las brechas por área, quintil y etnia
+(Figura G2), el explorador de correlaciones ---donde, por ejemplo, el
+PIB per cápita frente al uso de internet reproduce \emph{r} = 0,927
+(Figura G3)---, el cruce de series socioeconómicas y de conectividad
+(Figura G4), el mapa y el \emph{ranking} de las 24 provincias con la
+brecha territorial (Figura G5), las proyecciones al 2030 con la
+validación por \emph{backtesting} y el modelo explicativo de regresión
+múltiple, con R² = 0,862 (Figura G6), y el modelo predictivo del acceso
+a internet del hogar con sus determinantes, matrices de confusión y mapa
+de perfiles territoriales, con un AUC de 0,795 (Figura G7).
+
+Los tres niveles, en conjunto, muestran que el sistema hace lo que la
+propuesta promete: integra las fuentes oficiales, ejecuta el análisis y
+permite verificar los resultados del Capítulo IV sin repetir a mano el
+proceso de integración. También delimitan lo que el sistema todavía no
+hace. No cuenta con autenticación, ni con gestión de varios usuarios, ni
+con actualización automática programada: son límites propios de un
+artefacto de investigación reproducible y no de una plataforma
+institucional en producción, y se retoman como líneas de trabajo futuro
+(§4.9.5 y §5.4).

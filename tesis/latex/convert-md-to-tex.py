@@ -12,7 +12,7 @@ AUTHORS = [
  (r"van\s+Dijk", {"2020": "vandijk2020"}),
  (r"Norris", {"2001": "norris2001"}),
  (rf"Chinn{A}Fairlie", {"2007": "chinnfairlie2007"}),
- (rf"Mocnik{A}Sirec", {"2010": "mocniksirec2010"}),
+ (rf"Močnik{A}Širec", {"2010": "mocniksirec2010"}),
  (rf"Vicente{A}López", {"2011": "vicentelopez2011"}),
  (r"Cruz-Jesus", {"2016": "cruzjesus2016"}),
  (r"Botello-Peñaloza", {"2015": "botello2015"}),
@@ -21,7 +21,7 @@ AUTHORS = [
  (rf"Hyndman{A}Athanasopoulos", {"2021": "hyndman2021"}),
  (rf"Draper{A}Smith", {"1998": "drapersmith1998"}),
  (rf"Gujarati{A}Porter", {"2009": "gujarati2009"}),
- (r"Holt", {"2004": "holt2004"}),
+ (r"Holt", {r"1957/2004": "holt2004"}),
  (r"Hosmer", {"2013": "hosmer2013"}),
  (r"James", {"2021": "james2021"}),
  (r"Breiman", {"2001": "breiman2001"}),
@@ -38,16 +38,43 @@ AUTHORS = [
  (r"Comisión\s+Económica\s+para\s+América\s+Latina\s+y\s+el\s+Caribe", {"2018": "cepal2018", "2025": "cepal2025"}),
  (r"CEPAL", {"2018": "cepal2018", "2025": "cepal2025"}),
  (r"Banco\s+Mundial", {"2024": "bancomundial2024", "2026": "bancomundial2026wdi"}),
- (r"MINTEL", {"2022": "mintel2022"}),
+ (r"MINTEL", {"2022": "mintel2022", "2025": "mintel2025"}),
  (r"ITU\s+(?:\\&|&)\s+Office[^,)]*", {"2022": "itu2022"}),
  (r"Fondo\s+Monetario\s+Internacional", {"2026": "fmi2026"}),
  (r"FMI", {"2026": "fmi2026"}),
- (r"UIT", {"2022": "itu2022", "2023": "itu2023"}),
- (r"ITU", {"2022": "itu2022", "2023": "itu2023"}),
+ (r"UIT", {"2022": "itu2022", "2023": "itu2023", "2025": "itu2025"}),
+ (r"ITU", {"2022": "itu2022", "2023": "itu2023", "2025": "itu2025"}),
  (r"OpenAI", {"2026": "openai2026"}),
  (r"Broadband\s+Commission(?:\s+for\s+Sustainable\s+Development)?", {"2018": "broadband2018"}),
  (r"Universidad\s+Laica[^,)]*", {r"s\.\s?f\.": "uleam_sf"}),
  (r"ULEAM", {r"s\.\s?f\.": "uleam_sf"}),
+ (rf"Cervantes\s+Díaz{A}Morales\s+Caluña", {"2026": "cervantes2026"}),
+ (r"Katz", {"2024": "katz2024"}),
+ (r"Estacio\s+Corozo", {"2026": "estacio2026"}),
+ (r"Fúquene-Patiño", {"2025": "fuquene2025"}),
+ (rf"Galperin{A}Arcidiacono", {"2021": "galperin2021"}),
+ (r"Gmyrek", {"2024": "gmyrek2024"}),
+ (rf"Granger{A}Newbold", {"1974": "granger1974"}),
+ (r"Wooldridge", {"2025": "wooldridge2025"}),
+ (r"Strobl", {"2007": "strobl2007"}),
+ (r"Soto", {"2025": "soto2025ilia"}),
+ (r"Microsoft\s+AI\s+Economy\s+Institute", {"2026": "microsoft2026"}),
+ (r"Centro\s+Nacional\s+de\s+Inteligencia\s+Artificial\s+(?:\\&|&)\s+Comisión\s+Económica\s+para\s+América\s+Latina\s+y\s+el\s+Caribe", {"2026": "cenia2026"}),
+ (r"Fairlie", {"2005": "fairlie2005", "2004": "fairlie2004"}),
+ (r"Blinder", {"1973": "blinder1973"}),
+ (r"Oaxaca", {"1973": "oaxaca1973"}),
+ (r"Chamsukhee", {"2020": "chamsukhee2020"}),
+ (r"Núñez-Bernal", {"2022": "nunez2022"}),
+ (rf"De\s+La\s+Hoz-Rosales", {"2019": "delahoz2019"}),
+ (r"Nalawade\s+y\s+Pawar|Nalawade(?:\s+(?:\\&|&)\s+Pawar)?", {"2015": "nalawade2015"}),
+ (rf"Krizanovic\s+Cik", {"2016": "krizanovic2016"}),
+ (r"Liborio", {"2020": "liborio2020"}),
+ (r"Ferreira", {"2023": "ferreira2023"}),
+ (r"Li", {"2013": "li2013"}),
+ (r"Saputra", {"2016": "saputra2016"}),
+ (r"Hani'Ah", {"2021": "haniah2021"}),
+ (r"Chiaraviglio", {"2016": "chiaraviglio2016", "2017": "chiaraviglio2017"}),
+ (r"Sánchez\s+Pazmiño", {"2026": "sanchezpazmino2026"}),
 ]
 
 CEPAL = r"(?:Comisión\s+Económica\s+para\s+América\s+Latina\s+y\s+el\s+Caribe|CEPAL)"
@@ -113,6 +140,11 @@ def convert(md, out):
         return m.group(0) + r"\addcontentsline{lof}{figure}{\protect\numberline{%s}%s}" % (n, t)
     tex = re.sub(r"\\textbf\{Figura\s*(\d+)\.?\}\s*\\emph\{([^}]*)\}", _lof, tex)
 
+    tex = re.sub(r"\bINEC\s*\(2025a,\s*2025b\)", r"\\textcite{inec2025pobreza,inec2025tic}", tex)
+    INEC = {"2025a": "inec2025pobreza", "2025b": "inec2025tic", "2023": "inec2023censo"}
+    for yr, key in INEC.items():
+        tex = re.sub(r"\bINEC\s*\(%s\)" % yr, r"\\textcite{%s}" % key, tex)
+        tex = re.sub(r"\bINEC,\s*%s" % yr, "⟦%s⟧" % key, tex)
     tex = re.sub(r"\bINEC\s*\(2025\)", lambda m: r"\textcite{%s}" % inec_key(tex[max(0, m.start()-70):m.start()]), tex)
     tex = re.sub(r"\bINEC,\s*2025", lambda m: "⟦%s⟧" % inec_key(tex[max(0, m.start()-70):m.start()]), tex)
 
@@ -121,7 +153,7 @@ def convert(md, out):
 
     for name, years in AUTHORS:
         for yr, key in years.items():
-            tex = re.sub(r"\b%s(?:\s+et\s+al\.?)?\s*\((?:%s)\)" % (name, yr), r"\\textcite{%s}" % key, tex)
+            tex = re.sub(r"\b%s(?:\s+et\s+al\.?)?[\s~]*\((?:%s)\)" % (name, yr), r"\\textcite{%s}" % key, tex)
             tex = re.sub(r"\b%s(?:\s+et\s+al\.?)?,\s*(?:%s)" % (name, yr), "⟦%s⟧" % key, tex)
 
     def collapse(m):
