@@ -1,0 +1,776 @@
+{
+  "A_serie_tiempo": {
+    "tabla5_correlaciones_niveles": {
+      "PIB per cápita": {
+        "n": 25,
+        "anios": [
+          2000,
+          2024
+        ],
+        "pearson": 0.9273,
+        "p": 0.0,
+        "spearman": 0.9238,
+        "p_spearman": 0.0
+      },
+      "Población urbana": {
+        "n": 25,
+        "anios": [
+          2000,
+          2024
+        ],
+        "pearson": 0.8546,
+        "p": 0.0,
+        "spearman": 0.9977,
+        "p_spearman": 0.0
+      },
+      "Pobreza < 2,15 USD/día": {
+        "n": 23,
+        "anios": [
+          2000,
+          2024
+        ],
+        "pearson": -0.7096,
+        "p": 0.000149,
+        "spearman": -0.7276,
+        "p_spearman": 8.3e-05
+      },
+      "Gasto en educación": {
+        "n": 17,
+        "anios": [
+          2000,
+          2024
+        ],
+        "pearson": 0.2107,
+        "p": 0.416981,
+        "spearman": -0.402,
+        "p_spearman": 0.10973
+      },
+      "Desempleo": {
+        "n": 25,
+        "anios": [
+          2000,
+          2024
+        ],
+        "pearson": -0.1801,
+        "p": 0.389026,
+        "spearman": -0.3215,
+        "p_spearman": 0.117036
+      }
+    },
+    "muestra_ols_anios": [
+      2000,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "ols_niveles": {
+      "n": 17,
+      "anios": [
+        2000,
+        2024
+      ],
+      "r2": 0.862,
+      "r2_aj": 0.8302,
+      "p_modelo": 7e-06,
+      "coef": {
+        "const": {
+          "b": 44.703962,
+          "p": 0.419083
+        },
+        "NY.GDP.PCAP.CD": {
+          "b": 0.013629,
+          "p": 0.011803
+        },
+        "SI.POV.DDAY": {
+          "b": -1.196705,
+          "p": 0.366469
+        },
+        "SE.XPD.TOTL.GD.ZS": {
+          "b": -14.865983,
+          "p": 0.016851
+        }
+      }
+    },
+    "ols_con_tendencia": {
+      "n": 17,
+      "anios": [
+        2000,
+        2024
+      ],
+      "r2": 0.9912,
+      "r2_aj": 0.9882,
+      "p_modelo": 0.0,
+      "coef": {
+        "const": {
+          "b": -7987.649552,
+          "p": 0.0
+        },
+        "NY.GDP.PCAP.CD": {
+          "b": -0.000243,
+          "p": 0.88283
+        },
+        "SI.POV.DDAY": {
+          "b": 0.954246,
+          "p": 0.025377
+        },
+        "SE.XPD.TOTL.GD.ZS": {
+          "b": 4.439316,
+          "p": 0.050349
+        },
+        "anio": {
+          "b": 3.975495,
+          "p": 0.0
+        }
+      }
+    },
+    "corr_pib_anio": {
+      "r_2000_2024": 0.9423,
+      "r_muestra_ols": 0.8739
+    },
+    "corr_internet_anio_muestra": 0.9919,
+    "influencia": {
+      "cook_max": {
+        "anio": 2000,
+        "valor": 30.189
+      },
+      "apalancamiento_2000": 0.964,
+      "cook_2000": 30.189,
+      "umbral_cook_4_sobre_n": 0.235,
+      "umbral_apalancamiento_2k_sobre_n": 0.471
+    },
+    "ols_sin_2000": {
+      "n": 16,
+      "anios": [
+        2009,
+        2024
+      ],
+      "r2": 0.8579,
+      "r2_aj": 0.8224,
+      "p_modelo": 2.3e-05,
+      "coef": {
+        "const": {
+          "b": -13.227298,
+          "p": 0.798437
+        },
+        "NY.GDP.PCAP.CD": {
+          "b": 0.018616,
+          "p": 0.001157
+        },
+        "SI.POV.DDAY": {
+          "b": 2.936981,
+          "p": 0.160834
+        },
+        "SE.XPD.TOTL.GD.ZS": {
+          "b": -13.699814,
+          "p": 0.011424
+        }
+      }
+    },
+    "correlaciones_primeras_diferencias": {
+      "PIB per cápita": {
+        "n": 24,
+        "r": -0.4382,
+        "p": 0.032196
+      },
+      "Población urbana": {
+        "n": 24,
+        "r": -0.2758,
+        "p": 0.192045
+      },
+      "Pobreza < 2,15 USD/día": {
+        "n": 21,
+        "r": 0.5544,
+        "p": 0.009098
+      },
+      "Gasto en educación": {
+        "n": 15,
+        "r": 0.2808,
+        "p": 0.310767
+      },
+      "Desempleo": {
+        "n": 24,
+        "r": 0.7466,
+        "p": 2.8e-05
+      }
+    },
+    "ols_primeras_diferencias": {
+      "n": 15,
+      "r2": 0.5781,
+      "p_modelo": 0.019622,
+      "coef": {
+        "const": {
+          "b": 4.18173,
+          "p": 0.000167
+        },
+        "d_NY.GDP.PCAP.CD": {
+          "b": -0.002156,
+          "p": 0.449437
+        },
+        "d_SI.POV.DDAY": {
+          "b": 0.789403,
+          "p": 0.234842
+        },
+        "d_SE.XPD.TOTL.GD.ZS": {
+          "b": 3.012465,
+          "p": 0.191123
+        }
+      }
+    }
+  },
+  "B_modelo_hogar": {
+    "datos": {
+      "hogares": 8526,
+      "hogares_entrenamiento": 6394,
+      "hogares_prueba": 2132,
+      "pct_con_internet_ponderado": 71.44,
+      "n_predictores": 37
+    },
+    "tabla10": {
+      "regresion_logistica": {
+        "auc": 0.7948,
+        "exactitud": 0.7881,
+        "precision": 0.8101,
+        "sensibilidad": 0.9232,
+        "f1": 0.8629,
+        "especificidad": 0.4363,
+        "exactitud_balanceada": 0.6798,
+        "tasa_sin_informacion": 0.7225,
+        "brier": 0.1535
+      },
+      "random_forest": {
+        "auc": 0.7984,
+        "exactitud": 0.7853,
+        "precision": 0.8001,
+        "sensibilidad": 0.9368,
+        "f1": 0.8631,
+        "especificidad": 0.3906,
+        "exactitud_balanceada": 0.6637,
+        "tasa_sin_informacion": 0.7225,
+        "brier": 0.1522
+      }
+    },
+    "tabla10_matriz_confusion": {
+      "regresion_logistica": {
+        "verdaderos_negativos": 219,
+        "falsos_positivos": 294,
+        "falsos_negativos": 134,
+        "verdaderos_positivos": 1485
+      },
+      "random_forest": {
+        "verdaderos_negativos": 212,
+        "falsos_positivos": 301,
+        "falsos_negativos": 100,
+        "verdaderos_positivos": 1519
+      }
+    },
+    "tabla11_logistica": [
+      {
+        "variable": "Número de miembros del hogar",
+        "coeficiente": 1.1683,
+        "odds_ratio": 3.2166
+      },
+      {
+        "variable": "Número de menores de 18 años",
+        "coeficiente": -0.8381,
+        "odds_ratio": 0.4325
+      },
+      {
+        "variable": "Instrucción del jefe: Superior",
+        "coeficiente": 0.7264,
+        "odds_ratio": 2.0677
+      },
+      {
+        "variable": "Instrucción del jefe: Media/Bachillerato",
+        "coeficiente": 0.6477,
+        "odds_ratio": 1.9112
+      },
+      {
+        "variable": "Algún miembro asiste a clases",
+        "coeficiente": 0.602,
+        "odds_ratio": 1.8257
+      },
+      {
+        "variable": "Ingreso per cápita (log)",
+        "coeficiente": 0.5177,
+        "odds_ratio": 1.6781
+      },
+      {
+        "variable": "Instrucción del jefe: Básica",
+        "coeficiente": 0.3884,
+        "odds_ratio": 1.4747
+      },
+      {
+        "variable": "Provincia: Guayas",
+        "coeficiente": -0.3809,
+        "odds_ratio": 0.6833
+      },
+      {
+        "variable": "Provincia: Pastaza",
+        "coeficiente": -0.3665,
+        "odds_ratio": 0.6931
+      },
+      {
+        "variable": "Jefe afiliado a seguro social",
+        "coeficiente": 0.29,
+        "odds_ratio": 1.3365
+      },
+      {
+        "variable": "Edad del jefe de hogar",
+        "coeficiente": -0.2653,
+        "odds_ratio": 0.7669
+      },
+      {
+        "variable": "Provincia: Esmeraldas",
+        "coeficiente": -0.2523,
+        "odds_ratio": 0.777
+      },
+      {
+        "variable": "Provincia: Orellana",
+        "coeficiente": -0.2428,
+        "odds_ratio": 0.7844
+      },
+      {
+        "variable": "Vivienda propia",
+        "coeficiente": 0.218,
+        "odds_ratio": 1.2436
+      }
+    ],
+    "tabla11_rf": [
+      {
+        "variable": "Ingreso per cápita (log)",
+        "importancia": 0.2284
+      },
+      {
+        "variable": "Número de miembros del hogar",
+        "importancia": 0.1629
+      },
+      {
+        "variable": "Edad del jefe de hogar",
+        "importancia": 0.1451
+      },
+      {
+        "variable": "Número de menores de 18 años",
+        "importancia": 0.0655
+      },
+      {
+        "variable": "Algún miembro asiste a clases",
+        "importancia": 0.0539
+      },
+      {
+        "variable": "Jefe afiliado a seguro social",
+        "importancia": 0.0508
+      },
+      {
+        "variable": "Provincia: Pastaza",
+        "importancia": 0.0411
+      },
+      {
+        "variable": "Área urbana",
+        "importancia": 0.0374
+      },
+      {
+        "variable": "Instrucción del jefe: Básica",
+        "importancia": 0.0283
+      },
+      {
+        "variable": "Instrucción del jefe: Media/Bachillerato",
+        "importancia": 0.0267
+      },
+      {
+        "variable": "Instrucción del jefe: Superior",
+        "importancia": 0.0239
+      },
+      {
+        "variable": "Jefa de hogar mujer",
+        "importancia": 0.0214
+      },
+      {
+        "variable": "Provincia: Guayas",
+        "importancia": 0.02
+      },
+      {
+        "variable": "Provincia: Pichincha",
+        "importancia": 0.0172
+      }
+    ],
+    "rf_importancia_instruccion": [
+      {
+        "variable": "Instrucción del jefe: Básica",
+        "importancia": 0.0283
+      },
+      {
+        "variable": "Instrucción del jefe: Media/Bachillerato",
+        "importancia": 0.0267
+      },
+      {
+        "variable": "Instrucción del jefe: Superior",
+        "importancia": 0.0239
+      },
+      {
+        "variable": "Instrucción del jefe: Alfabetización",
+        "importancia": 0.0003
+      }
+    ],
+    "n_predictores": 37,
+    "auc_por_ola": [
+      {
+        "anio": 2022,
+        "hogares": 8855,
+        "auc": 0.8339,
+        "auc_particiones": {
+          "n_particiones": 30,
+          "auc_media": 0.8441,
+          "auc_desv": 0.0103,
+          "auc_p025": 0.8243,
+          "auc_p975": 0.862
+        }
+      },
+      {
+        "anio": 2023,
+        "hogares": 8525,
+        "auc": 0.8291,
+        "auc_particiones": {
+          "n_particiones": 30,
+          "auc_media": 0.8175,
+          "auc_desv": 0.0139,
+          "auc_p025": 0.7932,
+          "auc_p975": 0.8421
+        }
+      },
+      {
+        "anio": 2024,
+        "hogares": 8860,
+        "auc": 0.8184,
+        "auc_particiones": {
+          "n_particiones": 30,
+          "auc_media": 0.84,
+          "auc_desv": 0.0135,
+          "auc_p025": 0.8207,
+          "auc_p975": 0.8631
+        }
+      },
+      {
+        "anio": 2025,
+        "hogares": 8526,
+        "auc": 0.7948,
+        "auc_particiones": {
+          "n_particiones": 30,
+          "auc_media": 0.8192,
+          "auc_desv": 0.0206,
+          "auc_p025": 0.7811,
+          "auc_p975": 0.8497
+        }
+      }
+    ],
+    "coef_estandarizados_por_ola": {
+      "Número de miembros del hogar": [
+        1.2905,
+        1.1857,
+        1.2991,
+        1.1683
+      ],
+      "Número de menores de 18 años": [
+        -0.9882,
+        -0.8388,
+        -0.8008,
+        -0.8381
+      ],
+      "Instrucción del jefe: Superior": [
+        0.7174,
+        0.8904,
+        0.9205,
+        0.7264
+      ],
+      "Instrucción del jefe: Media/Bachillerato": [
+        0.4771,
+        0.7821,
+        0.5914,
+        0.6477
+      ],
+      "Ingreso per cápita (log)": [
+        0.6477,
+        0.6192,
+        0.7415,
+        0.5177
+      ],
+      "Instrucción del jefe: Básica": [
+        0.277,
+        0.5396,
+        0.4343,
+        0.3884
+      ],
+      "Instrucción del jefe: Alfabetización": [
+        -0.0235,
+        0.0663,
+        0.0298,
+        -0.0198
+      ]
+    },
+    "groupkfold_sector_2025": {
+      "k": 5,
+      "n_sectores": 1288,
+      "auc_media": 0.8105,
+      "auc_por_pliegue": [
+        0.8537,
+        0.8087,
+        0.8142,
+        0.7867,
+        0.7892
+      ],
+      "exactitud_media": 0.7733
+    },
+    "cuartiles_ingreso_per_capita_usd": {
+      "0.25": 140.0,
+      "0.75": 435.0
+    },
+    "tabla12_perfiles": {
+      "rural_instr_baja_ingreso_q1": {
+        "n_muestra_2025": 702,
+        "obs_muestra_2025_pct": 49.9,
+        "n_prueba": 192,
+        "observado_prueba_pct": 48.7,
+        "pred_logistica_prueba_pct": 52.8,
+        "pred_rf_prueba_pct": 53.0
+      },
+      "urbano_instr_media_ingreso_intermedio": {
+        "n_muestra_2025": 1152,
+        "obs_muestra_2025_pct": 87.3,
+        "n_prueba": 278,
+        "observado_prueba_pct": 84.2,
+        "pred_logistica_prueba_pct": 86.3,
+        "pred_rf_prueba_pct": 85.4
+      },
+      "urbano_instr_superior_ingreso_q4": {
+        "n_muestra_2025": 1044,
+        "obs_muestra_2025_pct": 90.6,
+        "n_prueba": 268,
+        "observado_prueba_pct": 86.9,
+        "pred_logistica_prueba_pct": 91.3,
+        "pred_rf_prueba_pct": 87.9
+      }
+    },
+    "calibracion_deciles_logistica": [
+      {
+        "decil": 1,
+        "n": 214,
+        "pred_media_pct": 23.4,
+        "observado_pct": 28.4
+      },
+      {
+        "decil": 2,
+        "n": 213,
+        "pred_media_pct": 48.1,
+        "observado_pct": 41.4
+      },
+      {
+        "decil": 3,
+        "n": 213,
+        "pred_media_pct": 62.8,
+        "observado_pct": 64.5
+      },
+      {
+        "decil": 4,
+        "n": 213,
+        "pred_media_pct": 73.8,
+        "observado_pct": 76.1
+      },
+      {
+        "decil": 5,
+        "n": 213,
+        "pred_media_pct": 81.7,
+        "observado_pct": 84.3
+      },
+      {
+        "decil": 6,
+        "n": 213,
+        "pred_media_pct": 87.0,
+        "observado_pct": 80.8
+      },
+      {
+        "decil": 7,
+        "n": 213,
+        "pred_media_pct": 91.2,
+        "observado_pct": 85.0
+      },
+      {
+        "decil": 8,
+        "n": 213,
+        "pred_media_pct": 94.4,
+        "observado_pct": 91.3
+      },
+      {
+        "decil": 9,
+        "n": 213,
+        "pred_media_pct": 96.9,
+        "observado_pct": 98.1
+      },
+      {
+        "decil": 10,
+        "n": 214,
+        "pred_media_pct": 98.7,
+        "observado_pct": 99.0
+      }
+    ],
+    "calibracion_resumen": {
+      "dif_abs_media_pp": 3.53,
+      "dif_abs_max_pp": 6.7,
+      "brier_logistica": 0.1535,
+      "brier_referencia_constante": 0.2006
+    }
+  },
+  "C_pronostico": {
+    "hogares_internet": {
+      "n": 11,
+      "ultimo_anio": 2025,
+      "servicio_actual": {
+        "orden": [
+          0,
+          2,
+          1
+        ],
+        "aic": 51.67,
+        "valor_2030": 94.45,
+        "mape_backtest": 0.76
+      },
+      "d_kpss": 1,
+      "arima_d_fijo": {
+        "orden": [
+          0,
+          1,
+          0
+        ],
+        "aic": 53.93,
+        "valor_2030": 90.75,
+        "mape_backtest": 1.21
+      },
+      "hueco_2021": {
+        "arima_con_NaN_2021_valor_2030": 89.81,
+        "holt_serie_original_valor_2030": 90.75,
+        "holt_interpolando_2021_valor_2030": 89.36
+      }
+    },
+    "personas_internet": {
+      "n": 11,
+      "ultimo_anio": 2025,
+      "servicio_actual": {
+        "orden": [
+          0,
+          2,
+          1
+        ],
+        "aic": 54.61,
+        "valor_2030": 97.35,
+        "mape_backtest": 1.11
+      },
+      "d_kpss": 1,
+      "arima_d_fijo": {
+        "orden": [
+          0,
+          1,
+          1
+        ],
+        "aic": 52.84,
+        "valor_2030": 97.5,
+        "mape_backtest": 0.55
+      },
+      "hueco_2021": {
+        "arima_con_NaN_2021_valor_2030": 95.19,
+        "holt_serie_original_valor_2030": 97.5,
+        "holt_interpolando_2021_valor_2030": 95.8
+      }
+    },
+    "smartphone": {
+      "n": 11,
+      "ultimo_anio": 2025,
+      "servicio_actual": {
+        "orden": [
+          0,
+          2,
+          1
+        ],
+        "aic": 43.11,
+        "valor_2030": 68.62,
+        "mape_backtest": 2.75
+      },
+      "d_kpss": 2,
+      "arima_d_fijo": {
+        "orden": [
+          0,
+          2,
+          0
+        ],
+        "aic": 42.47,
+        "valor_2030": 67.3,
+        "mape_backtest": 10.07
+      },
+      "hueco_2021": {
+        "arima_con_NaN_2021_valor_2030": 68.3,
+        "holt_serie_original_valor_2030": 82.3,
+        "holt_interpolando_2021_valor_2030": 80.21
+      }
+    },
+    "uso_internet_bm": {
+      "n": 25,
+      "ultimo_anio": 2024,
+      "servicio_actual": {
+        "orden": [
+          0,
+          2,
+          1
+        ],
+        "aic": 120.13,
+        "valor_2030": 96.59,
+        "mape_backtest": 0.91
+      },
+      "d_kpss": 1,
+      "arima_d_fijo": {
+        "orden": [
+          0,
+          1,
+          0
+        ],
+        "aic": 120.86,
+        "valor_2030": 96.1,
+        "mape_backtest": 0.9
+      }
+    },
+    "pobreza_nacional": {
+      "n": 19,
+      "ultimo_anio": 2025,
+      "servicio_actual": {
+        "orden": [
+          0,
+          2,
+          1
+        ],
+        "aic": 96.05,
+        "valor_2030": 17.1,
+        "mape_backtest": 13.08
+      },
+      "d_kpss": 0,
+      "arima_d_fijo": {
+        "orden": [
+          1,
+          0,
+          0
+        ],
+        "aic": 105.56,
+        "valor_2030": 25.71,
+        "mape_backtest": 15.73
+      }
+    }
+  }
+}
