@@ -319,7 +319,7 @@ publicaciones oficiales correspondientes. Detalle completo en
   apalancamiento) y la estimación sin el año 2000 (script
   \texttt{data/\allowbreak{}scripts/\allowbreak{}revision\_\allowbreak{}reestimaciones.\allowbreak{}py}). Cada correlación
   se calcula sobre los años con dato simultáneo del par de series, por
-  lo que su \emph{n} varía y se informa en la Tabla 6.
+  lo que su \emph{n} varía y se informa en la Tabla 7.
 \item
   \textbf{Prospectivo:} el método central es el \textbf{suavizado
   exponencial doble de Holt} (\texttt{statsmodels.\allowbreak{}tsa.\allowbreak{}holtwinters.\allowbreak{}Holt},
@@ -673,7 +673,7 @@ regresión lineal (OLS) y ARIMA se ajustan en paralelo sobre la misma
 serie como contrastes (§3.6.3). El tercero es la validación por
 \emph{backtesting}, que retiene los dos últimos años observados, calcula
 el MAE y el MAPE de cada método y devuelve el recomendado para cada
-serie; de este bloque sale la Tabla 9 del Capítulo IV. El cuarto
+serie; de este bloque sale la Tabla 10 del Capítulo IV. El cuarto
 construye la proyección y los escenarios tendencial, optimista y
 pesimista, estima el cierre de la brecha urbano-rural y contrasta el
 resultado con las proyecciones del FMI y con la meta de conectividad
@@ -808,10 +808,10 @@ y no debe sobreestimarse: las pruebas comprueban que los servicios se
 ejecuten sobre los datos reales y que sus salidas sean estructural e
 internamente consistentes, y contrastan el cálculo de los indicadores de
 error contra valores conocidos, pero no fijan las cifras de MAE y MAPE
-de la Tabla 9, que el servicio de pronóstico recalcula en cada ejecución
-a partir de las series. La correspondencia entre esas cifras y las que
-reporta el Capítulo IV se comprobó consultando los \emph{endpoints} de
-pronóstico, no mediante la suite de pruebas.
+de la Tabla 10, que el servicio de pronóstico recalcula en cada
+ejecución a partir de las series. La correspondencia entre esas cifras y
+las que reporta el Capítulo IV se comprobó consultando los
+\emph{endpoints} de pronóstico, no mediante la suite de pruebas.
 
 Segundo, la \textbf{verificación de integración y compilación}: se
 generó el \emph{build} de producción del \emph{frontend} con Vite para

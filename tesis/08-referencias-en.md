@@ -31,7 +31,9 @@ Chinn, M. D., & Fairlie, R. W. (2007). The determinants of the global digital di
 
 Economic Commission for Latin America and the Caribbean. (2018). *State of broadband in Latin America and the Caribbean 2017* (LC/TS.2018/11). United Nations. https://www.cepal.org/es/publicaciones/43365-estado-la-banda-ancha-america-latina-caribe-2017
 
-Economic Commission for Latin America and the Caribbean. (2025). *Overcoming the development traps of Latin America and the Caribbean in the digital era: The transformative potential of digital technologies and artificial intelligence* (LC/CMSI.9/3/Rev.1). United Nations. https://www.cepal.org/es/publicaciones/80841-superar-trampas-desarrollo-america-latina-caribe-la-era-digital-potential
+Economic Commission for Latin America and the Caribbean. (2025a). *Households with Internet access (fixed and/or mobile broadband), by geographic area and by income quintile* [Indicators 4891 and 4052] [Data set]. CEPALSTAT. https://statistics.cepal.org/portal/cepalstat/
+
+Economic Commission for Latin America and the Caribbean. (2025b). *Overcoming the development traps of Latin America and the Caribbean in the digital era: The transformative potential of digital technologies and artificial intelligence* (LC/CMSI.9/3/Rev.1). United Nations. https://www.cepal.org/es/publicaciones/80841-superar-trampas-desarrollo-america-latina-caribe-la-era-digital-potential
 
 Constitution of the Republic of Ecuador. (2008). Official Registry 449 of October 20, 2008.
 

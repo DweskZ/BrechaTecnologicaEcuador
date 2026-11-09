@@ -85,7 +85,7 @@ ECLAC (2018) reported that marked differences persist in internet access dependi
 geographical location and income level: in the country with the largest urban-rural gap,
 penetration difference reached 40 percentage points, with a regional average of
 27 points, while the gaps between the richest and poorest quintile reached up to
-20 percentage points in some countries. Subsequent reports (ECLAC, 2025) confirm that,
+20 percentage points in some countries. Subsequent reports (ECLAC, 2025b) confirm that,
 Despite the growth in access, the region maintains quality lags—the speed of
 mobile broadband is below the world average—and digital skills,
 where Ecuador is among the countries in the region with the lowest skills penetration

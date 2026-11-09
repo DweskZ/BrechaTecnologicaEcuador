@@ -35,8 +35,8 @@ AUTHORS = [
  (r"Montalbán\s+Román", {"2025": "montalban2025"}),
  (r"Veintimilla(?:\s+Rojas)?", {"2025": "veintimilla2025"}),
  (r"Muñoz\s+Olvera", {"2024": "munoz2024"}),
- (r"Comisión\s+Económica\s+para\s+América\s+Latina\s+y\s+el\s+Caribe", {"2018": "cepal2018", "2025": "cepal2025"}),
- (r"CEPAL", {"2018": "cepal2018", "2025": "cepal2025"}),
+ (r"Comisión\s+Económica\s+para\s+América\s+Latina\s+y\s+el\s+Caribe", {"2018": "cepal2018", "2025a": "cepal2025a", "2025b": "cepal2025", "2025": "cepal2025"}),
+ (r"CEPAL", {"2018": "cepal2018", "2025a": "cepal2025a", "2025b": "cepal2025", "2025": "cepal2025"}),
  (r"Banco\s+Mundial", {"2024": "bancomundial2024", "2026": "bancomundial2026wdi"}),
  (r"MINTEL", {"2022": "mintel2022", "2025": "mintel2025"}),
  (r"ITU\s+(?:\\&|&)\s+Office[^,)]*", {"2022": "itu2022"}),
@@ -79,10 +79,10 @@ AUTHORS = [
 
 CEPAL = r"(?:Comisión\s+Económica\s+para\s+América\s+Latina\s+y\s+el\s+Caribe|CEPAL)"
 MULTIYEAR = [                        # parentético "Autor, 2018, 2025"
- (rf"{CEPAL},?\s*2018,\s*2025", "⟦cepal2018⟧⟦cepal2025⟧"),
+ (rf"{CEPAL},?\s*2018,\s*2025b?", "⟦cepal2018⟧⟦cepal2025⟧"),
 ]
 NARR_MULTIYEAR = [                   # narrativo "Autor (2018, 2025)"
- (rf"{CEPAL}\s*\(2018,\s*2025\)", r"\textcite{cepal2018,cepal2025}"),
+ (rf"{CEPAL}\s*\(2018,\s*2025b?\)", r"\\textcite{cepal2018,cepal2025}"),
 ]
 
 MATH = {"β": r"\ensuremath{\beta}", "α": r"\ensuremath{\alpha}", "χ": r"\ensuremath{\chi}",

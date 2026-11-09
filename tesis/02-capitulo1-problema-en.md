@@ -12,7 +12,7 @@ The literature converges on the fact that income, education, and area of residen
 systematically access to ICT, and that this technological inequality is not corrected
 automatically by the mere expansion of the infrastructure (§2.1, §2.2).
 
-**Meso level (Latin America and the Caribbean).** Latin America is no stranger to this pattern. ECLAC (2025) reports
+**Meso level (Latin America and the Caribbean).** Latin America is no stranger to this pattern. ECLAC (2025b) reports
 that the region maintains access gaps by income and geographic area higher than those
 30 percentage points, in addition to a sustained lag in digital skills —Ecuador
 It is among the countries with the lowest penetration of basic skills in the region (24%,
@@ -162,7 +162,7 @@ its historical, current and prospective dimensions.
 This hypothesis is derived directly from the theoretical framework (§2.2.2): if income,
 Education and poverty are the determinants of technological access identified in a way
 convergent by international literature (Chinn & Fairlie, 2007; Cruz-Jesus et al., 2016),
-regional (ECLAC, 2018, 2025) and national (Botello-Peñaloza, 2015), then an association
+regional (ECLAC, 2018, 2025b) and national (Botello-Peñaloza, 2015), then an association
 Analogous situation should also be observed in the aggregate series of Ecuador during the period of
 study.
 

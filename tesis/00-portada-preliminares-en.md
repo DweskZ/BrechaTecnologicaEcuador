@@ -88,20 +88,20 @@ those parts that are duly cited.
 - Table 3. Technological access by ethnic self-identification (§4.2.3).
 - Table 4. Internet access at home by province: extreme provinces (§4.2.5).
 - Table 5. Provincial ENEMDU-TIC estimates versus the 2022 Census (§4.2.6).
-- Table 6. Correlation between Internet use and socioeconomic factors (§4.3.1).
-- Table 7. Coefficients of the multiple regression model (§4.3.2).
-- Table 8. Robustness of the multiple regression model of internet use (§4.3.2).
-- Table 9. Projection of access indicators to the year 2030 (§4.4.1).
-- Table 10. Own projection of GDP per capita compared to the IMF's World Economic Outlook (§4.4.3).
-- Table 11. Comparison of Internet use projection models (§4.4.4).
-- Table 12. Performance of the classification models on the test partition (§4.5.1).
-- Table 13. Main determinants of home Internet access according to both models (§4.5.2).
-- Table 14. Probability of internet access predicted by the model for contrasting household profiles (§4.5.2).
-- Table 15. Territorial profiles of digital divide identified by K-means (§4.6).
-- Table 16. Cost of an AI subscription as a proportion of per capita income by quintile (§4.7).
-- Table 17. Ecuador's position relative to its Andean neighbours in AI diffusion and readiness (§4.7).
-- Table 18. Fairlie decomposition of the household internet access gap, 2022–2025 (§4.8).
-- Table 19. Policy targeting strategy according to the territorial profile (Recommendations).
+- Table 7. Correlation between Internet use and socioeconomic factors (§4.3.1).
+- Table 8. Coefficients of the multiple regression model (§4.3.2).
+- Table 9. Robustness of the multiple regression model of internet use (§4.3.2).
+- Table 10. Projection of access indicators to the year 2030 (§4.4.1).
+- Table 11. Own projection of GDP per capita compared to the IMF's World Economic Outlook (§4.4.3).
+- Table 12. Comparison of Internet use projection models (§4.4.4).
+- Table 13. Performance of the classification models on the test partition (§4.5.1).
+- Table 14. Main determinants of home Internet access according to both models (§4.5.2).
+- Table 15. Probability of internet access predicted by the model for contrasting household profiles (§4.5.2).
+- Table 16. Territorial profiles of digital divide identified by K-means (§4.6).
+- Table 17. Cost of an AI subscription as a proportion of per capita income by quintile (§4.7).
+- Table 18. Ecuador's position relative to its Andean neighbours in AI diffusion and readiness (§4.7).
+- Table 19. Fairlie decomposition of the household internet access gap, 2022–2025 (§4.8).
+- Table 20. Policy targeting strategy according to the territorial profile (Recommendations).
 
 ## Index of figures
 

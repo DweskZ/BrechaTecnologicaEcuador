@@ -17,7 +17,7 @@ greater weight, which suggests that the digital divide is not an autonomous tech
 the expression, on the digital level, of already existing socioeconomic inequalities.
 
 Latin America and the Caribbean do not escape this pattern. The Economic Commission for America
-Latin America and the Caribbean (ECLAC, 2025) documents that, despite the sustained growth of access in
+Latin America and the Caribbean (ECLAC, 2025b) documents that, despite the sustained growth of access in
 region, access gaps persist by income and geographic area greater than 30
 percentage points, in addition to a marked lag in digital skills—Ecuador figures
 among the countries in the region with the lowest penetration of basic skills. This frame

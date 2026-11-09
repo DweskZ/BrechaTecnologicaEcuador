@@ -19,7 +19,7 @@ determinantes más relevantes, lo que sugiere que la brecha digital no es un fen
 autónomo, sino un fenómeno estrechamente asociado a desigualdades socioeconómicas ya existentes.
 
 América Latina y el Caribe no escapan a este patrón. La Comisión Económica para América
-Latina y el Caribe (CEPAL, 2025) documenta que, pese al crecimiento sostenido del acceso en la
+Latina y el Caribe (CEPAL, 2025b) documenta que, pese al crecimiento sostenido del acceso en la
 región, persisten brechas de acceso por ingreso y por área geográfica superiores a los 30
 puntos porcentuales, además de un rezago marcado en habilidades digitales —Ecuador figura
 entre los países de la región con menor penetración de habilidades básicas—. Este marco
@@ -109,7 +109,7 @@ literatura converge en que el ingreso, la educación, la infraestructura y el á
 se asocian de forma sistemática con el acceso a las TIC, y que esta desigualdad tecnológica no se corrige
 automáticamente por la sola expansión de la infraestructura (§2.1, §2.2).
 
-**Nivel meso (América Latina y el Caribe).** América Latina no es ajena a este patrón. La CEPAL (2025) reporta
+**Nivel meso (América Latina y el Caribe).** América Latina no es ajena a este patrón. La CEPAL (2025b) reporta
 que la región mantiene brechas de acceso por ingreso y por área geográfica superiores a los
 30 puntos porcentuales, además de un rezago sostenido en habilidades digitales —Ecuador
 figura entre los países con menor penetración de habilidades básicas de la región (24 %,
@@ -268,7 +268,7 @@ sus dimensiones histórica, actual y prospectiva.
 Esta hipótesis se deriva directamente del marco teórico (§2.2.2): si el ingreso, la
 educación y la pobreza son los determinantes del acceso tecnológico identificados de forma
 convergente por la literatura internacional (Chinn & Fairlie, 2007; Cruz-Jesus et al., 2016),
-regional (CEPAL, 2018, 2025) y nacional (Botello-Peñaloza, 2015), entonces una asociación
+regional (CEPAL, 2018, 2025b) y nacional (Botello-Peñaloza, 2015), entonces una asociación
 análoga debería observarse también en la serie agregada del Ecuador durante el período de
 estudio.
 

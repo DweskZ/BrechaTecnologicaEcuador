@@ -194,7 +194,7 @@ completo en `data/metadata/PROCESO_LIMPIEZA.md`.
   primeras diferencias entre años consecutivos, el diagnóstico de influencia (distancia de Cook y
   apalancamiento) y la estimación sin el año 2000 (script
   `data/scripts/revision_reestimaciones.py`). Cada correlación se calcula sobre los años con dato
-  simultáneo del par de series, por lo que su *n* varía y se informa en la Tabla 6.
+  simultáneo del par de series, por lo que su *n* varía y se informa en la Tabla 7.
 - **Prospectivo:** el método central es el **suavizado exponencial doble de Holt**
   (`statsmodels.tsa.holtwinters.Holt`, con parámetros estimados minimizando la suma de los cuadrados de los errores de predicción a un paso),
   porque las series disponibles son anuales, cortas y con tendencia pero sin estacionalidad
@@ -423,7 +423,7 @@ núcleo de pronóstico, donde el suavizado exponencial doble de Holt opera como 
 regresión lineal (OLS) y ARIMA se ajustan en paralelo sobre la misma serie como contrastes
 (§3.6.3). El tercero es la validación por *backtesting*, que retiene los dos últimos años
 observados, calcula el MAE y el MAPE de cada método y devuelve el recomendado para cada serie; de
-este bloque sale la Tabla 9 del Capítulo IV. El cuarto construye la proyección y los escenarios
+este bloque sale la Tabla 10 del Capítulo IV. El cuarto construye la proyección y los escenarios
 tendencial, optimista y pesimista, estima el cierre de la brecha urbano-rural y contrasta el
 resultado con las proyecciones del FMI y con la meta de conectividad 2030 de la UIT. El quinto
 expone todo lo anterior en la API REST y en las siete vistas del tablero.
@@ -503,7 +503,7 @@ las mismas dependencias que ensambla el punto de entrada del sistema. El alcance
 verificación es preciso y no debe sobreestimarse: las pruebas comprueban que los servicios se
 ejecuten sobre los datos reales y que sus salidas sean estructural e internamente consistentes, y
 contrastan el cálculo de los indicadores de error contra valores conocidos, pero no fijan las
-cifras de MAE y MAPE de la Tabla 9, que el servicio de pronóstico recalcula en cada ejecución a
+cifras de MAE y MAPE de la Tabla 10, que el servicio de pronóstico recalcula en cada ejecución a
 partir de las series. La correspondencia entre esas cifras y las que reporta el Capítulo IV se
 comprobó consultando los *endpoints* de pronóstico, no mediante la suite de pruebas.
 

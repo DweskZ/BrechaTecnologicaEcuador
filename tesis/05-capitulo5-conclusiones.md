@@ -212,7 +212,7 @@ las provincias amazónicas y de la sierra central con mayor rezago (en particula
 políticas de conectividad deben acompañarse de programas de alfabetización y competencias
 digitales, abordando así no solo el primer nivel de la brecha, sino también el segundo. La
 tipología territorial de §4.6 permite traducir esta recomendación en una **estrategia de
-focalización diferenciada por perfil**, que se sintetiza en la Tabla 19: no todas las provincias
+focalización diferenciada por perfil**, que se sintetiza en la Tabla 20: no todas las provincias
 enfrentan el mismo problema, por lo que el mismo presupuesto rinde más si se asigna según el
 perfil de cada territorio. La descomposición de §4.8 sugiere además distinguir el tipo de
 medida: las asociadas con la demanda (ingreso, educación del jefe, composición del hogar) se
@@ -223,7 +223,7 @@ evaluación requiere datos de cobertura de red. Las recomendaciones se formulan 
 Política Pública de Transformación Digital 2025-2030 (MINTEL, 2025), y los tabulados cantonales
 del Censo 2022 (INEC, 2023) permiten afinar la focalización por cantón.
 
-> **Tabla 19.** *Estrategia de focalización de política sugerida según el perfil territorial
+> **Tabla 20.** *Estrategia de focalización de política sugerida según el perfil territorial
 > identificado (§4.6).*
 
 | Perfil territorial | Provincias (n) | Diagnóstico dominante | Prioridad de intervención sugerida |

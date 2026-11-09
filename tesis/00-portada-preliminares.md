@@ -88,20 +88,20 @@ aquellas partes que se encuentran debidamente citadas.
 - Tabla 3. Acceso tecnológico por autoidentificación étnica (§4.2.3).
 - Tabla 4. Acceso a internet en el hogar por provincia: provincias extremas (§4.2.5).
 - Tabla 5. Estimaciones provinciales de la ENEMDU-TIC frente al Censo 2022 (§4.2.6).
-- Tabla 6. Correlación entre el uso de internet y factores socioeconómicos (§4.3.1).
-- Tabla 7. Coeficientes del modelo de regresión múltiple (§4.3.2).
-- Tabla 8. Robustez del modelo de regresión múltiple del uso de internet (§4.3.2).
-- Tabla 9. Error de validación retrospectiva por método y serie (§4.4.2).
-- Tabla 10. Proyección al año 2030: contraste entre métodos y escenarios (§4.4.3).
-- Tabla 11. Proyección propia del PIB per cápita frente al World Economic Outlook del FMI (§4.4.5).
-- Tabla 12. Desempeño de los modelos de clasificación sobre la partición de prueba (§4.5.1).
-- Tabla 13. Principales determinantes del acceso a internet del hogar según ambos modelos (§4.5.2).
-- Tabla 14. Probabilidad de acceso a internet predicha por el modelo para perfiles de hogar contrastantes (§4.5.2).
-- Tabla 15. Perfiles territoriales de brecha digital identificados por K-means (§4.6).
-- Tabla 16. Costo de una suscripción de IA como proporción del ingreso per cápita por quintil (§4.7).
-- Tabla 17. Posición del Ecuador frente a sus vecinos andinos en difusión y preparación para la IA (§4.7).
-- Tabla 18. Descomposición de Fairlie de la brecha de acceso a internet del hogar, 2022–2025 (§4.8).
-- Tabla 19. Estrategia de focalización de política según el perfil territorial (§5.3).
+- Tabla 7. Correlación entre el uso de internet y factores socioeconómicos (§4.3.1).
+- Tabla 8. Coeficientes del modelo de regresión múltiple (§4.3.2).
+- Tabla 9. Robustez del modelo de regresión múltiple del uso de internet (§4.3.2).
+- Tabla 10. Error de validación retrospectiva por método y serie (§4.4.2).
+- Tabla 11. Proyección al año 2030: contraste entre métodos y escenarios (§4.4.3).
+- Tabla 12. Proyección propia del PIB per cápita frente al World Economic Outlook del FMI (§4.4.5).
+- Tabla 13. Desempeño de los modelos de clasificación sobre la partición de prueba (§4.5.1).
+- Tabla 14. Principales determinantes del acceso a internet del hogar según ambos modelos (§4.5.2).
+- Tabla 15. Probabilidad de acceso a internet predicha por el modelo para perfiles de hogar contrastantes (§4.5.2).
+- Tabla 16. Perfiles territoriales de brecha digital identificados por K-means (§4.6).
+- Tabla 17. Costo de una suscripción de IA como proporción del ingreso per cápita por quintil (§4.7).
+- Tabla 18. Posición del Ecuador frente a sus vecinos andinos en difusión y preparación para la IA (§4.7).
+- Tabla 19. Descomposición de Fairlie de la brecha de acceso a internet del hogar, 2022–2025 (§4.8).
+- Tabla 20. Estrategia de focalización de política según el perfil territorial (§5.3).
 
 ## Índice de figuras
 

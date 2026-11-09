@@ -40,7 +40,7 @@ diferencias incluso cuando se amplía la infraestructura de conectividad (Hilber
 Norris, 2001; van Dijk, 2020). Los análisis comparativos y longitudinales encuentran una
 relación persistente entre estas condiciones sociales y el acceso tecnológico (Chinn & Fairlie,
 2007; Cruz-Jesus et al., 2016; Močnik & Širec, 2010; Vicente & López, 2011), y América Latina
-no escapa a ese patrón (Comisión Económica para América Latina y el Caribe [CEPAL], 2025).
+no escapa a ese patrón (Comisión Económica para América Latina y el Caribe [CEPAL], 2025b).
 
 En el caso ecuatoriano el acceso ha crecido de manera desigual. En 2025, el 71,3 % de los
 hogares tenía internet y el 80,1 % de las personas lo utilizaba (Instituto Nacional de
@@ -78,7 +78,7 @@ desarrollo y un amplificador de las desigualdades socioeconómicas preexistentes
 2001) hasta la evidencia comparativa más reciente (Cruz-Jesus et al., 2016; Močnik & Širec, 2010), la literatura converge en que el ingreso, la educación, la infraestructura y el área de residencia se asocian de forma sistemática con el acceso a las TIC, y en que esta desigualdad no se corrige automáticamente
 por la sola expansión de la infraestructura (§2.1, §2.2).
 
-**Nivel meso (América Latina y el Caribe).** La CEPAL (2025) reporta que la región mantiene
+**Nivel meso (América Latina y el Caribe).** La CEPAL (2025b) reporta que la región mantiene
 brechas de acceso por ingreso y por área geográfica superiores a los 30 puntos porcentuales,
 además de un rezago sostenido en habilidades digitales —Ecuador figura entre los países con
 menor penetración de habilidades básicas de la región (24 %, frente a un promedio regional de
@@ -698,7 +698,7 @@ descarga, limpia y consolida las series en `data/processed/`; el núcleo de pron
 opera como método central y la regresión lineal (OLS) y ARIMA se ajustan en paralelo sobre la misma
 serie como contrastes (§3.1.5); la validación por *backtesting*, que retiene los dos últimos años
 observados, calcula el MAE y el MAPE de cada método y devuelve el recomendado por serie —de aquí
-sale la Tabla 9—; la construcción de la proyección, los escenarios y la estimación del cierre de la
+sale la Tabla 10—; la construcción de la proyección, los escenarios y la estimación del cierre de la
 brecha, con su contraste contra el FMI y la meta de la UIT; y la exposición de todo ello en la API
 REST y en las siete vistas del tablero. Lo que el diagrama hace explícito es que ningún bloque puede
 producir una cifra que no provenga del anterior: cuando el Capítulo IV reporta una proyección, la
@@ -756,7 +756,7 @@ mediante **experimentos de funcionalidad** en tres niveles. Primero, la **verifi
 automatizada**: la suite de pruebas del *backend* ejercita cada método público de los servicios
 de análisis y de predicción y cada *endpoint* de la API de extremo a extremo, usando los datos
 reales de `data/processed/` con las mismas dependencias que ensambla el punto de entrada del
-sistema. Esas pruebas, sin embargo, no fijan las cifras de MAE y MAPE de la Tabla 9, que el servicio
+sistema. Esas pruebas, sin embargo, no fijan las cifras de MAE y MAPE de la Tabla 10, que el servicio
 de pronóstico recalcula en cada ejecución: comprueban que los servicios corran sobre los datos
 reales y que sus salidas sean consistentes, y la coincidencia con el Capítulo IV se verificó
 consultando los *endpoints*. Segundo, la **verificación de integración y compilación**: se generó el
@@ -984,6 +984,40 @@ alcanza 64,95 % (66,56 % urbano y 33,12 % rural) y Portoviejo 58,21 % (62,08 % u
 rural), por encima del promedio provincial, lo que indica una heterogeneidad cantonal que la
 encuesta no permite estimar.
 
+### 4.2.7 Posición regional frente a los vecinos andinos
+
+Con los indicadores armonizados de la CEPAL (2025a), que aplican una misma definición de hogar con
+acceso a internet sobre el Banco de Encuestas de Hogares (BADEHOG), la Tabla 6 compara la brecha
+urbano-rural y la brecha por quintil en el último año común sin quiebres de serie. Los valores del
+Ecuador coinciden con la serie del INEC empleada en este estudio (40,4 % urbano y 14,6 % rural en
+2014), lo que verifica la consistencia de los datos.
+
+> **Tabla 6.** *Hogares con acceso a internet por zona y por quintil de ingreso: Ecuador y países
+> de referencia (último año común disponible).*
+
+| País | Año | Urbano (%) | Rural (%) | Brecha urbano-rural (pp) | Q1 (%) | Q5 (%) | Brecha Q5–Q1 (pp) |
+|---|---|---|---|---|---|---|---|
+| Ecuador | 2022 | 70,1 | 38,0 | 32,1 | 28,1 | 93,1 | 65,0 |
+| Colombia | 2022 | 67,2 | 32,2 | 35,0 | 36,2 | 82,2 | 46,0 |
+| Perú | 2022 | 64,6 | 20,1 | 44,5 | 24,8 | 79,2 | 54,4 |
+| Bolivia | 2021 | 71,1 | 25,0 | 46,1 | 35,0 | 70,7 | 35,7 |
+| Chile | 2022 | 95,6 | 85,6 | 10,0 | 93,5 | 98,0 | 4,5 |
+| América Latina y el Caribe | 2022 | 76,7 | 39,3 | 37,4 | 51,3 | 85,5 | 34,1 |
+
+*Nota.* Elaboración propia a partir de CEPAL (2025a), indicadores 4891 y 4052 (Observatorio de
+Desarrollo Digital sobre la base de BADEHOG; actualización de mayo de 2025). Bolivia: 2021 es el
+último año disponible. Perú presenta un quiebre de serie en 2023 (total de hogares de 55,2 % a
+89,6 %; área rural de 20,1 % a 76,8 %), por lo que se excluye ese año.
+
+La brecha urbano-rural del Ecuador en 2022 (32,1 pp) fue menor que la de Colombia (35,0 pp), Perú
+(44,5 pp) y Bolivia (46,1 pp en 2021) y que la del agregado regional (37,4 pp), y mucho mayor que la
+de Chile (10,0 pp). Con un nivel urbano similar al colombiano, la menor brecha se asocia sobre todo
+con una mayor conectividad rural (38,0 %). La brecha por quintil del Ecuador (65,0 pp) es la mayor
+del conjunto, pero debe leerse con cautela: la misma fuente da 45,2 pp para 2023 y la formación de
+los quintiles puede diferir entre países y respecto de la Tabla 2. Estas comparaciones son
+asociativas: la CEPAL armoniza definiciones, pero las encuestas nacionales difieren en diseño,
+cuestionario, período de referencia y criterio de zona urbana, y los años no coinciden del todo.
+
 
 ## 4.3 Relación entre factores socioeconómicos y acceso a internet (OE3 — Contraste de hipótesis)
 
@@ -994,14 +1028,14 @@ encuesta no permite estimar.
 
 Se calcularon los coeficientes de correlación de Pearson y Spearman entre el uso de internet
 (porcentaje de la población, Banco Mundial) y los principales factores socioeconómicos de
-contexto, para el período 2000–2024; cada coeficiente usa los años con dato simultáneo del par, por lo que *n* difiere y se informa en la Tabla 6. El uso de internet presenta una
+contexto, para el período 2000–2024; cada coeficiente usa los años con dato simultáneo del par, por lo que *n* difiere y se informa en la Tabla 7. El uso de internet presenta una
 correlación positiva muy fuerte y significativa con el PIB per cápita (*r* = 0,93;
 *p* < 0,001) y con el grado de urbanización (*r* = 0,85; *p* < 0,001), y una correlación
 negativa fuerte y significativa con la pobreza extrema (*r* = −0,71; *p* < 0,001). En
 cambio, la relación con el gasto público en educación (*r* = 0,21; *p* = 0,42) y con el
 desempleo (*r* = −0,18; *p* = 0,39) no resultó estadísticamente significativa.
 
-> **Tabla 6.** *Correlación entre el uso de internet y factores socioeconómicos (2000–2024).*
+> **Tabla 7.** *Correlación entre el uso de internet y factores socioeconómicos (2000–2024).*
 
 | Factor (variable X) | *n* | *r* (Pearson) | *p* | Interpretación |
 |---|---|---|---|---|
@@ -1022,7 +1056,7 @@ variable dependiente y el PIB per cápita, la pobreza extrema y el gasto públic
 como variables explicativas (n = 17 años: 2000 y 2009–2024). El modelo es globalmente significativo
 y tiene R² = 0,86 (R² ajustado = 0,83; *p* del modelo < 0,001). Esto indica que el modelo
 ajusta el 86 % de la variación observada del uso de internet en los 17 años analizados; no
-establece cuánto de esa variación fue causado por los predictores (Tabla 7).
+establece cuánto de esa variación fue causado por los predictores (Tabla 8).
 
 A nivel de coeficientes individuales, el PIB per cápita resultó positivo y significativo
 (+0,014 pp de uso de internet por cada dólar adicional de PIB per cápita; *p* = 0,012). El
@@ -1030,7 +1064,7 @@ gasto en educación resultó significativo pero con signo negativo (*p* = 0,017)
 contraintuitivo respecto a la hipótesis. La pobreza, pese a su fuerte correlación bivariada,
 no resultó significativa dentro del modelo (*p* = 0,37).
 
-> **Tabla 7.** *Coeficientes del modelo de regresión múltiple (variable dependiente: uso de
+> **Tabla 8.** *Coeficientes del modelo de regresión múltiple (variable dependiente: uso de
 > internet, %).*
 
 | Variable | Coeficiente | *p* | Significativo (*p* < 0,05) | VIF |
@@ -1056,7 +1090,7 @@ significancia de la pobreza deben interpretarse con cautela y no como evidencia 
 causal inversa: son consistentes con la multicolinealidad y con las limitaciones de una serie
 temporal corta (17 observaciones anuales). Dado que en el análisis bivariado el gasto en
 educación no muestra asociación significativa, su coeficiente negativo en el modelo multivariado
-probablemente refleja un artefacto estadístico antes que un efecto sustantivo. Al controlar la tendencia temporal, su signo se invierte (+4,44; *p* = 0,050; Tabla 8).
+probablemente refleja un artefacto estadístico antes que un efecto sustantivo. Al controlar la tendencia temporal, su signo se invierte (+4,44; *p* = 0,050; Tabla 9).
 
 **Robustez frente a la tendencia común.** El PIB per cápita correlaciona con el año con *r* = 0,94
 y el uso de internet con *r* = 0,99 en los 17 años del modelo; una regresión en niveles entre series
@@ -1066,14 +1100,14 @@ R² = 0,991). El año 2000 es muy influyente (distancia de Cook = 30,19; apalanc
 él, la pobreza cambia de signo (+2,94; *p* = 0,161). En primeras diferencias (*n* = 15) ningún
 coeficiente es significativo, y las correlaciones de las variaciones anuales con la del uso de
 internet son −0,44 (*p* = 0,032) para el PIB per cápita y +0,55 y +0,75 para pobreza y desempleo,
-efecto de la pandemia de 2020 (Tabla 8).
+efecto de la pandemia de 2020 (Tabla 9).
 
-> **Tabla 8.** *Robustez del modelo de regresión múltiple: coeficientes (valor *p*) según
+> **Tabla 9.** *Robustez del modelo de regresión múltiple: coeficientes (valor *p*) según
 > especificación.*
 
 | Especificación | *n* | PIB per cápita | Pobreza | Gasto en educación | Año | R² |
 |---|---|---|---|---|---|---|
-| Niveles (Tabla 7) | 17 | 0,0136 (0,012) | −1,197 (0,366) | −14,866 (0,017) | — | 0,862 |
+| Niveles (Tabla 8) | 17 | 0,0136 (0,012) | −1,197 (0,366) | −14,866 (0,017) | — | 0,862 |
 | Con tendencia lineal | 17 | −0,0002 (0,883) | 0,954 (0,025) | 4,439 (0,050) | 3,975 (<0,001) | 0,991 |
 | Sin el año 2000 | 16 | 0,0186 (0,001) | 2,937 (0,161) | −13,700 (0,011) | — | 0,858 |
 | Primeras diferencias | 15 | −0,0022 (0,449) | 0,789 (0,235) | 3,012 (0,191) | — | 0,578 |
@@ -1112,7 +1146,7 @@ tendencia pero sin estacionalidad, condiciones en las que un modelo de nivel y t
 independientes**, especificados en §3.1.5: la **regresión lineal simple (OLS)**, cuya pendiente es
 directamente la velocidad de cambio anual y cuyos intervalos de predicción generan los escenarios
 optimista y pesimista (§4.4.3), y un modelo **ARIMA** en el que el orden seleccionado por criterio
-de información de Akaike fue (0,2,1) en las cinco series; como los candidatos tienen órdenes de diferenciación distintos, sus AIC no son comparables (Hyndman & Athanasopoulos, 2021), y con *d* fijado por la prueba KPSS el ARIMA para los hogares proyecta 90,8 % en 2030 (frente a 94,5 %); al declarar 2021 como dato faltante, 89,8 %. Las Tablas 9 y 10 conservan la especificación original. La **media móvil de ventana 3** opera como verificación de cordura y no como contraste:
+de información de Akaike fue (0,2,1) en las cinco series; como los candidatos tienen órdenes de diferenciación distintos, sus AIC no son comparables (Hyndman & Athanasopoulos, 2021), y con *d* fijado por la prueba KPSS el ARIMA para los hogares proyecta 90,8 % en 2030 (frente a 94,5 %); al declarar 2021 como dato faltante, 89,8 %. Las Tablas 10 y 11 conservan la especificación original. La **media móvil de ventana 3** opera como verificación de cordura y no como contraste:
 su error es, en efecto, el mayor en todas las series evaluadas (§4.4.2).
 
 De ahí en adelante el capítulo distingue dos planos. Holt es el método **central** en el plano
@@ -1131,10 +1165,10 @@ esos dos años y las predicciones se compararon contra el valor real mediante el
 medio (MAE) y el error porcentual absoluto medio (MAPE). Esta partición común entre métodos es
 la condición que Ferreira et al. (2023) señalan como indispensable para una comparación honesta
 de pronósticos, y la validación empírica por serie recoge la recomendación de Krizanovic Cik
-et al. (2016) de no asumir que un modelo domine en todos los indicadores. La Tabla 9 reporta el
+et al. (2016) de no asumir que un modelo domine en todos los indicadores. La Tabla 10 reporta el
 resultado completo.
 
-> **Tabla 9.** *Error de validación retrospectiva (hold-out de los dos últimos años) por método
+> **Tabla 10.** *Error de validación retrospectiva (hold-out de los dos últimos años) por método
 > y serie.*
 
 | Serie (n) | Holt | OLS | ARIMA | Media móvil | Recomendado |
@@ -1153,7 +1187,7 @@ el orden ARIMA seleccionado por criterio de información de Akaike fue (0,2,1) e
 La media móvil de ventana 3 se reporta como verificación de cordura y no como contraste
 metodológico.
 
-Tres lecturas se desprenden de la Tabla 9. Primera, **ningún método domina**: ARIMA obtiene el
+Tres lecturas se desprenden de la Tabla 10. Primera, **ningún método domina**: ARIMA obtiene el
 menor MAPE en las dos series TIC de mayor crecimiento reciente, la regresión lineal en la serie
 de uso individual de internet y en la de pobreza, y Holt en la serie larga del Banco Mundial, lo
 que, en esta ventana de dos años, favorece seleccionar el método por serie; no establece cuál
@@ -1177,11 +1211,11 @@ pobreza se usan solo como contexto y no como base de escenarios.
 
 Sobre el método recomendado por serie se proyectaron los principales indicadores de acceso
 hacia el año 2030, con el horizonte de cinco años dentro del límite de quince establecido en
-§3.1.5. La Tabla 10 presenta, para cada indicador, el valor proyectado por los tres métodos
+§3.1.5. La Tabla 11 presenta, para cada indicador, el valor proyectado por los tres métodos
 —lo que permite valorar la sensibilidad del resultado a la elección del modelo— y los tres
 escenarios derivados.
 
-> **Tabla 10.** *Proyección al año 2030 de los indicadores de acceso: contraste entre métodos y
+> **Tabla 11.** *Proyección al año 2030 de los indicadores de acceso: contraste entre métodos y
 > escenarios.*
 
 | Indicador | 2025 | Holt | OLS | ARIMA | Pesim. | Tendenc. | Optim. |
@@ -1193,7 +1227,7 @@ escenarios derivados.
 *Nota.* Elaboración propia a partir de `GET /api/prediccion/{serie}` con horizonte de cinco años.
 La columna 2025 es el valor observado; Holt, OLS y ARIMA son las proyecciones de cada método al
 año 2030, y las tres últimas, los escenarios para ese mismo año. El escenario tendencial
-corresponde al método recomendado por *backtesting* (Tabla 9); el optimista y el pesimista, a los
+corresponde al método recomendado por *backtesting* (Tabla 10); el optimista y el pesimista, a los
 límites del intervalo de predicción al 80 % de la regresión lineal, expandidos cuando es necesario
 para contener la proyección del método recomendado, de modo que no constituyen una distribución
 probabilística calibrada. Los porcentajes se interpretan dentro del rango 0–100 %.
@@ -1203,7 +1237,7 @@ tres proyecciones convergen en un rango estrecho —entre 89,0 % y 94,5 % para l
 95,4 % y 97,5 % para las personas—, lo que indica que la conclusión sustantiva (el acceso
 continuaría creciendo y se aproximaría a la universalización hacia el final de la década) no
 depende de la elección del modelo. Esa convergencia también explica por qué, en el acceso de los
-hogares, el escenario tendencial y el optimista aparecen con el mismo valor en la Tabla 10: el
+hogares, el escenario tendencial y el optimista aparecen con el mismo valor en la Tabla 11: el
 tendencial sigue a ARIMA, el método recomendado para esa serie (94,45 %), y el optimista toma el
 límite superior del intervalo de predicción al 80 % de la regresión lineal (94,48 %), que apenas lo
 supera; ambos se redondean a 94,5 %. La coincidencia es un efecto del redondeo, no una banda de
@@ -1256,14 +1290,14 @@ referencias externas independientes. La primera es un contraste contra un **pron
 institucional**: la proyección del PIB per cápita generada por el sistema se comparó con la del
 *World Economic Outlook* de abril de 2026 del Fondo Monetario Internacional (FMI, 2026). Ambas trayectorias
 resultan consistentes: la diferencia absoluta promedio en 2025–2030 es de 5,97 %, con una
-divergencia que crece gradualmente desde −2,09 % en 2025 hasta −9,09 % en 2030 (ver Tabla 11). La
+divergencia que crece gradualmente desde −2,09 % en 2025 hasta −9,09 % en 2030 (ver Tabla 12). La
 proyección propia es sistemáticamente más conservadora —lo esperable, dado que el método
 extrapola la serie histórica observada sin incorporar los supuestos de política económica que el
 FMI sí modela—, pero se mantiene en el mismo orden de magnitud y dirección, lo que respalda que
 esta comparación sirve como comprobación contextual de plausibilidad, pero no valida la
 exactitud futura de ninguna de las dos trayectorias.
 
-> **Tabla 11.** *Proyección propia del PIB per cápita frente al World Economic Outlook del
+> **Tabla 12.** *Proyección propia del PIB per cápita frente al World Economic Outlook del
 > FMI (USD corrientes).*
 
 | Año | Sistema | FMI WEO (abr. 2026) | Diferencia (%) |
@@ -1316,11 +1350,11 @@ deliberadamente el equipamiento tecnológico** como predictor, pues forma parte 
 constructo que la variable objetivo. La evaluación se realizó sobre una partición de prueba del
 25 % (2 132 hogares), estratificada y nunca vista durante el entrenamiento.
 
-Ambos modelos alcanzan un desempeño moderado y prácticamente equivalente: un área bajo la curva ROC (AUC) de 0,795 la regresión logística y de 0,798 el bosque aleatorio, con una exactitud ponderada de 78,8 % y 78,5 % respectivamente (ver Tabla 12). La exactitud debe leerse frente a la tasa sin información (72,3 %): la mejora es de unos 6 pp, y la especificidad es baja (0,44 y 0,39), de modo que el modelo identifica a menos de la mitad de los hogares sin acceso. El hallazgo es que **la condición socioeconómica del hogar contiene información que permite anticipar su acceso con una discriminación moderada**, evidencia descriptiva coherente con la hipótesis de §4.3.3, no una prueba independiente. Con validación cruzada agrupada por sector (5 pliegues), el AUC medio de 2025 fue 0,811. El bosque no mejoró de forma apreciable la
+Ambos modelos alcanzan un desempeño moderado y prácticamente equivalente: un área bajo la curva ROC (AUC) de 0,795 la regresión logística y de 0,798 el bosque aleatorio, con una exactitud ponderada de 78,8 % y 78,5 % respectivamente (ver Tabla 13). La exactitud debe leerse frente a la tasa sin información (72,3 %): la mejora es de unos 6 pp, y la especificidad es baja (0,44 y 0,39), de modo que el modelo identifica a menos de la mitad de los hogares sin acceso. El hallazgo es que **la condición socioeconómica del hogar contiene información que permite anticipar su acceso con una discriminación moderada**, evidencia descriptiva coherente con la hipótesis de §4.3.3, no una prueba independiente. Con validación cruzada agrupada por sector (5 pliegues), el AUC medio de 2025 fue 0,811. El bosque no mejoró de forma apreciable la
 discriminación en esta partición; esta similitud de desempeño no permite
 deducir la forma funcional de la relación.
 
-> **Tabla 12.** *Desempeño de los modelos de clasificación sobre la partición de prueba
+> **Tabla 13.** *Desempeño de los modelos de clasificación sobre la partición de prueba
 > (2 132 hogares, ola de julio de 2025; métricas ponderadas por factor de expansión).*
 
 | Métrica | Regresión logística | Bosque aleatorio |
@@ -1342,11 +1376,11 @@ deducir la forma funcional de la relación.
 ![Figura 4. Curva ROC del modelo de acceso a internet del hogar](figuras/figura4_roc.png)
 
 Los coeficientes estandarizados de la regresión logística y las importancias del bosque
-aleatorio son convergentes en la identificación de los determinantes (ver Tabla 13). Las mayores asociaciones positivas corresponden al tamaño del hogar, al nivel de instrucción del jefe de hogar (respecto a «Ninguno»), a la presencia de algún miembro que asiste a clases y al ingreso per cápita. El número de menores de 18 años presenta la mayor asociación negativa manteniendo constante el tamaño del hogar (el coeficiente del tamaño es condicional al número de menores): a igual
+aleatorio son convergentes en la identificación de los determinantes (ver Tabla 14). Las mayores asociaciones positivas corresponden al tamaño del hogar, al nivel de instrucción del jefe de hogar (respecto a «Ninguno»), a la presencia de algún miembro que asiste a clases y al ingreso per cápita. El número de menores de 18 años presenta la mayor asociación negativa manteniendo constante el tamaño del hogar (el coeficiente del tamaño es condicional al número de menores): a igual
 número de miembros, los hogares con más niños tienen menor probabilidad de estar conectados. En
 el bosque aleatorio, el ingreso per cápita es la variable individual más importante (22,8 % de la importancia total), seguida del tamaño del hogar (16,3 %) y de la edad del jefe (14,5 %); esa importancia por impureza favorece a las variables continuas (Strobl et al., 2007).
 
-> **Tabla 13.** *Principales determinantes del acceso a internet del hogar según ambos
+> **Tabla 14.** *Principales determinantes del acceso a internet del hogar según ambos
 > modelos (ola de julio de 2025).*
 
 | Variable | β (logística, estandarizado) | Odds ratio | Importancia del bosque aleatorio |
@@ -1381,7 +1415,7 @@ moderado, la tipología es exploratoria.
 ### 4.5.3 Descomposición de la brecha: características de los hogares frente a factores no observados
 
 Para valorar cuánto de la brecha se asocia con las características de los hogares y cuánto
-permanece sin explicar, se aplicó la descomposición de Fairlie (2005) (§3.1.5; Tabla 14). Entre los
+permanece sin explicar, se aplicó la descomposición de Fairlie (2005) (§3.1.5; Tabla 15). Entre los
 quintiles extremos de ingreso, las características observadas explican casi toda la brecha (36,7 de
 37,3 pp; 98 %; IC 95 %: 95–102 %), sobre todo por el ingreso (26,4 pp), que define los quintiles, y por
 la educación del jefe (6,0 pp). Entre áreas, en cambio, solo el 60 % de la brecha agrupada (15,0 de
@@ -1393,7 +1427,7 @@ permiten repartirlo entre esas explicaciones. Es sensible a la especificación: 
 brecha agrupada según los coeficientes empleados; excluir las provincias-año inestables lo deja
 en 37 %, y la descomposición lineal de Oaxaca-Blinder arroja 54 % explicado.
 
-> **Tabla 14.** *Descomposición de Fairlie de la brecha de acceso a internet del hogar (pp).*
+> **Tabla 15.** *Descomposición de Fairlie de la brecha de acceso a internet del hogar (pp).*
 
 | Contraste | Muestra | Brecha | Explicada [IC 95 %] | No explicada [IC 95 %] |
 |---|---|---|---|---|
@@ -1404,7 +1438,7 @@ en 37 %, y la descomposición lineal de Oaxaca-Blinder arroja 54 % explicado.
 
 *Nota.* Elaboración propia a partir de INEC (2025b). Coeficientes logit agrupados, 1 000
 ordenamientos aleatorios e IC percentil por *bootstrap* de 1 000 réplicas por conglomerados.
-Detalle por ola, grupos de variables y sensibilidad en la Tabla 18 y la Figura 10 del texto completo.
+Detalle por ola, grupos de variables y sensibilidad en la Tabla 19 y la Figura 10 del texto completo.
 
 ## 4.6 Discusión de los resultados
 
@@ -1422,7 +1456,7 @@ recomponen antes que cerrarse de manera mecánica. El salto de adopción de 2020
 con lo señalado por Montalbán Román (2025) sobre el efecto catalizador de la pandemia, que
 aceleró la incorporación digital sobre una estructura de desigualdad preexistente.
 
-**Sobre el diagnóstico actual (OE2).** Las brechas por quintil de ingreso, área y etnia son del mismo orden que los patrones que la CEPAL (2018, 2025) documenta para la región (sin coincidir en magnitud: años, indicadores y definiciones difieren) y con el marco de Hilbert (2011); sus cifras nacionales coinciden con las de Cervantes Díaz y Morales Caluña (2026), que usan el mismo módulo. El perfil del excluido digital de §4.2.4 —rural, del quintil más
+**Sobre el diagnóstico actual (OE2).** Las brechas por quintil de ingreso, área y etnia son del mismo orden que los patrones que la CEPAL (2018, 2025b) documenta para la región (sin coincidir en magnitud: años, indicadores y definiciones difieren) y con el marco de Hilbert (2011); sus cifras nacionales coinciden con las de Cervantes Díaz y Morales Caluña (2026), que usan el mismo módulo. El perfil del excluido digital de §4.2.4 —rural, del quintil más
 pobre, indígena y con bajo nivel de instrucción— es coherente con el hallazgo de Botello-Peñaloza (2015) para los hogares ecuatorianos de 2013, lo que sugiere que, pese al fuerte
 aumento del acceso en una década, la *estructura* de la exclusión se ha mantenido estable; y la
 preeminencia del nivel educativo refuerza el papel del capital humano que Chinn y Fairlie (2007)
@@ -1443,14 +1477,14 @@ aporta evidencia complementaria: con variables socioeconómicas alcanza un AUC c
 de la hipótesis estadística sobre series agregadas. Los predictores destacados coinciden en
 parte con los estudiados por Botello-Peñaloza (2015), pero no prueban que sus efectos hayan
 permanecido estables desde 2013. La regresión logística y el bosque aleatorio obtienen AUC
-similares; ello no descarta relaciones no lineales. El AUC medio por ola en 30 particiones no desciende de forma monótona. La descomposición de Fairlie (§4.5.3) precisa el sentido de la asociación: la brecha entre quintiles es en términos estadísticos una brecha de características de los hogares (en parte mecánica, porque el ingreso define los quintiles), y en la brecha urbano-rural 9,9 pp (IC 95 %: 7,4–12,4) permanecen sin explicar; ello es compatible con un papel de la oferta territorial —en línea con Vicente y López (2011) y con las brechas por área que documenta la CEPAL (2025)—, pero no lo demuestra. Los hallazgos de Cruz-Jesus et al. (2016) y Liborio
+similares; ello no descarta relaciones no lineales. El AUC medio por ola en 30 particiones no desciende de forma monótona. La descomposición de Fairlie (§4.5.3) precisa el sentido de la asociación: la brecha entre quintiles es en términos estadísticos una brecha de características de los hogares (en parte mecánica, porque el ingreso define los quintiles), y en la brecha urbano-rural 9,9 pp (IC 95 %: 7,4–12,4) permanecen sin explicar; ello es compatible con un papel de la oferta territorial —en línea con Vicente y López (2011) y con las brechas por área que documenta la CEPAL (2025b)—, pero no lo demuestra. En el contexto regional, la brecha urbano-rural del Ecuador (32,1 pp en 2022) es menor que la de Colombia, Perú y Bolivia con indicadores armonizados (CEPAL, 2025a; §4.2.7), lo que sugiere que el residuo urbano-rural (alrededor del 40 %) no se presenta en un país con una de las brechas más amplias de la subregión; no permite, sin embargo, atribuirlo a la oferta ni comparar el residuo con el de los vecinos, pues Fairlie se estimó solo para el Ecuador. Los hallazgos de Cruz-Jesus et al. (2016) y Liborio
 et al. (2020) ofrecen contexto comparativo, sin sustituir esa comprobación longitudinal.
 
 **Sobre las proyecciones (OE4).** Las proyecciones (§4.4) sugieren que, de mantenerse las
-tendencias, el uso de internet superaría el 95 % y el acceso de los hogares se ubicaría entre 89,0 % y 94,5 % hacia 2030 según el método (94,5 % en el escenario tendencial); la convergencia entre los tres métodos (Tabla 10) refuerza su robustez, pero
+tendencias, el uso de internet superaría el 95 % y el acceso de los hogares se ubicaría entre 89,0 % y 94,5 % hacia 2030 según el método (94,5 % en el escenario tendencial); la convergencia entre los tres métodos (Tabla 11) refuerza su robustez, pero
 deben leerse como extrapolaciones condicionales y no como pronósticos deterministas. El hallazgo
 más relevante para la política es que el horizonte de cierre de la brecha urbano-rural es lejano
-e incierto. Este resultado dialoga con van Dijk (2020) y la CEPAL (2018, 2025), que insisten en
+e incierto. Este resultado dialoga con van Dijk (2020) y la CEPAL (2018, 2025b), que insisten en
 que cerrar la brecha requiere intervención deliberada —infraestructura, asequibilidad y
 habilidades—, y con la evidencia de ingeniería de Chiaraviglio et al. (2016, 2017), que explica
 por qué: el costo por usuario del despliegue en territorios de baja densidad no se amortiza con
@@ -1530,7 +1564,7 @@ alterar la tendencia y aumentar la incertidumbre de las proyecciones. Las estima
 17 años y presenta multicolinealidad; además, las series con tendencia común pueden producir correlaciones espurias (Granger & Newbold, 1974): con tendencia o en primeras diferencias la asociación del PIB per cápita no se sostiene, y el año 2000 es muy influyente. Los valores *p* no se corrigieron por el diseño muestral ni por la autocorrelación; la regresión logística (penalizada, sin errores estándar) describe asociaciones, y los intervalos de Fairlie provienen de un *bootstrap* por conglomerados que no respeta los estratos.
 
 En el componente prospectivo, la validación retrospectiva se apoya en una ventana de solo dos
-años, de modo que las diferencias de MAPE entre métodos próximos (Tabla 9) no deben leerse como
+años, de modo que las diferencias de MAPE entre métodos próximos (Tabla 10) no deben leerse como
 una jerarquía definitiva; el orden ARIMA se selecciona por AIC entre candidatos con distinta diferenciación, cuyos AIC no son comparables, y Holt y ARIMA tratan 2020 y 2022 como años consecutivos (sensibilidad en §4.4.1); y los escenarios optimista y pesimista derivan del intervalo de predicción
 lineal, por lo que no constituyen una distribución probabilística calibrada alrededor del método
 recomendado. Los métodos empleados extrapolan la tendencia histórica y no incorporan choques
@@ -1554,9 +1588,9 @@ mayor rezago (Napo y Morona Santiago, con estimaciones estables; Pastaza requier
 de desigualdad, las políticas de conectividad deben acompañarse de programas de alfabetización y
 competencias digitales, abordando no solo el primer nivel de la brecha sino también el segundo.
 La tipología territorial de §4.5.2 permite traducir esta recomendación en una **estrategia de
-focalización diferenciada por perfil**, sintetizada en la Tabla 15; la descomposición de §4.5.3 sugiere distinguir medidas sobre la demanda (ingreso, educación) de medidas sobre la oferta rural, hipótesis compatible con los datos que requiere datos de cobertura de red para evaluarse, en el marco de la Política Pública de Transformación Digital 2025–2030 (MINTEL, 2025).
+focalización diferenciada por perfil**, sintetizada en la Tabla 16; la descomposición de §4.5.3 sugiere distinguir medidas sobre la demanda (ingreso, educación) de medidas sobre la oferta rural, hipótesis compatible con los datos que requiere datos de cobertura de red para evaluarse, en el marco de la Política Pública de Transformación Digital 2025–2030 (MINTEL, 2025).
 
-> **Tabla 15.** *Estrategia de focalización de política sugerida según el perfil territorial
+> **Tabla 16.** *Estrategia de focalización de política sugerida según el perfil territorial
 > identificado (§4.5.2).*
 
 | Perfil territorial | n | Diagnóstico dominante | Prioridad de intervención |
@@ -1608,7 +1642,9 @@ Chinn, M. D., & Fairlie, R. W. (2007). The determinants of the global digital di
 
 Comisión Económica para América Latina y el Caribe. (2018). *Estado de la banda ancha en América Latina y el Caribe 2017* (LC/TS.2018/11). Naciones Unidas. https://www.cepal.org/es/publicaciones/43365-estado-la-banda-ancha-america-latina-caribe-2017
 
-Comisión Económica para América Latina y el Caribe. (2025). *Superar las trampas del desarrollo de América Latina y el Caribe en la era digital: El potencial transformador de las tecnologías digitales y la inteligencia artificial* (LC/CMSI.9/3/Rev.1). Naciones Unidas. https://www.cepal.org/es/publicaciones/80841-superar-trampas-desarrollo-america-latina-caribe-la-era-digital-potencial
+Comisión Económica para América Latina y el Caribe. (2025a). *Hogares con acceso a Internet (banda ancha fija y/o móvil), por zona geográfica y por quintil de ingreso* [Indicadores 4891 y 4052] [Conjunto de datos]. CEPALSTAT. https://statistics.cepal.org/portal/cepalstat/
+
+Comisión Económica para América Latina y el Caribe. (2025b). *Superar las trampas del desarrollo de América Latina y el Caribe en la era digital: El potencial transformador de las tecnologías digitales y la inteligencia artificial* (LC/CMSI.9/3/Rev.1). Naciones Unidas. https://www.cepal.org/es/publicaciones/80841-superar-trampas-desarrollo-america-latina-caribe-la-era-digital-potencial
 
 Constitución de la República del Ecuador. (2008). Registro Oficial 449 de 20 de octubre de 2008. https://www.asambleanacional.gob.ec/sites/default/files/constituciondelarepublicadelecuador-incluyereformas-consultapopular7demayo.pdf
 
