@@ -42,8 +42,8 @@ export function KpiCard({ title, value, unit, subtitle, to }) {
   const [ref, seen] = useInView();
   const numeric = typeof value === "number" && Number.isFinite(value);
   const decimals = numeric ? (String(value).split(".")[1]?.length ?? 0) : 0;
-  const animated = useCountUp(numeric && seen ? value : null, 1100);
-  const shown = numeric ? formatNumber(seen ? animated ?? value : 0, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : value;
+  const animated = useCountUp(numeric ? value : null, { start: seen, duration: 1100 });
+  const shown = numeric ? formatNumber(animated ?? value, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : value;
   const inner = (
     <>
       <span className="k-title blk">{text(title)}</span>
