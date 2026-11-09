@@ -223,7 +223,7 @@ function Simulador({ config }) {
       <p className="sim-note">
         <strong>{t("sim_note_label")}</strong>{" "}
         {t("sim_note", {
-          anio: config.anio, auc: config.auc.toFixed(2), hogares: config.hogares.toLocaleString(language === "es" ? "es-EC" : "en-US"),
+          anio: config.anio, auc: config.auc.toLocaleString(language === "es" ? "es-EC" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), hogares: config.hogares.toLocaleString(language === "es" ? "es-EC" : "en-US"),
           desde: anios[0], hasta: anios[anios.length - 1],
         })}
       </p>
