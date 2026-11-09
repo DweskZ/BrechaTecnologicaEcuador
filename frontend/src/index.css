@@ -49,6 +49,10 @@
   --ec-success-border: #cfe8db;
 
   /* Series de gráficos */
+  /* Categorical series (lines, clusters, multi-series). Order validated with the
+     dataviz CVD/contrast validator on #ffffff: blue, red, violet, yellow, aqua, orange. */
+  --ec-cat-1: #1262b3; --ec-cat-2: #e34948; --ec-cat-3: #6250d6;
+  --ec-cat-4: #eda100; --ec-cat-5: #1baf7a; --ec-cat-6: #eb6834;
   --ec-chart-blue: #1262b3;
   --ec-chart-red: #d92d3f;
   --ec-chart-green: #1f7a5c;
@@ -112,6 +116,9 @@
   --ec-success-bg: #1a2a22;
   --ec-success-border: #3f6f55;
 
+  /* Same six hues stepped for the graphite surface (#18181b), validated as a set. */
+  --ec-cat-1: #3987e5; --ec-cat-2: #e66767; --ec-cat-3: #9085e9;
+  --ec-cat-4: #c98500; --ec-cat-5: #199e70; --ec-cat-6: #d95926;
   --ec-chart-blue: #e4e4e7;
   --ec-chart-red: #f87171;
   --ec-chart-green: #86efac;

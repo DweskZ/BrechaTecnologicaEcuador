@@ -37,7 +37,7 @@ const METODOS_CONTRASTE = [
 const METODO_CORDURA = {
   id: "media_movil", clave: "media_movil", etiqueta: "Media móvil (3 años)",
   nombre: "Media móvil (3 años)", rol: "Verificación de cordura",
-  leyenda: "Media móvil — verificación de cordura", color: chartPalette[4],
+  leyenda: "Media móvil — verificación de cordura", color: "var(--ec-chart-comparator)",
 };
 
 const METODOS = [...METODOS_CONTRASTE, METODO_CORDURA];

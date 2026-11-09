@@ -42,13 +42,14 @@ export const colors = {
 };
 
 // Series legibles sobre la superficie de cada tema.
-export const chart = ["var(--ec-chart-blue)", "var(--ec-chart-red)", "var(--ec-chart-green)", "var(--ec-chart-amber)", "var(--ec-chart-slate)", "var(--ec-chart-gray)"];
+// Categorical slots, in the validated order (see --ec-cat-* in index.css).
+export const chart = [1, 2, 3, 4, 5, 6].map((i) => `var(--ec-cat-${i})`);
 
 // Escala secuencial para mapas/rankings: un solo tono, robusta en daltonismo y B/N.
 export const series = {
   ecuador: chart[0],
   comparador: "var(--ec-chart-comparator)",
-  region: chart[4],
+  region: "var(--ec-chart-comparator)",
   bancoMundial: chart[0],
   inec: chart[2],
   urbano: chart[0],
@@ -57,7 +58,7 @@ export const series = {
   acceso: chart[0],
   pobreza: chart[1],
   empleo: chart[2],
-  nacional: chart[4],
+  nacional: "var(--ec-ink)",
   quintilBajo: chart[1],
   quintilAlto: chart[0],
   mestizo: chart[0],
@@ -73,8 +74,8 @@ export const sequentialBlue = ["var(--ec-div-up-1)", "var(--ec-div-up-2)", "var(
 
 // Paletas categóricas institucionales: diferentes en tono y luminosidad,
 // sin introducir el violeta genérico de la interfaz anterior.
-export const clusterPalette = [chart[0], chart[1], chart[2], chart[3], "var(--ec-chart-cyan)", chart[4]];
-export const countryPalette = [chart[4], "var(--ec-chart-cyan)", chart[2], chart[3]];
+export const clusterPalette = chart;
+export const countryPalette = [chart[2], chart[3], chart[4], chart[5]];
 
 // Escala divergente territorial: azul = sobre el promedio; rojo = bajo el promedio.
 // Los tonos viven como variables CSS para que el modo nocturno los reajuste.

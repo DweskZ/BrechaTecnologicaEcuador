@@ -10,7 +10,9 @@ import { fmt, fmtPct } from "../../services/format";
 import { useTranslation } from "../../i18n/useTranslation";
 
 const NAMES = { ECU: "Ecuador", COL: "Colombia", PER: "Perú", BOL: "Bolivia", CHL: "Chile", LAC: "Am. Latina y Caribe" };
-const COLORS = { ECU: series.ecuador, LAC: series.region, COL: "var(--ec-chart-amber)", PER: "var(--ec-chart-green)", BOL: "var(--ec-chart-cyan)", CHL: "var(--ec-chart-gray)" };
+// Each country keeps its own categorical hue; the regional average is a gray dashed reference.
+const COLORS = { ECU: "var(--ec-cat-1)", CHL: "var(--ec-cat-3)", COL: "var(--ec-cat-4)", PER: "var(--ec-cat-5)", BOL: "var(--ec-cat-6)", LAC: "var(--ec-chart-comparator)" };
+const DASH = { LAC: "6 4" };
 
 export function ContextoRegionalCard({ regional, openId, onToggle }) {
   const { t } = useTranslation();
@@ -50,9 +52,9 @@ export function EvolucionRegionalCard({ regional, openId, onToggle }) {
       loading={regional.loading} error={regional.error || regional.data?.error} open={openId === "evolucion-regional"} onToggle={() => onToggle("evolucion-regional")} color={series.region}
     >
       <TrendChart rows={rows} height={360} domain={[0, 100]} ariaLabel={text("Evolución del uso de internet, Ecuador y países de la región")}
-        lines={codes.map((c) => ({ key: c, name: NAMES[c], color: COLORS[c], width: c === "ECU" ? 3.5 : 1.75 }))} />
+        lines={codes.map((c) => ({ key: c, name: NAMES[c], color: COLORS[c], width: c === "ECU" ? 3.5 : 1.75, dash: DASH[c] }))} />
       <Notes
-        method="La línea gruesa es Ecuador. Las demás permiten comparar su ritmo de avance con el de la región."
+        method="La línea gruesa es Ecuador y la punteada gris, el promedio de América Latina y el Caribe. Las demás permiten comparar su ritmo de avance con el de los países vecinos."
         source="Banco Mundial, WDI (IT.NET.USER.ZS). El dato 2025 solo existe para América Latina y el Caribe."
       />
       <DataTable caption="Uso de internet por país y año" rows={rows} columns={[{ key: "anio", label: "Año" }, ...codes.map((c) => ({ key: c, label: NAMES[c], text: (r) => (r[c] == null ? "—" : fmt(r[c])) }))]} />
