@@ -1,4 +1,5 @@
 import { editorialEs, editorialEn, editorialText } from "./editorial.js";
+import { simulatorEs, simulatorEn, simulatorText } from "./simulator.js";
 
 export const translations = {
   es: {
@@ -28,6 +29,7 @@ export const translations = {
     not_found_message: "La dirección solicitada no existe.",
     back_home: "Volver al inicio",
     ...editorialEs,
+    ...simulatorEs,
   },
   en: {
     year: "Year {year}",
@@ -56,10 +58,12 @@ export const translations = {
     not_found_message: "The requested address does not exist.",
     back_home: "Back to home",
     ...editorialEn,
+    ...simulatorEn,
   },
 };
 
 const textTranslations = {
+  ...simulatorText,
   ...editorialText,
   "Tabla desplazable": "Scrollable table",
   "Resultados desplazables": "Scrollable results",

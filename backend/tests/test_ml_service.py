@@ -151,3 +151,45 @@ def test_validacion_externa_meta_uit(forecast):
         assert 0 < r["proyeccion_2030_tendencial"] <= 100
         assert r["meta_uit_pct"] == 95.0
         assert isinstance(r["cumpliria_meta_2030"], bool)
+
+
+# ── Simulador de hogar ────────────────────────────────────────────────
+
+
+@pytest.fixture(scope="module")
+def perfil_base(ml):
+    return dict(ml.simulador_config()["por_defecto"])
+
+
+def test_simular_probabilidad_en_rango(ml, perfil_base):
+    r = ml.simular(perfil_base)
+    assert 0.0 <= r["probabilidad"] <= 1.0
+    assert 0.0 < r["base_nacional"] < 1.0
+    assert r["auc"] > 0.7
+
+
+def test_simular_mas_ingreso_mas_probabilidad(ml, perfil_base):
+    bajo = ml.simular({**perfil_base, "ingreso_per_capita": 50})["probabilidad"]
+    alto = ml.simular({**perfil_base, "ingreso_per_capita": 1500})["probabilidad"]
+    assert alto > bajo
+
+
+def test_simular_mayor_instruccion_mayor_probabilidad(ml, perfil_base):
+    ninguna = ml.simular({**perfil_base, "jefe_nivel_instruccion": "Ninguno"})["probabilidad"]
+    superior = ml.simular({**perfil_base, "jefe_nivel_instruccion": "Superior"})["probabilidad"]
+    assert superior > ninguna
+
+
+def test_simular_recorta_valores_fuera_de_rango(ml, perfil_base):
+    r = ml.simular({**perfil_base, "jefe_edad": 500, "ingreso_per_capita": -10, "n_miembros": 99})
+    usado = r["perfil_usado"]
+    assert usado["jefe_edad"] <= 98 and usado["ingreso_per_capita"] == 0
+    assert 0.0 <= r["probabilidad"] <= 1.0
+
+
+def test_simulador_presets_excluyen_provincias_inestables(ml):
+    cfg = ml.simulador_config(2024, ["Napo", "Pastaza"])
+    rural = next(p for p in cfg["presets"] if p["id"] == "rural_amazonico")
+    assert rural["perfil"]["provincia"] not in ("Napo", "Pastaza")
+    assert {p["id"] for p in cfg["presets"]} == {"rural_amazonico", "urbano_pichincha"}
+    assert next(p for p in cfg["provincias"] if p["nombre"] == "Pastaza")["inestable"]

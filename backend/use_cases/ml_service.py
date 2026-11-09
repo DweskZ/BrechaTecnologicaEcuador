@@ -245,6 +245,168 @@ class MLService:
         self._cache[clave] = resultado
         return resultado
 
+    # ── 1b. Simulador de hogar ───────────────────────────────────────
+
+    AMAZONIA = ("Morona Santiago", "Napo", "Orellana", "Pastaza", "Sucumbíos", "Zamora Chinchipe")
+
+    @staticmethod
+    def _cuantil_ponderado(valores: pd.Series, pesos: pd.Series, q: float = 0.5) -> float:
+        orden = np.argsort(valores.values)
+        v = valores.values[orden]
+        acumulado = np.cumsum(pesos.values[orden])
+        return float(v[min(np.searchsorted(acumulado, q * acumulado[-1]), len(v) - 1)])
+
+    @staticmethod
+    def _moda_ponderada(valores: pd.Series, pesos: pd.Series):
+        return pesos.groupby(valores).sum().idxmax()
+
+    def _perfil_de(self, df: pd.DataFrame) -> dict:
+        """Perfil típico (mediana/moda ponderadas por fexp) de un grupo de hogares."""
+        w = df["fexp_n"]
+        perfil = {
+            "ingreso_per_capita": round(self._cuantil_ponderado(df["ingreso_per_capita"], w), 0),
+            "jefe_edad": int(self._cuantil_ponderado(df["jefe_edad"], w)),
+            "n_miembros": int(self._cuantil_ponderado(df["n_miembros"], w)),
+            "n_menores": int(self._cuantil_ponderado(df["n_menores"], w)),
+        }
+        for col in ("jefe_ocupado", "jefe_afiliado_seguro", "alguien_estudia", "vivienda_propia"):
+            perfil[col] = int(self._moda_ponderada(df[col], w))
+        for col in ("jefe_sexo", "jefe_nivel_instruccion", "area_label", "provincia"):
+            perfil[col] = str(self._moda_ponderada(df[col], w))
+        return perfil
+
+    def _simulador(self, anio: int) -> dict:
+        """Regresión logística del año, entrenada una sola vez (con caché)."""
+        clave = ("simulador", anio)
+        if clave in self._cache:
+            return self._cache[clave]
+        df = self._dataset(anio)
+        X, y, w = self._matriz(df)
+        Xtr, Xte, ytr, yte, wtr, wte = train_test_split(
+            X, y, w, test_size=TEST_SIZE, random_state=RANDOM_STATE, stratify=y
+        )
+        Xtr_s, Xte_s, scaler = self._escalar(Xtr, Xte)
+        modelo = LogisticRegression(max_iter=2000, random_state=RANDOM_STATE)
+        modelo.fit(Xtr_s, ytr, sample_weight=wtr)
+        auc = float(roc_auc_score(yte, modelo.predict_proba(Xte_s)[:, 1], sample_weight=wte))
+        wt = df["fexp_n"]
+        rangos = {
+            "ingreso_per_capita": [0.0, float(df["ingreso_per_capita"].max())],
+            "ingreso_per_capita_p99": float(self._cuantil_ponderado(df["ingreso_per_capita"], wt, 0.99)),
+            "jefe_edad": [int(df["jefe_edad"].min()), int(df["jefe_edad"].max())],
+            "n_miembros": [int(df["n_miembros"].min()), int(df["n_miembros"].max())],
+            "n_menores": [int(df["n_menores"].min()), int(df["n_menores"].max())],
+        }
+        resultado = {
+            "modelo": modelo, "scaler": scaler, "columnas": list(X.columns), "auc": auc,
+            "base_nacional": float((wt * df["tiene_internet"]).sum() / wt.sum()),
+            "hogares": int(len(df)), "rangos": rangos, "tipico": self._perfil_de(df),
+            "provincias": sorted(df["provincia"].unique()),
+        }
+        self._cache[clave] = resultado
+        return resultado
+
+    def anio_simulador(self, anio: int | None) -> int:
+        disponibles = sorted(int(a) for a in self._repo.ml_hogares["anio"].unique())
+        if not disponibles:
+            raise ValueError("Microdatos de hogares no disponibles")
+        if anio is None:
+            return disponibles[-1]
+        if anio not in disponibles:
+            raise ValueError(f"Año no disponible: {anio}")
+        return anio
+
+    def simulador_config(self, anio: int | None = None, provincias_inestables: list[str] | None = None) -> dict:
+        """Valores por defecto, rangos, categorías y presets del simulador de hogar."""
+        anio = self.anio_simulador(anio)
+        sim = self._simulador(anio)
+        df = self._dataset(anio)
+        inestables = set(provincias_inestables or [])
+
+        amazonia = df[
+            (df["area_label"] == "Rural") & df["provincia"].isin(self.AMAZONIA)
+            & ~df["provincia"].isin(inestables) & (df["jefe_nivel_instruccion"] == "Básica")
+        ]
+        pichincha = df[
+            (df["area_label"] == "Urbana") & (df["provincia"] == "Pichincha")
+            & (df["jefe_nivel_instruccion"] == "Superior")
+        ]
+        presets = []
+        for pid, grupo in (("rural_amazonico", amazonia), ("urbano_pichincha", pichincha)):
+            if len(grupo) < 30:
+                continue
+            perfil = self._perfil_de(grupo)
+            if pid == "rural_amazonico":
+                perfil["area_label"] = "Rural"
+                perfil["jefe_nivel_instruccion"] = "Básica"
+            else:
+                perfil["area_label"] = "Urbana"
+                perfil["provincia"] = "Pichincha"
+                perfil["jefe_nivel_instruccion"] = "Superior"
+            presets.append({"id": pid, "hogares_muestra": int(len(grupo)), "perfil": perfil})
+
+        return {
+            "anio": anio,
+            "anios_disponibles": sorted(int(a) for a in self._repo.ml_hogares["anio"].unique()),
+            "hogares": sim["hogares"],
+            "auc": round(sim["auc"], 4),
+            "base_nacional": round(sim["base_nacional"], 4),
+            "por_defecto": sim["tipico"],
+            "rangos": sim["rangos"],
+            "categorias": {
+                "jefe_sexo": ["Hombre", "Mujer"],
+                "area_label": ["Urbana", "Rural"],
+                "jefe_nivel_instruccion": ["Ninguno", "Alfabetización", "Básica", "Media/Bachillerato", "Superior"],
+            },
+            "provincias": [{"nombre": p, "inestable": p in inestables} for p in sim["provincias"]],
+            "presets": presets,
+        }
+
+    def simular(self, perfil: dict, anio: int | None = None) -> dict:
+        """
+        Probabilidad de acceso a internet de un hogar hipotético según la
+        regresión logística del año (modelo ya entrenado y en caché).
+        Los valores numéricos se recortan al rango observado.
+        """
+        anio = self.anio_simulador(anio)
+        sim = self._simulador(anio)
+        r = sim["rangos"]
+        if perfil["provincia"] not in sim["provincias"]:
+            raise ValueError(f"Provincia no válida: {perfil['provincia']}")
+
+        def acotar(valor, lo, hi):
+            return min(max(float(valor), lo), hi)
+
+        fila = {c: 0.0 for c in sim["columnas"]}
+        ingreso = acotar(perfil["ingreso_per_capita"], *r["ingreso_per_capita"])
+        fila["log_ingreso"] = float(np.log1p(ingreso))
+        fila["jefe_edad"] = acotar(perfil["jefe_edad"], *r["jefe_edad"])
+        fila["n_miembros"] = acotar(perfil["n_miembros"], *r["n_miembros"])
+        fila["n_menores"] = acotar(perfil["n_menores"], r["n_menores"][0], min(r["n_menores"][1], fila["n_miembros"]))
+        for col in ("jefe_ocupado", "jefe_afiliado_seguro", "alguien_estudia", "vivienda_propia"):
+            fila[col] = 1.0 if perfil[col] else 0.0
+        for col in ("area_label", "provincia", "jefe_sexo", "jefe_nivel_instruccion"):
+            dummy = f"{col}_{perfil[col]}"
+            if dummy in fila:
+                fila[dummy] = 1.0
+        x = sim["scaler"].transform(pd.DataFrame([fila], columns=sim["columnas"]))
+        p = float(sim["modelo"].predict_proba(x)[0, 1])
+        return {
+            "anio": anio,
+            "probabilidad": round(p, 4),
+            "base_nacional": round(sim["base_nacional"], 4),
+            "diferencia_pp": round((p - sim["base_nacional"]) * 100, 1),
+            "auc": round(sim["auc"], 4),
+            "hogares": sim["hogares"],
+            "perfil_usado": {
+                **perfil,
+                "ingreso_per_capita": ingreso,
+                "jefe_edad": int(fila["jefe_edad"]),
+                "n_miembros": int(fila["n_miembros"]),
+                "n_menores": int(fila["n_menores"]),
+            },
+        }
+
     # ── 2. Evolución de determinantes ────────────────────────────────
 
     def evolucion_determinantes(self) -> dict:

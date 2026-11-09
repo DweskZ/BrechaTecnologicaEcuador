@@ -10,10 +10,13 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell,
   LineChart, Line, Legend, ReferenceLine,
 } from "recharts";
+import { Link } from "react-router-dom";
 import EcuadorMap from "../components/EcuadorMap";
+import HogarSimulador from "../components/HogarSimulador";
 import { useTranslation } from "../i18n/useTranslation";
 
 export default function ModeloIA() {
+  const { t } = useTranslation();
   const [anio, setAnio] = useState(null);
   const modelo = useApi(() => api.mlModeloAcceso(anio), [anio]);
   const evolucion = useApi(() => api.mlEvolucionDeterminantes(), []);
@@ -25,6 +28,15 @@ export default function ModeloIA() {
         title="Modelo predictivo (aprendizaje automático)"
         subtitle="Clasificación supervisada del acceso a internet del hogar a partir de sus características socioeconómicas, entrenada sobre microdatos ENEMDU-TIC ponderados por factor de expansión. Se excluye el equipamiento tecnológico como predictor para evitar fuga de información."
       />
+      <section className="explainer" aria-labelledby="ai-explainer-title">
+        <div className="kicker">{t("ai_explainer_kicker")}</div>
+        <h2 id="ai-explainer-title">{t("ai_explainer_title")}</h2>
+        <p>{t("ai_explainer_body")}</p>
+        <Link to="/proyecciones" className="link-cta">{t("ai_explainer_link")}</Link>
+      </section>
+
+      <HogarSimulador />
+
       {modelo.loading && <Loading />}
       {modelo.error && <ErrorMsg message={modelo.error} />}
       {modelo.data && !modelo.loading && !modelo.error && (

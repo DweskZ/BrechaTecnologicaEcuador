@@ -85,6 +85,17 @@ export const api = {
 
   mlModeloAcceso: (anio) =>
     fetchJson(`/ml/modelo-acceso${anio ? "?anio=" + anio : ""}`),
+  mlSimuladorConfig: () => fetchJson("/ml/simulador/config"),
+  mlSimular: async (perfil, signal) => {
+    const res = await fetch(`${API_BASE}/ml/simular`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(perfil),
+      signal,
+    });
+    if (!res.ok) throw new Error(`API error: ${res.status}`);
+    return res.json();
+  },
   mlEvolucionDeterminantes: () => fetchJson("/ml/evolucion-determinantes"),
   mlClusteringProvincias: (k) =>
     fetchJson(`/ml/clustering-provincias${k ? "?k=" + k : ""}`),

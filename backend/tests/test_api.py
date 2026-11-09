@@ -232,3 +232,54 @@ def test_filtro_microdatos_rechaza_texto_demasiado_largo(client):
 def test_filtros_de_indicador_son_literales_y_limitados(client, path):
     assert client.get(path, params={"indicador": "["}).status_code == 200
     assert client.get(path, params={"indicador": "x" * 101}).status_code == 422
+
+
+# ── Simulador de hogar ────────────────────────────────────────────────
+
+
+def _hogar_payload(client, **cambios):
+    cfg = client.get("/api/ml/simulador/config").json()
+    base = {k: v for k, v in cfg["por_defecto"].items()}
+    for k in ("jefe_ocupado", "jefe_afiliado_seguro", "alguien_estudia", "vivienda_propia"):
+        base[k] = bool(base[k])
+    base.update(cambios)
+    return base
+
+
+def test_simular_endpoint_probabilidad_valida(client):
+    resp = client.post("/api/ml/simular", json=_hogar_payload(client))
+    assert resp.status_code == 200
+    datos = resp.json()
+    assert 0.0 <= datos["probabilidad"] <= 1.0
+    assert 0.0 < datos["base_nacional"] < 1.0
+
+
+def test_simular_endpoint_ingreso_monotono(client):
+    bajo = client.post("/api/ml/simular", json=_hogar_payload(client, ingreso_per_capita=40)).json()
+    alto = client.post("/api/ml/simular", json=_hogar_payload(client, ingreso_per_capita=1200)).json()
+    assert alto["probabilidad"] > bajo["probabilidad"]
+
+
+def test_simular_endpoint_instruccion_superior_mayor(client):
+    ninguna = client.post("/api/ml/simular", json=_hogar_payload(client, jefe_nivel_instruccion="Ninguno")).json()
+    superior = client.post("/api/ml/simular", json=_hogar_payload(client, jefe_nivel_instruccion="Superior")).json()
+    assert superior["probabilidad"] > ninguna["probabilidad"]
+
+
+def test_simular_endpoint_entradas_invalidas_422(client):
+    assert client.post("/api/ml/simular", json=_hogar_payload(client, jefe_nivel_instruccion="Doctorado")).status_code == 422
+    assert client.post("/api/ml/simular", json=_hogar_payload(client, provincia="Atlantida")).status_code == 422
+    assert client.post("/api/ml/simular", json=_hogar_payload(client, jefe_edad="abc")).status_code == 422
+    assert client.post("/api/ml/simular", json={}).status_code == 422
+
+
+def test_cors_permite_post_del_simulador(client):
+    resp = client.options(
+        "/api/ml/simular",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+    assert resp.status_code == 200

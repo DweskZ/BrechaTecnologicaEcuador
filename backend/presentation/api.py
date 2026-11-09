@@ -10,7 +10,8 @@ No contiene lógica de negocio ni acceso directo a datos.
 """
 
 from fastapi import APIRouter, Query, HTTPException
-from typing import Optional
+from pydantic import BaseModel, Field
+from typing import Literal, Optional
 import pandas as pd
 
 from use_cases.analysis_service import AnalysisService
@@ -19,6 +20,24 @@ from use_cases.ml_service import MLService
 from use_cases.data_port import DataPort
 
 router = APIRouter(prefix="/api")
+
+
+class HogarSimulado(BaseModel):
+    """Perfil de hogar para el simulador. Los numéricos se recortan al rango observado."""
+
+    anio: Optional[int] = None
+    ingreso_per_capita: float = Field(allow_inf_nan=False, description="USD mensuales por persona")
+    jefe_nivel_instruccion: Literal["Ninguno", "Alfabetización", "Básica", "Media/Bachillerato", "Superior"]
+    jefe_edad: float = Field(allow_inf_nan=False)
+    jefe_sexo: Literal["Hombre", "Mujer"]
+    jefe_ocupado: bool
+    jefe_afiliado_seguro: bool
+    n_miembros: float = Field(allow_inf_nan=False)
+    n_menores: float = Field(allow_inf_nan=False)
+    alguien_estudia: bool
+    vivienda_propia: bool
+    area_label: Literal["Urbana", "Rural"]
+    provincia: str
 
 
 def clean_records(df):
@@ -407,6 +426,30 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         if "error" in resultado:
             raise HTTPException(status_code=400, detail=resultado["error"])
         return resultado
+
+    def _inestables(anio: int) -> list[str]:
+        try:
+            resumen = service.brecha_provincia(anio).get("resumen", {})
+        except Exception:
+            return []
+        return list(resumen.get("provincias_inestables", []))
+
+    @router.get("/ml/simulador/config")
+    def get_ml_simulador_config(anio: Optional[int] = Query(None)):
+        try:
+            anio_ok = ml.anio_simulador(anio)
+            return ml.simulador_config(anio_ok, _inestables(anio_ok))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @router.post("/ml/simular")
+    def post_ml_simular(hogar: HogarSimulado):
+        datos = hogar.model_dump()
+        anio = datos.pop("anio")
+        try:
+            return ml.simular(datos, anio)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc))
 
     @router.get("/ml/evolucion-determinantes")
     def get_ml_evolucion_determinantes():
