@@ -182,6 +182,7 @@ complete in `data/metadata/PROCESO_LIMPIEZA.md`.
   build three scenarios (trend, optimistic and pessimistic) and, for the gap
   urban-rural, the year in which the linear trend would cross zero is estimated. Full detail
   in `data/metadata/METODOLOGIA_PREDICCION.md`.
+- **Robustness of the aggregate model:** because annual series share a trend, the contrast is accompanied by robustness checks (§4.3.2): the same model with the year as trend regressor, correlations and the model in first differences between consecutive years, influence diagnostics (Cook's distance and leverage) and estimation without the year 2000 (script `data/scripts/revision_reestimaciones.py`). Each correlation uses the years with simultaneous data for the pair, so its *n* varies and is reported in Table 6. ARIMA candidates have different differencing orders (*d* = 1 and *d* = 2), so their AIC values are not strictly comparable (Hyndman & Athanasopoulos, 2021); the final choice among methods rests on out-of-sample MAPE, and §4.4.1 includes a sensitivity test with *d* fixed by the KPSS test and with the 2021 gap declared.
 - **Predictive at the household level (supervised learning):** logistic regression with
   standardized numerical predictors (Hosmer et al., 2013) and random forest of 300
   trees (Breiman, 2001), trained on the microdata dataset described in §3.4 to
@@ -193,6 +194,8 @@ complete in `data/metadata/PROCESO_LIMPIEZA.md`.
   on the test partition, in addition to the standardized coefficients and *odds ratios*
   (logistics) and the importances of variables (random forest). The model is retrained by
   annual wave (2022–2025) to examine the temporal stability of the determinants.
+- **Household model metrics:** the logistic regression is penalized (L2, C = 1), yields no standard errors and its reference categories are rural area, male head and education "None"; AUC, accuracy, precision, sensitivity, specificity, F1, balanced accuracy, the no-information rate and the confusion matrix are reported on the test partition, with the mean and percentile interval of the AUC over 30 stratified partitions per wave, a five-fold cross-validation grouped by sector (GroupKFold) for 2025, and calibration by profiles and by deciles (Brier score).
+- **External validation of provincial estimates (2022 Census):** the 2022 ENEMDU-TIC provincial estimates are contrasted with the percentage of households with fixed internet in the 2022 Population and Housing Census (INEC, 2023), computed as Yes/(Yes + No) in the "Use of Information and Communication Technologies" tabulation; MAE, mean bias and Pearson correlation by province are reported and, for province-year estimates flagged as unstable (§3.4), the census level is compared with the published estimate and with the estimate without the dominant census sector. It is a level-plausibility check, not a strict validation: the reference moment (census November 2022–2023; ENEMDU-TIC July) and the definition (fixed internet versus household internet access) differ. Script: `data/scripts/validacion_censo_2022.py`.
 - **Territorial typological (unsupervised learning):** K-means clustering
   (MacQueen, 1967; k-means++ initialization, 10 bootstraps, fixed seed) of the 24 provinces
   on four standardized features of their digital divide profile (full access, access

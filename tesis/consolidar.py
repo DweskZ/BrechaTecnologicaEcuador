@@ -32,3 +32,23 @@ for f in ARCHIVOS:
     partes.append((BASE / f).read_text(encoding="utf-8").rstrip("\n") + "\n")
 (BASE / "TESIS-COMPLETA.md").write_text("".join(partes), encoding="utf-8")
 print("OK TESIS-COMPLETA.md")
+
+# ── Versión en inglés ──
+ARCHIVOS_EN = [
+    "00-portada-preliminares-en.md",
+    "01-introduccion-en.md",
+    "02-capitulo1-problema-en.md",
+    "03-capitulo2-marco-teorico-en.md",
+    "04-capitulo3-metodologia-en.md",
+    "05-capitulo4-resultados-en.md",
+    "06-capitulo5-discusion-en.md",
+    "06-marco-propositivo-en.md",
+    "07-conclusiones-recomendaciones-en.md",
+    "08-referencias-en.md",
+    "09-anexos-en.md",
+]
+partes = ["# Consolidated thesis document\n\n"]
+for f in ARCHIVOS_EN:
+    partes.append((BASE / f).read_text(encoding="utf-8").rstrip("\n") + "\n\n")
+(BASE / "TESIS-COMPLETA-en.md").write_text("".join(partes).rstrip("\n") + "\n", encoding="utf-8")
+print("OK TESIS-COMPLETA-en.md")

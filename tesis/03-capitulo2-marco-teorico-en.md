@@ -65,28 +65,14 @@ country.
 
 Later studies refined this explanatory line with larger samples and techniques.
 complementary, tracing a pertinent methodological progression for the design of the present
-study. Mocnik and Sirec (2010), on a panel of 160 countries, applied factor analysis to
-isolate the effect of per capita income from that of infrastructure
-telecommunications, human capital and the degree of competition between service providers
-of the Internet, and confirmed that the level of economic development conditions the use of the Internet
-even controlling for these other factors; The finding validates, with a larger sample and a
-different technique, the centrality of income already pointed out by Chinn and Fairlie (2007). On one level
+study. Močnik and Širec (2010), using factor analysis and regression on cross-country data, examined the determinants of internet use controlling for income level and found that ICT infrastructure and people's capabilities had the strongest positive effect, followed by income distribution, investment and international trade, with effects that differ by income group; the finding complements the evidence of Chinn and Fairlie (2007) by showing that, besides income, infrastructure and population capabilities condition internet use. On one level
 For finer analysis, Vicente and López (2011) evaluated the digital divide between the regions of
 the 27 countries of the European Union and found that, although the regional gap largely reflects
 As income inequality was measured, the urban-rural difference was less decisive than
 usually assumed, while institutional and cultural factors explained a part
 relevant variance; This result qualifies the simplified reading of "more city, more
 access" and anticipates the need to examine the Ecuadorian territorial gap without assuming
-automatically that rurality explains everything (§4.2.5). For their part, Cruz-Jesus et al. (2016),
-with panel data from the 28 countries of the European Union, they focused on the role of
-education and found that the digital divide associated with educational level was reduced between 2007 and
-2013 without disappearing, and that its magnitude varies systematically according to the level of development of
-each country; This reaffirms the relevance of education as an explanatory variable (§2.2.2) and
-shows that, even with series of moderate duration, it is possible to detect and quantify the
-gradual closing of a gap—the same type of exercise that this study replicates for the case
-Ecuadorian in Chapter IV. Together, these three studies illustrate a shift
-methodological—from cross-country comparison to panel analysis, and from this
-towards subnational disaggregation—which the present work also follows by combining the
+automatically that rurality explains everything (§4.2.5). For their part, Cruz-Jesus et al. (2016) analyzed digital divides among and within the European Union member states (EU-28) according to the population's educational level and concluded that even the most digitally advanced countries show internal gaps that aggregate figures tend to hide; this reaffirms the relevance of education as an explanatory variable (§2.2.2) and justifies examining the Ecuadorian territorial gap in a disaggregated way, as done in Chapter IV. Together, these three studies illustrate a methodological shift—from cross-country comparison to the examination of inequalities within countries and, from this, to subnational disaggregation—which the present work also follows by combining the
 aggregate historical analysis (§4.1), the disaggregation by quintile, ethnicity and province (§4.2) and the
 explanatory modeling (§4.3).
 
@@ -189,6 +175,8 @@ integrate the set of socioeconomic determinants with ICT access in an aggregate 
 This study addresses these gaps by integrating official sources into a reproducible and
 analyzing the digital divide in its historical, current, explanatory and prospective dimensions.
 
+A directly comparable antecedent is that of Cervantes Díaz and Morales Caluña (2026), who analyzed ICT access and use in Ecuador with the same source as this thesis —the 2025 ENEMDU ICT module— through descriptive statistics, association tests and multiple correspondence analysis; their household access figures (71.3% nationally, 76.6% urban, 58.7% rural) coincide with those reported here. Their analysis does not include income, which the authors acknowledge as a limitation, nor ethnic self-identification or province, and it does not decompose the gap, so this thesis complements it with household-level models (§4.5) and the decomposition of §4.8. For their part, Katz et al. (2024) studied the impact of digital connectivity on female-headed households and on Indigenous or Afro-descendant people in Ecuador and reported that digital technologies raise those groups' incomes, although their long-term impact differs from that of other groups.
+
 ## 2.2 Theoretical bases
 
 ### 2.2.1 Digital divide: definitions and levels
@@ -222,7 +210,7 @@ which in this study constitute the independent variables:
 
 - **Income and level of economic development.** Per capita income is the determinant
   individual with the greatest weight in explaining the digital divide between countries (Chinn &
-  Fairlie, 2007; Mocnik & Sirec, 2010) and between households (Botello-Peñaloza, 2015), since it conditions
+  Fairlie, 2007) and between households (Botello-Peñaloza, 2015), since it conditions
   the ability to acquire devices and contract services. It is approximated by GDP
   per capita.
 - **Poverty.** As the inverse of income, higher levels of poverty restrict access;
@@ -268,7 +256,7 @@ techniques, each with methodological support:
   Smith, 1998).
 - **Projection models**: linear regression with prediction intervals and smoothing
   Holt exponential, suitable for short series with trend, validated by backtesting
-  (Holt, 2004; Hyndman & Athanasopoulos, 2021).
+  (Holt, 1957/2004; Hyndman & Athanasopoulos, 2021).
 - **Machine learning** on microdata and territorial units:
   supervised classification and unsupervised clustering, detailed below by
   constitute the differential methodological contribution of the study.
@@ -296,6 +284,8 @@ and monotonous (James et al., 2021). Honest evaluation of these models requires 
 test partition never seen during training and report metrics independent of the
 classification threshold, such as the area under the ROC curve (AUC), along with the accuracy,
 precision, sensitivity and F1 measure (James et al., 2021).
+
+The **decomposition of gaps** answers a question different from prediction: how much of the difference in a rate between two groups corresponds to their members differing in observed characteristics (explained component) and how much persists when those characteristics are equalized (unexplained component). The Blinder (1973) and Oaxaca (1973) decomposition, formulated for continuous outcomes, was extended by Fairlie (2005) to binary outcomes through logit or probit models. Fairlie (2004) used it to study the digital divide between racial groups in the United States and found that education, income and occupation explain an important part of the differences in home computer and internet ownership; Galperin and Arcidiacono (2021) applied an analogous decomposition to the gender gap in internet use in Latin America and found that differences in employment are the largest single contributor. In this thesis the technique is used in §4.8 to contrast two gaps, the income gap (quintile 5 versus quintile 1) and the urban-rural gap. The unexplained component gathers unobserved factors, supply, prices and coefficient differences, so it does not identify causal effects (Fairlie, 2005).
 
 **Unsupervised learning**, on the other hand, does not predict an answer but rather discovers
 structure in the data. The **K-means** algorithm (MacQueen, 1967) partitions the observations
@@ -382,7 +372,7 @@ study (Conclusions Chapter) are directed at the extension of infrastructure in t
 connected and not only to citizen awareness.
 
 At the level of medium-term planning, MINTEL (2022) formulated the *Agenda of
-Digital Transformation of Ecuador 2022-2025* (Agreement No. MINTEL-MINTEL-2022-022), which organizes
+Digital Transformation of Ecuador 2022-2025* (Agreement No. MINTEL-MINTEL-2022-0022), which organizes
 sectoral public policy in seven axes: digital infrastructure, culture and digital inclusion,
 digital economy, emerging technologies for sustainable development, digital government,
 interoperability and data processing, and digital security and trust. Two of these axes are
@@ -401,6 +391,8 @@ extent to which the findings of Chapter IV show which provinces, quintiles or et
 concentrate the lag in access or skills, these findings allow prioritizing execution
 territorial area of axes 1 and 2 of the Agenda.
 
+The policy framework has also been updated: Ministerial Agreement MINTEL-MINTEL-2025-0005 issued the *Public Policy for Digital Transformation 2025-2030* (MINTEL, 2025), published in Official Registry Supplement No. 15 of April 8, 2025, which repeals the agreement of the 2022-2025 digital transformation policy (MINTEL-MINTEL-2022-0031). That policy updates or replaces the policy framework in force when the objectives of this study were formulated; the 2022-2025 Agenda is therefore cited as a background of sectoral planning, and the identification of lagging territories and groups in Chapter IV is proposed as an input for targeting any of its instruments.
+
 ## 2.4 Conclusions of the theoretical framework and preliminary development methodology
 
 The preceding review allows us to establish four conclusions that guide the rest of the
@@ -409,7 +401,7 @@ expression, at the digital level, of structural socioeconomic inequalities—inc
 education, territory and ethnicity— (Norris, 2001; Hilbert, 2011; van Dijk, 2020), which justifies
 that the study explains it based on socioeconomic factors and not only infrastructure.
 Second, among these factors, income appears convergently as the determinant of
-greatest weight (Chinn & Fairlie, 2007; Mocnik & Sirec, 2010; Botello-Peñaloza, 2015), followed by the
+greatest weight (Chinn & Fairlie, 2007; Botello-Peñaloza, 2015), together with infrastructure and population capabilities (Močnik & Širec, 2010), followed by the
 education and area of residence, which bases the selection of variables in the model
 explanatory (§2.2.2, §4.3). Third, expanding access alone does not close the gap:
 inequalities move towards the second and third levels—skills and results—

@@ -7,7 +7,7 @@
 appropriation of ICT—has been consolidated as a determinant of development and a
 amplifier of pre-existing socioeconomic inequalities (Hilbert, 2011). Since the
 first comparative studies between countries (Norris, 2001; Chinn & Fairlie, 2007) until the
-most recent panel evidence (Mocnik & Sirec, 2010; Cruz-Jesus et al., 2016), the
+most recent panel evidence (Močnik & Širec, 2010; Cruz-Jesus et al., 2016), the
 The literature converges on the fact that income, education, and area of residence influence
 systematically access to ICT, and that this technological inequality is not corrected
 automatically by the mere expansion of the infrastructure (§2.1, §2.2).
@@ -42,7 +42,7 @@ employment and poverty in separate tables, with different formats and periodicit
 each other, while the World Bank offers internationally comparable series but
 with publication delays of one to two years; no official product currently
 available unites both sources into a single analytical dataset. This makes it difficult to answer, with
-integrated evidence, to what extent socioeconomic factors condition access
+integrated evidence, to what extent socioeconomic factors are associated with access
 technological development in the country, and explains why the revised national background (§2.1.3)
 are usually limited to a specific year, source, or sector rather than a snapshot
 longitudinal and integrated.
@@ -161,7 +161,7 @@ its historical, current and prospective dimensions.
 
 This hypothesis is derived directly from the theoretical framework (§2.2.2): if income,
 Education and poverty are the determinants of technological access identified in a way
-convergent by international literature (Chinn & Fairlie, 2007; Mocnik & Sirec, 2010),
+convergent by international literature (Chinn & Fairlie, 2007; Cruz-Jesus et al., 2016),
 regional (ECLAC, 2018, 2025) and national (Botello-Peñaloza, 2015), then an association
 Analogous situation should also be observed in the aggregate series of Ecuador during the period of
 study.

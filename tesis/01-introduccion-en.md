@@ -11,7 +11,7 @@ automatic with the expansion of connectivity, the digital divide tends to reprod
 technological plane, the divisions of income, education and territory (van Dijk, 2020). The
 International evidence is convergent on this point: from the pioneering studies that
 compared countries (Norris, 2001; Chinn & Fairlie, 2007) to more panel analyzes
-recent (Mocnik & Sirec, 2010; Vicente & López, 2011; Cruz-Jesus et al., 2016), income,
+recent (Močnik & Širec, 2010; Vicente & López, 2011; Cruz-Jesus et al., 2016), income,
 education and geographic location systematically appear as the determinants of
 greater weight, which suggests that the digital divide is not an autonomous technological phenomenon, but
 the expression, on the digital level, of already existing socioeconomic inequalities.
@@ -46,7 +46,7 @@ technological. INEC publishes its technology, employment and poverty indicators 
 independent, with different periodicities from each other, while the World Bank offers
 internationally comparable series but with one or two years behind the source
 national. This fragmentation prevents us from answering, with integrated evidence, to what extent the
-Socioeconomic factors condition access to ICT in the country, and explain why good
+Socioeconomic factors are associated with access to ICT in the country, and explain why good
 Some of the available Ecuadorian literature is limited to one year, one source, or one sector.
 specific (§2.1.3), without offering a longitudinal and integrated look at the digital divide.
 
