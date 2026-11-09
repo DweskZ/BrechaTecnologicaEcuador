@@ -55,7 +55,10 @@ se asume el diseño muestral del INEC. En particular, el módulo de Tecnologías
 Información y la Comunicación (TIC) de la ENEMDU correspondiente a julio de 2025 —fuente del
 corte transversal de diagnóstico y de la desagregación provincial— comprende 8.607 hogares
 encuestados, ponderados mediante el factor de expansión para producir estimaciones
-representativas a nivel nacional, urbano-rural y provincial.
+representativas, por diseño, a nivel nacional y urbano-rural; las estimaciones provinciales de
+esta tesis son una reagregación propia de los microdatos, con submuestras de menor tamaño (de 94
+a 1 276 hogares por provincia en 2025) que se interpretan con cautela (§4.2.5), y cuyos totales de
+peso no se mantienen estables entre olas.
 
 **Diseño muestral de la ENEMDU (heredado, no diseñado por este estudio).** La ENEMDU es una
 encuesta de hogares de tipo probabilístico, estratificado y por conglomerados en dos etapas: en
@@ -151,7 +154,7 @@ ejemplo, un tabulado del INEC en formato ancho como:
 
 ```
 Encuesta | Periodo | Indicador            | Total | Urbana | Rural
-ENEMDU   | jul-25  | Hogares con internet | 71,3  | 64,3   | 48,3
+ENEMDU   | jul-25  | Hogares con internet | 71,3  | 76,6   | 58,7
 ```
 
 se transforma en el formato largo utilizado por el sistema:
@@ -159,8 +162,8 @@ se transforma en el formato largo utilizado por el sistema:
 ```
 indicador,anio,area,valor,fuente
 Hogares con acceso a internet (%),2025,Total,71.3,INEC-ENEMDU-TIC
-Hogares con acceso a internet (%),2025,Urbana,64.3,INEC-ENEMDU-TIC
-Hogares con acceso a internet (%),2025,Rural,48.3,INEC-ENEMDU-TIC
+Hogares con acceso a internet (%),2025,Urbana,76.6,INEC-ENEMDU-TIC
+Hogares con acceso a internet (%),2025,Rural,58.7,INEC-ENEMDU-TIC
 ```
 
 El resultado son cinco datasets analíticos consolidados en `data/processed/` —indicadores
@@ -185,15 +188,26 @@ completo en `data/metadata/PROCESO_LIMPIEZA.md`.
   `Uso de internet (% población) = β₀ + β₁·PIB per cápita + β₂·Pobreza + β₃·Gasto en educación`,
   estimada sobre los años en que las cuatro series tienen dato simultáneo; se reporta el
   coeficiente, el error estándar, el valor *p* y el factor de inflación de la varianza (VIF)
-  de cada predictor (§2.2.3), además de la significancia global del modelo (*p* < 0,05).
+  de cada predictor (§2.2.3), además de la significancia global del modelo (*p* < 0,05). Como las
+  series anuales comparten tendencia, el contraste se acompaña de pruebas de robustez (§4.3.2):
+  el mismo modelo con el año como regresor de tendencia, las correlaciones y el modelo en
+  primeras diferencias entre años consecutivos, el diagnóstico de influencia (distancia de Cook y
+  apalancamiento) y la estimación sin el año 2000 (script
+  `data/scripts/revision_reestimaciones.py`). Cada correlación se calcula sobre los años con dato
+  simultáneo del par de series, por lo que su *n* varía y se informa en la Tabla 6.
 - **Prospectivo:** el método central es el **suavizado exponencial doble de Holt**
-  (`statsmodels.tsa.holtwinters.Holt`, con parámetros estimados por máxima verosimilitud),
+  (`statsmodels.tsa.holtwinters.Holt`, con parámetros estimados minimizando la suma de los cuadrados de los errores de predicción a un paso),
   porque las series disponibles son anuales, cortas y con tendencia pero sin estacionalidad
   (§2.2.3). Lo acompañan dos contrastes independientes: la **regresión lineal simple (OLS)**
   del indicador sobre el tiempo, con intervalos de predicción al 80 % y al 95 % calculados con
   la fórmula de Draper y Smith (1998) —de los que salen además los escenarios optimista y
   pesimista—, y un modelo **ARIMA** cuyo orden se elige por criterio de información de Akaike
-  entre los candidatos (1,1,1), (0,1,1), (1,1,0) y (0,2,1). Una **media móvil de ventana 3** se
+  entre los candidatos (1,1,1), (0,1,1), (1,1,0) y (0,2,1). Como esos candidatos tienen órdenes de
+  diferenciación distintos (*d* = 1 y *d* = 2), sus AIC no son estrictamente comparables
+  (Hyndman & Athanasopoulos, 2021); por ello la elección final entre métodos se basa en el MAPE
+  fuera de muestra, y §4.4.1 incluye una prueba de sensibilidad con *d* fijado mediante la prueba
+  KPSS. Holt y ARIMA tratan 2020 y 2022 como años consecutivos (la serie TIC carece de 2021),
+  supuesto cuya sensibilidad también se evalúa en §4.4.1. Una **media móvil de ventana 3** se
   calcula solo como verificación de cordura del servicio de pronóstico: al no poder extrapolar
   una tendencia, sirve de referente mínimo y no de contraste metodológico. Los cuatro se
   validan mediante *backtesting* con retención de los dos últimos años observados: se reentrena
@@ -210,8 +224,16 @@ completo en `data/metadata/PROCESO_LIMPIEZA.md`.
   socioeconómicas —se excluye deliberadamente el equipamiento tecnológico para evitar fuga de
   información—. Partición 75 % entrenamiento / 25 % prueba, estratificada por la variable
   objetivo y con semilla fija; entrenamiento y evaluación ponderados por el factor de
-  expansión. Se reportan AUC, exactitud, precisión, sensibilidad, F1 y matriz de confusión
-  sobre la partición de prueba, además de los coeficientes estandarizados y *odds ratios*
+  expansión. La regresión logística (`scikit-learn`) está penalizada (L2, C = 1) y no produce
+  errores estándar, por lo que sus coeficientes describen asociaciones y no sirven para contrastar
+  hipótesis; las categorías de referencia son área rural, jefe hombre e instrucción «Ninguno».
+  Se reportan AUC, exactitud, precisión, sensibilidad, especificidad, F1, exactitud balanceada,
+  tasa sin información (exactitud de predecir siempre la clase mayoritaria) y matriz de
+  confusión sobre la partición de prueba; la capacidad discriminativa por ola se resume con
+  la media y el intervalo percentil del AUC en 30 particiones estratificadas, y se verifica en
+  2025 con una validación cruzada de cinco pliegues agrupada por sector (GroupKFold); la
+  calibración se examina por perfiles y por deciles de probabilidad predicha sobre la partición de
+  prueba (puntaje de Brier). Se reportan además los coeficientes estandarizados y *odds ratios*
   (logística) y las importancias de variables (bosque aleatorio). El modelo se reentrena por
   ola anual (2022–2025) para examinar la estabilidad temporal de los determinantes.
 - **Tipológico territorial (aprendizaje no supervisado):** agrupamiento K-means
@@ -235,6 +257,19 @@ completo en `data/metadata/PROCESO_LIMPIEZA.md`.
   provincias-año inestables y con los coeficientes de cada grupo, y se valida con la
   descomposición lineal de Oaxaca-Blinder (modelo de probabilidad lineal). Esta descomposición
   describe asociaciones y no identifica efectos causales.
+- **Validación externa de las estimaciones provinciales (Censo 2022):** las estimaciones
+  provinciales de la ENEMDU-TIC de 2022 se contrastan con el porcentaje de hogares con internet
+  fijo del Censo de Población y Vivienda 2022 (INEC, 2023), calculado como Sí/(Sí + No) en el
+  tabulado «Uso de las Tecnologías de la Información y Comunicación» (sin ponderación adicional,
+  pues es un conteo censal). Se reportan el error absoluto medio (EAM), el sesgo medio y la
+  correlación de Pearson por provincia y, en las estimaciones provincia-año marcadas como
+  inestables (§3.4), se compara el nivel censal con la estimación publicada y con la estimación
+  sin el sector censal dominante. La comparación es una verificación de plausibilidad de nivel y no
+  una validación estricta: difieren la fecha de referencia (el censo se levantó entre noviembre
+  de 2022 y 2023; la ENEMDU-TIC, en julio) y la definición (el censo registra internet fijo en el
+  hogar y la encuesta, acceso a internet del hogar, que puede incluir otras modalidades, de modo
+  que los hogares con acceso solo móvil podrían estar subregistrados en el censo). Script:
+  `data/scripts/validacion_censo_2022.py`.
 - **Contraste externo de proyecciones:** la proyección propia del PIB per cápita se
   contrasta con el *World Economic Outlook* del FMI (abril de 2026, descargado de su API
   pública mediante `data/scripts/download_fmi_weo.py`) y las proyecciones de uso y acceso a
@@ -352,7 +387,7 @@ núcleo de pronóstico, donde el suavizado exponencial doble de Holt opera como 
 regresión lineal (OLS) y ARIMA se ajustan en paralelo sobre la misma serie como contrastes
 (§3.6.3). El tercero es la validación por *backtesting*, que retiene los dos últimos años
 observados, calcula el MAE y el MAPE de cada método y devuelve el recomendado para cada serie; de
-este bloque sale la Tabla 7 del Capítulo IV. El cuarto construye la proyección y los escenarios
+este bloque sale la Tabla 9 del Capítulo IV. El cuarto construye la proyección y los escenarios
 tendencial, optimista y pesimista, estima el cierre de la brecha urbano-rural y contrasta el
 resultado con las proyecciones del FMI y con la meta de conectividad 2030 de la UIT. El quinto
 expone todo lo anterior en la API REST y en las siete vistas del tablero.
@@ -367,7 +402,7 @@ calculó, con qué validación se eligió y en qué vista puede volver a consult
 
 ![Figura 1. Arquitectura de la propuesta: del dato oficial al escenario proyectado y a la vista del tablero](figuras/figura1_propuesta.png)
 
-*Nota.* MAE = error absoluto medio; MAPE = error porcentual absoluto medio; OLS = mínimos cuadrados ordinarios; FMI = Fondo Monetario Internacional; UIT = Unión Internacional de Telecomunicaciones. La media móvil de ventana 3 aparece en el segundo bloque como verificación de cordura y no como contraste metodológico (§3.6.3). Las Figuras 2 a 8 de este documento son salidas analíticas del sistema —tendencias, brechas, proyección, curva ROC, determinantes y mapa de perfiles— y no sustituyen a este diagrama de arquitectura. Elaboración propia; el diagrama se regenera con `data/scripts/generar_figura_propuesta.py` y su fuente editable en Mermaid está en `tesis/figuras/figura1_propuesta.mmd`, de modo que ambos archivos deben actualizarse juntos.
+*Nota.* MAE = error absoluto medio; MAPE = error porcentual absoluto medio; OLS = mínimos cuadrados ordinarios; FMI = Fondo Monetario Internacional; UIT = Unión Internacional de Telecomunicaciones. La media móvil de ventana 3 aparece en el segundo bloque como verificación de cordura y no como contraste metodológico (§3.6.3). Las Figuras 2 a 10 de este documento son salidas analíticas del sistema —tendencias, brechas, validación censal, proyección, curva ROC, determinantes, mapa de perfiles y descomposición— y no sustituyen a este diagrama de arquitectura. Elaboración propia; el diagrama se regenera con `data/scripts/generar_figura_propuesta.py` y su fuente editable en Mermaid está en `tesis/figuras/figura1_propuesta.mmd`, de modo que ambos archivos deben actualizarse juntos.
 
 ## 3.11 Etapas de acción para el desarrollo de la propuesta
 
@@ -432,7 +467,7 @@ las mismas dependencias que ensambla el punto de entrada del sistema. El alcance
 verificación es preciso y no debe sobreestimarse: las pruebas comprueban que los servicios se
 ejecuten sobre los datos reales y que sus salidas sean estructural e internamente consistentes, y
 contrastan el cálculo de los indicadores de error contra valores conocidos, pero no fijan las
-cifras de MAE y MAPE de la Tabla 7, que el servicio de pronóstico recalcula en cada ejecución a
+cifras de MAE y MAPE de la Tabla 9, que el servicio de pronóstico recalcula en cada ejecución a
 partir de las series. La correspondencia entre esas cifras y las que reporta el Capítulo IV se
 comprobó consultando los *endpoints* de pronóstico, no mediante la suite de pruebas.
 

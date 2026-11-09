@@ -14,39 +14,62 @@ decididamente en el primer nivel de la brecha digital, sin que eso suponga todav
 convergencia territorial consolidada.
 
 **C2 (cumplimiento del OE2 — diagnóstico actual).** El objetivo de diagnosticar y desagregar la
-brecha actual se cumplió sobre la ola de julio de 2025. La brecha sigue fuertemente estructurada
-por condiciones socioeconómicas: el acceso aumenta con el quintil de ingreso (33,5 pp entre Q1 y
+brecha actual se cumplió sobre la ola de julio de 2025. La brecha sigue fuertemente asociada a
+condiciones socioeconómicas: el acceso aumenta con el quintil de ingreso (33,5 pp entre Q1 y
 Q5), es menor en el área rural (17,9 pp) y en la población indígena (28,9 pp respecto a la
 mestiza), y su eje de mayor desigualdad es el nivel educativo, con hasta 61,3 pp. La desagregación
 por sexo se comporta distinto del resto: la brecha es reducida y de sentido variable, favorable a
 los hogares de jefatura masculina en el acceso del hogar (5,4 pp) pero favorable a las mujeres en
 el uso individual de internet. El perfil del excluido digital corresponde a quienes acumulan
-desventajas —hogares rurales, del quintil más pobre, indígenas y con bajo nivel de instrucción— y
-se reproduce en el territorio: la brecha entre la provincia más conectada (Azuay) y la menos conectada con estimación estable (Napo) alcanza 30,9 pp en 2025; una estimación puntual que incluye a Pastaza llega a 66,0 pp, pero descansa en un solo sector censal que concentra el 61,6 % de su peso de expansión (§4.2.5), y las submuestras provinciales exigen cautela. La tipología
-territorial construida por aprendizaje no supervisado precisa ese diagnóstico al identificar dos perfiles provinciales consolidados: diez provincias de conectividad alta con área rural integrada y trece de conectividad media, cuyo problema característico es el rezago de sus zonas rurales internas. Pastaza queda aislada como caso atípico, pero su perfil depende de una estimación inestable (§4.2.5) y desaparece al excluirla. Guayas registra un descenso puntual menor entre 2022 y 2025. En el plano
-regional, el Ecuador queda rezagado frente a sus pares en uso de
-internet. Se concluye que el crecimiento agregado del acceso convive con desigualdades
-estructurales persistentes y que la política pública no enfrenta un continuo homogéneo, sino dos problemas territoriales establecidos (la brecha rural interna y la universalización del acceso) y un caso, Pastaza, que requiere una mejor medición.
+desventajas —hogares rurales, del quintil más pobre, indígenas y con bajo nivel de instrucción—.
+
+En el plano regional, el Ecuador queda rezagado frente a sus pares en uso de internet: con 77,2 %
+ocupa el último lugar entre los seis referentes del Banco Mundial (2026) en 2024, aunque se ubica
+tercero en suscripciones de banda ancha fija. En el plano territorial, la brecha entre la provincia
+más conectada (Azuay) y la menos conectada con estimación estable (Napo) alcanza 30,9 pp en 2025;
+una estimación puntual que incluye a Pastaza llega a 66,0 pp, pero descansa en un solo sector
+censal que concentra el 61,6 % de su peso de expansión (§4.2.5), y las submuestras provinciales
+exigen cautela. El contraste con el Censo 2022 (§4.2.6) respalda que las estimaciones marcadas como
+inestables están lejos del nivel censal y cerca del valor sin el sector dominante, aunque el
+criterio de inestabilidad no explica todas las estimaciones bajas. La tipología territorial
+construida por aprendizaje no supervisado identifica dos perfiles provinciales consolidados: diez
+provincias de conectividad alta con área rural integrada y trece de conectividad media, cuyo
+problema característico es el rezago de sus zonas rurales internas; Pastaza queda aislada como caso
+atípico, pero su perfil depende de una estimación inestable y desaparece al excluirla. Se concluye
+que el crecimiento agregado del acceso convive con desigualdades estructurales persistentes y que
+la política pública no enfrenta un continuo homogéneo, sino dos problemas territoriales
+establecidos (la brecha rural interna y la universalización del acceso) y un caso, Pastaza, que
+requiere una mejor medición. La descomposición de Fairlie (§4.8) añade que la brecha entre
+quintiles de ingreso (37,3 pp en la muestra agrupada) se asocia casi por completo (98 %) con
+diferencias en las características observadas de los hogares, en buena parte de forma mecánica
+porque el ingreso define los quintiles, mientras que de la brecha urbano-rural agrupada (24,9 pp)
+solo el 60 % se asocia con esas características y 9,9 pp (IC 95 %: 7,4–12,4 pp), alrededor del
+40 %, permanecen sin explicar; ese residuo es compatible con un papel de la oferta territorial y de
+la infraestructura, pero los datos no permiten demostrarlo.
 
 **C3 (cumplimiento del OE3 — relación socioeconómica).** El objetivo de determinar la relación
-estadística se cumplió y permitió contrastar la hipótesis: **se rechaza la hipótesis nula**, pues
-los factores socioeconómicos se asocian de manera estadísticamente significativa con el acceso a
-internet. El uso de internet correlaciona de forma muy fuerte y positiva con el PIB per cápita
-(*r* = 0,93) y negativa con la pobreza (*r* = −0,71), y el modelo de regresión múltiple es
-globalmente significativo (R² = 0,86; *p* < 0,001), con el PIB per cápita como único predictor
-individual significativo en el sentido esperado. El respaldo a la hipótesis de investigación es,
-en el plano agregado, parcial: se observa una asociación positiva con el PIB per cápita, mientras
-que la pobreza pierde significancia en el modelo multivariado y el gasto en educación presenta
-un signo contrario al esperado. La multicolinealidad y la brevedad de la serie limitan la
-interpretación de esos coeficientes. El modelo de aprendizaje automático a nivel de hogar aporta
-evidencia complementaria a otra escala: con
-variables exclusivamente socioeconómicas —ingreso per cápita, instrucción del jefe de hogar y
-composición del hogar— los clasificadores anticipan el acceso a internet de un hogar con un AUC
-cercano a 0,80, y la jerarquía de esos determinantes se mantiene estable en las cuatro olas
-analizadas (2022–2025), aunque su poder de discriminación disminuye a medida que el acceso se
-masifica. Se concluye que los factores socioeconómicos —en particular el ingreso y la educación— se
-asocian de forma significativa con el acceso tecnológico, sin que eso autorice a inferir
-causalidad.
+estadística se cumplió con un resultado más matizado del esperado. En la especificación en
+niveles, el uso de internet correlaciona de forma muy fuerte y positiva con el PIB per cápita
+(*r* = 0,93) y negativa con la pobreza extrema (< 2,15 USD/día; *r* = −0,71), y el modelo de
+regresión múltiple es globalmente significativo (R² = 0,86; *p* < 0,001), con el PIB per cápita como
+único predictor individual significativo en el sentido esperado; la pobreza pierde significancia en
+el modelo multivariado, el gasto en educación presenta un signo contrario al esperado y el
+desempleo no se asocia de forma significativa con el uso de internet. Por ello **H0 se rechaza
+solo en niveles**: con una tendencia lineal añadida el PIB per cápita deja de ser significativo
+(*p* = 0,883) y en primeras diferencias ningún predictor lo es, de modo que la asociación agregada
+es compatible con una tendencia común y no se distingue de ella. El respaldo a la hipótesis de
+investigación en el plano agregado es, por tanto, parcial y débil, y la multicolinealidad, la
+brevedad de la serie y la influencia del año 2000 limitan la interpretación de los coeficientes. El
+modelo de aprendizaje automático a nivel de hogar aporta evidencia complementaria de corte
+transversal, que no depende de una tendencia temporal: con variables exclusivamente
+socioeconómicas —ingreso per cápita, instrucción del jefe de hogar y composición del hogar— los
+clasificadores anticipan el acceso a internet de un hogar con un AUC cercano a 0,80, aunque su
+ganancia en exactitud sobre la clase mayoritaria es modesta (unos 6 pp) y su especificidad es baja
+(0,44), y los signos de los coeficientes del tamaño del hogar, el número de menores, el ingreso y
+la instrucción del jefe se mantienen en las cuatro olas analizadas (2022–2025). Se concluye que
+los factores socioeconómicos —en particular el ingreso y la educación— se asocian con el acceso
+tecnológico, con mayor solidez en la evidencia de hogar que en la serie agregada, sin que eso
+autorice a inferir causalidad.
 
 **C4 (cumplimiento del OE4 — futuro).** El objetivo de proyectar la evolución del acceso y estimar
 el horizonte de cierre de la brecha se cumplió con un procedimiento evaluado retrospectivamente: el suavizado
@@ -54,30 +77,38 @@ exponencial doble de Holt como método central, la regresión lineal (OLS) y ARI
 independientes, y selección del método por serie según el menor MAPE en una validación
 retrospectiva de dos años (§4.4.2). De mantenerse las tendencias, los indicadores de acceso
 continuarían creciendo hacia 2030: el uso de internet por encima del 95 % y el acceso de los
-hogares en torno al 94,5 % en el escenario tendencial, con los tres métodos convergiendo en un
-rango estrecho. Como contraste externo, la trayectoria propia del PIB per cápita mantiene la
-dirección del pronóstico del FMI, con una diferencia absoluta promedio de 5,97 % que aumenta
-hacia 2030; esta comparación entre pronósticos no valida su exactitud. Frente a las metas de
-conectividad universal de la UIT y la ONU, la serie del Banco Mundial superaría el umbral
-numérico del 95 % en 2030, pero su población de referencia difiere de la meta para personas de
-15 años o más; el acceso de los hogares quedaría por debajo. El horizonte de cierre de la
-brecha urbano-rural, en cambio, resulta lejano e incierto, porque la tendencia de reducción no es
-significativa y su extrapolación sitúa el cierre teórico muy lejos de cualquier horizonte de
-planificación. Se concluye que la brecha territorial no se cerraría por la sola continuación de la
-tendencia y que su cierre depende de intervenciones deliberadas de política pública.
+hogares entre 89,0 % y 94,5 % según el método (94,5 % en el escenario tendencial, que depende de
+la segunda diferencia del ARIMA seleccionado; con la diferenciación fijada por KPSS o con el hueco
+de 2021 declarado, el ARIMA proyecta entre 89,8 % y 90,8 %). Como contraste externo, la trayectoria
+propia del PIB per cápita mantiene la dirección del pronóstico del FMI, con una diferencia
+absoluta promedio de 5,97 % que aumenta hacia 2030; esta comparación entre pronósticos no valida
+su exactitud. Frente a las metas de conectividad universal de la UIT y la ONU, la serie del Banco
+Mundial superaría el umbral numérico del 95 % en 2030, pero su población de referencia difiere de la
+meta para personas de 15 años o más; el acceso de los hogares quedaría por debajo en todos los
+métodos. El horizonte de cierre de la brecha urbano-rural, en cambio, resulta lejano e incierto,
+porque la tendencia de reducción no es significativa y su extrapolación sitúa el cierre teórico muy
+lejos de cualquier horizonte de planificación. Se concluye que la brecha territorial no se cerraría
+por la sola continuación de la tendencia y que su cierre depende de intervenciones deliberadas de
+política pública.
 
 **Conclusión general (responde a la pregunta central).** Los factores socioeconómicos se asocian
-de manera significativa con el acceso a recursos tecnológicos en el Ecuador: el ingreso, la
-pobreza, el nivel educativo, el área de residencia, la pertenencia étnica y la ubicación
-provincial estructuran de forma consistente quién accede y quién queda excluido. La brecha digital
-ecuatoriana es, por tanto, la expresión tecnológica de desigualdades socioeconómicas preexistentes.
-El acceso creció de forma notable en la última década, pero las desigualdades de fondo persisten,
-de modo que cerrar la brecha exige políticas focalizadas en los grupos y territorios más rezagados
-y no la confianza en una difusión espontánea de la tecnología. El sistema de analítica desarrollado
-aporta a esa tarea un instrumento reproducible: integra fuentes oficiales hasta hoy dispersas y
-cubre las cuatro dimensiones del estudio —histórica, actual, explicativa y prospectiva—, con un
-componente de aprendizaje automático que modela el acceso a escala de hogar y tipifica los perfiles
-territoriales de la brecha.
+con el acceso a recursos tecnológicos en el Ecuador: el ingreso, la pobreza, el nivel educativo, el
+área de residencia, la pertenencia étnica y la ubicación provincial se asocian de forma
+consistente con quién accede y quién queda excluido, con mayor solidez en los datos de hogar que en
+la serie agregada, donde la asociación en niveles no se distingue de una tendencia común. La
+descomposición de Fairlie matiza la lectura puramente socioeconómica: la brecha entre quintiles de
+ingreso es, en términos estadísticos, casi por completo una brecha de características de los
+hogares (en buena medida mecánica), mientras que alrededor del 40 % de la brecha urbano-rural
+permanece entre hogares con características observadas comparables, lo que es compatible con un
+papel de la oferta territorial y de la infraestructura pero no está demostrado. El acceso creció de
+forma notable en la última década, pero las desigualdades de fondo persisten, de modo que cerrar la
+brecha parece exigir políticas focalizadas —sobre las condiciones socioeconómicas de los hogares y,
+para la brecha rural, sobre la oferta— en los grupos y territorios más rezagados, y no la confianza
+en una difusión espontánea de la tecnología. El sistema de analítica desarrollado aporta a esa
+tarea un instrumento reproducible: integra fuentes oficiales hasta hoy dispersas y cubre las cuatro
+dimensiones del estudio —histórica, actual, explicativa y prospectiva—, con un componente de
+aprendizaje automático que modela el acceso a escala de hogar y tipifica los perfiles territoriales
+de la brecha.
 
 **Conclusión tecnológica del proyecto integrador.** El producto cumple la finalidad aplicada de la
 modalidad: convierte un problema de análisis de información dispersa en un sistema funcional
@@ -100,14 +131,17 @@ Los hallazgos deben interpretarse considerando las siguientes limitaciones:
   prospectivo.
 - **Diseño del módulo prospectivo.** La validación retrospectiva de §4.4.2 se apoya en una ventana
   de solo dos años, por lo que las diferencias de MAPE entre métodos próximos no deben leerse como
-  una jerarquía definitiva; el orden del modelo ARIMA se elige entre cuatro candidatos y no
-  mediante una búsqueda exhaustiva; y los escenarios optimista y pesimista derivan del intervalo
+  una jerarquía definitiva; el orden del modelo ARIMA se elige por AIC entre cuatro candidatos con órdenes de
+  diferenciación distintos (*d* = 1 y *d* = 2), cuyos AIC no son comparables, y la elección final
+  entre métodos descansa en el MAPE fuera de muestra (§4.4.1); y los escenarios optimista y pesimista derivan del intervalo
   de predicción de la regresión lineal, de modo que no constituyen una distribución probabilística
   calibrada alrededor del método recomendado. Los cuatro métodos extrapolan la tendencia histórica
   y ninguno incorpora choques externos ni cambios de política.
 - **Vacío y quiebre metodológico 2020–2021.** No existe dato TIC para 2021 y el período
   pandémico introduce un quiebre que obliga a interpretar con cautela las comparaciones que lo
-  atraviesan.
+  atraviesan; Holt y ARIMA tratan 2020 y 2022 como años consecutivos, y las pruebas de sensibilidad
+  de §4.4.1 (2021 como dato faltante o interpolado) reducen la proyección de acceso de los hogares
+  a 2030 a entre 89,4 % y 89,8 %.
 - **Multicolinealidad en el modelo explicativo.** La alta correlación entre los factores
   socioeconómicos limita la interpretación de los coeficientes individuales de la regresión
   múltiple, como se discutió en §4.9.3.
@@ -119,26 +153,41 @@ Los hallazgos deben interpretarse considerando las siguientes limitaciones:
   territorial, infraestructura, precios, diferencias de coeficientes y factores no observados, y
   su magnitud cambia según los coeficientes y el ordenamiento empleados.
 - **Inferencia sin corrección por el diseño muestral complejo.** Las estimaciones puntuales se
-  ponderan con el factor de expansión de la ENEMDU, pero las pruebas de significancia
-  (correlaciones, regresión múltiple y regresión logística) no ajustan los errores estándar por
-  la estratificación y la conglomeración del diseño muestral. Ello tiende a subestimar la
-  varianza y, por tanto, a sobrestimar la significancia, por lo que los valores *p* deben
-  leerse como indicativos.
-- **Riesgo de correlación espuria en las series temporales.** Varias asociaciones del análisis
-  agregado (§4.3) se calculan entre series anuales que comparten una tendencia común en el
-  tiempo —por ejemplo, el aumento del acceso y la reducción de la pobreza—, lo que expone los
-  coeficientes al riesgo de correlación espuria; no se aplicaron pruebas de estacionariedad ni
-  de diferenciación. Además, la regresión múltiple explicativa se estima con un número reducido
-  de observaciones anuales (n = 17), lo que limita la potencia estadística y la robustez de la
-  inferencia.
+  ponderan con el factor de expansión de la ENEMDU, pero la regresión logística de sklearn no
+  produce errores estándar, está penalizada (L2) y sus coeficientes se interpretan como
+  asociaciones, no como efectos; las métricas del modelo (AUC, exactitud) son descriptivas. Los
+  intervalos de la descomposición de Fairlie provienen de un *bootstrap* por conglomerados que no
+  respeta los estratos de la encuesta ni modela la correlación de un mismo sector entre años, por
+  lo que podrían ser algo estrechos. Una inferencia con el diseño muestral exigiría un modelo
+  lineal generalizado binomial con pesos y errores agrupados (o un paquete de encuestas).
+- **Series agregadas con tendencia y observaciones influyentes.** Las asociaciones del análisis
+  agregado (§4.3) se calculan entre series anuales que comparten una tendencia común, lo que
+  expone los coeficientes al riesgo de correlación espuria (Granger & Newbold, 1974); por ello se
+  añadieron un modelo con tendencia y un modelo en primeras diferencias, en los que la asociación
+  del PIB per cápita no se sostiene (§4.3.2). No se corrigió la autocorrelación de los residuos, no
+  se aplicaron pruebas formales de raíz unitaria a las series explicativas y la regresión múltiple
+  se estima con 17 observaciones anuales, en las que el año 2000 es muy influyente, lo que limita
+  la potencia estadística y la robustez de la inferencia.
 - **Alcance del modelo de aprendizaje automático.** El modelo de hogar es de corte transversal
   repetido (no sigue a los mismos hogares en el tiempo), su capacidad discriminativa es
-  satisfactoria pero no alta (AUC ≈ 0,80) y acierta más al identificar hogares conectados que
-  excluidos, por el desbalance de clases. La tipología provincial, por su parte, agrupa solo
+  moderada (AUC ≈ 0,80), su exactitud supera a la tasa sin información en solo unos 6 pp y su
+  especificidad es baja (0,44): detecta a menos de la mitad de los hogares sin acceso con el umbral
+  de 0,5. La partición de prueba es aleatoria (la validación agrupada por sector, que se informó
+  para 2025, arroja un AUC similar) y la calibración es solo aproximada (diferencia absoluta media
+  de 3,5 pp por decil). La tipología provincial, por su parte, agrupa solo
   24 unidades con una calidad de agrupamiento moderada (silueta = 0,35), por lo que debe
   leerse como un instrumento descriptivo de focalización y no como una clasificación definitiva; además, el perfil de Pastaza depende de una estimación inestable y desaparece al excluirla.
 - **Estimaciones provinciales con submuestras pequeñas.** Las cifras por provincia, en especial el corte rural, se basan en muestras reducidas y conllevan mayor margen de error; además, en cuatro de las 96 estimaciones provincia-año un solo sector censal concentra más del 40 % del peso de expansión (§3.4), por lo que se marcan como inestables. Aun sin marca, las provincias con submuestras pequeñas siguen siendo ruidosas; por ejemplo, Napo en 2025 se estima con n = 131 hogares y Morona Santiago con n = 94.
-- **Transición del marco muestral de la ENEMDU.** El INEC está migrando el marco muestral de la ENEMDU del censo de 2010 al censo de 2022, lo que podría afectar la comparabilidad futura de la serie, y las cifras de empleo de junio a octubre de 2026 fueron reprogramadas para el 22 de diciembre de 2026 (Sánchez Pazmiño, 2026).
+- **Transición del marco muestral de la ENEMDU.** El INEC está migrando el marco muestral de la
+  ENEMDU del censo de 2010 al censo de 2022, lo que podría afectar la comparabilidad futura de la
+  serie (Sánchez Pazmiño, 2026). Además, las estimaciones provinciales de esta tesis no
+  son un dominio de diseño de la encuesta (§3.4) y sus totales de peso no se mantienen estables
+  entre olas.
+- **Validación externa limitada.** La comparación con el Censo 2022 (§4.2.6) es de plausibilidad de
+  nivel: difieren el momento de referencia y la definición (internet fijo frente a acceso a
+  internet del hogar), y el criterio de inestabilidad no explica todas las estimaciones provinciales
+  bajas. Las fuentes sobre IA de §4.7 provienen de telemetría de una empresa y de un índice
+  compuesto, no de una encuesta de hogares, y no permiten desagregar por ingreso o educación.
 - **Diferencias conceptuales entre fuentes.** La pobreza por línea nacional del INEC no es
   directamente comparable con la pobreza internacional del Banco Mundial ($2,15/día), y los
   indicadores del Banco Mundial presentan un rezago de uno a dos años respecto a los del INEC;
@@ -152,7 +201,7 @@ Los hallazgos deben interpretarse considerando las siguientes limitaciones:
   sin incluir pruebas de carga, seguridad o adopción por usuarios finales.
 
 Estas limitaciones no invalidan los hallazgos, pero delimitan su alcance y fundamentan las
-líneas de investigación futura propuestas en las conclusiones.
+líneas de investigación futura propuestas en §5.4.
 
 ## 5.3 Recomendaciones
 
@@ -163,11 +212,18 @@ las provincias amazónicas y de la sierra central con mayor rezago (en particula
 políticas de conectividad deben acompañarse de programas de alfabetización y competencias
 digitales, abordando así no solo el primer nivel de la brecha, sino también el segundo. La
 tipología territorial de §4.6 permite traducir esta recomendación en una **estrategia de
-focalización diferenciada por perfil**, que se sintetiza en la Tabla 16: no todas las provincias
+focalización diferenciada por perfil**, que se sintetiza en la Tabla 19: no todas las provincias
 enfrentan el mismo problema, por lo que el mismo presupuesto rinde más si se asigna según el
-perfil de cada territorio.
+perfil de cada territorio. La descomposición de §4.8 sugiere además distinguir el tipo de
+medida: las asociadas con la demanda (ingreso, educación del jefe, composición del hogar) se
+vinculan con la brecha entre quintiles, mientras que las medidas sobre la oferta en las zonas
+rurales serían pertinentes para la parte urbano-rural que las características de los hogares no
+explican; esta lectura es una hipótesis compatible con los datos, no un resultado demostrado, y su
+evaluación requiere datos de cobertura de red. Las recomendaciones se formulan frente a la
+Política Pública de Transformación Digital 2025-2030 (MINTEL, 2025), y los tabulados cantonales
+del Censo 2022 (INEC, 2023) permiten afinar la focalización por cantón.
 
-> **Tabla 16.** *Estrategia de focalización de política sugerida según el perfil territorial
+> **Tabla 19.** *Estrategia de focalización de política sugerida según el perfil territorial
 > identificado (§4.6).*
 
 | Perfil territorial | Provincias (n) | Diagnóstico dominante | Prioridad de intervención sugerida |
@@ -212,5 +268,15 @@ artefacto académico reproducible a herramienta institucional de consulta y apoy
   equivaldría al 29,3 % del ingreso per cápita medio del quintil más pobre y al 2,9 % del más
   rico. La ENEMDU no permite medir uso de IA ni establecer si ese costo impide su adopción;
   futuras encuestas deberían incluir preguntas sobre uso, modalidad gratuita o de pago y gasto.
+  Hasta donde alcanzó la revisión realizada para esta tesis, ningún estudio mide el uso de IA según
+  el ingreso o la educación de los hogares en los países andinos; los datos de acceso de este
+  trabajo pueden servir de base para ese diseño (Microsoft AI Economy Institute, 2026; Soto et al.,
+  2025).
+- Datos de oferta (cobertura de red por sector censal, precios, suscripciones de internet fijo de
+  la ARCOTEL; Estacio Corozo, 2026) para repartir el residuo urbano-rural de la descomposición de
+  Fairlie entre oferta, precios y factores no observados.
+- Estimación en áreas pequeñas (modelos de Fay-Herriot o bayesianos; Fúquene-Patiño, 2025,
+  preprint sin revisión por pares) para estabilizar las estimaciones provinciales y cantonales,
+  junto con el uso de los tabulados cantonales del Censo 2022.
 - Evaluación del impacto de las políticas públicas de conectividad sobre el cierre efectivo de
   las brechas identificadas.

@@ -61,31 +61,32 @@ múltiples definiciones de brecha digital y subrayó la importancia de definir c
 qué se mide antes de proponer políticas; este estudio retoma esa advertencia al operacionalizar
 cada indicador (§2.2.4). Finalmente, la Unión Internacional de Telecomunicaciones (ITU, 2023)
 provee el marco de medición y las cifras globales que permiten comparar la posición de cada
-país.
+país; su edición de 2025 informa que el 74 % de la población mundial usa internet, con una
+cobertura de uso de 85 % en las áreas urbanas frente a 58 % en las rurales (ITU, 2025).
 
 Estudios posteriores refinaron esta línea explicativa con muestras más amplias y técnicas
 complementarias, trazando una progresión metodológica pertinente para el diseño del presente
-estudio. Mocnik y Sirec (2010), sobre un panel de 160 países, aplicaron análisis factorial para
-aislar el efecto del ingreso per cápita del correspondiente a la infraestructura de
-telecomunicaciones, el capital humano y el grado de competencia entre proveedores de servicios
-de internet, y confirmaron que el nivel de desarrollo económico condiciona el uso de internet
-incluso controlando por estos otros factores; el hallazgo valida, con una muestra mayor y una
-técnica distinta, la centralidad del ingreso ya señalada por Chinn y Fairlie (2007). En un nivel
+estudio. Močnik y Širec (2010), mediante análisis factorial y regresión sobre datos de varios países,
+examinaron los determinantes del uso de internet controlando por el nivel de ingreso y
+encontraron que la infraestructura TIC y las capacidades de la población ejercieron el mayor
+efecto positivo, seguidas de la distribución del ingreso, la inversión y el comercio
+internacional, con efectos que difieren según el grupo de ingreso; el hallazgo complementa la
+evidencia de Chinn y Fairlie (2007), al mostrar que, además del ingreso, la infraestructura y
+las capacidades de la población condicionan el uso de internet. En un nivel
 de análisis más fino, Vicente y López (2011) evaluaron la brecha digital entre las regiones de
 los 27 países de la Unión Europea y encontraron que, si bien la brecha regional refleja en buena
 medida la desigualdad de ingreso, la diferencia urbano-rural resultó menos determinante de lo
 asumido habitualmente, mientras que factores institucionales y culturales explicaban una parte
 relevante de la varianza; este resultado matiza la lectura simplificada de "más ciudad, más
 acceso" y anticipa la necesidad de examinar la brecha territorial ecuatoriana sin asumir
-automáticamente que la ruralidad lo explica todo (§4.2.5). Por su parte, Cruz-Jesus et al. (2016),
-con datos de panel de los 28 países de la Unión Europea, se concentraron en el papel de la
-educación y hallaron que la brecha digital asociada al nivel educativo se redujo entre 2007 y
-2013 sin desaparecer, y que su magnitud varía sistemáticamente según el nivel de desarrollo de
-cada país; ello reafirma la pertinencia de la educación como variable explicativa (§2.2.2) y
-muestra que, incluso con series de duración moderada, es posible detectar y cuantificar el
-cierre gradual de una brecha —el mismo tipo de ejercicio que este estudio replica para el caso
-ecuatoriano en el Capítulo IV. En conjunto, estos tres estudios ilustran un desplazamiento
-metodológico —de la comparación transversal entre países hacia el análisis de panel, y de este
+automáticamente que la ruralidad lo explica todo (§4.2.5). Por su parte, Cruz-Jesus et al. (2016) analizaron las brechas digitales entre los Estados
+miembros de la Unión Europea (UE-28) y dentro de ellos según el nivel educativo de la población,
+y concluyeron que incluso los países digitalmente más avanzados presentan brechas internas que
+las cifras agregadas tienden a ocultar; ello reafirma la pertinencia de la educación como
+variable explicativa (§2.2.2) y justifica examinar la brecha territorial ecuatoriana de forma
+desagregada, en lugar de limitarse a comparaciones agregadas, como se hace en el Capítulo IV. En
+conjunto, estos tres estudios ilustran un desplazamiento metodológico —de la comparación
+transversal entre países hacia el examen de las desigualdades dentro de los países y, de este,
 hacia la desagregación subnacional— que el presente trabajo también sigue al combinar el
 análisis histórico agregado (§4.1), la desagregación por quintil, etnia y provincia (§4.2) y la
 modelación explicativa (§4.3).
@@ -109,7 +110,7 @@ porcentuales, en parte porque los costos elevados de conexión limitan en partic
 acceso de los hogares de menores ingresos y de las zonas más remotas. Esta literatura
 regional es relevante porque ofrece un patrón de comparación —brechas por área e ingreso—
 frente al cual contrastar los hallazgos ecuatorianos (§4.2) y porque enmarca el rezago del
-Ecuador respecto a sus pares (§4.2.6).
+Ecuador respecto a sus pares (§4.2.7).
 
 Dos elementos de este diagnóstico regional orientan directamente el diseño del presente estudio.
 Primero, la CEPAL insiste en que la brecha de *calidad* (velocidad y estabilidad de la conexión) y
@@ -123,6 +124,18 @@ Capítulo IV— el acceso a internet ha crecido de forma sostenida, sugiere que 
 transitando más rápido por el primer nivel de brecha que por el segundo; esta hipótesis de
 desacople entre acceso y habilidades no puede contrastarse con los datos aquí disponibles, pero se
 identifica como línea de investigación futura en las recomendaciones.
+
+Una línea reciente de la literatura regional extiende el problema del acceso hacia la inteligencia
+artificial (IA) generativa. Gmyrek et al. (2024) estimaron la exposición del empleo a la IA
+generativa en América Latina y ajustaron el potencial de complementariedad según el uso de
+computador en el trabajo; concluyeron que casi la mitad de los puestos que podrían beneficiarse
+de la IA se ven limitados por la falta de uso de tecnologías digitales, un efecto más marcado en
+los países más pobres, de modo que la brecha digital opera como un cuello de botella para los
+beneficios potenciales de la IA. En la misma dirección, los indicadores recientes de difusión y
+de preparación para la IA ubican al Ecuador por debajo de sus vecinos andinos (Microsoft AI
+Economy Institute, 2026; Soto et al., 2025), resultado que se examina en §4.7. Ninguno de estos
+trabajos mide el uso de IA según el ingreso o la educación de los hogares, un vacío que los datos
+de acceso de esta tesis permiten acotar pero no cubrir.
 
 ### 2.1.3 Antecedentes nacionales (Ecuador)
 
@@ -159,7 +172,19 @@ que la exclusión tecnológica es más pronunciada en las zonas rurales, lo que 
 necesidad de alfabetización digital para mejorar la relación ciudadano-Estado. Ambos estudios,
 sin embargo, se concentran en un sector —educación o gobierno electrónico— sin integrar el
 conjunto amplio de factores socioeconómicos (pobreza, empleo, PIB per cápita) que aquí se
-contrasta con el acceso a las TIC de manera agregada y longitudinal. En conjunto, los
+contrasta con el acceso a las TIC de manera agregada y longitudinal. Un antecedente directamente comparable es el de Cervantes Díaz y Morales Caluña (2026), quienes
+analizaron el acceso y el uso de las TIC en el Ecuador con la misma fuente que emplea esta tesis
+—el módulo TIC de la ENEMDU 2025— mediante estadística descriptiva, pruebas de asociación y
+análisis de correspondencias múltiples; sus cifras de acceso de los hogares (71,3 % a nivel
+nacional, 76,6 % en el área urbana y 58,7 % en la rural) coinciden con las aquí reportadas. Su
+análisis de correspondencias no incluye el ingreso, que los autores reconocen como limitación, ni
+la autoidentificación étnica ni la provincia, y no descompone la brecha, de modo que la presente
+tesis lo complementa con modelos a nivel de hogar (§4.5) y con la descomposición de §4.8. Por su
+parte, Katz et al. (2024) estudiaron para el Ecuador el impacto de la conectividad digital en los
+hogares liderados por mujeres y en las personas de pueblos indígenas o afrodescendientes, y
+reportaron que las tecnologías digitales elevan los ingresos de esos grupos, aunque su impacto de
+largo plazo difiere del observado en otros grupos; ello respalda la inclusión de la
+autoidentificación étnica en el diagnóstico de §4.2.3. En conjunto, los
 antecedentes nacionales revisados coinciden en el diagnóstico, pero mayoritariamente se basan en
 un solo año, en una sola fuente, en un abordaje cualitativo o en un sector específico.
 
@@ -208,18 +233,20 @@ socioeconómicos (ingreso, educación y edad) que explican el primer nivel, de m
 desigualdades de acceso tienden a prolongarse en desigualdades de uso y de aprovechamiento.
 
 La evidencia de la ingeniería de telecomunicaciones respalda esta lectura escalonada y añade un
-argumento cuantitativo pertinente para el presente estudio. De La Hoz-Rosales et al. (2019), en
-un análisis internacional del uso de TIC por parte de individuos, empresas y gobiernos,
-encontraron que las tres formas de uso se asocian positivamente con el desarrollo humano, con un
-efecto mayor en los países de ingreso medio y bajo; su hallazgo sostiene empíricamente la idea
-del tercer nivel de brecha —los beneficios del uso no se distribuyen de forma homogénea— y
-justifica tratar el acceso como una variable con consecuencias sobre el desarrollo y no como un
-fin en sí mismo. En la misma dirección, el estudio de caso de Núñez-Bernal et al. (2022) en la
-comunidad rural de Tulú (Panamá) documentó que la disponibilidad declarada de dispositivos y de
-señal convive con un uso efectivo muy limitado, de modo que medir solo la disponibilidad
-sobreestima la inclusión digital real. Esta advertencia es especialmente relevante para el caso
-ecuatoriano porque las zonas rurales amazónicas y de la sierra central (§4.2.5) comparten con
-ese caso condiciones de dispersión poblacional y baja densidad de infraestructura.
+argumento cuantitativo pertinente para el presente estudio. De La Hoz-Rosales et al. (2019), con datos de panel de 145 países, encontraron que el uso
+individual de las TIC se asocia positivamente con el desarrollo humano independientemente del
+nivel de desarrollo del país, mientras que el uso comercial pierde significancia al considerar
+solo los países desarrollados y el uso gubernamental resulta significativo en estos últimos; su
+hallazgo justifica tratar el uso, y no solo el acceso, como una variable con consecuencias sobre
+el desarrollo humano, aunque no permite afirmar que los beneficios sean mayores en los países de
+menor ingreso. En la misma dirección, el estudio de caso de Núñez-Bernal et al. (2022) en la
+comunidad rural de Tulú (provincia de Coclé, Panamá), basado en cartografía, entrevistas y grupos
+de discusión, documentó escolaridad baja, ingresos cercanos a 80 dólares mensuales para más de la
+mitad de los residentes y ausencia de acceso a internet, y concluyó que la alfabetización digital
+y el desarrollo humano constituyen necesidades apremiantes. El caso ilustra que, en contextos
+rurales dispersos, las restricciones de infraestructura, ingreso y capacidades se combinan, lo que
+resulta pertinente para las zonas rurales amazónicas y de la sierra central del Ecuador (§4.2.5),
+que comparten condiciones de dispersión poblacional y baja densidad de infraestructura.
 
 La presente investigación se centra en el **primer nivel** (acceso de hogares y uso de
 personas), por ser el directamente medible con los datos oficiales disponibles, sin desconocer
@@ -238,9 +265,10 @@ que en este estudio constituyen las variables independientes:
 
 - **Ingreso y nivel de desarrollo económico.** El ingreso per cápita es el determinante
   individual de mayor peso en la explicación de la brecha digital entre países (Chinn &
-  Fairlie, 2007; Mocnik & Sirec, 2010) y entre hogares (Botello-Peñaloza, 2015), pues condiciona
-  la capacidad de adquirir dispositivos y contratar servicios. Se aproxima mediante el PIB
-  per cápita.
+  Fairlie, 2007) y entre hogares (Botello-Peñaloza, 2015), pues condiciona la capacidad de
+  adquirir dispositivos y contratar servicios, aunque la infraestructura TIC y las capacidades de
+  la población también ejercen un efecto relevante (Močnik & Širec, 2010). Se aproxima mediante
+  el PIB per cápita.
 - **Pobreza.** Como cara inversa del ingreso, mayores niveles de pobreza restringen el acceso;
   la CEPAL (2018) documenta que la población sin conexión se concentra en los quintiles más
   bajos. A diferencia del PIB per cápita, que capta el nivel agregado de desarrollo económico, la
@@ -250,8 +278,8 @@ que en este estudio constituyen las variables independientes:
   agregada del país y la segunda, la vulnerabilidad de sus hogares más pobres.
 - **Educación y capital humano.** La escolaridad y la alfabetización se asocian positivamente
   con el uso de internet, tanto por la capacidad de uso como por la valoración de su utilidad
-  (Chinn & Fairlie, 2007; Botello-Peñaloza, 2015); esta asociación se mantiene en el tiempo, aunque
-  tiende a atenuarse a medida que el acceso se generaliza (Cruz-Jesus et al., 2016).
+  (Chinn & Fairlie, 2007; Botello-Peñaloza, 2015); las brechas educativas persisten
+  incluso en países digitalmente avanzados (Cruz-Jesus et al., 2016).
 - **Empleo.** La inserción laboral condiciona el ingreso disponible y la necesidad funcional
   de conectividad; su efecto es menos directo y se incluye como variable de contexto. Un empleo
   formal, además, suele demandar competencias y usos digitales (correo electrónico, banca en
@@ -285,7 +313,7 @@ debería observarse una asociación análoga en la serie agregada del Ecuador.
 ### 2.2.3 Analítica de datos aplicada a datos socioeconómicos
 
 El estudio adopta un enfoque de **analítica de datos**, entendido como el proceso de integrar,
-procesar y modelar datos para extraer conocimiento accionable. Se emplean cinco familias de
+procesar y modelar datos para extraer conocimiento accionable. Se emplean seis familias de
 técnicas, cada una con respaldo metodológico:
 
 - **Análisis de tendencias** sobre series temporales: tasa de crecimiento anual compuesta
@@ -293,15 +321,18 @@ técnicas, cada una con respaldo metodológico:
   caracterizar la evolución histórica (Hyndman & Athanasopoulos, 2021).
 - **Análisis de correlación** mediante los coeficientes de Pearson y Spearman, para medir la
   fuerza y el sentido de la asociación entre variables sin asumir causalidad.
-- **Regresión lineal múltiple** por mínimos cuadrados ordinarios (OLS), para estimar el efecto
-  conjunto de varios factores sobre el acceso a internet y contrastar la hipótesis (Draper &
+- **Regresión lineal múltiple** por mínimos cuadrados ordinarios (OLS), para estimar la asociación
+  conjunta de varios factores sobre el acceso a internet y contrastar la hipótesis (Draper &
   Smith, 1998).
 - **Modelos de proyección**: suavizado exponencial doble de Holt como método central, con la
   regresión lineal (con intervalos de predicción) y ARIMA como contrastes, adecuados para series
-  cortas con tendencia y validados por backtesting (Holt, 2004; Hyndman & Athanasopoulos, 2021).
+  cortas con tendencia y validados por backtesting (Holt, 1957/2004; Hyndman & Athanasopoulos, 2021).
 - **Aprendizaje automático (machine learning)** sobre microdatos y unidades territoriales:
   clasificación supervisada y agrupamiento no supervisado, que se detallan a continuación por
   constituir la aportación metodológica diferencial del estudio.
+- **Descomposición de brechas** de Blinder-Oaxaca, en su extensión no lineal de Fairlie (2005),
+  para separar la parte de la diferencia de acceso entre dos grupos que se asocia con diferencias
+  en las características observadas de sus hogares de la parte que persiste al igualarlas.
 
 Estas técnicas permiten abordar las cuatro dimensiones del estudio —pasado, presente,
 relación y futuro— de manera coherente con los objetivos específicos.
@@ -311,7 +342,7 @@ son anuales y cortas: once observaciones en los indicadores TIC del INEC, hasta 
 del Banco Mundial y diecinueve en las de pobreza (§3.3). Bajo esas condiciones, el **suavizado
 exponencial doble de Holt** es el método central del componente prospectivo, pues modela nivel y
 tendencia sin requerir un componente estacional —ausente en datos anuales— ni la cantidad de
-observaciones que exige la identificación de un modelo autorregresivo (Holt, 2004; Hyndman &
+observaciones que exige la identificación de un modelo autorregresivo (Holt, 1957/2004; Hyndman &
 Athanasopoulos, 2021). La literatura de ingeniería confirma tanto su aptitud como sus condiciones
 de uso. Li (2013) comparó el suavizado de Holt con el de Brown sobre series de facturación de
 transporte de carga y halló que el primero produce menor error cuando la serie presenta tendencia
@@ -320,11 +351,14 @@ que el desempeño de Holt depende de manera crítica de la calibración de sus p
 suavizado y propusieron optimizarlos por sección dorada en lugar de fijarlos arbitrariamente;
 Hani'Ah et al. (2021) replicaron esa estrategia para una variante con estacionalidad sobre series
 de venta de vehículos. Ambos trabajos justifican la decisión operativa de §3.6.3 de estimar los
-parámetros por máxima verosimilitud en lugar de imponerlos. Por último, Chamsukhee (2020)
-contrastó suavizado exponencial, ARIMA y redes de memoria larga y corto plazo sobre series de
-suscripción de bases bibliográficas y encontró que, con pocas observaciones, los métodos de
-suavizado igualan o superan a las alternativas más complejas, lo que respalda tratar ARIMA como
-contraste y no como método principal.
+parámetros a partir de los datos (minimizando el error de predicción a un paso) en lugar de imponerlos. Por último, Chamsukhee (2020)
+comparó suavizado exponencial, ARIMA y redes de memoria larga y corta plazo sobre los registros
+mensuales de acceso a las bases de datos de una biblioteca universitaria durante un año y reportó
+el menor error cuadrático medio para la red LSTM (0,127), frente a 0,150 del suavizado
+exponencial, en una serie con patrones estacionales; ese resultado corresponde a otro dominio y a
+una serie estacional, por lo que no respalda ni contradice el uso de Holt sobre series anuales
+sin estacionalidad, cuya justificación descansa en Hyndman y Athanasopoulos (2021) y en la
+validación por *backtesting* de §4.4.2.
 
 Ese mismo cuerpo de literatura ofrece el puente hacia los resultados del Capítulo IV, donde el
 objeto pronosticado es específicamente el acceso a telecomunicaciones. Nalawade y Pawar (2015)
@@ -348,20 +382,39 @@ datos y evaluándola sobre observaciones no vistas durante el entrenamiento (Jam
 Para respuestas binarias —como tener o no acceso a internet en el hogar— el modelo de referencia
 es la **regresión logística**, que estima la probabilidad del evento mediante una función
 logística de una combinación lineal de los predictores; sus coeficientes, expresables como
-*odds ratios*, cuantifican la dirección y magnitud del efecto de cada variable, lo que la hace
+*odds ratios*, describen la dirección y magnitud de la asociación de cada variable, lo que la hace
 especialmente apta para estudios explicativos (Hosmer et al., 2013). Es, además, la técnica que
 Botello-Peñaloza (2015) empleó sobre los microdatos ecuatorianos de 2013, lo que permite una
 comparación directa con los antecedentes (§2.1.3). Como contrapunto no lineal se emplea el
 **bosque aleatorio** (*Random Forest*), un método de ensamble que agrega las predicciones de
 múltiples árboles de decisión entrenados sobre remuestreos de los datos y subconjuntos
 aleatorios de variables, capaz de capturar interacciones y no linealidades sin especificarlas a
-priori, y que provee una medida de la importancia relativa de cada predictor (Breiman, 2001).
+priori, y que provee una medida de la importancia relativa de cada predictor (Breiman, 2001);
+esa importancia, calculada por reducción de impureza, tiende a favorecer a las variables
+continuas o con muchas categorías (Strobl et al., 2007), por lo que se interpreta junto con los
+coeficientes de la regresión logística.
 El uso conjunto de ambos modelos tiene una lógica precisa: si el método flexible no supera de
 forma material al lineal, puede concluirse que la relación subyacente es esencialmente aditiva
 y monótona (James et al., 2021). La evaluación honesta de estos modelos exige separar una
 partición de prueba nunca vista durante el entrenamiento y reportar métricas independientes del
 umbral de clasificación, como el área bajo la curva ROC (AUC), junto con la exactitud, la
-precisión, la sensibilidad y la medida F1 (James et al., 2021).
+precisión, la sensibilidad, la especificidad y la medida F1, interpretadas frente a la tasa sin
+información de la clase mayoritaria (James et al., 2021).
+
+La **descomposición de brechas** responde a una pregunta distinta de la predicción: cuánto de la
+diferencia en una tasa entre dos grupos corresponde a que sus miembros difieren en características
+observadas (componente explicado) y cuánto persiste cuando esas características se igualan
+(componente no explicado). La descomposición de Blinder (1973) y Oaxaca (1973), formulada para
+resultados continuos, fue extendida por Fairlie (2005) a resultados binarios mediante modelos
+logit o probit, lo que la hace aplicable a la tenencia de acceso a internet. Fairlie (2004) la
+empleó para estudiar la brecha digital entre grupos raciales en Estados Unidos y encontró que la
+educación, el ingreso y la ocupación explican una parte importante de las diferencias en la
+tenencia de computador y de internet en el hogar; Galperin y Arcidiacono (2021) aplicaron una
+descomposición análoga a la brecha de género en el uso de internet en América Latina y
+hallaron que las diferencias de empleo constituyen el mayor contribuyente individual. En esta
+tesis la técnica se emplea en §4.8 para contrastar dos brechas, la de ingreso (quintil 5 frente a
+quintil 1) y la urbano-rural. El componente no explicado reúne factores no observados, oferta,
+precios y diferencias de coeficientes, por lo que no identifica efectos causales (Fairlie, 2005).
 
 El **aprendizaje no supervisado**, por su parte, no predice una respuesta sino que descubre
 estructura en los datos. El algoritmo **K-means** (MacQueen, 1967) particiona las observaciones
@@ -391,7 +444,11 @@ los coeficientes a observaciones atípicas; por ello, los resultados se acompañ
 muestral (*n*), el valor *p* y, cuando corresponde, el intervalo de confianza, y se evita generalizar
 más allá del período observado. Finalmente, y de manera transversal a todo el capítulo de
 resultados, una correlación o un coeficiente de regresión estadísticamente significativo **no
-implica causalidad**: la ausencia de un diseño experimental o cuasi-experimental impide descartar
+implica causalidad**; en series temporales con tendencia, además, la regresión en niveles puede
+arrojar asociaciones aparentemente significativas sin relación sustantiva (regresión espuria;
+Granger & Newbold, 1974), por lo que §4.3 complementa el análisis en niveles con una
+especificación que controla la tendencia y con primeras diferencias (Wooldridge, 2025). La
+ausencia de un diseño experimental o cuasi-experimental impide descartar
 variables omitidas o relaciones inversas (por ejemplo, que un mayor uso de internet incremente a su
 vez el ingreso), por lo que el texto emplea sistemáticamente expresiones como "se asocia con" o
 "coincide con" en lugar de relaciones causales (Draper & Smith, 1998).
@@ -448,7 +505,7 @@ estudio (Capítulo de conclusiones) se dirijan a la extensión de infraestructur
 conectadas y no únicamente a la sensibilización ciudadana.
 
 En el plano de la planificación de mediano plazo, el MINTEL (2022) formuló la *Agenda de
-Transformación Digital del Ecuador 2022-2025* (Acuerdo N.º MINTEL-MINTEL-2022-022), que organiza
+Transformación Digital del Ecuador 2022-2025* (Acuerdo N.º MINTEL-MINTEL-2022-0022), que organiza
 la política pública sectorial en siete ejes: infraestructura digital, cultura e inclusión digital,
 economía digital, tecnologías emergentes para el desarrollo sostenible, gobierno digital,
 interoperabilidad y tratamiento de datos, y seguridad digital y confianza. Dos de estos ejes se
@@ -467,6 +524,15 @@ medida en que los hallazgos del Capítulo IV muestren qué provincias, quintiles
 concentran el rezago de acceso o de habilidades, dichos hallazgos permiten priorizar la ejecución
 territorial de los ejes 1 y 2 de la Agenda.
 
+El marco de política ha sido, además, actualizado: el Acuerdo Ministerial MINTEL-MINTEL-2025-0005
+expidió la *Política Pública de Transformación Digital 2025-2030* (MINTEL, 2025), publicada en el
+Registro Oficial, Suplemento N.º 15, de 8 de abril de 2025, que deroga el acuerdo de la política
+de transformación digital 2022-2025 (MINTEL-MINTEL-2022-0031). Esa política actualiza o sustituye
+el marco de política vigente cuando se formularon los objetivos de este estudio; por ello, la
+Agenda 2022-2025 se cita como antecedente de la planificación sectorial, y la identificación de
+los territorios y grupos rezagados del Capítulo IV se propone como insumo para la focalización de
+cualquiera de sus instrumentos.
+
 ## 2.4 Conclusiones del marco teórico y metodología de desarrollo preliminar
 
 La revisión precedente permite establecer cuatro conclusiones que orientan el resto de la
@@ -475,8 +541,9 @@ expresión, en el plano digital, de desigualdades socioeconómicas estructurales
 educación, territorio y etnia— (Norris, 2001; Hilbert, 2011; van Dijk, 2020), lo que justifica
 que el estudio la explique a partir de factores socioeconómicos y no solo de infraestructura.
 Segunda, entre esos factores el ingreso aparece de forma convergente como el determinante de
-mayor peso (Chinn & Fairlie, 2007; Mocnik & Sirec, 2010; Botello-Peñaloza, 2015), seguido de la
-educación y del área de residencia, lo que fundamenta la selección de variables del modelo
+mayor peso (Chinn & Fairlie, 2007; Botello-Peñaloza, 2015), junto con la infraestructura y las
+capacidades de la población (Močnik & Širec, 2010), seguido de la educación y del área de
+residencia, lo que fundamenta la selección de variables del modelo
 explicativo (§2.2.2, §4.3). Tercera, la ampliación del acceso no clausura por sí sola la brecha:
 las desigualdades se desplazan hacia el segundo y el tercer nivel —habilidades y resultados—
 (Scheerder et al., 2017; van Dijk, 2020), por lo que los hallazgos de acceso de este estudio se

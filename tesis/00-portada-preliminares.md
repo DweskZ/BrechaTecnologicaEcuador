@@ -87,18 +87,21 @@ aquellas partes que se encuentran debidamente citadas.
 - Tabla 2. Acceso tecnológico por quintil de ingreso (§4.2.1).
 - Tabla 3. Acceso tecnológico por autoidentificación étnica (§4.2.3).
 - Tabla 4. Acceso a internet en el hogar por provincia: provincias extremas (§4.2.5).
-- Tabla 5. Correlación entre el uso de internet y factores socioeconómicos (§4.3.1).
-- Tabla 6. Coeficientes del modelo de regresión múltiple (§4.3.2).
-- Tabla 7. Error de validación retrospectiva por método y serie (§4.4.2).
-- Tabla 8. Proyección al año 2030: contraste entre métodos y escenarios (§4.4.3).
-- Tabla 9. Proyección propia del PIB per cápita frente al World Economic Outlook del FMI (§4.4.5).
-- Tabla 10. Desempeño de los modelos de clasificación sobre la partición de prueba (§4.5.1).
-- Tabla 11. Principales determinantes del acceso a internet del hogar según ambos modelos (§4.5.2).
-- Tabla 12. Probabilidad de acceso a internet predicha por el modelo para perfiles de hogar contrastantes (§4.5.2).
-- Tabla 13. Perfiles territoriales de brecha digital identificados por K-means (§4.6).
-- Tabla 14. Costo de una suscripción de IA como proporción del ingreso per cápita por quintil (§4.7).
-- Tabla 15. Descomposición de Fairlie de la brecha de acceso a internet del hogar, 2022–2025 (§4.8).
-- Tabla 16. Estrategia de focalización de política según el perfil territorial (§5.3).
+- Tabla 5. Estimaciones provinciales de la ENEMDU-TIC frente al Censo 2022 (§4.2.6).
+- Tabla 6. Correlación entre el uso de internet y factores socioeconómicos (§4.3.1).
+- Tabla 7. Coeficientes del modelo de regresión múltiple (§4.3.2).
+- Tabla 8. Robustez del modelo de regresión múltiple del uso de internet (§4.3.2).
+- Tabla 9. Error de validación retrospectiva por método y serie (§4.4.2).
+- Tabla 10. Proyección al año 2030: contraste entre métodos y escenarios (§4.4.3).
+- Tabla 11. Proyección propia del PIB per cápita frente al World Economic Outlook del FMI (§4.4.5).
+- Tabla 12. Desempeño de los modelos de clasificación sobre la partición de prueba (§4.5.1).
+- Tabla 13. Principales determinantes del acceso a internet del hogar según ambos modelos (§4.5.2).
+- Tabla 14. Probabilidad de acceso a internet predicha por el modelo para perfiles de hogar contrastantes (§4.5.2).
+- Tabla 15. Perfiles territoriales de brecha digital identificados por K-means (§4.6).
+- Tabla 16. Costo de una suscripción de IA como proporción del ingreso per cápita por quintil (§4.7).
+- Tabla 17. Posición del Ecuador frente a sus vecinos andinos en difusión y preparación para la IA (§4.7).
+- Tabla 18. Descomposición de Fairlie de la brecha de acceso a internet del hogar, 2022–2025 (§4.8).
+- Tabla 19. Estrategia de focalización de política según el perfil territorial (§5.3).
 
 ## Índice de figuras
 
@@ -107,12 +110,13 @@ aquellas partes que se encuentran debidamente citadas.
 - Figura 1. Arquitectura de la propuesta: del dato oficial al escenario proyectado (§3.10).
 - Figura 2. Evolución del acceso y uso de internet con la brecha urbano-rural (§4.1).
 - Figura 3. Brecha digital por provincia y comparación regional (§4.2).
-- Figura 4. Uso de internet: contraste entre los métodos de pronóstico y su error de validación (§4.4.2).
-- Figura 5. Proyección del acceso a internet al 2030 con banda de escenarios (§4.4.3).
-- Figura 6. Curva ROC del modelo de acceso a internet del hogar (§4.5).
-- Figura 7. Determinantes socioeconómicos del acceso a internet del hogar según ambos modelos (§4.5).
-- Figura 8. Mapa de los perfiles territoriales de brecha digital identificados por K-means (§4.6).
-- Figura 9. Descomposición de la brecha de acceso a internet del hogar por grupo de variables (§4.8).
+- Figura 4. Validación de las estimaciones provinciales con el Censo 2022 (§4.2.6).
+- Figura 5. Uso de internet: contraste entre los métodos de pronóstico y su error de validación (§4.4.2).
+- Figura 6. Proyección del acceso a internet al 2030 con banda de escenarios (§4.4.3).
+- Figura 7. Curva ROC del modelo de acceso a internet del hogar (§4.5).
+- Figura 8. Determinantes socioeconómicos del acceso a internet del hogar según ambos modelos (§4.5).
+- Figura 9. Mapa de los perfiles territoriales de brecha digital identificados por K-means (§4.6).
+- Figura 10. Descomposición de la brecha de acceso a internet del hogar por grupo de variables (§4.8).
 
 ---
 
@@ -150,65 +154,56 @@ aquellas partes que se encuentran debidamente citadas.
 
 ## Resumen
 
-La brecha digital constituye una manifestación tecnológica de las desigualdades
-socioeconómicas y un determinante del desarrollo. En el Ecuador, la información necesaria para
-analizar la relación entre las condiciones socioeconómicas y el acceso tecnológico se encuentra
-dispersa en fuentes oficiales heterogéneas, lo que dificulta su estudio integrado. El presente
-trabajo tuvo como objetivo analizar la relación de los factores socioeconómicos con el acceso
-a recursos tecnológicos en el Ecuador mediante técnicas de analítica de datos aplicadas a
-fuentes del INEC y del Banco Mundial. Se adoptó un enfoque cuantitativo de alcance
-descriptivo, correlacional y prospectivo, con diseño no experimental longitudinal (2000–2025),
-integrando datos secundarios en un sistema reproducible y aplicando análisis de tendencias,
-correlación, regresión lineal múltiple, modelos de proyección validados por backtesting y
-técnicas de aprendizaje automático (clasificación supervisada sobre 34 766 hogares de los
-microdatos ENEMDU-TIC 2022–2025 y agrupamiento K-means de las 24 provincias). Los
-resultados muestran que el acceso a internet de los hogares creció de 32,4 % (2014) a 71,3 %
-(2025) y el uso individual de 45,6 % a 80,1 %, aunque persisten desigualdades pronunciadas: una
-brecha urbano-rural de 17,9 puntos porcentuales, una brecha por quintil de ingreso de 33,5
-puntos y una brecha territorial de 30,9 puntos entre la provincia más y la menos conectada con estimación estable (Azuay y Napo; una estimación puntual que incluye a Pastaza alcanza 66,0 puntos, pero descansa en un solo sector censal que concentra el 61,6 % de su peso de expansión). El
-uso de internet se asocia de forma muy fuerte con el PIB per cápita (r = 0,93) y negativa con
-la pobreza (r = −0,71); el modelo de regresión múltiple resultó significativo (R² = 0,86;
-p < 0,001), por lo que se rechazó la hipótesis nula. A nivel de hogar, las variables
-socioeconómicas por sí solas predicen el acceso a internet con un AUC cercano a 0,80, con el
-ingreso per cápita, la instrucción del jefe de hogar y la composición del hogar como
-principales determinantes, y el agrupamiento territorial identifica dos perfiles provinciales consolidados de brecha digital y un caso atípico (Pastaza) que depende de una estimación inestable; las proyecciones propias resultan consistentes con el pronóstico del FMI y
-con las metas de conectividad 2030 de la UIT. Se concluye que los factores socioeconómicos
-—en especial el ingreso, la educación y el territorio— se asocian significativamente con el
-acceso tecnológico, y que el cierre de la brecha urbano-rural requiere políticas focalizadas,
-pues no se produciría por la sola continuación de las tendencias actuales.
+La brecha digital se asocia con desigualdades socioeconómicas, pero en el Ecuador los datos para
+estudiarla están dispersos en fuentes oficiales heterogéneas. Este trabajo analizó la relación entre
+los factores socioeconómicos y el acceso a recursos tecnológicos mediante analítica de datos
+aplicada a fuentes del INEC y del Banco Mundial. Con un enfoque cuantitativo, no experimental y longitudinal
+(2000–2025), se integraron datos secundarios en un sistema reproducible y se aplicaron tendencias,
+regresión, proyecciones validadas por *backtesting*, clasificación supervisada sobre 34 766 hogares de la ENEMDU-TIC
+2022–2025, agrupamiento de provincias y una descomposición de Fairlie. El acceso de los hogares a
+internet creció de 32,4 % (2014) a 71,3 % (2025), con brechas de 17,9 puntos porcentuales entre las
+áreas urbana y rural, de 33,5 entre quintiles de ingreso y de 30,9 entre las provincias extremas con
+estimación estable, cuyo nivel es plausible frente al Censo 2022. La asociación agregada del uso de
+internet con el PIB per cápita (r = 0,93) permite rechazar la hipótesis nula solo en niveles: no se
+sostiene al controlar la tendencia ni en primeras diferencias. A nivel de hogar, las variables
+socioeconómicas discriminan el acceso con un AUC cercano a 0,80. La descomposición indica que la
+brecha entre quintiles extremos se asocia casi por completo (98 %) con características observadas
+de los hogares, en parte de forma mecánica, mientras que cerca del 40 % de la brecha urbano-rural
+(9,9 puntos; IC 95 %: 7,4–12,4) permanece sin explicar, lo que es compatible con factores de oferta
+territorial, sin demostrarlos. Las proyecciones sitúan el acceso de los hogares en 2030 entre
+89,0 % y 94,5 %, por debajo del umbral de 95 % de la UIT, y la brecha urbano-rural no se cerraría
+por la sola continuación de la tendencia. Los resultados describen asociaciones, no efectos
+causales.
 
-**Palabras clave:** brecha digital, factores socioeconómicos, acceso a internet,
-analítica de datos, aprendizaje automático, Ecuador.
+**Palabras clave:** brecha digital, factores socioeconómicos, acceso a internet, descomposición de
+Fairlie, Ecuador.
 
 ---
 
 ## Abstract
 
-The digital divide is a technological manifestation of socioeconomic inequalities and a
-determinant of development. In Ecuador, the information required to analyze the relationship
-between socioeconomic conditions and technological access is scattered across heterogeneous
-official sources, which hinders its integrated study. This work aimed to analyze the influence
-of socioeconomic factors on access to technological resources in Ecuador through data analytics
-techniques applied to INEC and World Bank sources. A quantitative approach with a descriptive,
-correlational, and prospective scope was adopted, using a non-experimental longitudinal design
-(2000–2025), integrating secondary data into a reproducible system and applying trend analysis,
-correlation, multiple linear regression, forecasting models validated through backtesting, and
-machine learning techniques (supervised classification on 34,766 households from the
-2022–2025 ENEMDU-ICT microdata and K-means clustering of the 24 provinces). The results show
-that household internet access grew from 32.4 % (2014) to 71.3 % (2025) and
-individual use from 45.6 % to 80.1 %, although pronounced inequalities persist: an urban-rural
-gap of 17.9 percentage points, an income-quintile gap of 33.5 points, and a territorial gap of
-30.9 points between the most and least connected provinces with a stable estimate (Azuay and Napo; a point estimate that includes Pastaza reaches 66.0 points but rests on a single census sector holding 61.6 % of its expansion weight). Internet use is very strongly
-associated with GDP per capita (r = 0.93) and negatively with poverty (r = −0.71); the multiple
-regression model was significant (R² = 0.86; p < 0.001), so the null hypothesis was rejected.
-At the household level, socioeconomic variables alone predict internet access with an AUC close
-to 0.80 —with per capita income, the household head's education, and household composition as
-the main determinants— and territorial clustering identifies three provincial profiles of the
-digital divide; the study's own projections are consistent with the IMF forecast and with the
-ITU 2030 connectivity targets. It is concluded that socioeconomic factors —especially income,
-education, and territory— are significantly associated with technological access, and that closing the
-urban-rural gap requires targeted policies, since it would not occur through the mere
-continuation of current trends.
+The digital divide is associated with socioeconomic inequalities, but in Ecuador the data needed to
+study it are scattered across heterogeneous official sources. This work analyzed the relationship
+between socioeconomic factors and access to technological resources using data analytics applied to
+INEC and World Bank sources. A quantitative approach with descriptive, correlational, and
+prospective scope and a non-experimental longitudinal design (2000–2025) was adopted, integrating
+secondary data into a reproducible system and applying trend analysis, regression, forecasts
+validated through backtesting, supervised classification on 34,766 households from the 2022–2025
+ENEMDU-ICT microdata, K-means grouping of provinces (two consolidated profiles and one outlier),
+and a Fairlie decomposition. Household internet access grew from 32.4 % (2014) to 71.3 % (2025),
+with gaps of 17.9 percentage points between urban and rural areas, 33.5 between income quintiles,
+and 30.9 between the extreme provinces with a stable estimate, whose level is plausible against the
+2022 Census. The aggregate association of internet use with GDP per capita (r = 0.93) allows
+rejecting the null hypothesis only in levels: it does not hold after controlling for a trend or in
+first differences. At the household level, socioeconomic variables discriminate access with an AUC
+close to 0.80. The decomposition indicates that the gap between the extreme quintiles is almost
+entirely associated (98 %) with observed household characteristics, partly mechanically, whereas
+about 40 % of the urban-rural gap (9.9 points; 95 % CI: 7.4–12.4) remains unexplained, which is
+compatible with, but does not demonstrate, territorial supply factors. Projections place household
+access in 2030 between 89.0 % and 94.5 %, below the ITU 95 % threshold, and the urban-rural gap would
+not close through the mere continuation of the trend. The results describe associations, not causal
+effects.
 
-**Keywords:** digital divide, socioeconomic factors, internet access, data analytics, machine
-learning, Ecuador.
+**Keywords:** digital divide, socioeconomic factors, internet access, Fairlie decomposition,
+Ecuador.
+

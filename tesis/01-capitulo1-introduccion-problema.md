@@ -12,11 +12,11 @@ socioeconómicas preexistentes (Hilbert, 2011; Norris, 2001). Lejos de cerrarse 
 automática con la expansión de la conectividad, la brecha digital tiende a reproducir, en el
 plano tecnológico, las divisiones de ingreso, educación y territorio (van Dijk, 2020). La
 evidencia internacional es convergente en este punto: desde los estudios pioneros que
-comparaban países (Norris, 2001; Chinn & Fairlie, 2007) hasta los análisis de panel más
-recientes (Mocnik & Sirec, 2010; Vicente & López, 2011; Cruz-Jesus et al., 2016), el ingreso,
-la educación y la ubicación geográfica aparecen sistemáticamente como los determinantes de
-mayor peso, lo que sugiere que la brecha digital no es un fenómeno tecnológico autónomo, sino
-la expresión, en el plano digital, de desigualdades socioeconómicas ya existentes.
+comparaban países (Norris, 2001; Chinn & Fairlie, 2007) hasta los análisis comparativos más
+recientes (Močnik & Širec, 2010; Vicente & López, 2011; Cruz-Jesus et al., 2016), el ingreso,
+la educación, la infraestructura y la ubicación geográfica aparecen de forma recurrente entre los
+determinantes más relevantes, lo que sugiere que la brecha digital no es un fenómeno tecnológico
+autónomo, sino un fenómeno estrechamente asociado a desigualdades socioeconómicas ya existentes.
 
 América Latina y el Caribe no escapan a este patrón. La Comisión Económica para América
 Latina y el Caribe (CEPAL, 2025) documenta que, pese al crecimiento sostenido del acceso en la
@@ -48,13 +48,13 @@ tecnológicas. El INEC publica sus indicadores de tecnología, empleo y pobreza 
 independientes, con periodicidades distintas entre sí, mientras que el Banco Mundial ofrece
 series comparables internacionalmente pero con uno o dos años de rezago frente a la fuente
 nacional. Esta fragmentación impide responder, con evidencia integrada, en qué medida los
-factores socioeconómicos condicionan el acceso a las TIC en el país, y explica por qué buena
+factores socioeconómicos se asocian con el acceso a las TIC en el país, y explica por qué buena
 parte de la literatura ecuatoriana disponible se limita a un año, una fuente o un sector
 específico (§2.1.3), sin ofrecer una mirada longitudinal e integrada de la brecha digital.
 
 El presente trabajo aborda ese vacío mediante un enfoque de analítica de datos aplicado a
 fuentes oficiales. Su objetivo general es analizar la relación entre los factores
-socioeconómicos en el acceso a recursos tecnológicos en el Ecuador, integrando datos del INEC
+socioeconómicos y el acceso a recursos tecnológicos en el Ecuador, integrando datos del INEC
 y del Banco Mundial en un sistema reproducible que permite caracterizar la brecha digital en
 cuatro dimensiones: su evolución histórica (pasado), su estado actual y su desagregación social
 y territorial (presente), su relación estadística con los factores socioeconómicos (dimensión
@@ -87,8 +87,10 @@ los antecedentes internacionales, regionales y nacionales, las bases teóricas y
 de política pública. El Capítulo III expone la propuesta: el diseño metodológico de la
 investigación y, sobre él, el sistema de analítica construido —su descripción, su arquitectura,
 sus recursos, sus etapas de desarrollo y su validación funcional—. El Capítulo IV presenta y
-analiza los resultados organizados según los cuatro objetivos específicos y los discute a la luz
-del marco teórico. El Capítulo V expone las conclusiones ancladas al cumplimiento de cada
+analiza los resultados organizados según los cuatro objetivos específicos —complementados con un
+modelo predictivo a nivel de hogar, una tipología territorial, una validación de las estimaciones
+provinciales con el Censo 2022, un análisis de escenarios de asequibilidad de la inteligencia
+artificial y una descomposición de la brecha— y los discute a la luz del marco teórico. El Capítulo V expone las conclusiones ancladas al cumplimiento de cada
 objetivo, las limitaciones del estudio, las recomendaciones y las líneas de investigación futura.
 Finalmente se incluyen las referencias bibliográficas y los anexos que documentan las fuentes, el
 procesamiento de datos y la arquitectura del sistema desarrollado.
@@ -102,9 +104,9 @@ procesamiento de datos y la arquitectura del sistema desarrollado.
 apropiación de las TIC— se ha consolidado como un determinante del desarrollo y un
 amplificador de las desigualdades socioeconómicas preexistentes (Hilbert, 2011). Desde los
 primeros estudios comparativos entre países (Norris, 2001; Chinn & Fairlie, 2007) hasta la
-evidencia más reciente de panel (Mocnik & Sirec, 2010; Cruz-Jesus et al., 2016), la
-literatura converge en que el ingreso, la educación y el área de residencia condicionan de
-forma sistemática el acceso a las TIC, y que esta desigualdad tecnológica no se corrige
+evidencia comparativa más reciente (Močnik & Širec, 2010; Cruz-Jesus et al., 2016), la
+literatura converge en que el ingreso, la educación, la infraestructura y el área de residencia
+se asocian de forma sistemática con el acceso a las TIC, y que esta desigualdad tecnológica no se corrige
 automáticamente por la sola expansión de la infraestructura (§2.1, §2.2).
 
 **Nivel meso (América Latina y el Caribe).** América Latina no es ajena a este patrón. La CEPAL (2025) reporta
@@ -137,7 +139,7 @@ de empleo y de pobreza en tabulados separados, con formatos y periodicidades dis
 entre sí, mientras que el Banco Mundial ofrece series comparables internacionalmente pero
 con rezagos de publicación de uno a dos años; ningún producto oficial actualmente
 disponible une ambas fuentes en un dataset analítico único. Esto dificulta responder, con
-evidencia integrada, en qué medida los factores socioeconómicos condicionan el acceso
+evidencia integrada, en qué medida los factores socioeconómicos se asocian con el acceso
 tecnológico en el país, y explica por qué los antecedentes nacionales revisados (§2.1.3)
 suelen limitarse a un año, una fuente o un sector específico en lugar de una mirada
 longitudinal e integrada.
@@ -153,8 +155,11 @@ en el Ecuador durante el período de estudio?
   digital urbano-rural en el Ecuador?
 - ¿Cuál es el estado actual de la brecha digital según área, quintil de ingreso, sexo y
   etnia, y cómo se posiciona el Ecuador frente a la región?
-- ¿Qué relación estadística existe entre los factores socioeconómicos (pobreza, empleo,
-  ingreso, educación) y el acceso a internet?
+- ¿Qué relación estadística existe entre los factores socioeconómicos (PIB per cápita,
+  pobreza, gasto en educación, ingreso y educación del jefe del hogar) y el acceso a internet?
+- ¿En qué medida las brechas de acceso por ingreso y por área se asocian con diferencias en las
+  características observadas de los hogares, y cuánto de ellas persiste una vez igualadas esas
+  características? *(Profundización de los objetivos 2 y 3, §4.8.)*
 - ¿Cómo evolucionarían los indicadores de acceso tecnológico y cuándo podría cerrarse la
   brecha urbano-rural si las tendencias actuales continúan?
 
@@ -201,15 +206,20 @@ sus dimensiones histórica, actual y prospectiva.
 2. **Diagnosticar** el estado actual de la brecha digital y su asociación con los factores
    socioeconómicos, desagregando el acceso tecnológico por área, quintil de ingreso, sexo
    y etnia, y contrastando la posición del Ecuador frente a la región. *(Dimensión: presente.)*
-3. **Determinar** la relación estadística entre los factores socioeconómicos (pobreza,
-   empleo, ingreso, educación) y el acceso a internet, mediante análisis de correlación y
-   un modelo de regresión múltiple. *(Dimensión: relación/explicativa.)*
+3. **Determinar** la relación estadística entre los factores socioeconómicos —aproximados, en
+   el plano agregado, por el PIB per cápita, la pobreza extrema, el gasto público en educación,
+   la urbanización y el desempleo y, a nivel de hogar, por el ingreso, la instrucción del jefe y
+   el área de residencia— y el acceso a internet, mediante análisis de correlación, un modelo de
+   regresión múltiple y un modelo a nivel de hogar. *(Dimensión: relación/explicativa.)*
 4. **Proyectar** la evolución futura de los principales indicadores de acceso tecnológico
    y estimar el horizonte de cierre de la brecha urbano-rural bajo distintos escenarios.
    *(Dimensión: futuro.)*
 
 > **Trazabilidad:** cada objetivo específico se responde uno a uno en el Capítulo IV
-> (OE1→§4.1, OE2→§4.2, OE3→§4.3, OE4→§4.4) y se cierra en una conclusión (C1–C4).
+> (OE1→§4.1, OE2→§4.2, OE3→§4.3, OE4→§4.4) y se cierra en una conclusión (C1–C4). Las
+> secciones §4.5 (modelo de hogar) y §4.6 (tipología territorial) profundizan los objetivos 3 y 2,
+> respectivamente; §4.8 (descomposición de Fairlie) contribuye a los objetivos 2 y 3; y §4.7
+> (asequibilidad de la IA) es prospectiva y no responde a ningún objetivo específico.
 
 ## 1.4 Justificación
 
@@ -247,8 +257,9 @@ sus dimensiones histórica, actual y prospectiva.
   digitalmente —por área, quintil de ingreso, sexo, etnia y provincia—, insumo para orientar
   con mayor equidad las políticas de conectividad e inclusión digital (§1.4, §4.2).
 - **Impacto económico.** Una base de evidencia para priorizar la inversión pública en
-  conectividad hacia las zonas de mayor rezago, donde el retorno social de ampliar el acceso es
-  mayor, evitando la dispersión de recursos que supone un diagnóstico solo nacional.
+  conectividad hacia las zonas de mayor rezago, en lugar de un diagnóstico solo nacional que
+  oculta la dispersión territorial; la estimación del retorno social de esa inversión queda fuera
+  del alcance del estudio.
 
 ## 1.5 Hipótesis
 
@@ -256,7 +267,7 @@ sus dimensiones histórica, actual y prospectiva.
 
 Esta hipótesis se deriva directamente del marco teórico (§2.2.2): si el ingreso, la
 educación y la pobreza son los determinantes del acceso tecnológico identificados de forma
-convergente por la literatura internacional (Chinn & Fairlie, 2007; Mocnik & Sirec, 2010),
+convergente por la literatura internacional (Chinn & Fairlie, 2007; Cruz-Jesus et al., 2016),
 regional (CEPAL, 2018, 2025) y nacional (Botello-Peñaloza, 2015), entonces una asociación
 análoga debería observarse también en la serie agregada del Ecuador durante el período de
 estudio.
