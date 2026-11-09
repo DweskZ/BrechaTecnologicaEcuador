@@ -8,7 +8,7 @@ import { useTranslation } from "../../i18n/useTranslation";
 import { fmt } from "../../services/format";
 
 // Screen-reader presentation of each chart (the slide hides the visual with aria-hidden).
-function ChartDataTable({ data, caption }) {
+export function ChartDataTable({ data, caption }) {
   const columns = [...new Set(data.flatMap((row) => Object.keys(row)))];
   return (
     <div className="sr-only">

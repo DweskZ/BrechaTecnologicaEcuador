@@ -9,7 +9,8 @@
   background: var(--ec-bg-alt); color: var(--ec-text); font-family: var(--ff-serif); overflow: hidden;
 }
 .def-layout { flex: 1; display: flex; min-height: 0; }
-.def-area { flex: 1; min-width: 0; min-height: 0; display: grid; place-items: center; outline: none; }
+.def-area { flex: 1; min-width: 0; min-height: 0; display: grid; place-items: center; }
+.def-area:focus-visible { outline-offset: -5px; }
 .def-frame { position: relative; overflow: hidden; background: var(--ec-bg); box-shadow: 0 0 0 1px var(--ec-border), var(--ec-shadow); }
 .def-stage {
   position: absolute; left: 0; top: 0; transform-origin: 0 0; background: var(--ec-bg);
@@ -126,8 +127,9 @@
   position: fixed; left: 50%; bottom: 10px; z-index: 40; transform: translateX(-50%); max-width: calc(100vw - 24px);
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; padding: 6px 10px;
   background: var(--ec-surface); color: var(--ec-text); border: 1px solid var(--ec-rule); border-radius: 10px; box-shadow: var(--ec-shadow);
-  font-family: var(--ff-sans); transition: opacity 220ms ease;
+  font-family: var(--ff-sans);
 }
+/* No fade (a half-transparent toolbar would be measured as low contrast). It stays focusable so Tab brings it back via :focus-within. */
 .def-root.is-idle .def-bar:not(:focus-within):not(:hover) { opacity: 0; pointer-events: none; }
 .def-icon {
   display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; color: var(--ec-ink);
@@ -175,7 +177,7 @@ html[data-vt="slide-prev"]::view-transition-new(def-stage) { animation: def-in-l
 @keyframes def-out-right { to { opacity: 0; transform: translateX(2.5%); } }
 @keyframes def-in-left { from { opacity: 0; transform: translateX(-2.5%); } }
 @media (prefers-reduced-motion: reduce) {
-  .def-progress-bar, .def-bar { transition: none; }
+  .def-progress-bar { transition: none; }
   ::view-transition-old(def-stage), ::view-transition-new(def-stage), ::view-transition-group(def-stage) { animation: none !important; }
 }
 
@@ -198,7 +200,6 @@ html[data-vt="slide-prev"]::view-transition-new(def-stage) { animation: def-in-l
 
 /* With the notes open, the toolbar centres over the slide area instead of the whole window. */
 .def-root.has-notes .def-bar { left: calc((100vw - min(430px, 36vw)) / 2); max-width: calc(100vw - min(430px, 36vw) - 24px); }
-@media (max-width: 900px) { .def-notes { flex-basis: 300px; } .def-root.has-notes .def-bar { left: calc((100vw - 300px) / 2); max-width: calc(100vw - 324px); } }
 .def-cols-40-60 .def-stat-value { font-size: 120px; }
 .def-cols-40-60 .def-stat-label { font-size: 30px; }
 .def-cols-40-60 .def-list-loose { font-size: 42px; }
@@ -213,3 +214,69 @@ html[data-vt="slide-prev"]::view-transition-new(def-stage) { animation: def-in-l
 .def-range-axis { position: relative; height: 40px; margin-top: 36px; }
 .def-range-axis span { position: absolute; transform: translateX(-50%); font: 600 24px var(--ff-sans); color: var(--ec-muted); }
 .def-range + .def-cards-3 { margin-top: 18px; }
+
+/* ---------- Pantallas estrechas: modo de lectura fluido ---------- */
+/* Por debajo de 900px el lienzo 16:9 deja de escalarse (quedaría ilegible y con controles
+   diminutos): la diapositiva se vuelve una columna con tipografía normal y la página se desplaza. */
+@media (max-width: 899px) {
+  .def-layout { flex-direction: column; }
+  .def-area { display: block; overflow-y: auto; overflow-x: hidden; flex: 1 1 auto; padding-bottom: 150px; }
+  .def-area .def-frame { width: auto !important; height: auto !important; overflow: visible; box-shadow: none; background: transparent; }
+  .def-area .def-stage { position: static; transform: none !important; width: auto !important; height: auto !important; }
+  .def-area .def-masthead { margin: 0 16px; flex-wrap: wrap; gap: 2px 12px; padding: 12px 0 8px; }
+  .def-area .def-brand { font-size: 26px; }
+  .def-area .def-masthead-meta { font-size: 12px; }
+  .def-area .def-slide { padding: 18px 16px 24px; }
+  .def-area .def-eyebrow { font-size: 14px; }
+  .def-area .def-h1 { font-size: 30px; }
+  .def-area .def-lead { font-size: 18px; }
+  .def-area .def-content { margin-top: 18px; gap: 18px; }
+  .def-area .def-foot { position: static; flex-wrap: wrap; gap: 8px 16px; margin-top: 22px; }
+  .def-area .def-foot .def-live { margin-left: 0; }
+  .def-area .def-source { font-size: 14px; }
+  .def-area .def-live { font-size: 14px; }
+  .def-area .def-live .api-chip { font-size: 12px; }
+  .def-area .def-h2 { font-size: 24px; }
+  .def-area .def-h2-sm { font-size: 17px; }
+  .def-area .def-label, .def-area .def-people-label { font-size: 14px; }
+  .def-area .def-cols, .def-area .def-cols-60-40, .def-area .def-cols-40-60, .def-area .def-cols-55-45, .def-area .def-cols-map, .def-area .def-cols-sim,
+  .def-area .def-stat-pair, .def-area .def-objectives, .def-area .def-cards-3, .def-area .def-limits { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .def-area .def-stat-value, .def-area .def-stat-pair .def-stat-value, .def-area .def-cols-sim .def-stat-value,
+  .def-area .def-stack-tight .def-stat-value, .def-area .def-cols-40-60 .def-stat-value { font-size: 42px; }
+  .def-area .def-stat-label, .def-area .def-stat-pair .def-stat-label, .def-area .def-stack-tight .def-stat-label, .def-area .def-cols-40-60 .def-stat-label { font-size: 17px; }
+  .def-area .def-takeaway, .def-area .def-note-band { font-size: 18px; padding: 12px 14px; }
+  .def-area .def-repro { font-size: 15px; }
+  .def-area .def-quote { font-size: 26px; padding-left: 16px; }
+  .def-area .def-list, .def-area .def-list-loose, .def-area .def-cols-40-60 .def-list-loose { font-size: 20px; gap: 12px; padding-left: 24px; }
+  .def-area .def-panel { padding: 16px 18px; }
+  .def-area .def-callout { padding: 14px 16px; }
+  .def-area .def-callout-text { font-size: 22px; }
+  .def-area .def-callout-note, .def-area .def-stat-line { font-size: 16px; }
+  .def-area .def-obj-dim { font-size: 26px; }
+  .def-area .def-obj-text { font-size: 18px; }
+  .def-area .def-message { padding: 16px 18px 20px; }
+  .def-area .def-message-head { font-size: 44px; }
+  .def-area .def-message-text { font-size: 18px; }
+  .def-area .def-limits li { grid-template-columns: 40px 1fr; font-size: 18px; padding: 12px 14px; gap: 12px; }
+  .def-area .def-limit-n { width: 36px; height: 36px; font-size: 18px; }
+  .def-area .def-cover { padding: 8px 0; }
+  .def-area .def-cover-title { font-size: 32px; }
+  .def-area .def-closing .def-cover-title { font-size: 54px; }
+  .def-area .def-closing-q { font-size: 30px; }
+  .def-area .def-cover-rule { margin: 20px 0; width: 160px; height: 6px; }
+  .def-area .def-cover-people { flex-direction: column; gap: 14px; }
+  .def-area .def-people-name { font-size: 20px; }
+  .def-area .def-cover-inst { font-size: 16px; }
+  .def-area .def-support-buttons { flex-direction: column; }
+  .def-area .def-btn { font-size: 16px; min-height: 44px; }
+  .def-area .def-zoom-chart, .def-area .def-zoom-sim { zoom: 1; }
+  .def-area .def-map { max-width: none; }
+  .def-area .recharts-text, .def-area .recharts-label-list text, .def-area .recharts-legend-item-text { font-size: 12px !important; }
+  .def-area .def-range { padding: 56px 20px 0; }
+  .def-area .def-range-dot b { font-size: 16px; top: -34px; }
+  .def-area .def-range-dot i { width: 28px; height: 28px; border-width: 4px; }
+  .def-area .def-range-axis span { font-size: 12px; }
+  .def-notes { flex: none; max-height: 45vh; border-left: 0; border-top: 1px solid var(--ec-rule); }
+  .def-root.has-notes .def-bar { left: 50%; max-width: calc(100vw - 24px); }
+  .def-bar { bottom: 6px; }
+}

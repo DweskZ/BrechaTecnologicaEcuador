@@ -2,7 +2,9 @@ import { chromium } from "playwright";
 import axe from "axe-core";
 
 const baseUrl = process.env.A11Y_BASE_URL || "http://127.0.0.1:5173";
-const routes = ["/", "/detalles", "/brechas", "/correlaciones", "/tendencias", "/provincias", "/proyecciones", "/modelo-ia", "/ruta-inexistente"];
+// The presentation mode (/defensa) is audited slide by slide through its URL hash.
+const defenseSlides = Array.from({ length: 15 }, (_, index) => `/defensa#${index + 1}`);
+const routes = ["/", "/detalles", "/brechas", "/correlaciones", "/tendencias", "/provincias", "/proyecciones", "/modelo-ia", ...defenseSlides, "/ruta-inexistente"];
 const widths = [1280, 860, 520, 390, 320];
 const failures = [];
 let audited = 0;
@@ -16,6 +18,16 @@ try {
 
 async function audit(page, label, language, theme) {
   await page.waitForLoadState("networkidle");
+  // Let finite transitions and animations (card open, sidebar collapse, fades) settle so axe
+  // never measures a half-faded element; looping skeleton shimmers are ignored.
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  await page.evaluate(() => Promise.all(
+    document.getAnimations()
+      .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
+      .map((animation) => animation.finished.catch(() => {})),
+  ));
+  // The dimmed "refreshing" state of a filter that is still fetching is intentional and temporary.
+  await page.waitForFunction(() => !document.querySelector("[data-refreshing]"), null, { timeout: 15000 }).catch(() => {});
   await page.addScriptTag({ content: axe.source });
   const result = await page.evaluate(async () => {
     const css = getComputedStyle(document.documentElement);
@@ -49,7 +61,8 @@ async function audit(page, label, language, theme) {
       exposedCharts: [...document.querySelectorAll(".recharts-responsive-container")]
         .filter((node) => !node.closest('[aria-hidden="true"]')).length,
       focusableHiddenCharts: document.querySelectorAll('[aria-hidden="true"] .recharts-surface[tabindex="0"]').length,
-      chartTables: document.querySelectorAll(".chart-data-table").length,
+      // Every chart needs a data table: the figure tables (.chart-data-table) or the collapsible card tables (.data-table).
+      chartTables: document.querySelectorAll(".chart-data-table, table.data-table").length,
       maps: document.querySelectorAll("svg[aria-label*='provincia'], svg[aria-label*='province']").length,
       mapAlternatives: document.querySelectorAll(".map-data-details").length,
       smallTargets: [...document.querySelectorAll("button, select, summary, nav a, .kpi-card-link, .not-found-link")]
@@ -71,8 +84,9 @@ async function audit(page, label, language, theme) {
 }
 
 try {
-  for (const language of ["es", "en"]) {
-    for (const theme of ["light", "dark"]) {
+  // A11Y_LANGS / A11Y_THEMES (comma separated) split the matrix so it can run in parallel.
+  for (const language of (process.env.A11Y_LANGS || "es,en").split(",")) {
+    for (const theme of (process.env.A11Y_THEMES || "light,dark").split(",")) {
       for (const width of widths) {
         const context = await browser.newContext({ viewport: { width, height: 800 } });
         await context.addInitScript(({ language: lang, theme: mode }) => {
@@ -82,6 +96,8 @@ try {
         const page = await context.newPage();
         for (const route of routes) {
           await page.goto(new URL(route, baseUrl).href, { waitUntil: "networkidle" });
+          // Same-document hash changes re-render the slide without a network round trip.
+          if (route.startsWith("/defensa")) await page.waitForTimeout(900);
           await audit(page, `${language}/${theme}/${width}${route}`, language, theme);
           console.log(`Checked ${language}/${theme}/${width}${route}`);
 
@@ -94,7 +110,10 @@ try {
             const buttons = page.locator("main button");
             const buttonCount = await buttons.count();
             for (let index = 0; index < buttonCount; index += 1) {
-              await buttons.nth(index).click();
+              // Earlier clicks can collapse or hide later buttons (e.g. a card's own "close"); skip those.
+              const button = buttons.nth(index);
+              if (!(await button.isVisible()) || !(await button.isEnabled())) continue;
+              await button.click({ timeout: 5000 });
               await audit(page, `${language}/${theme}/${width}${route} button ${index + 1}`, language, theme);
             }
             const selects = page.locator("main select");
@@ -148,6 +167,8 @@ try {
   const themeButton = keyboardPage.locator(".theme-button");
   await themeButton.focus();
   await keyboardPage.keyboard.press("Space");
+  // The theme change runs inside a View Transition, so it lands a frame after the key press.
+  await keyboardPage.waitForFunction(() => document.documentElement.dataset.theme === "light").catch(() => {});
   await keyboardPage.reload({ waitUntil: "networkidle" });
   if (await keyboardPage.locator("html").getAttribute("data-theme") !== "light") {
     failures.push({ label: "theme control", reason: "Keyboard choice was not saved after reload" });
@@ -155,6 +176,8 @@ try {
   const sidebar = keyboardPage.locator("nav.sidebar");
   const expandedWidth = await sidebar.evaluate((node) => node.getBoundingClientRect().width);
   await keyboardPage.getByRole("button", { name: "Collapse menu" }).click();
+  // The rail animates its width; measure once the transition has finished.
+  await keyboardPage.waitForFunction((width) => document.querySelector("nav.sidebar").getBoundingClientRect().width < width, expandedWidth).catch(() => {});
   const collapsedWidth = await sidebar.evaluate((node) => node.getBoundingClientRect().width);
   if (collapsedWidth >= expandedWidth || await keyboardPage.getByRole("link", { name: "Digital gaps" }).count() !== 1) {
     failures.push({ label: "sidebar collapse", reason: "Desktop sidebar did not become a labelled icon rail" });

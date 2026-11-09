@@ -28,14 +28,16 @@ function applyMotion(nodes, { reduced, settled, onDone }) {
   });
 }
 
-// Drop-in replacement for recharts' ResponsiveContainer. `debounce` keeps the chart
+// Drop-in replacement for recharts' ResponsiveContainer. Charts are a visual layer whose
+// accessible form is a text summary or data table, so recharts' own focusable layer is off
+// unless a chart opts in with accessibilityLayer. `debounce` keeps the chart
 // at its previous size while a parent is still animating (sidebar, card, figure) and
 // redraws once at the final size, instead of squashing on every frame.
 export default function ChartFrame({ children, debounce = 140, ...props }) {
   const reduced = useReducedMotion();
   const [settled, setSettled] = useState(false);
   const chart = isValidElement(children)
-    ? cloneElement(children, undefined, applyMotion(children.props.children, { reduced, settled, onDone: () => setSettled(true) }))
+    ? cloneElement(children, { accessibilityLayer: children.props.accessibilityLayer ?? false }, applyMotion(children.props.children, { reduced, settled, onDone: () => setSettled(true) }))
     : children;
   return <RechartsResponsiveContainer debounce={debounce} {...props}>{chart}</RechartsResponsiveContainer>;
 }

@@ -67,7 +67,9 @@ export default function ProvinceCard({ prov, openId, onToggle }) {
         </div>
       ))}
 
-      <div role="img" aria-label={`${text("Hogares con internet por provincia")}, ${anio}. ${rows.map((r) => `${text(r.provincia)} ${fmt(r.total)} %, ${text(r.rel.label)}`).join("; ")}`}>
+      <div>
+        <p className="sr-only">{`${text("Hogares con internet por provincia")}, ${anio}. ${rows.map((r) => `${text(r.provincia)} ${fmt(r.total)} %, ${text(r.rel.label)}`).join("; ")}`}</p>
+        <div aria-hidden="true">
         <ChartFrame width="100%" height={rows.length * 30 + 20}>
           <BarChart data={rows} layout="vertical" margin={{ top: 0, right: 56, left: 0, bottom: 0 }} barCategoryGap={4}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--ec-grid)" horizontal={false} />
@@ -80,6 +82,7 @@ export default function ProvinceCard({ prov, openId, onToggle }) {
             </Bar>
           </BarChart>
         </ChartFrame>
+        </div>
       </div>
 
       <Notes

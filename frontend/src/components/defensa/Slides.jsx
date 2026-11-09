@@ -3,7 +3,7 @@ import { UrbanRuralGapChart, GroupsBarChart } from "../storyCharts";
 import ProvinceMap from "../ProvinceMap";
 import ProvinceRanking from "../ProvinceRanking";
 import HogarSimulador from "../HogarSimulador";
-import { CensusScatter, PastazaBars, FairlieGap, FairlieGroups } from "./DefensaFigures";
+import { CensusScatter, PastazaBars, FairlieGap, FairlieGroups, ChartDataTable } from "./DefensaFigures";
 import { KEYS, seriesByArea, groupsRanking } from "../../services/ticData";
 import { provinceRankingRows } from "../../services/mapScale";
 import { Skeleton, ErrorMsg } from "../ui";
@@ -147,12 +147,18 @@ function SlideMethod() {
 }
 
 function SlideHistory({ tic }) {
-  const { t } = useTranslation();
+  const { t, text } = useTranslation();
   const rows = seriesByArea(tic.data, KEYS.hogaresInternet);
   return (
     <Slide n={5} live={{ endpoint: "/tic/series" }}>
       <div className="def-embed def-zoom-chart">
-        {tic.data ? <UrbanRuralGapChart rows={rows} height={340} /> : <Pending state={tic} />}
+        {tic.data ? (
+          <>
+            <UrbanRuralGapChart rows={rows} height={340} withTable={false} />
+            <ChartDataTable caption={t("def_s5_headline")}
+              data={rows.filter((r) => r.Urbana != null && r.Rural != null).map((r) => ({ [text("Año")]: r.anio, [t("area_urban")]: r.Urbana, [t("area_rural")]: r.Rural }))} />
+          </>
+        ) : <Pending state={tic} />}
       </div>
       <p className="def-takeaway">{t("def_s5_takeaway")}</p>
     </Slide>
@@ -160,14 +166,19 @@ function SlideHistory({ tic }) {
 }
 
 function SlideDiagnosis({ porc }) {
-  const { t } = useTranslation();
+  const { t, text } = useTranslation();
   const ranking = groupsRanking(porc.data);
   return (
     <Slide n={6} live={{ endpoint: "/tic/porcentajes" }}>
       <div className="def-cols def-cols-60-40">
         <div>
           <div className="def-embed def-zoom-chart">
-            {porc.data ? <GroupsBarChart items={ranking.items} /> : <Pending state={porc} height={420} />}
+            {porc.data ? (
+              <>
+                <GroupsBarChart items={ranking.items} withTable={false} />
+                <ChartDataTable caption={t("def_s6_headline")} data={ranking.items.map((i) => ({ [t("chart_table_group")]: text(i.name), "%": i.valor }))} />
+              </>
+            ) : <Pending state={porc} height={420} />}
           </div>
         </div>
         <div className="def-stack">
@@ -190,9 +201,13 @@ function SlideTerritory({ prov, pinned, setPinned }) {
         </div>
         <div className="def-embed">
           {prov.data ? (
-            <ProvinceRanking data={provinceRankingRows(prov.data.provincias, text)} nacional={prov.data.nacional}
-              selectedName={pinned ? prov.data.provincias.find((p) => String(p.provincia_codigo).padStart(2, "0") === pinned)?.provincia : null}
-              height={640} labelWidth={270} tickSize={19} flagUnstable />
+            <>
+              <ProvinceRanking data={provinceRankingRows(prov.data.provincias, text)} nacional={prov.data.nacional}
+                selectedName={pinned ? prov.data.provincias.find((p) => String(p.provincia_codigo).padStart(2, "0") === pinned)?.provincia : null}
+                height={640} labelWidth={270} tickSize={19} flagUnstable />
+              <ChartDataTable caption={t("def_s7_headline")}
+                data={prov.data.provincias.map((p) => ({ [text("Provincia")]: text(p.provincia), "%": p.total, [t("unstable_short")]: p.inestable ? "✓" : "" }))} />
+            </>
           ) : <Pending state={prov} height={640} />}
         </div>
       </div>

@@ -3,6 +3,7 @@ import {
   BarChart, Bar, Cell, LabelList,
 } from "recharts";
 import ChartFrame from "./ChartFrame";
+import { ChartDataTable } from "./ui";
 import { series } from "../theme";
 import { fmt, fmtPct, fmtPp, round1 } from "../services/format";
 import { useTranslation } from "../i18n/useTranslation";
@@ -29,16 +30,16 @@ function GapTooltip({ active, payload, label, labels }) {
   return (
     <div className="chart-tooltip">
       <strong>{label}</strong>
-      <div style={{ color: series.urbano }}>{labels.urban}: {fmtPct(row.Urbana)}</div>
-      <div style={{ color: series.rural }}>{labels.rural}: {fmtPct(row.Rural)}</div>
+      <div><i className="swatch" style={{ background: series.urbano }} /> {labels.urban}: {fmtPct(row.Urbana)}</div>
+      <div><i className="swatch" style={{ background: series.rural }} /> {labels.rural}: {fmtPct(row.Rural)}</div>
       <div>{labels.gap}: {fmtPp(row.Brecha).replace("+", "")}</div>
     </div>
   );
 }
 
 // Story chart 1: urban vs rural, the gap shaded, direct labels instead of a legend.
-export function UrbanRuralGapChart({ rows, height = 400 }) {
-  const { t } = useTranslation();
+export function UrbanRuralGapChart({ rows, height = 400, withTable = true }) {
+  const { t, text } = useTranslation();
   if (!rows?.length) return null;
   const data = rows
     .filter((r) => r.Urbana != null && r.Rural != null)
@@ -75,7 +76,9 @@ export function UrbanRuralGapChart({ rows, height = 400 }) {
   );
 
   return (
-    <div role="img" aria-label={summary}>
+    <div>
+      <p className="sr-only">{summary}</p>
+      <div aria-hidden="true">
       <ChartFrame width="100%" height={height}>
         <ComposedChart data={data} margin={{ top: 12, right: 112, left: 0, bottom: 4 }}>
           <CartesianGrid {...GRID} />
@@ -92,6 +95,11 @@ export function UrbanRuralGapChart({ rows, height = 400 }) {
           <Line dataKey="Rural" type="linear" stroke={series.rural} strokeWidth={3} dot={{ r: 3.5 }} label={endLabel({ rows: data, dataKey: "Rural", name: labels.rural, color: series.rural })} />
         </ComposedChart>
       </ChartFrame>
+      </div>
+      {withTable && (
+        <ChartDataTable caption={text("Datos del gráfico")}
+          data={data.map((r) => ({ [text("Año")]: r.anio, [labels.urban]: r.Urbana, [labels.rural]: r.Rural, [labels.gap]: r.Brecha }))} />
+      )}
     </div>
   );
 }
@@ -103,13 +111,15 @@ function CategoryLabel({ x, y, payload }) {
   return <text x={x} y={y} dy={4} textAnchor="end" fontSize={13} fill="var(--ec-text)">{text(payload.value)}</text>;
 }
 
-export function GroupsBarChart({ items, height }) {
+export function GroupsBarChart({ items, height, withTable = true }) {
   const { t, text } = useTranslation();
   if (!items?.length) return null;
   const h = height ?? items.length * 40 + 24;
   const summary = t("groups_chart_summary", { list: items.map((i) => `${text(i.name)} ${fmt(i.valor)} %`).join("; ") });
   return (
-    <div role="img" aria-label={summary}>
+    <div>
+      <p className="sr-only">{summary}</p>
+      <div aria-hidden="true">
       <ChartFrame width="100%" height={h}>
         <BarChart data={items} layout="vertical" margin={{ top: 4, right: 52, left: 0, bottom: 4 }} barCategoryGap={6}>
           <XAxis type="number" domain={[0, 100]} hide />
@@ -120,6 +130,8 @@ export function GroupsBarChart({ items, height }) {
           </Bar>
         </BarChart>
       </ChartFrame>
+      </div>
+      {withTable && <ChartDataTable caption={text("Datos del gráfico")} data={items.map((i) => ({ [t("chart_table_group")]: text(i.name), "%": i.valor }))} />}
       <div className="legend-row">
         <span><i className="swatch" style={{ background: "var(--ec-chart-red)" }} /> {t("legend_lt60")}</span>
         <span><i className="swatch" style={{ background: "var(--ec-chart-slate)" }} /> {t("legend_60_79")}</span>
@@ -130,14 +142,16 @@ export function GroupsBarChart({ items, height }) {
   );
 }
 
-export function RegionBarChart({ items, height }) {
+export function RegionBarChart({ items, height, withTable = true }) {
   const { t, text } = useTranslation();
   if (!items?.length) return null;
   const h = height ?? items.length * 40 + 24;
   const fill = (it) => (it.ecuador ? "var(--ec-chart-blue)" : it.reference ? "var(--ec-control)" : "var(--ec-chart-slate)");
   const summary = t("region_chart_summary", { list: items.map((i) => `${text(i.name)} ${fmt(i.valor)} %`).join("; ") });
   return (
-    <div role="img" aria-label={summary}>
+    <div>
+      <p className="sr-only">{summary}</p>
+      <div aria-hidden="true">
       <ChartFrame width="100%" height={h}>
         <BarChart data={items} layout="vertical" margin={{ top: 4, right: 52, left: 0, bottom: 4 }} barCategoryGap={6}>
           <XAxis type="number" domain={[0, 100]} hide />
@@ -148,6 +162,8 @@ export function RegionBarChart({ items, height }) {
           </Bar>
         </BarChart>
       </ChartFrame>
+      </div>
+      {withTable && <ChartDataTable caption={text("Datos del gráfico")} data={items.map((i) => ({ [t("chart_table_group")]: text(i.name), "%": i.valor }))} />}
     </div>
   );
 }

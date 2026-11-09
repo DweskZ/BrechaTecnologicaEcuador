@@ -91,7 +91,9 @@ export function QuintilCard({ quintil, openId, onToggle }) {
       preview={net && <MiniBars items={[{ label: "Quintil 1", value: net["Quintil 1"], color: series.quintilBajo }, { label: "Quintil 5", value: net["Quintil 5"], color: series.quintilAlto }]} />}
       loading={quintil.loading} error={quintil.error} open={openId === "brecha-quintil"} onToggle={() => onToggle("brecha-quintil")} color={series.quintilBajo}
     >
-      <div role="img" aria-label={`${text("Acceso tecnológico por quintil")}, ${periodo}. ${rows.map((r) => `${text(r.name)}: Q1 ${fmt(r["Quintil 1"])}, Q5 ${fmt(r["Quintil 5"])}`).join("; ")}`}>
+      <div>
+        <p className="sr-only">{`${text("Acceso tecnológico por quintil")}, ${periodo}. ${rows.map((r) => `${text(r.name)}: Q1 ${fmt(r["Quintil 1"])}, Q5 ${fmt(r["Quintil 5"])}`).join("; ")}`}</p>
+        <div aria-hidden="true">
         <ChartFrame width="100%" height={Math.max(300, rows.length * 70)}>
           <BarChart data={rows} layout="vertical" margin={{ left: 0, right: 24 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--ec-grid)" />
@@ -103,6 +105,7 @@ export function QuintilCard({ quintil, openId, onToggle }) {
             <Bar dataKey="Quintil 5" fill={series.quintilAlto} radius={[0, 2, 2, 0]} />
           </BarChart>
         </ChartFrame>
+        </div>
       </div>
       <Notes
         method="Los hogares se ordenan por ingreso y se dividen en cinco grupos iguales. El Quintil 1 es el 20 % más pobre; el Quintil 5, el 20 % más rico. La razón Q5/Q1 indica cuántas veces mayor es el acceso del grupo rico."

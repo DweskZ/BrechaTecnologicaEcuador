@@ -87,7 +87,7 @@ function KpiDetail({ def, title, rows, valid, porc, model, firstRow, lastRow }) 
         <div>
           <h3 style={{ marginBottom: 8 }}>{t("evolution_national", { y0: firstRow.anio, y1: lastRow.anio })}</h3>
           <TrendChart rows={valid} lines={[{ key: "Total", name: t("national_total"), color: def.color }]} height={300}
-            ariaLabel={`${ariaBase}. ${t("from_to", { a: fmt(firstRow.Total), b: fmt(lastRow.Total) })}`} domain={def.unit === "%" ? [0, "auto"] : undefined} />
+            ariaLabel={`${ariaBase}. ${t("from_to", { a: fmt(firstRow.Total), b: fmt(lastRow.Total) })}`} tableCaption={ariaBase} domain={def.unit === "%" ? [0, "auto"] : undefined} />
         </div>
         {tabs.length > 0 && (
           <div>
@@ -96,18 +96,18 @@ function KpiDetail({ def, title, rows, valid, porc, model, firstRow, lastRow }) 
               <Tabs items={tabs} value={tab} onChange={setTab} ariaLabel={t("breakdown")} />
             </div>
             {tab === "area" && (
-              <TrendChart rows={rows} height={300} ariaLabel={`${ariaBase}, ${t("urban_vs_rural")}`}
+              <TrendChart rows={rows} height={300} ariaLabel={`${ariaBase}, ${t("urban_vs_rural")}`} tableCaption={`${ariaBase}, ${t("urban_vs_rural")}`}
                 lines={[
                   { key: "Urbana", color: series.urbano },
                   { key: "Rural", color: series.rural },
                 ]} />
             )}
             {tab === "quintil" && (
-              <TrendChart rows={quintil} xKey="periodo" xType="category" height={300} ariaLabel={`${ariaBase}, ${text("Por quintil")}`}
+              <TrendChart rows={quintil} xKey="periodo" xType="category" height={300} ariaLabel={`${ariaBase}, ${text("Por quintil")}`} tableCaption={`${ariaBase}, ${text("Por quintil")}`}
                 lines={quintilKeys.map((k, i) => ({ key: k, color: PALETTE[i % PALETTE.length], width: 2.25 }))} />
             )}
             {tab === "etnia" && (
-              <TrendChart rows={etnia} xKey="periodo" xType="category" height={300} ariaLabel={`${ariaBase}, ${text("Por etnia")}`}
+              <TrendChart rows={etnia} xKey="periodo" xType="category" height={300} ariaLabel={`${ariaBase}, ${text("Por etnia")}`} tableCaption={`${ariaBase}, ${text("Por etnia")}`}
                 lines={etniaKeys.map((k, i) => ({ key: k, name: ETNIA_NAME[k], color: PALETTE[i % PALETTE.length], width: 2.25 }))} />
             )}
             {tab !== "area" && (

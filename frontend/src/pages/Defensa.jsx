@@ -190,7 +190,7 @@ export default function Defensa() {
       <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{announce}</p>
 
       <div className="def-layout">
-        <main id="main-content" className="def-area" ref={areaRef} tabIndex={-1} aria-label={t("def_deck_label")}>
+        <main id="main-content" className="def-area" ref={areaRef} tabIndex={0} aria-label={t("def_deck_label")}>
           <div className="def-frame" style={frameStyle}>
             <div ref={stageRef} className="def-stage" style={stageStyle}>
               <SlideChrome index={index} />
