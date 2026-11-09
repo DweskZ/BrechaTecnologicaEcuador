@@ -34,6 +34,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
+    brier_score_loss,
     confusion_matrix,
     f1_score,
     precision_score,
@@ -56,6 +57,18 @@ NUMERICAS = [
     "jefe_edad", "n_miembros", "n_menores", "alguien_estudia",
     "jefe_ocupado", "jefe_afiliado_seguro", "vivienda_propia", "log_ingreso",
 ]
+
+# Categoría de referencia de cada variable categórica (la que no recibe
+# dummy). Para la instrucción del jefe se fija "Ninguno": con
+# get_dummies(drop_first=True) la referencia habría sido "Alfabetización"
+# (14 hogares en 2025), la primera en orden alfabético. Para provincia se
+# mantiene la primera en orden alfabético (control, no se interpreta).
+REFERENCIAS = {
+    "area_label": "Rural",
+    "jefe_sexo": "Hombre",
+    "jefe_nivel_instruccion": "Ninguno",
+}
+N_PARTICIONES_AUC = 30
 
 # Etiquetas legibles para el frontend y el documento de tesis.
 ETIQUETAS = {
@@ -104,7 +117,10 @@ class MLService:
         """Construye la matriz de diseño X, el objetivo y y los pesos w."""
         d = df.copy()
         d["log_ingreso"] = np.log1p(d["ingreso_per_capita"])
-        X = pd.get_dummies(d[CATEGORICAS], drop_first=True, dtype=float)
+        X = pd.get_dummies(d[CATEGORICAS], dtype=float)
+        retirar = [f"{col}_{ref}" for col, ref in REFERENCIAS.items()]
+        retirar.append(sorted(c for c in X.columns if c.startswith("provincia_"))[0])
+        X = X.drop(columns=retirar)
         for col in NUMERICAS:
             X[col] = d[col].astype(float).values
         y = d["tiene_internet"].astype(int).values
@@ -132,12 +148,25 @@ class MLService:
     def _metricas(cls, y_true, proba, pesos) -> dict:
         pred = (proba >= 0.5).astype(int)
         vn, fp, fn, vp = confusion_matrix(y_true, pred).ravel()
+        y_true_a = np.asarray(y_true)
+        pesos_a = np.asarray(pesos, dtype=float)
+        w_neg = float(pesos_a[y_true_a == 0].sum())
+        w_pos = float(pesos_a[y_true_a == 1].sum())
+        especificidad = float(
+            pesos_a[(y_true_a == 0) & (pred == 0)].sum() / w_neg
+        ) if w_neg > 0 else float("nan")
+        sensibilidad = float(recall_score(y_true, pred, sample_weight=pesos))
         return {
             "auc": round(float(roc_auc_score(y_true, proba, sample_weight=pesos)), 4),
             "exactitud": round(float(accuracy_score(y_true, pred, sample_weight=pesos)), 4),
             "precision": round(float(precision_score(y_true, pred, sample_weight=pesos)), 4),
             "sensibilidad": round(float(recall_score(y_true, pred, sample_weight=pesos)), 4),
             "f1": round(float(f1_score(y_true, pred, sample_weight=pesos)), 4),
+            "especificidad": round(especificidad, 4),
+            "exactitud_balanceada": round((sensibilidad + especificidad) / 2, 4),
+            # Exactitud de predecir siempre la clase mayoritaria (ponderada).
+            "tasa_sin_informacion": round(max(w_pos, w_neg) / (w_pos + w_neg), 4),
+            "brier": round(float(brier_score_loss(y_true, proba, sample_weight=pesos)), 4),
             "matriz_confusion": {
                 "verdaderos_negativos": int(vn),
                 "falsos_positivos": int(fp),
@@ -222,7 +251,9 @@ class MLService:
                     "nota": (
                         "Coeficientes sobre predictores estandarizados: su magnitud es "
                         "comparable entre variables; odds ratio > 1 aumenta la probabilidad "
-                        "de acceso, < 1 la reduce."
+                        "de acceso, < 1 la reduce. Regresión logística penalizada (L2, C = 1) "
+                        "sin errores estándar: describe asociaciones, no contrasta hipótesis. "
+                        "Referencias: área rural, jefe hombre, instrucción \"Ninguno\"."
                     ),
                 },
                 "random_forest": {
@@ -409,6 +440,33 @@ class MLService:
 
     # ── 2. Evolución de determinantes ────────────────────────────────
 
+    def auc_particiones_repetidas(self, anio: int, n_particiones: int = N_PARTICIONES_AUC) -> dict:
+        """
+        AUC ponderado de la regresión logística en `n_particiones` particiones
+        estratificadas 75/25 con semillas distintas: media, desviación estándar
+        e intervalo percentil del 95 % entre particiones. Mide la variabilidad
+        debida a la partición, no la incertidumbre muestral de la encuesta.
+        """
+        df = self._dataset(anio)
+        X, y, w = self._matriz(df)
+        aucs = []
+        for semilla in range(n_particiones):
+            Xtr, Xte, ytr, yte, wtr, wte = train_test_split(
+                X, y, w, test_size=TEST_SIZE, random_state=semilla, stratify=y
+            )
+            Xtr_s, Xte_s, _ = self._escalar(Xtr, Xte)
+            modelo = LogisticRegression(max_iter=2000, random_state=RANDOM_STATE)
+            modelo.fit(Xtr_s, ytr, sample_weight=wtr)
+            aucs.append(roc_auc_score(yte, modelo.predict_proba(Xte_s)[:, 1], sample_weight=wte))
+        aucs = np.asarray(aucs)
+        return {
+            "n_particiones": int(n_particiones),
+            "auc_media": round(float(aucs.mean()), 4),
+            "auc_desv": round(float(aucs.std(ddof=1)), 4),
+            "auc_p025": round(float(np.percentile(aucs, 2.5)), 4),
+            "auc_p975": round(float(np.percentile(aucs, 97.5)), 4),
+        }
+
     def evolucion_determinantes(self) -> dict:
         """
         Entrena la regresión logística por ola anual y devuelve los
@@ -433,7 +491,10 @@ class MLService:
             modelo = LogisticRegression(max_iter=2000, random_state=RANDOM_STATE)
             modelo.fit(Xtr_s, ytr, sample_weight=wtr)
             auc = float(roc_auc_score(yte, modelo.predict_proba(Xte_s)[:, 1], sample_weight=wte))
-            resumen_anios.append({"anio": anio, "hogares": int(len(df)), "auc": round(auc, 4)})
+            resumen_anios.append({
+                "anio": anio, "hogares": int(len(df)), "auc": round(auc, 4),
+                "auc_particiones": self.auc_particiones_repetidas(anio),
+            })
 
             for col, c in zip(X.columns, modelo.coef_[0]):
                 # Las provincias se omiten de la comparación temporal: son 23

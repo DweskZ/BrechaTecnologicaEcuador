@@ -193,3 +193,34 @@ def test_simulador_presets_excluyen_provincias_inestables(ml):
     assert rural["perfil"]["provincia"] not in ("Napo", "Pastaza")
     assert {p["id"] for p in cfg["presets"]} == {"rural_amazonico", "urbano_pichincha"}
     assert next(p for p in cfg["provincias"] if p["nombre"] == "Pastaza")["inestable"]
+
+
+# ── Revisión rigurosa: categoría de referencia y métricas adicionales ──
+
+
+def test_referencia_instruccion_es_ninguno(ml):
+    coefs = ml.modelo_acceso()["modelos"]["regresion_logistica"]["coeficientes"]
+    etiquetas = {c["variable"] for c in coefs}
+
+    # "Ninguno" es la referencia (sin dummy); "Alfabetización" y "Básica" sí tienen dummy.
+    assert "Instrucción del jefe: Ninguno" not in etiquetas
+    assert "Instrucción del jefe: Básica" in etiquetas
+    assert "Instrucción del jefe: Alfabetización" in etiquetas
+
+
+def test_metricas_incluyen_especificidad_y_tasa_sin_informacion(ml):
+    for nombre in ("regresion_logistica", "random_forest"):
+        m = ml.modelo_acceso()["modelos"][nombre]["metricas"]
+        assert 0.0 <= m["especificidad"] <= 1.0
+        # La tasa sin información es la proporción de la clase mayoritaria (>= 0.5).
+        assert 0.5 <= m["tasa_sin_informacion"] <= 1.0
+        assert m["exactitud_balanceada"] == pytest.approx((m["sensibilidad"] + m["especificidad"]) / 2, abs=1e-3)
+        assert 0.0 < m["brier"] < 0.25
+
+
+def test_auc_particiones_repetidas(ml):
+    r = ml.auc_particiones_repetidas(2025, n_particiones=5)
+
+    assert r["n_particiones"] == 5
+    assert r["auc_p025"] <= r["auc_media"] <= r["auc_p975"]
+    assert 0.7 < r["auc_media"] < 0.9
