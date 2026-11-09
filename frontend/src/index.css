@@ -660,3 +660,15 @@ kbd { font-family: var(--ff-sans); font-size: 0.8em; border: 1px solid var(--ec-
 .xcard.is-open > .xcard-trigger { padding-top: 18px; }
 .xcard.is-open .xcard-cta { color: var(--ec-kicker); border-color: var(--ec-kicker); }
 :root[data-theme="dark"] .xcard.is-open { border-color: var(--ec-rule); box-shadow: 0 2px 0 var(--ec-rule), 0 24px 60px rgba(0, 0, 0, 0.55); }
+
+/* "Ampliar" figure: smooth morph between sizes and a clean redraw of the chart body. */
+::view-transition-group(*) { animation-duration: 380ms; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: normal; height: 100%; object-fit: cover; }
+.fig-body { animation: fig-in 420ms cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes fig-in { from { opacity: 0; transform: translateY(6px) scale(.985); } to { opacity: 1; transform: none; } }
+.fig.is-wide { box-shadow: 0 18px 50px rgba(0, 0, 0, .12); }
+:root[data-theme="dark"] .fig.is-wide { box-shadow: 0 18px 50px rgba(0, 0, 0, .5); }
+@media (prefers-reduced-motion: reduce) {
+  .fig-body { animation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

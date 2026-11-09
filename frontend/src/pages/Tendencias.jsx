@@ -66,7 +66,7 @@ export default function Tendencias() {
           {pobrezaInternet.loading ? <Loading /> : pobrezaInternet.error ? <ErrorMsg message={pobrezaInternet.error} /> : (
             <div>
               <ChartNote>
-                La relacion visual se contrasta con Pearson: {formatCorr(corrPobrezaInternet.data)}.
+                La relación visual se contrasta con Pearson: {formatCorr(corrPobrezaInternet.data)}.
               </ChartNote>
               <ResponsiveContainer width="100%" height={300}>
                 <LineChart data={pobrezaInternet.data}>

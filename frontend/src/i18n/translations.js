@@ -402,7 +402,6 @@ const textTranslations = {
   "Rojo: por debajo del promedio nacional": "Red: below the national average",
   "resto de la escala: por encima.": "rest of the scale: above it.",
   "Ambas fuentes describen Ecuador, pero difieren en granularidad, cobertura temporal y metodología de medición. Por eso sus cifras no siempre coinciden.": "Both sources describe Ecuador, but they differ in granularity, time coverage and measurement methodology. That is why their figures do not always coincide.",
-  "La relacion visual se contrasta con Pearson:": "The visual relationship is contrasted with Pearson:",
   "La pobreza rural se mantiene por encima de la urbana y nacional; la lectura se muestra como brecha estructural, no como explicacion causal unica.": "Rural poverty remains above urban and national poverty; this is read as a structural gap, not as a single causal explanation.",
   "Tipo de brecha": "Type of gap",
   "Fuente de microdatos": "Microdata source",

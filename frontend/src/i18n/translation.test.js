@@ -62,7 +62,7 @@ test("translateText translates backend interpretation and model labels", () => {
 
 test("translateText flattens multiline chart notes before translating", () => {
   const note = [
-    "La relacion visual se contrasta con Pearson: ",
+    "La relación visual se contrasta con Pearson: ",
     "r = 0.91, p = 0.001, n = 20",
   ];
   assert.equal(

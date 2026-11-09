@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Children, cloneElement, createContext, isValidElement, useContext, useEffect, useId, useState } from "react";
+import { flushSync } from "react-dom";
 import { ResponsiveContainer as RechartsResponsiveContainer } from "recharts";
 import { Maximize2, Minimize2, Link2, Download, Check } from "lucide-react";
 import Reveal from "./Reveal";
@@ -144,6 +145,17 @@ export function SelectControl({ label, value, onChange, children, style = {} }) 
   );
 }
 
+// Morph a figure to its new size with the View Transitions API when available
+// (unique names per figure via useId; skipped under reduced motion).
+function withViewTransition(update) {
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && document.startViewTransition) {
+    document.startViewTransition(() => flushSync(update));
+  } else {
+    update();
+  }
+}
+
 // Figure/table block: red small-caps "Figura N" label (CSS counter), bold title, content,
 // and an "Ampliar" toggle that makes the block span the full grid and enlarges its charts.
 export function Card({ title, children, style = {}, kind = "figure", expandable = true, endpoint }) {
@@ -156,9 +168,10 @@ export function Card({ title, children, style = {}, kind = "figure", expandable 
   const chartDataSets = collectChartData(children);
   const titled = Boolean(title);
   const canExpand = titled && expandable;
+  const toggleWide = (next) => withViewTransition(() => setWide(typeof next === "boolean" ? next : !wide));
   useEffect(() => {
     if (!wide) return undefined;
-    const onKey = (event) => { if (event.key === "Escape") setWide(false); };
+    const onKey = (event) => { if (event.key === "Escape") withViewTransition(() => setWide(false)); };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [wide]);
@@ -169,8 +182,8 @@ export function Card({ title, children, style = {}, kind = "figure", expandable 
   const downloadCsv = () => downloadFigureCsv(chartDataSets[0], slug);
   return (
     <FigureScaleContext.Provider value={wide ? EXPANDED_SCALE : 1}>
-      <section id={slug} className={`fig${wide ? " is-wide" : ""}`} data-kind={kind} data-untitled={titled ? undefined : ""}
-        data-label={kind === "table" ? t("table_label") : t("figure_label")} style={style} aria-labelledby={titled ? `${id}-t` : undefined}>
+      <section id={slug} className={`fig${wide ? " is-wide" : ""}`} style={{ viewTransitionName: `fig-${id.replace(/[^a-zA-Z0-9_-]/g, "")}`, ...style }} data-kind={kind} data-untitled={titled ? undefined : ""}
+        data-label={kind === "table" ? t("table_label") : t("figure_label")} aria-labelledby={titled ? `${id}-t` : undefined}>
         {titled && (
           <div className="fig-head">
             <div>
@@ -190,7 +203,7 @@ export function Card({ title, children, style = {}, kind = "figure", expandable 
               )}
             </div>
             {canExpand && (
-              <button type="button" className="fig-expand" aria-pressed={wide} onClick={() => setWide((v) => !v)}
+              <button type="button" className="fig-expand" aria-pressed={wide} onClick={() => toggleWide()}
                 aria-label={`${wide ? t("figure_shrink") : t("figure_enlarge")}: ${text(title)}`}>
                 {wide ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}
                 <span>{wide ? t("figure_shrink") : t("figure_enlarge")}</span>
@@ -198,7 +211,7 @@ export function Card({ title, children, style = {}, kind = "figure", expandable 
             )}
           </div>
         )}
-        {chartDataSets.length > 0 ? <Reveal minHeight={260}>{children}</Reveal> : children}
+        {chartDataSets.length > 0 ? <div key={wide ? "wide" : "normal"} className="fig-body"><Reveal minHeight={260}>{children}</Reveal></div> : children}
         {chartDataSets.map((data, index) => (
           <ChartDataTable key={index} data={data} caption={title ? `${text("Datos de")}: ${text(title)}` : text("Datos del gráfico")} />
         ))}
