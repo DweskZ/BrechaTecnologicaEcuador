@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { editorialEs, editorialEn } from "./editorial.js";
+import { defensaEs, defensaEn } from "./defensa.js";
 import { formatLocaleNumber, translations, translate, translateText } from "./translations.js";
 
 test("Spanish and English catalogs contain the same keys", () => {
@@ -164,5 +165,18 @@ test("instability copy describes the weight-concentration criterion, not sample 
     assert.ok(/40 %/.test(cat.map_note));
     assert.ok(cat.tt_unstable.includes("{share}"));
     assert.ok(cat.flagged_body.includes("{share}"));
+  }
+});
+
+test("defense-mode catalogs define the same keys and placeholders in both languages", () => {
+  const placeholders = (value) => [...value.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
+  assert.deepEqual(Object.keys(defensaEn).sort(), Object.keys(defensaEs).sort());
+  Object.keys(defensaEs).forEach((key) => {
+    assert.equal(placeholders(defensaEn[key]), placeholders(defensaEs[key]), key);
+  });
+  assert.equal(translate("es", "nav_defense"), "Modo defensa");
+  // Every slide has a title, a headline and speaker notes.
+  for (let n = 1; n <= 15; n += 1) {
+    ["title", "headline", "notes"].forEach((part) => assert.ok(defensaEs[`def_s${n}_${part}`], `def_s${n}_${part}`));
   }
 });
