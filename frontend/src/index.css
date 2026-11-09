@@ -426,13 +426,18 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
 }
 
 /* ---------- Tarjetas expandibles ---------- */
-.grid-cards { display: grid; gap: 0 36px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); align-items: start; }
+.grid-cards { display: grid; gap: 0 36px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); align-items: stretch; }
 .grid-cards.two { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
 .xcard {
   position: relative; border-top: 3px solid var(--ec-ink); margin-bottom: 28px; scroll-margin-top: 16px; background: transparent;
   transition: background-color var(--m-base) var(--m-ease), box-shadow var(--m-base) var(--m-ease);
   animation: rise var(--m-base) var(--m-ease) backwards; min-width: 0;
 }
+/* Same-row cards share one height and pin "Ver detalle" to the bottom. */
+.xcard:not(.is-open) { display: flex; flex-direction: column; }
+.xcard:not(.is-open) > .xcard-trigger { flex: 1; display: flex; flex-direction: column; }
+.xcard:not(.is-open) .xcard-cta { margin-top: auto; padding-top: 14px; align-self: flex-start; }
+.xcard:not(.is-open) .xcard-panel { display: none; }
 .xcard-accent { position: absolute; left: 0; top: -3px; width: 44px; height: 3px; background: var(--accent, var(--ec-kicker)); }
 .xcard-trigger {
   all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer;
@@ -440,15 +445,15 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
 }
 .xcard:not(.is-open):hover .xcard-trigger { background: var(--ec-hover); padding-left: 10px; }
 .xcard-trigger:focus-visible { outline: 3px solid var(--ec-blue); outline-offset: 2px; }
-.xcard-cta { display: inline-flex; align-items: center; gap: 5px; margin-top: 14px; font-size: 12.5px; font-weight: 700; color: var(--ec-ink); border-bottom: 1px solid var(--ec-border); padding-bottom: 2px; }
+.xcard-cta { display: inline-flex; align-items: center; gap: 5px; margin-top: 14px; width: max-content; font-size: 12.5px; font-weight: 700; color: var(--ec-ink); border-bottom: 1px solid var(--ec-border); padding-bottom: 2px; }
 .xcard:not(.is-open):hover .xcard-cta { border-color: var(--ec-ink); }
 .xcard-cta svg { transition: transform var(--m-base) var(--m-ease); }
 .xcard.is-open .xcard-cta svg { transform: rotate(180deg); }
-.xcard.is-open { grid-column: 1 / -1; background: var(--ec-bg-alt); box-shadow: var(--ec-shadow); padding: 0 clamp(16px, 2.6vw, 30px); margin-left: calc(-1 * clamp(16px, 2.6vw, 30px)); margin-right: calc(-1 * clamp(16px, 2.6vw, 30px)); }
+.xcard.is-open { grid-column: 1 / -1; background: var(--ec-surface); border: 1.5px solid var(--ec-ink); border-top: 5px solid var(--accent, var(--ec-ink)); border-radius: 4px; box-shadow: 0 2px 0 var(--ec-ink), 0 24px 60px rgba(0, 0, 0, 0.16); padding: 0 clamp(16px, 2.6vw, 30px); margin-left: calc(-1 * clamp(16px, 2.6vw, 30px)); margin-right: calc(-1 * clamp(16px, 2.6vw, 30px)); }
 .xcard-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--m-base) var(--m-ease), opacity var(--m-base) ease; visibility: hidden; opacity: 0; }
 .xcard-panel[data-open="true"] { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
 .xcard-panel-inner { overflow: hidden; min-height: 0; }
-.xcard-body { padding: 20px 0 26px; border-top: 1px dotted var(--ec-faint); animation: rise var(--m-base) var(--m-ease) backwards; }
+.xcard-body { padding: 20px 0 26px; border-top: 1px solid var(--ec-border); animation: rise var(--m-base) var(--m-ease) backwards; }
 .xcard-body > * + * { margin-top: 22px; }
 .xcard-desc { display: block; font-family: var(--ff-serif); font-size: 1rem; color: var(--ec-text); line-height: 1.5; margin-top: 10px; }
 .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ec-kicker); }
@@ -642,3 +647,9 @@ kbd { font-family: var(--ff-sans); font-size: 0.8em; border: 1px solid var(--ec-
 .sim-status button { border: 1px solid var(--ec-border); background: var(--ec-surface); color: var(--ec-text); padding: 8px 12px; min-height: 44px; border-radius: 4px; font: inherit; font-weight: 600; cursor: pointer; }
 .sim-note { font-size: 12.5px; color: var(--ec-muted); line-height: 1.55; border-top: 1px solid var(--ec-border); padding-top: 10px; margin: 0; }
 .sim-note strong { color: var(--ec-ink); }
+
+/* Open card: clearly lifted, with an explicit "open" marker next to the title. */
+.xcard.is-open .xcard-accent { display: none; }
+.xcard.is-open > .xcard-trigger { padding-top: 18px; }
+.xcard.is-open .xcard-cta { color: var(--ec-kicker); border-color: var(--ec-kicker); }
+:root[data-theme="dark"] .xcard.is-open { border-color: var(--ec-rule); box-shadow: 0 2px 0 var(--ec-rule), 0 24px 60px rgba(0, 0, 0, 0.55); }
