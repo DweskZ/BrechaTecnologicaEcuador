@@ -16,16 +16,14 @@ BrechaTecnologicaEcuador/
 ├── backend/          # API REST en FastAPI (Clean Architecture)
 ├── frontend/         # Dashboard interactivo en React + Vite
 ├── data/             # Datos crudos, procesados, scripts y metadatos
-└── PLAN.md           # Plan de fases del proyecto
+├── tesis/           # Tesis (capítulos, entregables Word/PDF, LaTeX, guías)
+└── docs/            # Documentación técnica (accesibilidad)
 ```
 
 Ver [data/metadata/ARQUITECTURA.md](data/metadata/ARQUITECTURA.md) para el
 detalle de la arquitectura del backend y
 [data/metadata/FUENTES.md](data/metadata/FUENTES.md) para el origen y
 procesamiento de cada dataset.
-
-La revisión técnica más reciente, con pruebas y hallazgos priorizados, está en
-[docs/AUDITORIA-CODIGO-2026-09-23.md](docs/AUDITORIA-CODIGO-2026-09-23.md).
 
 ## Requisitos previos
 

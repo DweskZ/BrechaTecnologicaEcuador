@@ -1,4 +1,4 @@
-"""Consolida los capítulos de tesis/ en TESIS-COMPLETA.md (equivalente a consolidar.ps1, sin PowerShell).
+"""Consolida los capítulos de tesis/ en TESIS-COMPLETA.md.
 
 Uso: .venv/bin/python tesis/consolidar.py
 """
@@ -21,7 +21,7 @@ cabecera = f"""# Documento consolidado de tesis
 > **Título:** Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador
 > **Autores:** Luis Emilio Figueroa Arteaga · Carlos Chile Silva · **Institución:** ULEAM
 > **Generado:** {date.today().isoformat()} — consolidación automática de los capítulos en `tesis/`.
-> Para editar, modifique el archivo de capítulo correspondiente y vuelva a ejecutar `consolidar.ps1` o `consolidar.py`.
+> Para editar, modifique el archivo de capítulo correspondiente y vuelva a ejecutar `consolidar.py`.
 
 ---
 

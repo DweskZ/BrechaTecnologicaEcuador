@@ -17,3 +17,6 @@ tesis/render_apa70/
 .playwright-cli/
 tmp/
 backend/*.log
+
+# Office lock files
+~$*

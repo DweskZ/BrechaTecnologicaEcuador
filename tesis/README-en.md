@@ -25,7 +25,7 @@
 | `07-conclusions-recommendations.md` | Conclusions and recommendations | 🟢 Redacted |
 | `08-references.md` | References (APA 7) | 🟢 Accumulated and verified |
 | `09-annexes.md` | Annexes | 🟢 Annex F with data; Annex G with 7 captures |
-| **`COMPLETE-THESIS.md`** | **Consolidated document** (all chapters in order) | 🟢 Generated — see `consolidar.ps1` |
+| **`COMPLETE-THESIS.md`** | **Consolidated document** (all chapters in order) | 🟢 Generated — see `consolidar.py` |
 
 Legend: 🟢 ready to refine · 🟡 structure in place, content/data missing · 🔴 ​​to be done.
 
@@ -36,7 +36,7 @@ individual chapter, regenerate it with:
 
 ```powershell
 cd tesis
-.\consolidar.ps1
+python tesis/consolidar.py
 ```
 
 To export to Word (if you have [Pandoc](https://pandoc.org/) installed):

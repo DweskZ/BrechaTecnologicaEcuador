@@ -3,7 +3,7 @@
 > **Título:** Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador
 > **Autores:** Luis Emilio Figueroa Arteaga · Carlos Chile Silva · **Institución:** ULEAM
 > **Generado:** 2026-11-08 — consolidación automática de los capítulos en `tesis/`.
-> Para editar, modifique el archivo de capítulo correspondiente y vuelva a ejecutar `consolidar.ps1` o `consolidar.py`.
+> Para editar, modifique el archivo de capítulo correspondiente y vuelva a ejecutar `consolidar.py`.
 
 ---
 
