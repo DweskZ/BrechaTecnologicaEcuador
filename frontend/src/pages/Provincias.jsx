@@ -2,18 +2,15 @@ import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { ResponsiveContainer,
+import {
   Card, KpiCard, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote, SegmentedControl,
 } from "../components/ui";
-import { axisProps, gridProps } from "../components/chartUtils";
 import { aboveAverageScale, belowAverageScale, colors } from "../theme";
-import { scaleColor, isUnstable, provinceCallouts } from "../services/mapScale";
+import { scaleColor, isUnstable, provinceCallouts, provinceRankingRows } from "../services/mapScale";
 import ProvinceTooltip from "../components/ProvinceTooltip";
 import { fmt } from "../services/format";
-import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell, ReferenceLine,
-} from "recharts";
 import EcuadorMap from "../components/EcuadorMap";
+import ProvinceRanking from "../components/ProvinceRanking";
 import { useTranslation } from "../i18n/useTranslation";
 
 export default function Provincias() {
@@ -48,7 +45,6 @@ function Contenido({ data, anio, setAnio }) {
   const [selected, setSelected] = useState(() => (/^#\d{2}$/.test(hash) ? hash.slice(1) : null));
   const selectedName = selected ? provincias.find((p) => String(p.provincia_codigo).padStart(2, "0") === selected)?.provincia : null;
   const estables = stableExtremes(provincias, resumen);
-  const chartData = provincias.map((p) => ({ name: text(p.provincia), valor: p.total, raw: p.provincia, inestable: isUnstable(p) }));
 
   return (
     <div>
@@ -97,29 +93,13 @@ function Contenido({ data, anio, setAnio }) {
         <ChartNote>
           Provincias ordenadas de mayor a menor. Las barras rojas están por debajo del promedio nacional y las demás, por encima; la línea vertical marca ese promedio.
         </ChartNote>
-        <ResponsiveContainer width="100%" height={Math.max(420, provincias.length * 26)}>
-          <BarChart data={chartData} layout="vertical" margin={{ left: 10, right: 30 }}>
-            <CartesianGrid {...gridProps} horizontal={false} />
-            <XAxis type="number" domain={[0, 100]} {...axisProps} unit="%" />
-            <YAxis type="category" dataKey="name" {...axisProps} width={185} interval={0} />
-            <Tooltip formatter={(v) => [`${fmt(v)}%`, text("Hogares con internet")]} />
-            <ReferenceLine x={nacional} stroke={colors.ink} strokeDasharray="4 4"
-              label={{ value: `${text("Nacional")} ${nacional}%`, position: "top", fontSize: 12, fill: colors.ink }} />
-              <Bar dataKey="valor" radius={[0, 4, 4, 0]} isAnimationActive={false}>
-              {chartData.map((d) => (
-                <Cell key={d.name} fill={scaleColor(d.valor, min, max, nacional)}
-                  fillOpacity={selectedName && selectedName !== d.raw ? 0.3 : 1}
-                  stroke={selectedName === d.raw ? "var(--ec-ink)" : "none"} strokeWidth={selectedName === d.raw ? 2 : 0} />
-              ))}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
+        <ProvinceRanking data={provinceRankingRows(provincias, text)} nacional={nacional} selectedName={selectedName} height={Math.max(420, provincias.length * 26)} />
         <FuenteNote fuente="INEC, ENEMDU-TIC microdatos ponderados" periodo={String(anioActual)} unidad="%" extra={`n provincias: ${provincias.length}`} />
       </Card>
       </div>
 
       <Card title="Detalle por provincia y area" kind="table" expandable={false}>
-        <TablaProvincias provincias={provincias} min={min} max={max} nacional={nacional} selectedName={selectedName} />
+        <TablaProvincias provincias={provincias} min={min} max={max} nacional={nacional} selectedName={selectedName} height={Math.max(420, provincias.length * 26)} />
       </Card>
     </div>
   );

@@ -5,11 +5,9 @@ import { useApi } from "../services/useApi";
 import { api } from "../services/api";
 import { KEYS, seriesByArea, groupsRanking, longPeriod, regionRanking, norm } from "../services/ticData";
 import { fmt, fmtPct, round1 } from "../services/format";
-import { scaleColor, isUnstable, provinceCallouts } from "../services/mapScale";
 import { ARTICLE_URL } from "../services/kpiDefs";
-import ProvinceTooltip from "../components/ProvinceTooltip";
 import StoryStep from "../components/StoryStep";
-import EcuadorMap from "../components/EcuadorMap";
+import ProvinceMap from "../components/ProvinceMap";
 import { Skeleton, ErrorMsg } from "../components/ui";
 import { UrbanRuralGapChart, GroupsBarChart, RegionBarChart } from "../components/storyCharts";
 import { useTranslation } from "../i18n/useTranslation";
@@ -130,28 +128,6 @@ export default function Narrativa() {
         <Link to="/detalles" className="link-cta">{t("explore_details")} <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
     </div>
-  );
-}
-
-function ProvinceMap({ data, pinned, setPinned }) {
-  const { t, text } = useTranslation();
-  const { provincias, nacional } = data;
-  const valores = provincias.map((p) => p.total);
-  const min = Math.min(...valores);
-  const max = Math.max(...valores);
-  const valueByCode = {};
-  provincias.forEach((p) => { valueByCode[String(p.provincia_codigo).padStart(2, "0")] = p; });
-  return (
-    <EcuadorMap
-      valueByCode={valueByCode}
-      colorFor={(p) => scaleColor(p.total, min, max, nacional)}
-      hatchFor={isUnstable}
-      callouts={provinceCallouts(provincias, text, t("unstable_short"))}
-      selected={pinned}
-      onSelect={setPinned}
-      labelFor={(name, p) => (p ? `${name}: ${fmt(p.total)} %${isUnstable(p) ? ` (${t("unstable_short")})` : ""}` : `${name}: ${t("no_data_short")}`)}
-      tooltipFor={(name, p) => <ProvinceTooltip name={name} p={p} nacional={nacional} />}
-    />
   );
 }
 

@@ -1,5 +1,6 @@
 import { editorialEs, editorialEn, editorialText } from "./editorial.js";
 import { simulatorEs, simulatorEn, simulatorText } from "./simulator.js";
+import { defensaEs, defensaEn } from "./defensa.js";
 
 export const translations = {
   es: {
@@ -30,6 +31,7 @@ export const translations = {
     back_home: "Volver al inicio",
     ...editorialEs,
     ...simulatorEs,
+    ...defensaEs,
   },
   en: {
     year: "Year {year}",
@@ -59,6 +61,7 @@ export const translations = {
     back_home: "Back to home",
     ...editorialEn,
     ...simulatorEn,
+    ...defensaEn,
   },
 };
 

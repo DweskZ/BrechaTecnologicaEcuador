@@ -36,3 +36,8 @@ export function provinceCallouts(provincias, translate, unstableLabel) {
   });
   return out;
 }
+
+// Rows for the provincial ranking chart (also what the figure's data table and CSV expose).
+export function provinceRankingRows(provincias, translate) {
+  return provincias.map((p) => ({ name: translate(p.provincia), valor: p.total, raw: p.provincia, inestable: isUnstable(p) }));
+}

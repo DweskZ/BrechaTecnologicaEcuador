@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { Search, BarChart3, BrainCircuit, GitCompare, TrendingUp, Newspaper, LayoutGrid, Rocket, MapPin, Sun, Moon, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Search, BarChart3, BrainCircuit, GitCompare, TrendingUp, Newspaper, LayoutGrid, Rocket, MapPin, Presentation, Sun, Moon, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useTranslation } from "../i18n/useTranslation";
 import { translate } from "../i18n/translations";
@@ -18,6 +18,7 @@ const links = [
   { to: "/provincias", icon: MapPin, key: "nav_provinces" },
   { to: "/proyecciones", icon: Rocket, key: "nav_projections" },
   { to: "/modelo-ia", icon: BrainCircuit, key: "nav_ai" },
+  { to: "/defensa", icon: Presentation, key: "nav_defense", separated: true },
 ];
 
 export default function Layout() {
@@ -108,8 +109,8 @@ export default function Layout() {
           <span className="palette-label-text" aria-hidden={collapsed || undefined}>{t("palette_search")}</span><kbd>{navigator.platform.includes("Mac") ? "⌘K" : "Ctrl K"}</kbd>
         </button>
         <div id="sidebar-navigation" className="sidebar-navigation">
-          {links.map(({ to, icon: Icon, key }) => (
-            <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
+          {links.map(({ to, icon: Icon, key, separated }) => (
+            <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => `nav-link${isActive ? " active" : ""}${separated ? " nav-link-defense" : ""}`}
               aria-label={collapsed ? t(key) : undefined} title={collapsed ? t(key) : undefined}>
               <Icon size={17} aria-hidden="true" />
               <span className="nav-label" aria-hidden={collapsed || undefined}>{t(key)}</span>

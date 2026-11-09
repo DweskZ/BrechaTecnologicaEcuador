@@ -9,6 +9,7 @@ const PAGES = [
   ["/", "nav_home"], ["/detalles", "nav_details"], ["/brechas", "nav_gaps"], ["/correlaciones", "nav_correlations"],
   ["/tendencias", "nav_trends"], ["/provincias", "nav_provinces"], ["/proyecciones", "nav_projections"], ["/modelo-ia", "nav_ai"],
 ];
+const ACTIONS = [["/defensa", "palette_defense"]];
 const FIGURES = [
   ["evolucion-tic", "Evolución de los indicadores TIC"], ["brecha-territorial", "Brecha urbano–rural"],
   ["brecha-quintil", "Quintil 1 (más pobre) vs Quintil 5 (más rico)"], ["territorio-provincias", "Ranking provincial de hogares con internet"],
@@ -38,6 +39,7 @@ export default function CommandPalette({ onClose }) {
 
   const entries = useMemo(() => [
     ...PAGES.map(([to, key]) => ({ id: `p${to}`, group: t("palette_pages"), label: t(key), to })),
+    ...ACTIONS.map(([to, key]) => ({ id: `a${to}`, group: t("palette_actions"), label: t(key), to })),
     ...KPI_DEFS.map((d) => ({ id: `k${d.id}`, group: t("palette_indicators"), label: t(`kpi_${d.slug}_title`), to: `/detalles#${d.id}` })),
     ...FIGURES.map(([id, label]) => ({ id: `f${id}`, group: t("palette_figures"), label: text(label), to: `/detalles#${id}` })),
     ...geo.features.map((f) => ({ id: `v${f.properties.provincia_codigo}`, group: t("palette_provinces"), label: text(f.properties.provincia), to: `/provincias#${f.properties.provincia_codigo}` })),
@@ -45,7 +47,7 @@ export default function CommandPalette({ onClose }) {
   const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const results = useMemo(() => {
     const q = norm(query.trim());
-    return (q ? entries.filter((e) => norm(e.label).includes(q)) : entries.filter((e) => e.group === t("palette_pages"))).slice(0, 12);
+    return (q ? entries.filter((e) => norm(e.label).includes(q)) : entries.filter((e) => e.group === t("palette_pages") || e.group === t("palette_actions"))).slice(0, 12);
   }, [entries, query, t]);
 
   useEffect(() => {

@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import Layout from "./components/Layout";
 import { useTranslation } from "./i18n/useTranslation";
@@ -11,6 +11,7 @@ const Tendencias = lazy(() => import("./pages/Tendencias"));
 const Provincias = lazy(() => import("./pages/Provincias"));
 const Proyecciones = lazy(() => import("./pages/Proyecciones"));
 const ModeloIA = lazy(() => import("./pages/ModeloIA"));
+const Defensa = lazy(() => import("./pages/Defensa"));
 
 function NotFound() {
   const { t } = useTranslation();
@@ -27,6 +28,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/defensa" element={<Suspense fallback={null}><Defensa /></Suspense>} />
         <Route element={<Layout />}>
           <Route path="/" element={<Narrativa />} />
           <Route path="/detalles" element={<Detalles />} />

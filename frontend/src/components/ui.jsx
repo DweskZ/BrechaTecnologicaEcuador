@@ -243,7 +243,7 @@ function findChartHeight(children) {
   let found = null;
   Children.forEach(children, (child) => {
     if (found != null || !isValidElement(child)) return;
-    if (child.type === ResponsiveContainer && typeof child.props.height === "number") { found = child.props.height; return; }
+    if ((child.type === ResponsiveContainer || Array.isArray(child.props.data)) && typeof child.props.height === "number") { found = child.props.height; return; }
     found = findChartHeight(child.props?.children);
   });
   return found;
