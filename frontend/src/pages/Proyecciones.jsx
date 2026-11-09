@@ -43,7 +43,8 @@ const METODO_CORDURA = {
 const METODOS = [...METODOS_CONTRASTE, METODO_CORDURA];
 
 export default function Proyecciones() {
-  const { text, t } = useTranslation();
+  const { text, t, language, formatNumber } = useTranslation();
+  const [mostrarBase, setMostrarBase] = useState(false);
   const [serieId, setSerieId] = useState("hogares_internet");
   const [horizonte, setHorizonte] = useState(5);
 
@@ -93,21 +94,30 @@ export default function Proyecciones() {
             const chartData = buildChartData(pred.data);
             const unidad = extractUnit(pred.data.nombre);
             const recomendado = pred.data.validacion.metodo_recomendado;
-            const modelos = METODOS.filter((m) => chartData.some((row) => row[m.clave] != null));
+            const fmtValor = (v) => formatConUnidad(formatNumber, language, v, unidad);
+            // La media móvil es una base ingenua: solo se dibuja si el usuario lo pide.
+            const modelos = METODOS.filter((m) => (m.id !== METODO_CORDURA.id || mostrarBase)
+              && chartData.some((row) => row[m.clave] != null));
             return (
               <Card title={`Proyección: ${pred.data.nombre} (al ${ultimoAnio + horizonte})`}>
                 <ChartNote>
                   Línea sólida: datos históricos · líneas punteadas: proyección de Holt (método central)
-                  y de los dos algoritmos de contraste, OLS y ARIMA, más la media móvil como verificación
-                  de cordura · banda sombreada: intervalo de confianza 80% de OLS · el modelo con menor
-                  error en el backtesting se marca en la leyenda.
+                  y de los dos algoritmos de contraste, OLS y ARIMA · banda sombreada: intervalo de
+                  confianza 80% de OLS · el modelo con menor error en el backtesting se marca en la leyenda.
                 </ChartNote>
+                <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ec-muted)", cursor: "pointer" }}>
+                  <input type="checkbox" checked={mostrarBase} onChange={(e) => setMostrarBase(e.target.checked)} />
+                  {text("Mostrar línea base (media móvil)")}
+                </label>
+                <p style={{ fontSize: 12, color: "var(--ec-muted)", margin: "4px 0 8px", lineHeight: 1.5 }}>
+                  {text("La media móvil es una línea base ingenua, no un pronóstico de estancamiento: los modelos reales deben superarla en el backtesting.")}
+                </p>
                 <ResponsiveContainer width="100%" height={360}>
                   <ComposedChart data={chartData} margin={{ top: 8, right: 64, bottom: 0, left: 0 }}>
                     <CartesianGrid {...gridProps} />
                     <XAxis dataKey="anio" {...axisProps} />
                     <YAxis {...axisProps} />
-                    <Tooltip formatter={(value, name) => [`${value}${unidad}`, name]} />
+                    <Tooltip formatter={(value, name) => [fmtValor(value), name]} />
                     <Legend {...legendProps} />
                     <ReferenceLine x={ultimoAnio} stroke={colors.neutral} strokeDasharray="3 3"
                       label={{ value: text("Proyección →"), position: "insideTopRight", fontSize: 11, fill: colors.neutral }} />
@@ -118,7 +128,7 @@ export default function Proyecciones() {
                       <Line key={m.clave} dataKey={m.clave} stroke={m.color} strokeWidth={m.id === recomendado ? 2.75 : 1.75}
                         strokeDasharray="6 4" dot={{ r: m.id === recomendado ? 3 : 2 }}
                         name={m.id === recomendado ? `${text(m.leyenda)} (${text("recomendado")})` : text(m.leyenda)} connectNulls
-                        label={m.id === recomendado ? lastPointLabel(chartData, m.clave, m.color, unidad) : undefined} />
+                        label={m.id === recomendado ? lastPointLabel(chartData, m.clave, m.color, fmtValor) : undefined} />
                     ))}
                   </ComposedChart>
                 </ResponsiveContainer>
@@ -282,14 +292,14 @@ function MetricasModelos({ validacion, recomendado }) {
 }
 
 function PibVsFmiPanel({ data }) {
-  const { text, formatNumber } = useTranslation();
+  const { text, formatNumber, language } = useTranslation();
   if (data?.error) return <ErrorMsg message={data.error} />;
   return (
     <div>
       <p style={{ fontSize: 12, color: "var(--ec-faint)", margin: "0 0 12px", lineHeight: 1.5 }}>
         {text("Proyección propia (método:")} {text(formatMetodo(data.metodo_sistema))}
         {") "}{text("contrastada contra el")} <strong>{text(data.fuente_externa)}</strong> {text("del FMI.")}
-        {" "}{text("Diferencia absoluta promedio:")} <strong>{data.diferencia_absoluta_pct_promedio}%</strong>.
+        {" "}{text("Diferencia absoluta promedio:")} <strong>{formatConUnidad(formatNumber, language, data.diferencia_absoluta_pct_promedio, "%")}</strong>.
       </p>
       <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
         <thead>
@@ -321,8 +331,9 @@ function PibVsFmiPanel({ data }) {
 }
 
 function MetaUitPanel({ data }) {
-  const { text } = useTranslation();
+  const { text, language, formatNumber } = useTranslation();
   if (data?.error) return <ErrorMsg message={data.error} />;
+  const pct = (v) => formatConUnidad(formatNumber, language, v, "%");
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       {data.resultados.map((r) => (
@@ -331,8 +342,8 @@ function MetaUitPanel({ data }) {
             {text(r.indicador.replace(/ \(.*/, ""))}
           </div>
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-            <MiniStat label={`${text("Último dato")} (${r.ultimo_observado.anio})`} value={`${r.ultimo_observado.valor}%`} />
-            <MiniStat label="Proyección 2030" value={`${r.proyeccion_2030_tendencial}%`} />
+            <MiniStat label={`${text("Último dato")} (${r.ultimo_observado.anio})`} value={pct(r.ultimo_observado.valor)} />
+            <MiniStat label="Proyección 2030" value={pct(r.proyeccion_2030_tendencial)} />
             <MiniStat label="Meta UIT (≥95%)" value={r.cumpliria_meta_2030 ? "Alcanzaría la meta" : "No la alcanzaría"} />
             <MiniStat label="Año estimado de alcance" value={r.anio_estimado_alcance_meta ?? "Fuera de horizonte"} />
           </div>
@@ -430,8 +441,9 @@ function Stat({ label, value }) {
 }
 
 function CierreBrechaPanel({ data }) {
-  const { text } = useTranslation();
+  const { text, formatNumber } = useTranslation();
   if (data?.error) return <ErrorMsg message={data.error} />;
+  const pp = (v) => `${formatNumber(Number(v), { minimumFractionDigits: 1, maximumFractionDigits: 1 })} pp`;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       {data.resultados.map((r) => (
@@ -440,11 +452,11 @@ function CierreBrechaPanel({ data }) {
             {text(r.indicador.replace(/ \(.*/, ""))}
           </div>
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-            <MiniStat label="Brecha actual" value={`${r.brecha_actual_pp} pp`} />
+            <MiniStat label="Brecha actual" value={pp(r.brecha_actual_pp)} />
             <MiniStat label="Tendencia" value={r.tendencia} />
             <MiniStat label="Año de cierre estimado"
               value={formatAnioCierre(r.anio_estimado_cierre)} />
-            <MiniStat label="Brecha proyectada 2030" value={`${r.brecha_proyectada_2030_pp} pp`} />
+            <MiniStat label="Brecha proyectada 2030" value={pp(r.brecha_proyectada_2030_pp)} />
           </div>
           {!r.significativo && (
             <p style={{ fontSize: 12, color: "var(--ec-muted)", margin: "8px 0 0" }}>
@@ -572,6 +584,14 @@ function formatMetodo(metodo) {
   return NOMBRES_METODO[metodo] || metodo;
 }
 
+// Valor con separador decimal local (1 decimal) y su unidad: "94,5 %" (ES) / "94.5%" (EN).
+function formatConUnidad(formatNumber, language, value, unidad) {
+  if (value == null || Number.isNaN(Number(value))) return "";
+  const n = formatNumber(Number(value), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  if (unidad === "%") return language === "en" ? `${n}%` : `${n} %`;
+  return `${n}${unidad}`;
+}
+
 function round2(n) {
   return Math.round(n * 100) / 100;
 }
@@ -590,7 +610,7 @@ function periodFromHistorico(rows) {
 
 // Etiqueta directa con el valor en el último punto no nulo de una serie
 // (evita repetir un número en cada punto; ver skill dataviz).
-function lastPointLabel(data, key, color, unidad) {
+function lastPointLabel(data, key, color, fmtValor) {
   let targetIdx = -1;
   for (let i = data.length - 1; i >= 0; i--) {
     if (data[i][key] != null) { targetIdx = i; break; }
@@ -600,7 +620,7 @@ function lastPointLabel(data, key, color, unidad) {
     if (index !== targetIdx || value == null) return null;
     return (
       <text x={x + 8} y={y + 4} fontSize={11} fontWeight={700} fill={color}>
-        {value}{unidad}
+        {fmtValor(value)}
       </text>
     );
   };

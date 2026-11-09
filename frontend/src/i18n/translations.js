@@ -344,6 +344,8 @@ const textTranslations = {
   "OLS — algoritmo de contraste": "OLS — contrast algorithm",
   "ARIMA — algoritmo de contraste": "ARIMA — contrast algorithm",
   "Media móvil — verificación de cordura": "Moving average — sanity check",
+  "Mostrar línea base (media móvil)": "Show baseline (moving average)",
+  "La media móvil es una línea base ingenua, no un pronóstico de estancamiento: los modelos reales deben superarla en el backtesting.": "The moving average is a naive baseline, not a stagnation forecast: the real models must beat it in backtesting.",
   "Menor error en este indicador": "Lowest error for this indicator",
   "Rol": "Role",
   "Holt es el método central del pronóstico; OLS y ARIMA son los dos algoritmos de contraste con los que se verifica su resultado.": "Holt is the core forecasting method; OLS and ARIMA are the two contrast algorithms used to check its result.",
