@@ -99,7 +99,7 @@ export default function Proyecciones() {
             const modelos = METODOS.filter((m) => (m.id !== METODO_CORDURA.id || mostrarBase)
               && chartData.some((row) => row[m.clave] != null));
             return (
-              <Card title={`Proyección: ${pred.data.nombre} (al ${ultimoAnio + horizonte})`}>
+              <Card title={`Proyección:  (al )`} endpoint={`/prediccion/?horizonte=`}>
                 <ChartNote>
                   Línea sólida: datos históricos · líneas punteadas: proyección de Holt (método central)
                   y de los dos algoritmos de contraste, OLS y ARIMA · banda sombreada: intervalo de
@@ -139,7 +139,7 @@ export default function Proyecciones() {
             );
           })()}
 
-          <Card title="Metodología y validación">
+          <Card title="Metodología y validación" endpoint={`/prediccion/?horizonte=`}>
             <MetodologiaPanel data={pred.data} />
           </Card>
         </div>
@@ -152,13 +152,13 @@ export default function Proyecciones() {
       </aside>
 
       <div style={{ ...responsiveTwoCol, marginBottom: 20 }}>
-        <Card title="¿Cuándo se cerraría la brecha urbano-rural de internet?">
+        <Card title="¿Cuándo se cerraría la brecha urbano-rural de internet?" endpoint="/prediccion/cierre-brecha?indicador=internet">
           {cierre.loading ? <Loading /> : cierre.error ? <ErrorMsg message={cierre.error} /> : (
             <CierreBrechaPanel data={cierre.data} />
           )}
         </Card>
 
-        <Card title="Modelo explicativo: factores que impulsan el uso de internet">
+        <Card title="Modelo explicativo: factores que impulsan el uso de internet" endpoint="/analisis/regresion-multiple">
           {regresion.loading ? <Loading /> : regresion.error ? <ErrorMsg message={regresion.error} /> : (
             <RegresionPanel data={regresion.data} />
           )}
@@ -166,13 +166,13 @@ export default function Proyecciones() {
       </div>
 
       <div style={{ ...responsiveTwoCol, marginBottom: 20 }}>
-        <Card title="Validación externa: PIB per cápita vs. proyección del FMI">
+        <Card title="Validación externa: PIB per cápita vs. proyección del FMI" endpoint="/prediccion/validacion-externa">
           {externa.loading ? <Loading /> : externa.error ? <ErrorMsg message={externa.error} /> : (
             <PibVsFmiPanel data={externa.data.pib_vs_fmi} />
           )}
         </Card>
 
-        <Card title="Meta de conectividad universal 2030 (UIT/ONU)">
+        <Card title="Meta de conectividad universal 2030 (UIT/ONU)" endpoint="/prediccion/validacion-externa">
           {externa.loading ? <Loading /> : externa.error ? <ErrorMsg message={externa.error} /> : (
             <MetaUitPanel data={externa.data.internet_vs_meta_uit} />
           )}

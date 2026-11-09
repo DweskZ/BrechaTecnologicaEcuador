@@ -23,7 +23,7 @@ export function ContextoRegionalCard({ regional, openId, onToggle }) {
   const countries = items.filter((i) => !i.reference).length;
   return (
     <ChartCard
-      id="contexto-regional" eyebrow="Contexto regional" title="Ecuador frente a sus vecinos"
+      id="contexto-regional" endpoint="/banco-mundial/comparacion-regional" eyebrow="Contexto regional" title="Ecuador frente a sus vecinos"
       description={ecu ? t("desc_region", { n: countries, pos, value: fmtPct(ecu.valor) }) : ""}
       preview={<MiniBars items={items.map((i) => ({ label: i.name, value: i.valor, color: i.ecuador ? "var(--ec-chart-blue)" : "var(--ec-chart-slate)" }))} />}
       loading={regional.loading} error={regional.error || regional.data?.error} open={openId === "contexto-regional"} onToggle={() => onToggle("contexto-regional")} color={series.region}
@@ -46,7 +46,7 @@ export function EvolucionRegionalCard({ regional, openId, onToggle }) {
   const lastE = ecu.at(-1);
   return (
     <ChartCard
-      id="evolucion-regional" eyebrow="Contexto regional" title="Uso de internet: Ecuador vs la región"
+      id="evolucion-regional" endpoint="/banco-mundial/comparacion-regional" eyebrow="Contexto regional" title="Uso de internet: Ecuador vs la región"
       description={lastE ? t("desc_region_evo", { v0: fmtPct(ecu[0].y), y0: ecu[0].x, v1: fmtPct(lastE.y), y1: lastE.x }) : ""}
       preview={ecu.length > 1 && <span className="preview"><Sparkline points={ecu} color={series.ecuador} width={220} height={52} label="Ecuador" /></span>}
       loading={regional.loading} error={regional.error || regional.data?.error} open={openId === "evolucion-regional"} onToggle={() => onToggle("evolucion-regional")} color={series.region}

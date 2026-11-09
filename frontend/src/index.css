@@ -562,7 +562,9 @@ kbd { font-family: var(--ff-sans); font-size: 0.8em; border: 1px solid var(--ec-
   transition: background-color var(--m-fast) ease, color var(--m-fast) ease;
 }
 .fig-tool:hover { background: var(--ec-hover); color: var(--ec-ink); }
-.api-chip { font-size: 10.5px; color: var(--ec-muted); border: 1px solid var(--ec-border); border-radius: 999px; padding: 2px 9px; white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.api-chip { font-size: 10.5px; color: var(--ec-muted); border: 1px solid var(--ec-border); border-radius: 999px; padding: 2px 9px; white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+.finding-foot .api-chip { flex: none; }
+.xcard-meta { display: flex; justify-content: flex-end; }
 @media (max-width: 760px) { .api-chip { display: none; } }
 
 /* ---------- Ticker ---------- */

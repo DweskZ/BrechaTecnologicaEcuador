@@ -11,7 +11,7 @@ export function FuentesCard({ comp, openId, onToggle }) {
   const meta = comp.data?.metadatos || [];
   return (
     <ChartCard
-      id="fuentes-metadatos" eyebrow="Consistencia de fuentes" title="INEC y Banco Mundial en esta investigación"
+      id="fuentes-metadatos" endpoint="/comparativo/fuentes" eyebrow="Consistencia de fuentes" title="INEC y Banco Mundial en esta investigación"
       description={text("El INEC aporta el detalle nacional y social; el Banco Mundial, la comparabilidad internacional y el contexto macroeconómico.")}
       preview={<span className="preview blk">{meta.map((m) => <span key={m.fuente} className="chip" style={{ marginRight: 6 }}>{text(m.fuente)} · {text(m.cobertura)}</span>)}</span>}
       loading={comp.loading} error={comp.error} open={openId === "fuentes-metadatos"} onToggle={() => onToggle("fuentes-metadatos")} color={series.inec}
@@ -40,7 +40,7 @@ export function ComparacionFuentesCard({ comp, openId, onToggle }) {
   const inec = rows.filter((r) => r.INEC != null).map((r) => ({ x: r.anio, y: r.INEC }));
   return (
     <ChartCard
-      id="fuentes-comparacion" eyebrow="Consistencia de fuentes" title="Uso de internet: misma realidad, distinta medición"
+      id="fuentes-comparacion" endpoint="/comparativo/fuentes" eyebrow="Consistencia de fuentes" title="Uso de internet: misma realidad, distinta medición"
       description={text("Las dos series difieren por la definición del indicador, no porque una de ellas se contradiga.")}
       preview={
         <span className="preview" style={{ display: "flex", gap: 14 }}>

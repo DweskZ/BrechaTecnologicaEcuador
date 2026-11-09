@@ -33,7 +33,7 @@ export function EvolucionTicCard({ tic, openId, onToggle }) {
 
   return (
     <ChartCard
-      id="evolucion-tic" eyebrow="Panorama nacional" title="Evolución de los indicadores TIC"
+      id="evolucion-tic" endpoint="/tic/series" eyebrow="Panorama nacional" title="Evolución de los indicadores TIC"
       description={text("Las líneas que suben reflejan mayor adopción de tecnología; el analfabetismo digital es la excepción: ahí bajar es mejorar.")}
       preview={<MiniBars items={latest.map((l, i) => ({ ...l, color: PALETTE[i % PALETTE.length] }))} />}
       loading={tic.loading} error={tic.error} open={openId === "evolucion-tic"} onToggle={() => onToggle("evolucion-tic")} color="var(--ec-blue)"
@@ -59,7 +59,7 @@ export function BrechaTerritorialCard({ tic, openId, onToggle }) {
   const last = rows.at(-1);
   return (
     <ChartCard
-      id="brecha-territorial" eyebrow="Panorama territorial" title="Brecha urbano–rural"
+      id="brecha-territorial" endpoint="/tic/series" eyebrow="Panorama territorial" title="Brecha urbano–rural"
       description={last ? t("desc_gap", { g0: fmt(first.Brecha), g1: fmt(last.Brecha), g1r: fmt(last.Brecha, 0) }) : ""}
       preview={last && <MiniBars items={[{ label: "Urbana", value: last.Urbana, color: series.urbano }, { label: "Rural", value: last.Rural, color: series.rural }]} />}
       loading={tic.loading} error={tic.error} open={openId === "brecha-territorial"} onToggle={() => onToggle("brecha-territorial")} color={series.brecha}
@@ -86,7 +86,7 @@ export function QuintilCard({ quintil, openId, onToggle }) {
   const periodo = longPeriod(rows[0]?.periodo);
   return (
     <ChartCard
-      id="brecha-quintil" eyebrow="Desigualdad interna" title="Quintil 1 (más pobre) vs Quintil 5 (más rico)"
+      id="brecha-quintil" endpoint="/analisis/brecha-quintil" eyebrow="Desigualdad interna" title="Quintil 1 (más pobre) vs Quintil 5 (más rico)"
       description={net ? t("desc_quintil", { gap: fmt(net.brecha) }) : ""}
       preview={net && <MiniBars items={[{ label: "Quintil 1", value: net["Quintil 1"], color: series.quintilBajo }, { label: "Quintil 5", value: net["Quintil 5"], color: series.quintilAlto }]} />}
       loading={quintil.loading} error={quintil.error} open={openId === "brecha-quintil"} onToggle={() => onToggle("brecha-quintil")} color={series.quintilBajo}

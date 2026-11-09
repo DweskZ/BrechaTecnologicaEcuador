@@ -117,7 +117,7 @@ export default function Microdatos() {
         <ErrorMsg message={catalogo.error || microdata.error} />
       ) : (
         <div className="microdata-results-grid">
-          <Card title="Valores ponderados">
+          <Card title="Valores ponderados" endpoint={`/microdatos/`}>
             <ChartNote>
               Valores ponderados con factor de expansión para la variable y dimensión seleccionadas, ordenados de mayor a menor; refleja el cálculo directo sobre los microdatos.
             </ChartNote>
@@ -133,7 +133,7 @@ export default function Microdatos() {
             <FuenteNote fuente={source === "tic" ? "INEC, ENEMDU-TIC microdatos" : "INEC, ENEMDU-Empleo microdatos"} periodo={selectedYear} unidad="%" extra={`n visible en la tabla filtrada`} />
           </Card>
 
-          <Card title="Muestra filtrada">
+          <Card title="Muestra filtrada" endpoint={`/microdatos/`}>
             <div tabIndex={0} role="region" aria-label={text("Resultados desplazables")} style={{ maxHeight: 360, overflow: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
                 <thead>

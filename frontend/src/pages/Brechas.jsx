@@ -58,7 +58,7 @@ function ResumenTic({ data }) {
   if (data.error) return <ErrorMsg message={data.error} />;
   return (
     <div style={{ display: "grid", gap: 20 }}>
-      <Card title={`Resumen de indicadores TIC (${data.data.periodo})`}>
+      <Card title={`Resumen de indicadores TIC ()`} endpoint="/analisis/resumen-tic">
         <ChartNote>
           Síntesis de los indicadores incluidos en el informe TIC del INEC, con los conteos de referencia publicados para hogares y población.
         </ChartNote>
@@ -87,7 +87,7 @@ function ResumenTic({ data }) {
         </table>
         <FuenteNote fuente={data.data.fuente} periodo={data.data.periodo} unidad="%" />
       </Card>
-      <Card title="Definiciones metodológicas">
+      <Card title="Definiciones metodológicas" endpoint="/analisis/resumen-tic">
         <div style={{ display: "grid", gap: 12 }}>
           {data.data.definiciones.map((item) => (
             <div key={item.clave} style={{ padding: "11px 14px", background: "var(--ec-control)", borderRadius: 8 }}>
@@ -124,7 +124,7 @@ function BrechaSexoEducacion({ data }) {
 
   return (
     <div>
-      <Card title={`Desagregación por sexo y nivel educativo (${data.data.periodo})`} style={{ marginBottom: 20 }}>
+      <Card title={`Desagregación por sexo y nivel educativo ()`} endpoint="/analisis/brecha-desagregaciones" style={{ marginBottom: 20 }}>
         <ChartNote>
           Complemento del informe TIC de julio de 2025: compara cada indicador según sexo del jefe del hogar y nivel educativo.
           Las cifras corresponden al porcentaje de cada grupo.
@@ -136,7 +136,7 @@ function BrechaSexoEducacion({ data }) {
           </select>
         </label>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 20 }}>
-          <Card title="Por sexo del jefe del hogar">
+          <Card title="Por sexo del jefe del hogar" endpoint="/analisis/brecha-desagregaciones">
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={chart(sex)}>
                 <CartesianGrid {...gridProps} />
@@ -147,7 +147,7 @@ function BrechaSexoEducacion({ data }) {
               </BarChart>
             </ResponsiveContainer>
           </Card>
-          <Card title="Por nivel educativo">
+          <Card title="Por nivel educativo" endpoint="/analisis/brecha-desagregaciones">
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={chart(education)}>
                 <CartesianGrid {...gridProps} />
@@ -194,7 +194,7 @@ function BrechaUrbanoRural({ data }) {
           .sort((a, b) => a.anio - b.anio);
         const label = cleanIndicator(ind);
         return (
-          <Card key={ind} title={label}>
+          <Card key={ind} title={label} endpoint="/analisis/brecha-urbano-rural">
             <ChartNote>
               Compara el indicador en area urbana y rural; la linea punteada muestra la brecha en puntos porcentuales.
             </ChartNote>
@@ -234,7 +234,7 @@ function BrechaQuintil({ data }) {
 
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 20 }}>
-      <Card title={`Acceso tecnologico por quintil de ingreso (${periodo})`}>
+      <Card title={`Acceso tecnologico por quintil de ingreso ()`} endpoint="/analisis/brecha-quintil">
         <ChartNote>
           Cada barra contrasta el 20% de hogares mas pobres (Q1) con el 20% mas rico (Q5).
         </ChartNote>
@@ -252,7 +252,7 @@ function BrechaQuintil({ data }) {
         <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodo} unidad="%" extra="n muestral: no disponible en tabulado porcentual" />
       </Card>
 
-      <Card title="Ratio Q5/Q1">
+      <Card title="Ratio Q5/Q1" endpoint="/analisis/brecha-quintil">
         <p style={{ fontSize: 12, color: colors.muted, marginBottom: 12 }}>
           {text("Cuantas veces mas acceso tiene el quintil mas rico respecto al mas pobre.")}
         </p>
@@ -285,7 +285,7 @@ function BrechaEtnia({ data }) {
   const periodo = periodFromRows(data.data);
 
   return (
-    <Card title={`Acceso tecnologico por autoidentificacion etnica (${periodo})`}>
+    <Card title={`Acceso tecnologico por autoidentificacion etnica ()`} endpoint="/analisis/brecha-etnia">
       <ChartNote>
         Acceso a cada tecnologia segun autoidentificacion etnica del hogar; permite ver que grupos quedan rezagados frente al promedio.
       </ChartNote>
@@ -332,7 +332,7 @@ function UsoInternet({ data }) {
 
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", maxWidth: 1240, gap: 20 }}>
-      <Card title={`Razon principal de uso de internet (${ultimo})`}>
+      <Card title={`Razon principal de uso de internet ()`} endpoint="/tic/uso-internet">
         <ChartNote>
           Distribucion porcentual de la primera opcion de uso declarada por la poblacion de 5
           anios y mas que utilizo internet. Aproxima la dimension de aprovechamiento (segundo
@@ -350,7 +350,7 @@ function UsoInternet({ data }) {
         <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={ultimo} unidad="%" extra="Solo registra la primera opcion de uso; no excluye usos secundarios" />
       </Card>
 
-      <Card title="Evolucion de la razon principal de uso">
+      <Card title="Evolucion de la razon principal de uso" endpoint="/tic/uso-internet">
         <ChartNote>
           Cambio en la participacion de cada uso entre los periodos disponibles; educacion cayo
           tras la pandemia mientras el entretenimiento crecio.

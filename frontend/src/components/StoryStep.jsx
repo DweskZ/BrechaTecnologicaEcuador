@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { useTranslation } from "../i18n/useTranslation";
 
 // One numbered finding of the data story: claim (headline) + annotated figure + footnote + deep link.
-export default function StoryStep({ number, title, lead, source, to, figure, children }) {
+export default function StoryStep({ number, title, lead, source, to, figure, endpoint, children }) {
   const { t } = useTranslation();
   return (
     <section className="finding" aria-labelledby={`story-${number}`}>
@@ -20,6 +20,7 @@ export default function StoryStep({ number, title, lead, source, to, figure, chi
       </div>
       <div className="finding-foot">
         <p className="figure-note" style={{ maxWidth: "46rem" }}><b>{t("note_label")}</b> {source}</p>
+        {endpoint && <code className="api-chip" title={t("fig_api_endpoint")}>GET /api{endpoint}</code>}
         {to && (
           <Link to={to} className="link-cta">
             {t("see_detail")} <ArrowRight size={15} aria-hidden="true" />

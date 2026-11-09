@@ -147,7 +147,7 @@ export function SelectControl({ label, value, onChange, children, style = {} }) 
 
 // Figure/table block: red small-caps "Figura N" label (CSS counter), bold title, content,
 // and an "Ampliar" toggle that makes the block span the full grid and enlarges its charts.
-export function Card({ title, children, style = {}, kind = "figure", expandable = true, endpoint }) {
+export function Card({ title, children, style = {}, kind = "figure", expandable = true, endpoint, method = "GET" }) {
   const { t, text } = useTranslation();
   const [wide, setWide] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -181,7 +181,7 @@ export function Card({ title, children, style = {}, kind = "figure", expandable 
               <h2 id={`${id}-t`} className="fig-title">{text(title)}</h2>
             </div>
             <div className="fig-tools" role="group" aria-label={t("fig_tools")}>
-              {endpoint && <code className="api-chip" title={t("fig_api_endpoint")}>GET /api{endpoint}</code>}
+              {endpoint && <code className="api-chip" title={t("fig_api_endpoint")}>{method} /api{endpoint}</code>}
               <button type="button" className="fig-tool" onClick={copyLink} aria-label={`${t("fig_copy_link")}: ${text(title)}`} title={t("fig_copy_link")}>
                 {copied ? <Check size={14} aria-hidden="true" /> : <Link2 size={14} aria-hidden="true" />}
                 <span className="sr-only" role="status">{copied ? t("fig_copied") : ""}</span>

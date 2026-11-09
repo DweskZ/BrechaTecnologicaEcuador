@@ -39,7 +39,7 @@ export default function ProvinceCard({ prov, openId, onToggle }) {
 
   return (
     <ChartCard
-      id="territorio-provincias" eyebrow="Territorio" title="Ranking provincial de hogares con internet"
+      id="territorio-provincias" endpoint="/analisis/brecha-provincia" eyebrow="Territorio" title="Ranking provincial de hogares con internet"
       description={flagged.length ? t("desc_flagged", { list: flagged.map((f) => `${text(f.provincia)} (${fmtPct(f.total)}, n = ${f.n_muestra}, ${fmt(f.peso_max_sector)} %)`).join(", ") }) : text("Cada barra se colorea según el tamaño de muestra de la provincia.")}
       preview={
         <span className="preview" aria-hidden="true">

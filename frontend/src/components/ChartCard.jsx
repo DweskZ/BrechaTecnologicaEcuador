@@ -4,7 +4,7 @@ import { useTranslation } from "../i18n/useTranslation";
 
 // Expandable card for chart sections: eyebrow + title + one-line reading + a cheap preview.
 // The expanded body (full chart, table, notes) is passed as children.
-export default function ChartCard({ id, eyebrow, title, description, preview, loading, error, color, open, onToggle, children }) {
+export default function ChartCard({ id, eyebrow, title, description, preview, loading, error, color, endpoint, open, onToggle, children }) {
   const { t, text } = useTranslation();
   const summary = (
     <>
@@ -23,7 +23,7 @@ export default function ChartCard({ id, eyebrow, title, description, preview, lo
     </>
   );
   return (
-    <ExpandableCard id={id} title={text(title)} accent={color} summary={summary} open={open && !loading && !error} onToggle={onToggle}>
+    <ExpandableCard id={id} title={text(title)} accent={color} endpoint={endpoint} summary={summary} open={open && !loading && !error} onToggle={onToggle}>
       {children}
     </ExpandableCard>
   );

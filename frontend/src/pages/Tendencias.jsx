@@ -35,7 +35,7 @@ export default function Tendencias() {
       />
 
       <div id="smartphone" style={{ marginBottom: 20, scrollMarginTop: 16 }}>
-        <Card title="Tenencia de teléfono inteligente por área">
+        <Card title="Tenencia de teléfono inteligente por área" endpoint="/tic/series?indicador=inteligente">
           {smartphone.loading ? <Loading /> : smartphone.error ? <ErrorMsg message={smartphone.error} /> : (
             <div>
               <ChartNote>
@@ -62,7 +62,7 @@ export default function Tendencias() {
       </div>
 
       <div style={{ ...responsiveTwoCol, marginBottom: 20 }}>
-        <Card title="Pobreza vs acceso a internet">
+        <Card title="Pobreza vs acceso a internet" endpoint="/analisis/pobreza-vs-internet">
           {pobrezaInternet.loading ? <Loading /> : pobrezaInternet.error ? <ErrorMsg message={pobrezaInternet.error} /> : (
             <div>
               <ChartNote>
@@ -88,7 +88,7 @@ export default function Tendencias() {
           )}
         </Card>
 
-        <Card title="Empleo adecuado vs acceso a internet">
+        <Card title="Empleo adecuado vs acceso a internet" endpoint="/analisis/empleo-vs-internet">
           {empleoInternet.loading ? <Loading /> : empleoInternet.error ? <ErrorMsg message={empleoInternet.error} /> : (
             <div>
               <ChartNote>
@@ -113,7 +113,7 @@ export default function Tendencias() {
         </Card>
       </div>
 
-      <Card title="Evolucion de la pobreza por area geografica">
+      <Card title="Evolucion de la pobreza por area geografica" endpoint="/pobreza?tipo=Pobreza">
         {pobreza.loading ? <Loading /> : pobreza.error ? <ErrorMsg message={pobreza.error} /> : (
           <div>
             <ChartNote>

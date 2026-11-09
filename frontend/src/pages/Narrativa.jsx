@@ -80,6 +80,7 @@ export default function Narrativa() {
               <ProvinceMap data={prov.data} pinned={pinned} setPinned={setPinned} />
             )}
             <p className="figure-note"><b>{t("note_label")}</b> {t("map_note")}</p>
+            <code className="api-chip" style={{ display: "inline-block", margin: "2px 0 8px" }} title={t("fig_api_endpoint")}>GET /api/analisis/brecha-provincia</code>
             <Link to="/provincias" className="link-cta">{t("see_provinces")} <ArrowRight size={15} aria-hidden="true" /></Link>
           </section>
         </div>
@@ -90,6 +91,7 @@ export default function Narrativa() {
         title={ruralTitle(hogares, t)}
         lead={t("story1_lead")}
         to="/detalles#brecha-territorial"
+        endpoint="/tic/series"
         source={t("story1_source", { y0: hogares[0]?.anio ?? "", y1: hogares.at(-1)?.anio ?? "" })}
       >
         {tic.loading ? <Skeleton height={380} /> : <UrbanRuralGapChart rows={hogares} />}
@@ -100,6 +102,7 @@ export default function Narrativa() {
         title={t("story2_title")}
         lead={groupsLead(ranking.items, t, text)}
         to="/detalles#brecha-quintil"
+        endpoint="/tic/porcentajes"
         source={t("story2_source", { period: longPeriod(ranking.periodo) || "jul-2025" })}
       >
         {porc.loading ? <Skeleton height={380} /> : <GroupsBarChart items={ranking.items} />}
@@ -110,6 +113,7 @@ export default function Narrativa() {
         title={t("story3_title")}
         lead={t("story3_lead")}
         to="/detalles#contexto-regional"
+        endpoint="/banco-mundial/comparacion-regional"
         source={t("region_source", { year: regional.data?.ranking_actual?.find((r) => r.indicador_codigo === "IT.NET.USER.ZS")?.anio ?? "" })}
       >
         {regional.loading ? <Skeleton height={280} /> : <RegionBarChart items={region.items} />}

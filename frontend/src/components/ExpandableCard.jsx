@@ -7,7 +7,7 @@ import { useTranslation } from "../i18n/useTranslation";
 // - Expanded content is mounted only while open (charts measure correctly). The open/close
 //   morph between grid layouts is a View Transition driven by useOpenCard, not CSS height.
 // - `open` is controlled by the parent (URL hash), `onToggle` flips it.
-export default function ExpandableCard({ id, title, summary, open, onToggle, accent, children }) {
+export default function ExpandableCard({ id, title, summary, open, onToggle, accent, endpoint, children }) {
   const { t } = useTranslation();
   const triggerRef = useRef(null);
   const panelId = `${id}-panel`;
@@ -45,6 +45,7 @@ export default function ExpandableCard({ id, title, summary, open, onToggle, acc
         <div className="xcard-panel-inner">
           {open && (
             <div className="xcard-body">
+              {endpoint && <div className="xcard-meta"><code className="api-chip" title={t("fig_api_endpoint")}>GET /api{endpoint}</code></div>}
               {children}
               <div>
                 <button type="button" className="btn-ghost" onClick={collapse}>

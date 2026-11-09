@@ -82,7 +82,7 @@ export default function Correlaciones() {
 
       {corr.loading ? <Loading /> : corr.error ? <ErrorMsg message={corr.error} /> : (
         <div className="analysis-two-column refreshable" data-refreshing={corr.refreshing || undefined} aria-busy={corr.refreshing}>
-          <Card title={`${text(INDICATOR_LABELS[varX])} vs ${text(INDICATOR_LABELS[varY])}`}>
+          <Card title={` vs `} endpoint={`/analisis/correlacion?var_x=&var_y=`}>
             <ChartNote>
               Cada punto es un año (su tamaño indica cuál); si los puntos se alinean en diagonal, las dos variables se relacionan. Mira el panel derecho para la fuerza y significancia.
             </ChartNote>
@@ -102,7 +102,7 @@ export default function Correlaciones() {
             <FuenteNote fuente="Banco Mundial, WDI" periodo={periodFromDatos(corr.data?.datos)} unidad="segun indicador" extra={`n: ${corr.data?.n_observaciones ?? "N/D"}`} />
           </Card>
 
-          <Card title="Resultado del Análisis">
+          <Card title="Resultado del Análisis" endpoint={`/analisis/correlacion?var_x=&var_y=`}>
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               <div style={{ padding: "14px 16px", background: colors.brandSoftBg, borderRadius: 10, border: `1px solid ${colors.border}` }}>
                 <p style={{ fontSize: 11, fontWeight: 700, margin: "0 0 6px", color: colors.brandStrong, textTransform: "uppercase", letterSpacing: "0.05em" }}>

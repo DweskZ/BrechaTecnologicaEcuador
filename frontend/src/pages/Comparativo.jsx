@@ -57,7 +57,7 @@ export default function Comparativo() {
           <SectionTitle hint="Misma realidad, dos mediciones superpuestas">Indicadores en común</SectionTitle>
           <div style={responsiveTwoCol}>
             {comp.data.comparaciones.map((c) => (
-              <Card key={c.clave} title={`${text(c.titulo)} (${text(c.unidad)})`}>
+              <Card key={c.clave} title={` ()`} endpoint="/comparativo/fuentes">
                 <p style={{ fontSize: 12, color: colors.muted, margin: "0 0 12px", lineHeight: 1.5 }}>
                   {text(c.descripcion)}
                 </p>

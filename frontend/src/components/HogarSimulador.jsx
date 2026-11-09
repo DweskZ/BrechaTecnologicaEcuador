@@ -33,7 +33,7 @@ export default function HogarSimulador() {
   }, [reintento]);
 
   return (
-    <Card title="Simulador de hogar" expandable={false} style={{ marginBottom: 32 }}>
+    <Card title="Simulador de hogar" expandable={false} method="POST" endpoint="/ml/simular" style={{ marginBottom: 32 }}>
       {!config && !configError && <Loading height={160} />}
       {configError && !config && (
         <div>

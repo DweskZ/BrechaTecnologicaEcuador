@@ -112,7 +112,7 @@ function ContenidoModelo({ data, anio, setAnio }) {
       </Card>
 
       <div style={{ ...responsiveTwoCol, marginBottom: 24 }}>
-        <Card title="Determinantes del acceso — regresión logística">
+        <Card title="Determinantes del acceso — regresión logística" endpoint="/ml/modelo-acceso">
           <ChartNote>
             Coeficientes estandarizados: barras a la derecha indican asociación con la clase «con
             internet»; a la izquierda, asociación negativa. El odds ratio se interpreta respecto a
@@ -120,7 +120,7 @@ function ContenidoModelo({ data, anio, setAnio }) {
           </ChartNote>
           <GraficoCoeficientes coeficientes={logistica.coeficientes} />
         </Card>
-        <Card title="Importancia de variables — Random Forest">
+        <Card title="Importancia de variables — Random Forest" endpoint="/ml/modelo-acceso">
           <ChartNote>
             Importancia por reducción media de impureza (Gini); las barras suman 1. No indica
             dirección del efecto, solo cuánto usa el modelo cada variable.
@@ -130,10 +130,10 @@ function ContenidoModelo({ data, anio, setAnio }) {
       </div>
 
       <div style={{ ...responsiveTwoCol, marginBottom: 24 }}>
-        <Card title="Matriz de confusión — regresión logística">
+        <Card title="Matriz de confusión — regresión logística" endpoint="/ml/modelo-acceso">
           <MatrizConfusion matriz={logistica.metricas.matriz_confusion} />
         </Card>
-        <Card title="Matriz de confusión — Random Forest">
+        <Card title="Matriz de confusión — Random Forest" endpoint="/ml/modelo-acceso">
           <MatrizConfusion matriz={bosque.metricas.matriz_confusion} />
         </Card>
       </div>
@@ -325,7 +325,7 @@ function ClusteringProvincias({ data }) {
   return (
     <div>
       <div style={{ ...responsiveTwoCol, marginBottom: 24 }}>
-        <Card title={`Mapa de perfiles (${data.anio})`}>
+        <Card title={`Mapa de perfiles ()`} endpoint="/ml/clustering-provincias">
           <ChartNote>
             Cada provincia se colorea según el clúster asignado por K-means (k = {data.n_clusters},
             coeficiente de silueta {data.coeficiente_silueta}). Rasgos: acceso total, acceso rural,
@@ -349,7 +349,7 @@ function ClusteringProvincias({ data }) {
           <FuenteNote fuente="INEC, ENEMDU-TIC microdatos ponderados" periodo={String(data.anio)} extra={data.algoritmo} />
         </Card>
 
-        <Card title="Perfiles identificados">
+        <Card title="Perfiles identificados" endpoint="/ml/clustering-provincias">
           {data.clusters.map((c) => (
             <div key={c.cluster} style={{
               padding: "12px 14px", borderRadius: 10, marginBottom: 10,
