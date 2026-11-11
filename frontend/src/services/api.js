@@ -1,9 +1,15 @@
+import { createRequestCache } from "./requestCache";
+
 const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000/api";
+const cachedGet = createRequestCache();
 
 async function fetchJson(path) {
-  const res = await fetch(`${API_BASE}${path}`);
-  if (!res.ok) throw new Error(`API error: ${res.status}`);
-  return res.json();
+  const url = `${API_BASE}${path}`;
+  return cachedGet(url, async () => {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`API error: ${res.status}`);
+    return res.json();
+  });
 }
 
 export const api = {
