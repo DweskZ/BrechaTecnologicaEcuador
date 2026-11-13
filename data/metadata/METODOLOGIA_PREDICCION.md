@@ -49,8 +49,9 @@ predicción, que alimentan los escenarios optimista/pesimista (sección 4).
 ### 2.2 Suavizado exponencial doble de Holt
 
 Se ajusta un modelo de Holt (`statsmodels.tsa.holtwinters.Holt`, con
-`initialization_method="estimated"` y parámetros optimizados por máxima
-verosimilitud) y se proyecta con `forecast(horizonte)`.
+`initialization_method="estimated"` y parámetros estimados con
+`fit(optimized=True)`, que minimiza la suma de cuadrados de los errores de
+predicción a un paso) y se proyecta con `forecast(horizonte)`.
 
 **Por qué este método:** a diferencia de la regresión lineal, Holt da más
 peso a las observaciones recientes y puede capturar cambios de tendencia

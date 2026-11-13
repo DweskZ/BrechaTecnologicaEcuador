@@ -91,15 +91,15 @@ Los tabulados del INEC están en formato ancho (una columna por cada categoría)
 Formato original (ancho):
 ```
 Encuesta | Periodo | Indicador              | Total | Urbana | Rural
-ENEMDU   | jul-25  | Hogares con internet   | 71,3  | 64,3   | 48,3
+ENEMDU   | jul-25  | Hogares con internet   | 71,3  | 76,6   | 58,7
 ```
 
 Formato procesado (largo):
 ```
 indicador,anio,area,valor,fuente
 Hogares con acceso a internet (%),2025,Total,71.3,INEC-ENEMDU-TIC
-Hogares con acceso a internet (%),2025,Urbana,64.3,INEC-ENEMDU-TIC
-Hogares con acceso a internet (%),2025,Rural,48.3,INEC-ENEMDU-TIC
+Hogares con acceso a internet (%),2025,Urbana,76.6,INEC-ENEMDU-TIC
+Hogares con acceso a internet (%),2025,Rural,58.7,INEC-ENEMDU-TIC
 ```
 
 Esta reestructuración facilita el filtrado, agrupamiento y visualización en el sistema de analítica.
@@ -115,10 +115,10 @@ Después de la limpieza, se verificó la calidad de los datos con `data/scripts/
 | `banco_mundial_indicadores.csv` | 207 | 0 | 9 | 2000-2025 | Los valores del PIB y uso de internet coinciden con los publicados en data.worldbank.org |
 | `inec_tic_series.csv` | 198 | 0 | 6 | 2014-2025 | El valor de hogares con internet 2025 (71.3%) coincide con la publicación oficial del INEC |
 | `inec_tic_porcentajes_2025.csv` | 432 | 0 | 6 | jul-2025 | Los porcentajes por quintil y área coinciden con los tabulados oficiales |
-| `inec_empleo_tasas.csv` | 6,999 | 0 | 14 | 2007-2025 | La tasa de desempleo dic-2025 (2.6%) coincide con el boletín oficial del INEC |
+| `inec_empleo_tasas.csv` | 7,349 | 0 | 14 | 2007-2026 | La tasa de desempleo dic-2025 (2.6%) coincide con el boletín oficial del INEC |
 | `inec_pobreza.csv` | 214 | 0 | 1 | 2007-2025 | La pobreza nacional dic-2025 (21.37%) coincide con la publicación oficial |
 
-**Total: 8,050 registros limpios y validados, 0 valores nulos.**
+**Total: 8,400 registros limpios y validados, 0 valores nulos.** (Conteos de filas verificados contra `data/processed/` el 13 de noviembre de 2026; la columna de nulos proviene de la verificación original.)
 
 ---
 

@@ -25,7 +25,7 @@ Con los dos servidores activos:
 npm run audit:a11y
 ```
 
-La auditoría usa Chromium de Playwright o Chrome instalado. Recorre las siete rutas publicadas y la página 404 en español e inglés, temas claro y oscuro y cinco anchos de pantalla. También comprueba controles, tablas abiertas, menú plegado, ausencia de desbordamiento interno y navegación con teclado. Ejecuta `npx playwright install chromium` si falta el navegador de Playwright.
+La auditoría usa Chromium de Playwright o Chrome instalado. Recorre las ocho rutas analíticas, las 15 diapositivas del modo de defensa (`/defensa`) y la página 404 en español e inglés, temas claro y oscuro y cinco anchos de pantalla. También comprueba controles, tablas abiertas, menú plegado, ausencia de desbordamiento interno y navegación con teclado. Ejecuta `npx playwright install chromium` si falta el navegador de Playwright.
 
 ```powershell
 npm run lint

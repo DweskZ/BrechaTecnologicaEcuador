@@ -6,6 +6,8 @@ Fecha: 26 de septiembre de 2026. Objetivo: [WCAG 2.2 nivel AA](https://www.w3.or
 
 Se evalúa el frontend publicado: las siete rutas del dashboard y la respuesta para URL desconocidas. Se prueban español e inglés, temas claro y oscuro, anchos de 1280, 860, 520, 390 y 320 px, menús expandidos y plegados, tablas abiertas y estados de filtros y botones. La API se ejecuta con los datos reales durante las pruebas. Los componentes `Comparativo.jsx` y `Microdatos.jsx` no están conectados a rutas públicas; se han revisado sus tablas y controles en código, pero no forman parte de una página publicada.
 
+Esta evaluación se realizó el 26 de septiembre de 2026, antes del rediseño de noviembre de 2026 (vista Detalles, modo de defensa y ocho vistas analíticas en total, y 13 pruebas de catálogos de traducción en la versión actual); las cifras que siguen (siete rutas, 238 estados, 9 pruebas de traducción y 84 de backend) corresponden a esa fecha, no a la versión vigente.
+
 ## Evidencia por criterio
 
 | Criterios WCAG 2.2 | Verificación realizada |

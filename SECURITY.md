@@ -54,7 +54,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
     allow_credentials=False,
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],  # POST solo para el simulador de hogar (/api/ml/simular)
     allow_headers=["Accept", "Content-Type"],
 )
 ```
@@ -62,7 +62,7 @@ app.add_middleware(
 Reglas:
 
 - No utilizar `allow_origins=["*"]` junto con `allow_credentials=True`.
-- No habilitar métodos de escritura si la API solo publica resultados de consulta.
+- No habilitar métodos de escritura si la API solo publica resultados de consulta. La API permite `GET` y un único `POST` de simulación (`/api/ml/simular`), que no modifica datos.
 - No guardar dominios de producción directamente en el código.
 - Validar la configuración al iniciar la aplicación y detener el arranque si está vacía o es insegura.
 

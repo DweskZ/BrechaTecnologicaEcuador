@@ -55,7 +55,7 @@ Estas variables representan los **indicadores de acceso tecnológico a nivel int
 | Dimensión | Valores posibles | Importancia analítica |
 |-----------|-----------------|----------------------|
 | Nacional | Total | Referencia base para comparaciones |
-| Área geográfica | Urbana, Rural | **Dimensión crítica.** La brecha urbano/rural es la más marcada en el Ecuador. En 2025: internet urbano 64.3% vs rural 48.3% |
+| Área geográfica | Urbana, Rural | **Dimensión crítica.** La brecha urbano/rural es la más marcada en el Ecuador. En 2025: hogares con internet, urbano 76.6% vs rural 58.7% |
 | Sexo | Hombre, Mujer | Permite identificar brechas de género en el acceso tecnológico |
 | Quintil de ingreso per cápita | Q1 (más pobre) a Q5 (más rico) | **Dimensión central para la tesis.** Demuestra directamente la relación entre ingreso y acceso tecnológico |
 | Nivel de instrucción | Ninguno, Educación Básica, Educación Media/Bachillerato, Superior | La educación es tanto un determinante como un resultado del acceso tecnológico |
@@ -131,10 +131,11 @@ Estas son las variables disponibles a nivel de registro individual en las bases 
 | vi07 | Numérica | ¿El hogar tiene computadora de escritorio? (1=Sí, 2=No) |
 | vi07a | Numérica | Cantidad de computadoras de escritorio |
 | vi07b | Numérica | ¿El hogar tiene computadora portátil? (1=Sí, 2=No) |
-| vi08 | Numérica | ¿El hogar tiene acceso a Internet? (1=Sí, 2=No) |
+| vi08 | Numérica | Sin uso en el análisis; su descripción no se verificó contra el cuestionario. El acceso a internet del hogar está en `vi20` (ver más abajo) |
 | vi09 | Numérica | Tipo de conexión a Internet (fija, móvil, ambas) |
 | vi10 | Numérica | ¿El hogar tiene teléfono fijo? (1=Sí, 2=No) |
-| vi14 | Numérica | Gasto mensual del hogar en servicio de Internet (USD) |
+| vi14 | Numérica | Tenencia de la vivienda (3 = se está pagando, 4 = totalmente pagada; el código del modelo de hogar la agrupa como vivienda propia) |
+| vi20 | Numérica | ¿El hogar tiene servicio de Internet? (1=Sí, 2=No). Variable objetivo del modelo de hogar |
 | vi141-vi144 | Numérica | Detalles de gasto en servicios de telecomunicaciones |
 | eqt19a011-eqt19a026 | Numérica | Equipamiento tecnológico detallado del hogar (tipo y cantidad de dispositivos) |
 | estrato | Numérica | Estrato socioeconómico del hogar |

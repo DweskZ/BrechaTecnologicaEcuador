@@ -107,17 +107,21 @@ endpoints de la API.
 
 ## Páginas del dashboard
 
+El tablero tiene ocho vistas analíticas y un modo de defensa. El frontend incluye 13 pruebas de catálogos de traducción (`npm test` en `frontend/`).
+
 La evaluación y los pasos para repetir las pruebas de accesibilidad están en [docs/ACCESIBILIDAD.md](docs/ACCESIBILIDAD.md) y [frontend/README.md](frontend/README.md).
 
 | Ruta | Página | Descripción |
 |------|--------|-------------|
-| `/` | Dashboard | KPIs principales, evolución TIC, brechas por quintil, brecha urbano-rural y comparación regional. |
+| `/` | Inicio | Página narrativa que resume los hallazgos: evolución TIC, brechas por quintil, brecha provincial y comparación regional. |
+| `/detalles` | Detalles | Tarjetas expandibles con el gráfico completo, la desagregación y la fuente de cada indicador. |
 | `/brechas` | Análisis de Brechas Digitales | Acceso tecnológico desagregado por quintil de ingreso y por etnia. |
 | `/correlaciones` | Explorador de Correlaciones | Correlación de Pearson/Spearman entre pares de indicadores del Banco Mundial. |
 | `/tendencias` | Tendencias Temporales | Cruce de series temporales: pobreza vs. internet, empleo adecuado vs. internet, pobreza por área. |
 | `/provincias` | Brecha Digital por Provincia | Acceso a internet en el hogar por provincia (24 provincias, 2022–2025), con mapa coroplético, ranking, desagregación urbano-rural y brecha territorial. |
-| `/proyecciones` | Proyecciones al Futuro | Proyecciones de series TIC/Banco Mundial con regresión lineal y Holt, cierre de la brecha urbano-rural, modelo explicativo de regresión múltiple y validación externa (FMI WEO y metas UIT 2030). |
-| `/modelo-ia` | Modelo IA | Modelo predictivo del acceso a internet del hogar (regresión logística + Random Forest sobre microdatos ENEMDU-TIC), evolución de determinantes 2022–2025 y mapa de perfiles territoriales por K-means. |
+| `/proyecciones` | Proyecciones al Futuro | Proyecciones de series TIC/Banco Mundial con regresión lineal, Holt y ARIMA, cierre de la brecha urbano-rural, modelo explicativo de regresión múltiple y validación externa (FMI WEO y metas UIT 2030). |
+| `/modelo-ia` | Modelo IA | Modelo predictivo del acceso a internet del hogar (regresión logística + Random Forest sobre microdatos ENEMDU-TIC), simulador de hogar, evolución de determinantes 2022–2025 y mapa de perfiles territoriales por K-means. |
+| `/defensa` | Modo de defensa | Presentación de 15 diapositivas con cifras en vivo para la sustentación. |
 
 ## Datos
 

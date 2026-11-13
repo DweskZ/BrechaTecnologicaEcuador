@@ -59,7 +59,7 @@ tecnológicos) y habría inflado artificialmente el desempeño.
 | Interpretación | Coeficientes estandarizados y odds ratios (logística); importancias por reducción media de impureza (bosque) |
 
 Resultados de referencia (ola 2025, partición de prueba de 2 132 hogares):
-AUC 0,795 (logística) y 0,797 (bosque); exactitud ponderada 79,0 % y 78,3 %.
+AUC 0,795 (logística) y 0,798 (bosque); exactitud ponderada 78,8 % y 78,5 %.
 
 **Racionalidad del diseño dual:** la logística aporta interpretabilidad (dirección
 y magnitud de cada efecto); el bosque, capacidad no lineal. Que ambos rindan

@@ -37,10 +37,16 @@ backend/
 │   │                                # tendencias históricas, matriz de
 │   │                                # correlaciones, perfil de la brecha
 │   │                                # digital, comparación regional y KPIs.
-│   └── forecast_service.py          # Servicio de predicción: proyecciones
-│                                    # (regresión lineal + Holt), backtesting,
-│                                    # cierre de la brecha urbano-rural y
-│                                    # regresión múltiple explicativa.
+│   ├── forecast_service.py          # Servicio de predicción: proyecciones
+│   │                                # (regresión lineal, Holt y ARIMA),
+│   │                                # backtesting, cierre de la brecha
+│   │                                # urbano-rural y regresión múltiple.
+│   ├── ml_service.py                # Servicio de aprendizaje automático:
+│   │                                # modelo de hogar, simulador, evolución
+│   │                                # de determinantes y K-means (la
+│   │                                # descomposición de Fairlie es un script
+│   │                                # de data/scripts/).
+│   └── data_port.py                 # Puerto (contrato) de lectura de datos.
 │
 ├── infrastructure/                  # CAPA 3: Infraestructura (acceso a datos)
 │   ├── __init__.py
@@ -54,7 +60,10 @@ backend/
 └── tests/                            # Tests de las capas de casos de uso y API
     ├── test_analysis_service.py
     ├── test_forecast_service.py
-    └── test_api.py
+    ├── test_ml_service.py
+    ├── test_api.py
+    ├── test_data_validation.py
+    └── test_extract_zips.py
 ```
 
 ---
@@ -74,13 +83,13 @@ Es la capa más interna y estable del sistema. Contiene las **entidades** que re
 - `BrechaDigital`: La diferencia en acceso tecnológico entre dos grupos.
 - `KPI`: Un indicador clave para el dashboard.
 
-Estas entidades están definidas con Pydantic, lo que proporciona validación automática de tipos y serialización a JSON.
+Estas entidades están definidas con Pydantic, lo que proporciona validación automática de tipos y serialización a JSON. Hasta ahora ningún servicio importa estas entidades: los servicios operan sobre tablas y devuelven estructuras básicas, de modo que la capa de dominio está definida pero no se usa todavía.
 
 **Dependencias:** Ninguna (solo Pydantic para validación).
 
 ### 3.2 Capa de Casos de Uso (`use_cases/`)
 
-Contiene la **lógica de negocio** del sistema, organizada en dos servicios que responden a las tres dimensiones temporales del análisis (pasado, presente y futuro).
+Contiene la **lógica de negocio** del sistema, organizada en tres servicios (`AnalysisService`, `ForecastService` y `MLService`) que responden a las dimensiones temporales del análisis (pasado, presente y futuro) y a la explicativa.
 
 #### `AnalysisService` — análisis del pasado y el presente
 
@@ -110,7 +119,7 @@ Contiene la **lógica de negocio** del sistema, organizada en dos servicios que 
 Implementa el **acceso a datos** mediante el patrón Repository. La clase `DataRepository`:
 
 1. Recibe una ruta al directorio de datos procesados.
-2. Carga los 7 archivos CSV en DataFrames de Pandas al iniciar el servidor (incluye `banco_mundial_regional.csv`, con los mismos 4 indicadores TIC/económicos para Ecuador, Colombia, Perú, Bolivia, Chile y el promedio de América Latina y el Caribe, usado para la comparación regional).
+2. Carga los 15 archivos CSV (14 obligatorios y 1 opcional, `concentracion_peso_provincial.csv`) en DataFrames de Pandas al iniciar el servidor (incluye `banco_mundial_regional.csv`, con los mismos 4 indicadores TIC/económicos para Ecuador, Colombia, Perú, Bolivia, Chile y el promedio de América Latina y el Caribe, usado para la comparación regional).
 3. Los mantiene en memoria para consultas rápidas.
 4. Expone un resumen del estado de los datos.
 
@@ -148,13 +157,13 @@ Es el **composition root** del sistema: el único lugar donde se instancian las 
 DataRepository (infraestructura)
        ↓
 AnalysisService ──┐
-                   ├─→ API Router (create_router) (presentación)
-ForecastService ──┘
+ForecastService ──┼─→ API Router (create_router) (presentación)
+MLService ────────┘
                    ↓
               FastAPI App
 ```
 
-Ambos servicios de casos de uso se construyen sobre la misma instancia de `DataRepository` y se inyectan juntos en `create_router(service, forecast)`.
+Los tres servicios de casos de uso se construyen sobre la misma instancia de `DataRepository` y se inyectan junto con el repositorio en `create_router(service, forecast_service, ml_service, repo)`. La configuración de CORS permite los métodos `GET` y `POST` (este último solo para el simulador de hogar) y no admite credenciales.
 
 ---
 
@@ -202,21 +211,25 @@ Cliente (Frontend)
 | Testing | pytest + httpx | 8.0+ / 0.27+ | Tests de los servicios de casos de uso y de los endpoints (vía `TestClient` de FastAPI). |
 | Frontend | React + Vite | React 19 / Vite 7 | Biblioteca de UI más popular, con ecosistema rico de componentes de visualización. |
 | Visualización | Recharts | 3.8+ | Gráficos de líneas, áreas (bandas de confianza) y barras integrados con React. |
-| Routing / iconos | react-router-dom + lucide-react | 7.x / 1.8+ | Enrutamiento del dashboard (5 páginas) e iconografía consistente. |
+| Routing / iconos | react-router-dom + lucide-react | 7.x / 1.8+ | Enrutamiento del dashboard (ocho vistas analíticas y el modo de defensa) e iconografía consistente. |
 
 ---
 
 ## 6. Frontend
 
-El frontend (`frontend/`) es un dashboard React + Vite con 5 páginas, enrutadas con `react-router-dom` y compartiendo un layout común (`Layout.jsx`) con navegación lateral:
+El frontend (`frontend/`) es un dashboard React + Vite con ocho vistas analíticas y un modo de defensa, enrutadas con `react-router-dom` y compartiendo un layout común (`Layout.jsx`) con navegación lateral:
 
 | Ruta | Página | Consume |
 |------|--------|---------|
-| `/` | Dashboard | `/api/kpis`, `/api/tic/series`, `/api/analisis/brecha-quintil`, `/api/analisis/brecha-urbano-rural`, `/api/banco-mundial/comparacion-regional` |
-| `/brechas` | Análisis de Brechas Digitales | `/api/analisis/brecha-quintil`, `/api/analisis/brecha-etnia` |
-| `/correlaciones` | Explorador de Correlaciones | `/api/analisis/correlacion` |
-| `/tendencias` | Tendencias Temporales | `/api/analisis/pobreza-vs-internet`, `/api/analisis/empleo-vs-internet`, `/api/pobreza` |
-| `/proyecciones` | Proyecciones al Futuro | `/api/prediccion/catalogo`, `/api/prediccion/{serie_id}`, `/api/prediccion/cierre-brecha`, `/api/analisis/regresion-multiple` |
+| `/` | Inicio | `/api/tic/series`, `/api/tic/porcentajes`, `/api/analisis/brecha-quintil`, `/api/analisis/brecha-provincia`, `/api/banco-mundial/comparacion-regional` |
+| `/detalles` | Detalles | Series y porcentajes TIC, brechas por quintil y provincia, empleo, pobreza, comparación regional y de fuentes |
+| `/brechas` | Brechas | `/api/analisis/brecha-quintil`, `/api/analisis/brecha-etnia`, `/api/analisis/brecha-urbano-rural`, `/api/analisis/brecha-desagregaciones`, `/api/analisis/resumen-tic`, `/api/tic/uso-internet` |
+| `/correlaciones` | Correlaciones | `/api/analisis/correlacion` |
+| `/tendencias` | Tendencias | `/api/analisis/pobreza-vs-internet`, `/api/analisis/empleo-vs-internet`, `/api/pobreza`, `/api/tic/series` |
+| `/provincias` | Provincias | `/api/analisis/brecha-provincia` |
+| `/proyecciones` | Proyecciones | `/api/prediccion/catalogo`, `/api/prediccion/{serie_id}`, `/api/prediccion/cierre-brecha`, `/api/prediccion/validacion-externa`, `/api/analisis/regresion-multiple` |
+| `/modelo-ia` | Modelo IA | `/api/ml/modelo-acceso`, `/api/ml/evolucion-determinantes`, `/api/ml/clustering-provincias`; el simulador usa `/api/ml/simulador/config` y `/api/ml/simular` |
+| `/defensa` | Modo de defensa | Presentación con cifras en vivo (series TIC, porcentajes y brechas por provincia) |
 
 Cada página obtiene sus datos mediante el hook `useApi(fetcher, deps)` (`frontend/src/services/useApi.js`), que expone `{data, loading, error}` y reconsulta cuando cambian las dependencias. Todas las llamadas HTTP están centralizadas en `frontend/src/services/api.js`, que actúa como única capa de acceso a la API (equivalente, en el frontend, al patrón Repository del backend). Los componentes visuales reutilizables (`Card`, `KpiCard`, `Loading`, `ErrorMsg`) están en `frontend/src/components/ui.jsx`, y los gráficos se construyen con Recharts (líneas, áreas para bandas de confianza y barras).
 
@@ -224,7 +237,7 @@ Cada página obtiene sus datos mediante el hook `useApi(fetcher, deps)` (`fronte
 
 ## 7. Testing
 
-El backend cuenta con una suite de pytest (`backend/tests/`) organizada en tres archivos:
+El backend cuenta con una suite de pytest (`backend/tests/`) de 103 pruebas organizada en seis archivos (los tres primeros se describen a continuación; los otros tres cubren el servicio de aprendizaje automático, la validación de completitud de los datos y la extracción segura de paquetes comprimidos):
 
 - `test_analysis_service.py`: prueba cada método público de `AnalysisService` (correlaciones, brechas, tendencias, matriz de correlaciones, perfil de la brecha digital, comparación regional) contra los datos reales de `data/processed/`.
 - `test_forecast_service.py`: prueba `ForecastService` (catálogo, proyecciones, límites de horizonte, cierre de brecha, regresión múltiple) y sus helpers estadísticos de forma unitaria (métricas de error, regresión lineal sobre una serie perfecta).
@@ -238,7 +251,7 @@ Las fixtures compartidas (`repo`, `service`, `forecast`) se definen en `backend/
 
 ### ¿Por qué no se usa base de datos?
 
-Los datos procesados del sistema suman cerca de 8,600 registros en 7 archivos CSV. Este volumen es suficientemente pequeño para mantenerse en memoria RAM sin impacto de rendimiento. Una base de datos relacional agregaría complejidad de infraestructura (instalación, configuración, migraciones) sin beneficio real para este caso.
+Los datos procesados del sistema suman unas 69 600 filas en 15 archivos CSV (el repositorio informa 34 111 registros de nueve tablas al iniciar, y el conjunto de hogares del modelo aporta otras 34 766 filas). Este volumen es suficientemente pequeño para mantenerse en memoria RAM sin impacto de rendimiento. Una base de datos relacional agregaría complejidad de infraestructura (instalación, configuración, migraciones) sin beneficio real para este caso.
 
 Si el sistema escalara a millones de registros o requiriera escritura concurrente, la migración a PostgreSQL solo requeriría crear una nueva implementación del repositorio en la capa de infraestructura, sin modificar las capas de dominio ni de casos de uso.
 
