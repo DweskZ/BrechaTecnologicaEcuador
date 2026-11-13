@@ -170,6 +170,17 @@ def convert(md, out):
     tex = re.sub(r"\(\s*⟦[^⟧()]+⟧(?:\s*;\s*⟦[^⟧()]+⟧)*\s*\)", collapse, tex)
     tex = re.sub(r"⟦([^⟧]+)⟧", r"\\parencite{\1}", tex)
 
+    # tablas anchas (>= 5 columnas): letra pequeña y menor separación entre columnas
+    # para que la última columna no se salga del margen derecho
+    def _wide(m):
+        spec = m.group(0)
+        simple = re.search(r"\{@\{\}([lrc]+)@\{\}\}", spec)
+        ncols = len(simple.group(1)) if simple else spec.count("p{(")
+        if ncols < 5:
+            return spec
+        return r"\small\setlength{\tabcolsep}{3pt}" + "\n" + spec
+    tex = re.sub(r"\\begin\{longtable\}\[\]\{.*?(?=\\toprule)", _wide, tex, flags=re.S)
+
     # permitir cortes de línea dentro de rutas/código en línea (\texttt) para evitar overfull
     tex = re.sub(r"\\texttt\{([^{}]*)\}",
                  lambda m: r"\texttt{%s}" % re.sub(r"([/_.])", r"\1\\allowbreak{}", m.group(1)), tex)

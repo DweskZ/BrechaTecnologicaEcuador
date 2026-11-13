@@ -2804,7 +2804,7 @@ La brecha urbano-rural se proyecta ajustando una regresión lineal a la serie ur
 | Descomposición de Fairlie | Semilla 20260515; 1 000 ordenamientos en la estimación puntual y 40 por réplica; 1 000 réplicas *bootstrap* por conglomerados |
 | Criterio de inestabilidad provincial | Un sector con más del 40 % del peso de expansión provincial |
 
-*Nota.* Elaboración propia a partir del código del sistema. El programa de la descomposición usa 500 réplicas por defecto; el resultado reportado en el Capítulo IV corresponde a 1 000 réplicas válidas. La penalización L2 con C = 1 es la configuración por defecto de scikit-learn.
+*Nota.* Elaboración propia a partir del código del sistema. El programa de la descomposición usa 1 000 réplicas por defecto, las del resultado reportado en el Capítulo IV. La penalización L2 con C = 1 es la configuración por defecto de scikit-learn.
 
 ---
 
@@ -2957,37 +2957,46 @@ La brecha urbano-rural se proyecta ajustando una regresión lineal a la serie ur
 
 ## Anexo G — Capturas del tablero en ejecución
 
-Las capturas se obtuvieron el 2 y el 5 de julio de 2026 con el sistema en ejecución (API local y cliente de desarrollo); el historial del repositorio sitúa su última regeneración el 6 de julio. Corresponden a una versión anterior de la interfaz. La interfaz actual conserva las vistas analíticas con un estilo visual posterior: Inicio sustituye al panel inicial y se añaden Detalles y el modo de defensa. Las capturas muestran valores citados en el cuerpo del documento (por ejemplo, *r* = 0,927 en Correlaciones, R² = 0,862 en Proyecciones y AUC = 0,795 en Modelo IA).
+Las capturas se obtuvieron el 13 de noviembre de 2026 con el sistema en ejecución (API local y cliente de desarrollo), en español, tema claro y ventana de escritorio de 1 440 × 900 píxeles, con la página completa. Corresponden a la interfaz posterior al rediseño de noviembre de 2026 e incluyen las ocho vistas analíticas y el simulador de hogar. Muestran cifras citadas en el cuerpo del documento (por ejemplo, 71,3 % de hogares con internet, *r* = 0,927 en Correlaciones, R² = 0,862 en Proyecciones, AUC = 0,795 en Modelo IA y brecha territorial de 30,9 pp en Provincias).
 
-> **Figura G1.** *Panel inicial (actual vista Inicio).* KPI 2025-2026, evolución de los indicadores TIC, brecha urbano-rural, quintil 1 frente a quintil 5 y contexto regional.
+> **Figura G1.** *Vista Inicio (Narrativa).* Página narrativa con el hallazgo central, el mapa de hogares con internet por provincia, la evolución del acceso urbano y rural, los grupos rezagados y la comparación con los países vecinos.
 
-![Anexo G1. Panel inicial](figuras/anexo_g/dashboard.png)
+![Anexo G1. Vista Inicio (Narrativa)](figuras/anexo_g/dashboard.png)
 
-> **Figura G2.** *Vista Brechas.* Comparación urbano-rural, por quintil de ingreso y por etnia para los seis indicadores TIC principales.
+> **Figura G2.** *Vista Detalles.* Tarjetas de los indicadores clave (hogares con internet, 71,3 %; personas que usan internet, 80,1 %; teléfono inteligente, 59,3 %) y paneles de evolución, desigualdad, territorio y contexto regional, expandibles.
 
-![Anexo G2. Vista Brechas](figuras/anexo_g/brechas.png)
+![Anexo G2. Vista Detalles](figuras/anexo_g/detalles.png)
 
-> **Figura G3.** *Vista Correlaciones.* Explorador de correlación de Pearson y Spearman entre pares de variables (PIB per cápita frente a uso de internet: *r* = 0,927; *n* = 25).
+> **Figura G3.** *Vista Brechas.* Comparación urbano-rural de los seis indicadores TIC principales, con pestañas para quintil de ingreso, etnia, sexo y educación.
 
-![Anexo G3. Vista Correlaciones](figuras/anexo_g/correlaciones.png)
+![Anexo G3. Vista Brechas](figuras/anexo_g/brechas.png)
 
-> **Figura G4.** *Vista Tendencias.* Cruce de series: pobreza frente a internet, empleo adecuado frente a internet y pobreza por área (2007–2025).
+> **Figura G4.** *Vista Correlaciones.* Explorador de correlación de Pearson y Spearman entre pares de variables (PIB per cápita frente a uso de internet: *r* = 0,927; *n* = 25).
 
-![Anexo G4. Vista Tendencias](figuras/anexo_g/tendencias.png)
+![Anexo G4. Vista Correlaciones](figuras/anexo_g/correlaciones.png)
 
-> **Figura G5.** *Vista Provincias.* Mapa coroplético del acceso a internet en el hogar por provincia (2025), *ranking* de las 24 provincias, KPI de mayor y menor acceso y brecha territorial, y tabla de detalle urbano-rural.
+> **Figura G5.** *Vista Tendencias.* Cruce de series: teléfono inteligente por área, pobreza frente a internet, empleo adecuado frente a internet y pobreza por área (2007–2025).
 
-![Anexo G5. Vista Provincias](figuras/anexo_g/provincias.png)
+![Anexo G5. Vista Tendencias](figuras/anexo_g/tendencias.png)
 
-> **Figura G6.** *Vista Proyecciones.* Proyección al 2030 con banda de escenarios, validación por *backtesting* (MAE y MAPE), cierre de la brecha urbano-rural, modelo explicativo de regresión múltiple (R² = 0,862) y contraste externo con el *World Economic Outlook* del FMI y las metas 2030 de la UIT y la ONU.
+> **Figura G6.** *Vista Provincias.* Mapa coroplético del acceso a internet en el hogar por provincia (2025), *ranking* de las 24 provincias, indicadores de mayor y menor acceso y brecha territorial (30,93 pp) y tabla de detalle urbano-rural.
 
-![Anexo G6. Vista Proyecciones](figuras/anexo_g/proyecciones.png)
+![Anexo G6. Vista Provincias](figuras/anexo_g/provincias.png)
 
-> **Figura G7.** *Vista Modelo IA.* Modelo predictivo del acceso a internet del hogar (regresión logística y bosque aleatorio): métricas de desempeño, determinantes e importancias, matrices de confusión, evolución de los determinantes 2022–2025 y mapa de los perfiles territoriales obtenidos con K-means.
+> **Figura G7.** *Vista Proyecciones.* Proyección al 2030 con banda de confianza, comparación de modelos por *backtesting* (MAE y MAPE), cierre de la brecha urbano-rural, modelo explicativo (R² = 0,862), contraste externo con el *World Economic Outlook* del FMI y metas 2030 de la UIT y la ONU.
 
-![Anexo G7. Vista Modelo IA](figuras/anexo_g/modelo_ia.png)
+![Anexo G7. Vista Proyecciones](figuras/anexo_g/proyecciones.png)
 
-*Simulador de hogar (vista Modelo IA).* El simulador devuelve, para un hogar hipotético, la probabilidad de acceso a internet según la regresión logística de la ola 2025 y la compara con la línea base nacional (71,4 %). Se alimenta de las rutas GET /api/ml/simulador/config y POST /api/ml/simular, recorta las entradas numéricas al rango observado, ofrece perfiles predefinidos que omiten las provincias inestables y declara en la interfaz que el resultado es asociativo y no causal (§3.8.1). Se incorporó con posterioridad a las capturas y por ello no figura en este anexo.
+> **Figura G8.** *Vista Modelo IA.* Modelo predictivo del acceso a internet del hogar (regresión logística y bosque aleatorio): simulador, métricas (AUC = 0,795 y 0,798), determinantes e importancias, matrices de confusión, evolución 2022–2025 y perfiles territoriales de K-means.
+
+![Anexo G8. Vista Modelo IA](figuras/anexo_g/modelo_ia.png)
+
+> **Figura G9.** *Vista Simulador de hogar (vista Modelo IA).* Perfil predefinido «Hogar rural amazónico, jefe con educación básica», con la probabilidad estimada de tener internet (62 %) frente al promedio nacional de la ola 2025 (71 %); el resultado es asociativo y no causal (§3.8.1).
+
+![Anexo G9. Vista Simulador de hogar (vista Modelo IA)](figuras/anexo_g/simulador.png)
+
+*Simulador de hogar.* El simulador devuelve, para un hogar hipotético, la probabilidad de acceso a internet según la regresión logística de la ola 2025 y la compara con la línea base nacional (71,4 %). Se alimenta de las rutas GET /api/ml/simulador/config y POST /api/ml/simular, recorta las entradas numéricas al rango observado, ofrece perfiles predefinidos que omiten las provincias inestables y declara en la interfaz que el resultado es asociativo y no causal (§3.8.1). La Figura G9 muestra uno de esos perfiles.
+
 
 *Nota.* Elaboración propia. Capturas del sistema en ejecución; reproducibles con las instrucciones del archivo de lectura del repositorio.
 

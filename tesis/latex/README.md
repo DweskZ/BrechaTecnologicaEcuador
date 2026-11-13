@@ -51,7 +51,7 @@ El PDF resultante es `main.pdf`.
 - [x] Andamiaje (`main.tex`), preámbulo, portada, índices.
 - [x] `referencias.bib` — 75 referencias (las mismas de `../06-referencias.md`).
 - [x] Preliminares, capítulos 01–09 y bibliografía enlazados en `main.tex`.
-- [x] Compilación completa (153 páginas, sin citas ni referencias indefinidas) verificada con TinyTeX el 13 de noviembre de 2026. Regenerar con `python3 regenerar_capitulos.py` (requiere pandoc en la ruta de `convert-md-to-tex.py`); `preambulo/preliminares.md` se obtiene de `../00-portada-preliminares.md` y se convierte con la misma función.
+- [x] Compilación completa (151 páginas, sin citas ni referencias indefinidas) verificada con TinyTeX el 13 de noviembre de 2026. Regenerar con `python3 regenerar_capitulos.py` (requiere pandoc en la ruta de `convert-md-to-tex.py`); `preambulo/preliminares.md` se obtiene de `../00-portada-preliminares.md` y se convierte con la misma función.
 - Si `biber` falla con `extracting arm64 binary with lipo failed`, extraer el binario (`lipo <TinyTeX>/bin/universal-darwin/biber -thin arm64 -output biber-arm64`) y ejecutarlo directamente.
 
 ## Notas
