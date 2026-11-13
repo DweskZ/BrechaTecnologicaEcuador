@@ -40,7 +40,7 @@ hogar (`ingpc`), calculados por año. Con esta construcción, el acceso en jul-2
 es Q1 50,8 % y Q5 84,3 %, igual que las cifras publicadas por el INEC.
 
 Uso:
-    .venv/bin/python data/scripts/descomposicion_fairlie.py [--rep 500]
+    .venv/bin/python data/scripts/descomposicion_fairlie.py [--rep 1000]
 """
 
 from __future__ import annotations
@@ -63,7 +63,7 @@ SEED = 20260515
 ANIOS = [2022, 2023, 2024, 2025]
 NPERM_PUNTO = 1000   # permutaciones del orden en la estimación puntual
 NPERM_BOOT = 40      # permutaciones por réplica bootstrap
-B_DEFECTO = 500      # réplicas bootstrap
+B_DEFECTO = 1000     # réplicas bootstrap (las usadas en los resultados de la tesis)
 COMPARACIONES = ["urbano_rural", "q5_q1"]
 # Coeficientes de la especificación principal. Urbano-rural: logit agrupado con
 # indicador de grupo (opción por defecto de `fairlie`). Q5-Q1: logit agrupado SIN
