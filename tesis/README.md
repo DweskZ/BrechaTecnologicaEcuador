@@ -23,12 +23,12 @@ integra en el Cap. IV y sus limitaciones pasan al Cap. V—.
 | `01-capitulo1-introduccion-problema.md` | Cap. I — Introducción y planteamiento del problema (objetivos e hipótesis **definidos**) | 🟢 Completo |
 | `02-capitulo2-marco-teorico.md` | Cap. II — Marco teórico / estado del arte | 🟢 Redactado con literatura verificada (incluye literatura IEEE en §2.2) |
 | `03-capitulo3-propuesta.md` | Cap. III — Propuesta: diseño metodológico (§3.1–§3.7) y sistema de analítica (§3.8–§3.12) | 🟢 Completo, con el diagrama de arquitectura (§3.10, Figura 1) |
-| `04-capitulo4-resultados.md` | Cap. IV — Resultados y discusión (§4.5 ML, §4.6 clustering, §4.9 discusión) | 🟢 Completo con datos reales |
+| `04-capitulo4-resultados.md` | Cap. IV — Resultados y discusión (§4.5 ML, §4.6 clustering, §4.9 discusión) | 🟢 Completo con datos reales; tablas 1–21 y figuras 1–10; dos pares de hipótesis (Hi1/H01 y Hi2/H02) |
 | `05-capitulo5-conclusiones.md` | Cap. V — Conclusiones, limitaciones, recomendaciones y líneas futuras | 🟢 Redactado |
 | `06-referencias.md` | Referencias con estructura APA 7 | 🟢 Referencias verificadas contra sus fuentes |
-| `07-anexos.md` | Anexos | 🟢 Anexo F con datos; Anexo G con 7 capturas |
+| `07-anexos.md` | Anexos | 🟢 Anexos A–H con contenido (diccionario, reproducibilidad, limpieza, métodos, arquitectura, ranking provincial, capturas y asequibilidad de IA) |
 | **`TESIS-COMPLETA.md`** | **Documento consolidado extenso** (todos los capítulos en orden) | 🟢 Generado con `consolidar.py` |
-| **`TESIS-APA7-70.md`** | **Versión de entrega APA 7 con tope de 70 páginas** | 🟢 70 páginas |
+| **`TESIS-APA7-70.md`** | **Versión de entrega APA 7 con tope de 70 páginas** | 🟢 Cuerpo (capítulos I a V) de 67 páginas; 110 con preliminares, referencias y anexos A–H (nov-2026) |
 
 Leyenda: 🟢 listo para refinar · 🟡 estructura puesta, falta contenido/datos · 🔴 por hacer.
 
@@ -87,8 +87,8 @@ python tesis/consolidar.py
 El resultado de la última revisión y los pendientes se documentan en `REVISION-RIGUROSA.md` y
 `CAMBIOS-PARA-TUTOR.md`.
 
-> **Estado general (nov-2026):** documento redactado de extremo a extremo con datos reales y
-> referencias verificadas, reorganizado en cinco capítulos, con un módulo de aprendizaje
+> **Estado general (13-nov-2026, tercera revisión):** documento redactado de extremo a extremo con datos reales y
+> referencias verificadas, reorganizado en cinco capítulos, con dos pares de hipótesis (Hi1/H01 agregada y Hi2/H02 de hogares), tablas 1–21 y anexos A–H con contenido, con un módulo de aprendizaje
 > automático (§4.5 modelo de acceso a nivel de hogar, §4.6 tipología territorial por K-means) y
 > contraste externo de las proyecciones (§4.4.5, FMI y metas UIT). El diagrama de arquitectura de
 > §3.10 (Figura 1) ya está incorporado. Pendientes: los datos administrativos que solo puede

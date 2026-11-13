@@ -39,15 +39,13 @@ AUTHORS = [
  (r"CEPAL", {"2018": "cepal2018", "2025a": "cepal2025a", "2025b": "cepal2025", "2025": "cepal2025"}),
  (r"Banco\s+Mundial", {"2024": "bancomundial2024", "2026": "bancomundial2026wdi"}),
  (r"MINTEL", {"2022": "mintel2022", "2025": "mintel2025"}),
- (r"ITU\s+(?:\\&|&)\s+Office[^,)]*", {"2022": "itu2022"}),
+ (r"(?:ITU|International\s+Telecommunication\s+Union)\s+(?:\\&|&)\s+Office[^,)]*", {"2022": "itu2022"}),
  (r"Fondo\s+Monetario\s+Internacional", {"2026": "fmi2026"}),
  (r"FMI", {"2026": "fmi2026"}),
- (r"UIT", {"2022": "itu2022", "2023": "itu2023", "2025": "itu2025"}),
- (r"ITU", {"2022": "itu2022", "2023": "itu2023", "2025": "itu2025"}),
+ (r"UIT", {"2022": "itu2022", "2025": "itu2025"}),
+ (r"ITU", {"2022": "itu2022", "2025": "itu2025"}),
  (r"OpenAI", {"2026": "openai2026"}),
  (r"Broadband\s+Commission(?:\s+for\s+Sustainable\s+Development)?", {"2018": "broadband2018"}),
- (r"Universidad\s+Laica[^,)]*", {r"s\.\s?f\.": "uleam_sf"}),
- (r"ULEAM", {r"s\.\s?f\.": "uleam_sf"}),
  (rf"Cervantes\s+Díaz{A}Morales\s+Caluña", {"2026": "cervantes2026"}),
  (r"Katz", {"2024": "katz2024"}),
  (r"Estacio\s+Corozo", {"2026": "estacio2026"}),
@@ -63,17 +61,21 @@ AUTHORS = [
  (r"Fairlie", {"2005": "fairlie2005", "2004": "fairlie2004"}),
  (r"Blinder", {"1973": "blinder1973"}),
  (r"Oaxaca", {"1973": "oaxaca1973"}),
- (r"Chamsukhee", {"2020": "chamsukhee2020"}),
  (r"Núñez-Bernal", {"2022": "nunez2022"}),
  (rf"De\s+La\s+Hoz-Rosales", {"2019": "delahoz2019"}),
  (r"Nalawade\s+y\s+Pawar|Nalawade(?:\s+(?:\\&|&)\s+Pawar)?", {"2015": "nalawade2015"}),
  (rf"Krizanovic\s+Cik", {"2016": "krizanovic2016"}),
  (r"Liborio", {"2020": "liborio2020"}),
  (r"Ferreira", {"2023": "ferreira2023"}),
- (r"Li", {"2013": "li2013"}),
- (r"Saputra", {"2016": "saputra2016"}),
- (r"Hani'Ah", {"2021": "haniah2021"}),
  (r"Chiaraviglio", {"2016": "chiaraviglio2016", "2017": "chiaraviglio2017"}),
+ (rf"Sunkel{A}Ullmann", {"2019": "sunkel2019"}),
+ (r"Humpiri\s+Mamani", {"2023": "humpiri2023"}),
+ (rf"Martínez-Domínguez{A}Mora-Rivera", {"2020": "martinez2020"}),
+ (rf"(?:van\s+)?Deursen{A}Helsper", {"2015": "vandeursen2015"}),
+ (r"Schober", {"2018": "schober2018"}),
+ (r"Rogers", {"2003": "rogers2003"}),
+ (r"Constitución\s+de\s+la\s+República\s+del\s+Ecuador", {"2008": "constitucion2008"}),
+ (r"Ley\s+Orgánica\s+de\s+Telecomunicaciones", {"2015": "leytelecom2015"}),
  (r"Sánchez\s+Pazmiño", {"2026": "sanchezpazmino2026"}),
 ]
 
@@ -82,10 +84,11 @@ MULTIYEAR = [                        # parentético "Autor, 2018, 2025"
  (rf"{CEPAL},?\s*2018,\s*2025b?", "⟦cepal2018⟧⟦cepal2025⟧"),
 ]
 NARR_MULTIYEAR = [                   # narrativo "Autor (2018, 2025)"
+ (r"Chiaraviglio\s+et\s+al\.[\s~]*\(2016,\s*2017\)", r"\\textcite{chiaraviglio2016,chiaraviglio2017}"),
  (rf"{CEPAL}\s*\(2018,\s*2025b?\)", r"\\textcite{cepal2018,cepal2025}"),
 ]
 
-MATH = {"β": r"\ensuremath{\beta}", "α": r"\ensuremath{\alpha}", "χ": r"\ensuremath{\chi}",
+MATH = {"β": r"\ensuremath{\beta}", "α": r"\ensuremath{\alpha}", "χ": r"\ensuremath{\chi}", "ρ": r"\ensuremath{\rho}",
         "≈": r"\ensuremath{\approx}", "≤": r"\ensuremath{\le}", "≥": r"\ensuremath{\ge}",
         "±": r"\ensuremath{\pm}", "×": r"\ensuremath{\times}", "−": "-", "·": r"\ensuremath{\cdot}",
         "₀": r"\textsubscript{0}", "₁": r"\textsubscript{1}", "₂": r"\textsubscript{2}",
@@ -101,7 +104,7 @@ def convert(md, out):
 
     # Reemplazo de caracteres consciente del verbatim: dentro de un bloque
     # verbatim los comandos LaTeX no se ejecutan, así que todo va a ASCII.
-    VB = {"·": "*", "β": "b", "α": "a", "χ": "x", "≈": "~", "≤": "<=", "≥": ">=",
+    VB = {"·": "*", "β": "b", "α": "a", "χ": "x", "ρ": "rho", "≈": "~", "≤": "<=", "≥": ">=",
           "±": "+-", "×": "x", "−": "-", "₀": "0", "₁": "1", "₂": "2", "₃": "3",
           "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9"}
     def _sym(c, vb):
@@ -147,6 +150,12 @@ def convert(md, out):
         tex = re.sub(r"\bINEC,\s*%s" % yr, "⟦%s⟧" % key, tex)
     tex = re.sub(r"\bINEC\s*\(2025\)", lambda m: r"\textcite{%s}" % inec_key(tex[max(0, m.start()-70):m.start()]), tex)
     tex = re.sub(r"\bINEC,\s*2025", lambda m: "⟦%s⟧" % inec_key(tex[max(0, m.start()-70):m.start()]), tex)
+
+    # primera mención APA con sigla entre corchetes: "Nombre completo [SIGLA], año"
+    MINTEL_FULL = r"Ministerio\s+de\s+Telecomunicaciones\s+y\s+de\s+la\s+Sociedad\s+de\s+la\s+Información\s+\{\[\}MINTEL\{\]\}"
+    tex = re.sub(r"\(\s*" + MINTEL_FULL + r",\s*2025;\s*(§[\d.]+)\s*\)", r"\\parencite[\1]{mintel2025}", tex)
+    tex = re.sub(MINTEL_FULL + r",\s*2025", "MINTEL, 2025", tex)
+    tex = re.sub(r"International\s+Telecommunication\s+Union\s+\{\[\}ITU\{\]\},\s*2025", "ITU, 2025", tex)
 
     for pat, repl in MULTIYEAR + NARR_MULTIYEAR:
         tex = re.sub(pat, repl, tex)

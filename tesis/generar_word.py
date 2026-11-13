@@ -160,7 +160,7 @@ def heading(text, level, page_break=False):
     p.paragraph_format.space_before = Pt(0 if APA70 else (6 if MINIMO else (10 if COMPACTO else (18 if level == 1 else 12))))
     p.paragraph_format.space_after = Pt(0 if APA70 else (2 if MINIMO else (3 if COMPACTO else 6)))
     p.paragraph_format.keep_with_next = True
-    if APA70 and level == 1 and (text in ("Resumen", "Referencias") or is_body_title):
+    if APA70 and level == 1 and (text in ("Resumen", "Abstract", "Lista de abreviaturas y siglas", "Referencias", "Anexos") or is_body_title):
         p.paragraph_format.page_break_before = True
     elif (level == 1 or page_break) and not APA70:
         p.paragraph_format.page_break_before = should_page_break or page_break
@@ -234,7 +234,7 @@ def add_table(rows):
             cell.text = ""
             p = cell.paragraphs[0]
             p.paragraph_format.line_spacing = 1.0 if APA70 else 1.0
-            if APA70 and TABLE_COUNT in (2, 3, 8, 10, 12):
+            if APA70 and TABLE_COUNT in (4, 5, 8, 9, 10, 11, 14):
                 p.paragraph_format.keep_with_next = True
             if i == 0:
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -399,7 +399,7 @@ def render_file(path, is_portada=False, is_referencias=False):
             # captions de tablas/figuras en cursiva centrado
             if texto.startswith("**Tabla") or texto.startswith("**Figura") or texto.startswith("Tabla") or texto.startswith("Figura"):
                 if APA70:
-                    match = re.match(r"\*\*(Tabla|Figura)\s+(\d+)\.\*\*\s+\*(.*?)\*(.*)", texto)
+                    match = re.match(r"\*\*(Tabla|Figura)\s+([A-Z]?\d+)\.\*\*\s+\*(.*?)\*(.*)", texto)
                     if match:
                         kind, number, title, trailing = match.groups()
                         number_par = doc.add_paragraph()

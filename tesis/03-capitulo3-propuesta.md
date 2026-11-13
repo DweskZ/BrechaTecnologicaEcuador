@@ -1,532 +1,281 @@
 # Capítulo III — Propuesta
 
-La propuesta de este trabajo de titulación tiene dos componentes que no pueden separarse. El
-primero es el **diseño metodológico** con el que se produce la evidencia: enfoque, tipo y alcance,
-diseño, población y muestra, operacionalización de variables y técnicas de recolección y análisis
-(§3.1–§3.7). El segundo es el **artefacto tecnológico** que materializa ese diseño y lo hace
-reproducible: un sistema de analítica formado por una API y un tablero, del que se describen su
-propósito (§3.8), sus recursos (§3.9), su arquitectura (§3.10), sus etapas de desarrollo (§3.11) y
-su validación funcional (§3.12). Esa doble estructura responde a la modalidad de proyecto
-integrador, en la que la investigación no termina en el análisis estadístico. El artefacto no
-sustituye a las fuentes oficiales ni a los resultados del Capítulo IV; lo que aporta es encadenar
-descarga, limpieza, análisis, predicción y visualización en un solo flujo, de modo que cada cifra
-citada en la tesis pueda rastrearse hasta una fuente, un script, un *endpoint* y una vista.
+La propuesta de este trabajo de titulación tiene dos componentes inseparables. El primero es el **diseño metodológico** con el que se produce la evidencia: enfoque, tipo y alcance, diseño, población y muestra, operacionalización de variables y técnicas de recolección y análisis (§3.1–§3.7). El segundo es el **artefacto tecnológico** que materializa ese diseño: un sistema de analítica formado por una API y un tablero, del que se describen el propósito y los requisitos (§3.8), los recursos y las decisiones tecnológicas (§3.9), la arquitectura (§3.10), el desarrollo (§3.11) y la validación (§3.12). Así lo exige la modalidad de proyecto integrador.
+
+El artefacto no sustituye a las fuentes oficiales ni al Capítulo IV: encadena descarga, limpieza, análisis, predicción y visualización, de modo que cada cifra pueda rastrearse hasta su fuente, el servicio de la API que la produce y la vista que la muestra (Anexo E).
 
 ## 3.1 Enfoque y tipo de investigación
 
-El enfoque es cuantitativo. El estudio mide variables numéricas —indicadores socioeconómicos y
-tecnológicos— y analiza sus relaciones con técnicas estadísticas, siguiendo el marco teórico del
-Capítulo II (§2.2.3), que fundamenta cada una de ellas. Se descartó un enfoque cualitativo o mixto
-porque las cuatro preguntas directrices (§1.2) —evolución, estado actual, relación estadística y
-proyección— piden medir magnitudes, direcciones y significancia, no interpretar percepciones ni
-discursos.
+El enfoque es cuantitativo. El estudio mide variables numéricas —indicadores socioeconómicos y tecnológicos— y analiza sus relaciones con técnicas estadísticas, siguiendo el marco teórico del Capítulo II (§2.2.3), que fundamenta cada una de ellas. Se descartó un enfoque cualitativo o mixto porque las cuatro preguntas directrices (§1.2) —evolución, estado actual, relación estadística y proyección— piden medir magnitudes, direcciones y significancia, no interpretar percepciones ni discursos.
 
 ## 3.2 Tipo y alcance
 
-El alcance es descriptivo, correlacional, explicativo y prospectivo a la vez, porque cada objetivo
-específico exige un nivel distinto de análisis. El componente descriptivo caracteriza la evolución
-y el estado de la brecha digital y atiende al OE1 (pasado) y a parte del OE2 (presente); el
-correlacional mide la asociación entre los factores socioeconómicos y el acceso a las TIC y, junto
-con el explicativo —el modelo de regresión múltiple—, responde al OE3; el prospectivo, basado en
-las proyecciones, corresponde al OE4.
+El alcance es descriptivo, correlacional, explicativo y prospectivo, porque cada objetivo específico exige un nivel distinto de análisis. El componente descriptivo caracteriza la evolución y el estado de la brecha digital y atiende al OE1 (pasado) y a parte del OE2 (presente). El correlacional mide la asociación entre los factores socioeconómicos y el acceso a las TIC y, junto con el explicativo —el modelo de regresión múltiple—, responde al OE3. El prospectivo, basado en las proyecciones, corresponde al OE4.
 
 ## 3.3 Diseño
 
-El diseño es no experimental y longitudinal. No experimental porque no se manipula ninguna
-variable: se observan datos secundarios ya producidos por las fuentes oficiales. Longitudinal
-porque trabaja con series temporales —Banco Mundial 2000–2025, INEC TIC 2014–2025 e INEC de
-empleo y pobreza 2007–2025— a las que se añade un corte transversal con las desagregaciones del
-año más reciente, 2025. Esa combinación no es redundante, sino que reparte el trabajo entre los
-objetivos: la serie longitudinal permite caracterizar tendencias y proyectar (OE1 y OE4), mientras
-que el corte transversal más reciente permite desagregar la brecha con el mayor detalle disponible
-—quintil, sexo, etnia y provincia— en un único momento comparable (OE2). A ello se suma un
-**componente de nivel micro**: los microdatos de hogar de las cuatro olas del módulo ENEMDU-TIC
-(2022–2025), con los que se modela la probabilidad de acceso a internet de cada hogar (§3.6.3,
-OE3) y se replica el modelo ola por ola para comprobar si sus determinantes se mantienen estables
-en el tiempo.
+El diseño es no experimental, con series de tiempo anuales y cortes transversales repetidos (no panel). Es no experimental porque no se manipula ninguna variable: se observan datos secundarios producidos por fuentes oficiales.
+
+Las series de tiempo reúnen indicadores anuales nacionales del Banco Mundial y del INEC, cuya cobertura efectiva se resume en la Tabla B1 del Anexo B; permiten caracterizar tendencias y proyectar (OE1 y OE4). El corte transversal de julio de 2025 desagrega la brecha por área, quintil, sexo, etnia y provincia con el mayor detalle disponible en un único momento comparable (OE2).
+
+A ello se suma un **componente de nivel micro**: los microdatos de hogar de las cuatro olas del módulo ENEMDU-TIC (julio de 2022 a 2025). Cada ola es un corte transversal de hogares distintos; no sigue a los mismos hogares y, por tanto, no constituye un panel. Con ellas se modela la probabilidad de acceso a internet del hogar (§3.6.3, OE3) y se repite el modelo ola por ola para comprobar si sus determinantes se mantienen en el tiempo.
 
 ## 3.4 Población y muestra
 
-La unidad de análisis son los indicadores agregados oficiales del Ecuador. La fuente
-primaria del nivel micro es la Encuesta Nacional de Empleo, Desempleo y Subempleo
-(ENEMDU) del INEC, muestra probabilística de hogares con factores de expansión (`fexp`).
-Al trabajar con tabulados oficiales y microdatos secundarios, no se aplica muestreo propio;
-se asume el diseño muestral del INEC. En particular, el módulo de Tecnologías de la
-Información y la Comunicación (TIC) de la ENEMDU correspondiente a julio de 2025 —fuente del
-corte transversal de diagnóstico y de la desagregación provincial— comprende 8.607 hogares
-encuestados, ponderados mediante el factor de expansión para producir estimaciones
-representativas, por diseño, a nivel nacional y urbano-rural; las estimaciones provinciales de
-esta tesis son una reagregación propia de los microdatos, con submuestras de menor tamaño (de 94
-a 1 276 hogares por provincia en 2025) que se interpretan con cautela (§4.2.5), y cuyos totales de
-peso no se mantienen estables entre olas.
+**Nivel agregado.** La unidad de análisis es el año: cada observación es el valor anual de un indicador nacional. La población objetivo es el Ecuador en los períodos que cubren las series oficiales. No se aplica muestreo, porque se emplean todas las observaciones disponibles de cada serie.
 
-**Diseño muestral de la ENEMDU (heredado, no diseñado por este estudio).** La ENEMDU es una
-encuesta de hogares de tipo probabilístico, estratificado y por conglomerados en dos etapas: en
-la primera etapa se seleccionan las unidades primarias de muestreo (sectores censales, tanto
-urbanos como rurales) dentro de estratos geográficos definidos por dominio de estudio (nacional,
-urbano, rural y las principales ciudades autorrepresentadas); en la segunda etapa se seleccionan
-sistemáticamente las viviendas dentro de cada sector seleccionado. Cada hogar encuestado recibe un
-factor de expansión (`fexp`) —el inverso de su probabilidad de selección, ajustado por no
-respuesta y proyección poblacional— que permite que las estimaciones muestrales representen a la
-población total de hogares del Ecuador. Este estudio no interviene sobre ese diseño: **consume**
-los tabulados ya expandidos por el INEC para las cifras nacionales (Capítulo IV, §4.1–§4.2) y, para
-la desagregación provincial (§4.2.5), reagrega los microdatos de persona/hogar del módulo TIC
-aplicando el propio `fexp` publicado por el INEC —nunca un conteo simple de encuestados—, tal
-como se documenta en el diccionario de variables (Anexo A). Omitir el factor de expansión al
-reagregar microdatos habría subestimado sistemáticamente a las provincias con sectores rurales
-sobre-muestreados por razones de precisión estadística, un error que se detectó y corrigió durante
-la construcción de `data/processed/inec_tic_provincias.csv` (ver nota metodológica del mismo anexo).
+**Nivel micro.** La unidad de análisis es el hogar. La población objetivo son los hogares del Ecuador representados por el módulo de Tecnologías de la Información y la Comunicación (TIC) de la Encuesta Nacional de Empleo, Desempleo y Subempleo (ENEMDU) del INEC, levantado en julio de cada año. No se aplica muestreo propio. Cada hogar trae un factor de expansión publicado por el INEC, que se usa en todas las estimaciones (Anexo A).
 
-**Criterio de estabilidad de las estimaciones provinciales.** Las submuestras provinciales son pequeñas y, en algunos casos, el peso de expansión se concentra en pocos hogares. Para cada provincia y año se calculó la proporción del peso de expansión (`fexp`) provincial que concentra su sector censal más pesado —la unidad primaria de muestreo, identificada por la combinación de los campos `ciudad` y `conglomerado` del microdato— y se definió como **inestable** toda estimación en la que un solo sector supere el 40 % de ese peso, porque entonces el valor ponderado depende de unos pocos hogares y no del conjunto de la submuestra (script `data/scripts/concentracion_peso_provincial.py`, salida `data/processed/concentracion_peso_provincial.csv`). De las 96 estimaciones provincia-año de 2022 a 2025, cuatro superan el umbral (Morona Santiago 2023, 44,9 %; Napo 2024, 60,2 %; Pastaza 2024, 69,7 %; y Pastaza 2025, 61,6 %), y la mayor concentración restante es de 32,6 %, de modo que el umbral separa casos claramente distintos. Las estimaciones inestables se publican con su cifra, pero se excluyen al determinar las provincias extremas y la brecha territorial. El tamaño de la submuestra (*n*) se informa como dato complementario y no se usa como criterio de exclusión.
+La Tabla B2 resume cada ola: hogares del módulo y analizados, suma de los factores de expansión y porcentaje con internet. La ola de julio de 2025, fuente del diagnóstico transversal y de la desagregación provincial, comprende 8 607 hogares. Las cifras nacionales y por área proceden de los tabulados oficiales; las provinciales son una reagregación propia, con submuestras de 94 a 1 276 hogares por provincia en 2025, que se interpretan con cautela (§4.2.5). Los errores estándar y los intervalos de confianza de este estudio no incorporan el diseño muestral complejo de la encuesta.
 
-**Submuestra analítica del modelo de nivel de hogar.** Para el componente de aprendizaje
-automático (§3.6.3) se construyó un dataset consolidado con las cuatro olas del módulo TIC
-(julio de 2022, 2023, 2024 y 2025), uniendo la base de hogares con la de personas mediante una
-clave compuesta de identificación (ciudad-conglomerado-panel-vivienda-hogar) para derivar las
-características del jefe de hogar y la composición del hogar. El resultado son 34 766 hogares
-con información completa (entre 8 525 y 8 860 por ola, más del 99 % de cada muestra), cada uno
-con su factor de expansión. La agregación ponderada del dataset reproduce las cifras oficiales
-del INEC (por ejemplo, 71,4 % de hogares con internet en 2025, frente al 71,3 % del tabulado
-oficial), lo que valida la construcción (script `data/scripts/build_ml_dataset.py`).
+**Criterio de estabilidad de las estimaciones provinciales.** Para cada provincia y año se calculó la proporción del peso de expansión que concentra su sector más pesado, identificado por la combinación de ciudad y conglomerado. Se consideró **inestable** toda estimación en la que un solo sector supera el 40 % de ese peso, porque entonces el valor depende de pocos hogares y no del conjunto de la submuestra.
+
+De las 96 estimaciones provincia-año de 2022 a 2025, cuatro superan el umbral: Morona Santiago 2023 (44,9 %), Napo 2024 (60,2 %), Pastaza 2024 (69,7 %) y Pastaza 2025 (61,6 %); la mayor concentración restante es de 32,6 %. Las estimaciones inestables se publican con su cifra, pero se excluyen al determinar las provincias extremas y la brecha territorial. El tamaño de la submuestra se informa como dato complementario, no como criterio de exclusión.
+
+**Submuestra analítica del modelo de hogar.** La base de hogares de las cuatro olas se unió con la de personas mediante una clave compuesta (ciudad, conglomerado, panel, vivienda y hogar) para derivar las características del jefe y la composición del hogar. El resultado son 34 766 hogares con información completa, entre 8 525 y 8 860 por ola (entre 98,9 % y 99,2 % de cada muestra). La agregación ponderada reproduce las cifras oficiales (71,4 % de hogares con internet en 2025, frente al 71,3 % del tabulado), lo que valida la construcción.
 
 ## 3.5 Operacionalización de variables
 
-> Resumen; el detalle completo está en `data/metadata/diccionario_variables.md`.
+La Tabla 1 define las variables del estudio. El diccionario completo, con los 37 predictores del modelo de hogar, está en el Anexo A.
 
-| Variable | Tipo | Indicador | Unidad | Fuente |
-|---|---|---|---|---|
-| Acceso a internet (hogares) | Dependiente | Hogares con internet | % | INEC ENEMDU-TIC |
-| Uso de internet (personas) | Dependiente | Personas que usan internet | % | INEC ENEMDU-TIC |
-| Analfabetismo digital | Dependiente | % personas 15–49 sin celular/PC/internet | % | INEC ENEMDU-TIC |
-| Uso de internet (país) | Dependiente | IT.NET.USER.ZS | % población | Banco Mundial (ITU) |
-| Pobreza por ingresos | Independiente | Incidencia de pobreza | % | INEC ENEMDU |
-| PIB per cápita | Independiente | NY.GDP.PCAP.CD | USD corrientes | Banco Mundial |
-| Gasto en educación | Independiente | SE.XPD.TOTL.GD.ZS | % PIB | Banco Mundial (UNESCO) |
-| Empleo / desempleo | Independiente | tasas ENEMDU | % | INEC ENEMDU |
-| Acceso a internet del hogar (micro) | Dependiente (modelo ML) | `vi20` = 1 | Binaria (0/1) | INEC ENEMDU-TIC (microdato) |
-| Características del hogar y su jefe | Independientes (modelo ML) | área, provincia, tenencia de vivienda, tamaño y composición del hogar; sexo, edad, instrucción, ocupación, seguridad social e ingreso per cápita del jefe | Mixtas | INEC ENEMDU-TIC (microdato) |
+> **Tabla 1.** *Operacionalización de variables.*
+
+| Variable | Dimensión | Indicador | Unidad | Fuente | Cobertura |
+|---|---|---|---|---|---|
+| Uso de internet (país) | Acceso; dependiente | Individuos que usan internet | % población | Banco Mundial (2026) | 2000–2024 |
+| PIB per cápita | Económica | PIB per cápita | USD corrientes | Banco Mundial (2026) | 2000–2024 |
+| Pobreza extrema internacional | Económica | Población bajo 2,15 USD diarios (PPA) | % población | Banco Mundial (2026) | 2000–2025 |
+| Gasto en educación | Educativa | Gasto público en educación | % PIB | Banco Mundial (2026) | 2000, 2009–2024 |
+| Desempleo; urbanización | Contexto | Desempleo total; población urbana | % | Banco Mundial (2026) | 2000–2025; 2000–2024 |
+| Acceso a internet del hogar (serie) | Acceso; dependiente | Hogares con internet | % hogares | INEC (2025b) | 2014–2025, sin 2021 |
+| Uso de TIC de las personas | Uso | Uso de internet, celular, teléfono inteligente; analfabetismo digital | % personas | INEC (2025b) | 2014–2025, sin 2021 |
+| Pobreza por ingresos | Económica | Pobreza y pobreza extrema (línea nacional) | % personas | INEC (2025a) | 2007–2025 |
+| Acceso a internet del hogar (micro) | Dependiente del modelo | Hogar con servicio de internet | Binaria | INEC (2025b), microdato | 2022–2025 |
+| Territorio y vivienda | Predictores | Área, provincia, tenencia propia | Categórica | INEC (2025b), microdato | 2022–2025 |
+| Hogar y jefe | Predictores | Miembros, menores, estudiantes; sexo, edad, instrucción, ocupación y seguro del jefe | Mixta | INEC (2025b), microdato | 2022–2025 |
+| Ingreso del hogar | Predictor | Logaritmo del ingreso per cápita | USD mensuales | INEC (2025b), microdato | 2022–2025 |
+| Ejes de desagregación | Descriptiva | Área, quintil, sexo, etnia, provincia | Categórica | INEC (2025b) | Julio de 2025; provincia 2022–2025 |
+
+*Nota.* Elaboración propia. Los códigos de las variables figuran en el Anexo A.
 
 ## 3.6 Técnicas e instrumentos
 
-El proceso completo —de la fuente oficial a la cifra citada en el Capítulo IV— sigue un
-pipeline de seis etapas, cada una con su propio script y su propio registro de trazabilidad:
-
-```
-1. Descarga        →  2. Extracción   →  3. Limpieza      →  4. Consolidación
-   (API BM /            (ZIP → CSV/       (codificación,      (datasets
-   scraping INEC)         XLSX)            separadores,        analíticos
-                                            tidy data)          data/processed/*.csv)
-
-5. Análisis         →  6. Exposición y visualización
-   (AnalysisService /     (API REST FastAPI  →  dashboard React:
-   ForecastService /      Inicio, Brechas, Correlaciones,
-   MLService)             Tendencias, Provincias, Proyecciones,
-                          Modelo IA)
-```
+El proceso, de la fuente oficial a la cifra citada en el Capítulo IV, sigue seis etapas: descarga, extracción, limpieza, consolidación, análisis, y exposición y visualización. Cada etapa tiene su programa y su registro de trazabilidad; el orden de ejecución figura en la Tabla B3.
 
 ### 3.6.1 Recolección
 
-Todos los datos son secundarios y se obtuvieron mediante scripts automatizados que consumen la
-API REST del Banco Mundial (WDI v2, `data/scripts/download_banco_mundial.py`) y rastrean el portal
-web del INEC (`data/scripts/download_inec_tic.py`, `download_inec_socio_v2.py`), dado que el
-INEC no ofrece una API pública equivalente. En total se descargaron 46 archivos —19 del
-Banco Mundial (9 indicadores en JSON y CSV, más un consolidado), 17 del módulo TIC del
-INEC (2017–2025, con 2021 ausente por el cambio metodológico de la pandemia) y 10 de los
-módulos socioeconómicos (empleo y pobreza)—, de los que se extrajeron cerca de 384 archivos
-individuales tras descomprimir los paquetes ZIP (`data/scripts/extract_zips.py`). Cada
-descarga genera un log en formato JSON (`data/logs/`) con la fecha, la URL exacta, el
-tamaño y el hash MD5 del archivo, lo que permite a cualquier investigador verificar que
-obtuvo exactamente los mismos datos y en qué momento se recolectaron. Detalle completo en
-`data/metadata/PROCESO_RECOLECCION.md`.
+Todos los datos son secundarios y se obtuvieron con programas automatizados: uno consume la API pública del Banco Mundial (*World Development Indicators*, nueve indicadores) y otros rastrean el portal web del INEC, que no ofrece una API equivalente. La descarga inicial reunió 46 archivos: 19 del Banco Mundial, 17 del módulo TIC del INEC (2025b), correspondientes a las publicaciones de 2017 a 2025 (sin 2021, por el cambio metodológico de la pandemia), y 10 de empleo y pobreza. La última extracción de paquetes comprimidos produjo 439 archivos sin errores.
+
+Cada descarga genera un registro JSON con la fecha, la dirección exacta, el tamaño y el *hash* MD5 del archivo, de modo que otro investigador pueda verificar que obtuvo los mismos datos. Los archivos crudos se conservan en el repositorio (cerca de 791 MB). La cobertura efectiva de cada serie, que no siempre coincide con el rango solicitado, se fija en la Tabla B1.
+
+**Fuentes y comparaciones complementarias.** El Capítulo IV usa además estas fuentes secundarias ya publicadas:
+
+- Posición regional (§4.2.7): indicadores del Banco Mundial (2026) de Colombia, Perú, Bolivia, Chile y el promedio de América Latina y el Caribe, e indicadores armonizados de la CEPAL (2025a) de hogares con internet por zona y por quintil.
+- Validación provincial (§4.2.6): tabulado de uso de TIC del Censo 2022 (INEC, 2023).
+- Uso de internet por tipo de servicio (§4.2.8): tabulado del módulo TIC de julio (INEC, 2025b).
+- Contraste de proyecciones (§4.4.5): *World Economic Outlook* del FMI (2026) y metas de conectividad 2030 de la UIT y la ONU (International Telecommunication Union & Office of the Secretary-General's Envoy on Technology, 2022).
+- Inteligencia artificial y asequibilidad (§4.7 y Anexo H): Microsoft AI Economy Institute (2026), Soto et al. (2025), el precio de un plan de suscripción (OpenAI, 2026) y la meta de asequibilidad de Broadband Commission for Sustainable Development (2018).
 
 ### 3.6.2 Procesamiento y limpieza
 
-Los archivos crudos presentaron problemas típicos de fuentes administrativas heterogéneas:
-codificación mixta (`latin-1`/`cp1252` en lugar de UTF-8), separador de campos con punto y
-coma en vez de coma, separador decimal con coma en vez de punto, encabezados repartidos en
-2–3 filas en lugar de una fila estándar, y formato ancho (una columna por categoría) en
-lugar de formato largo. Se resolvieron con scripts dedicados (`clean_all.py` para Banco
-Mundial, TIC y empleo; `clean_pobreza_v2.py` para el Excel de pobreza, de estructura más
-compleja) que homologan la codificación, detectan el separador correcto, reconstruyen un
-encabezado único y reestructuran los tabulados a formato largo (*tidy data*; Wickham, 2014),
-en el que cada fila es una observación, cada columna una variable y cada celda un valor. Por
-ejemplo, un tabulado del INEC en formato ancho como:
+Los archivos crudos presentaron problemas propios de fuentes administrativas heterogéneas: codificación distinta de UTF-8, punto y coma como separador de campos, coma decimal, encabezados repartidos en varias filas y formato ancho. Programas de limpieza dedicados —uno general y otro para el Excel de pobreza— homologan la codificación, detectan el separador, reconstruyen un encabezado único y reestructuran los tabulados a formato largo (*tidy data*; Wickham, 2014), en el que cada fila es una observación, cada columna una variable y cada celda un valor (ejemplo en la Tabla C1 del Anexo C).
 
-```
-Encuesta | Periodo | Indicador            | Total | Urbana | Rural
-ENEMDU   | jul-25  | Hogares con internet | 71,3  | 76,6   | 58,7
-```
-
-se transforma en el formato largo utilizado por el sistema:
-
-```
-indicador,anio,area,valor,fuente
-Hogares con acceso a internet (%),2025,Total,71.3,INEC-ENEMDU-TIC
-Hogares con acceso a internet (%),2025,Urbana,76.6,INEC-ENEMDU-TIC
-Hogares con acceso a internet (%),2025,Rural,58.7,INEC-ENEMDU-TIC
-```
-
-El resultado son cinco datasets analíticos consolidados en `data/processed/` —indicadores
-del Banco Mundial, series y porcentajes TIC del INEC, tasas de empleo y pobreza—, que suman
-8.400 registros sin valores nulos, validados contrastando una muestra de cifras (PIB, uso de
-internet, desempleo, pobreza) contra las publicaciones oficiales correspondientes. Detalle
-completo en `data/metadata/PROCESO_LIMPIEZA.md`.
+El resultado son cinco conjuntos analíticos —Banco Mundial, series y porcentajes TIC, empleo y pobreza— que suman 8 400 registros sin valores nulos, validados contra una muestra de cifras oficiales. A ellos se suman los conjuntos de microdatos y de comparación externa de §3.4 y §3.6.1.
 
 ### 3.6.3 Análisis
 
-- **Descriptivo y de tendencias:** tasa de crecimiento anual compuesta,
-  `CAGR = (valor_final / valor_inicial)^(1/n) - 1`, donde *n* es el número de años entre
-  ambos puntos; variación absoluta por período; y regresión lineal
-  simple del valor sobre el tiempo (`scipy.stats.linregress`), de la que se reportan la
-  pendiente (velocidad de cambio anual), el coeficiente de determinación R² y el valor *p*.
-- **Correlacional:** coeficiente de Pearson (asociación lineal) y de Spearman (asociación
-  monótona, robusta a valores atípicos y a relaciones no estrictamente lineales); ambos se
-  calculan por pares de variables y se consolidan en una matriz de correlaciones con su
-  significancia estadística asociada.
-- **Explicativo:** regresión lineal múltiple por mínimos cuadrados ordinarios (OLS,
-  `statsmodels`), con la especificación
-  `Uso de internet (% población) = β₀ + β₁·PIB per cápita + β₂·Pobreza + β₃·Gasto en educación`,
-  estimada sobre los años en que las cuatro series tienen dato simultáneo; se reporta el
-  coeficiente, el error estándar, el valor *p* y el factor de inflación de la varianza (VIF)
-  de cada predictor (§2.2.3), además de la significancia global del modelo (*p* < 0,05). Como las
-  series anuales comparten tendencia, el contraste se acompaña de pruebas de robustez (§4.3.2):
-  el mismo modelo con el año como regresor de tendencia, las correlaciones y el modelo en
-  primeras diferencias entre años consecutivos, el diagnóstico de influencia (distancia de Cook y
-  apalancamiento) y la estimación sin el año 2000 (script
-  `data/scripts/revision_reestimaciones.py`). Cada correlación se calcula sobre los años con dato
-  simultáneo del par de series, por lo que su *n* varía y se informa en la Tabla 7.
-- **Prospectivo:** el método central es el **suavizado exponencial doble de Holt**
-  (`statsmodels.tsa.holtwinters.Holt`, con parámetros estimados minimizando la suma de los cuadrados de los errores de predicción a un paso),
-  porque las series disponibles son anuales, cortas y con tendencia pero sin estacionalidad
-  (§2.2.3). Lo acompañan dos contrastes independientes: la **regresión lineal simple (OLS)**
-  del indicador sobre el tiempo, con intervalos de predicción al 80 % y al 95 % calculados con
-  la fórmula de Draper y Smith (1998) —de los que salen además los escenarios optimista y
-  pesimista—, y un modelo **ARIMA** cuyo orden se elige por criterio de información de Akaike
-  entre los candidatos (1,1,1), (0,1,1), (1,1,0) y (0,2,1). Como esos candidatos tienen órdenes de
-  diferenciación distintos (*d* = 1 y *d* = 2), sus AIC no son estrictamente comparables
-  (Hyndman & Athanasopoulos, 2021); por ello la elección final entre métodos se basa en el MAPE
-  fuera de muestra, y §4.4.1 incluye una prueba de sensibilidad con *d* fijado mediante la prueba
-  KPSS. Holt y ARIMA tratan 2020 y 2022 como años consecutivos (la serie TIC carece de 2021),
-  supuesto cuya sensibilidad también se evalúa en §4.4.1. Una **media móvil de ventana 3** se
-  calcula solo como verificación de cordura del servicio de pronóstico: al no poder extrapolar
-  una tendencia, sirve de referente mínimo y no de contraste metodológico. Los cuatro se
-  validan mediante *backtesting* con retención de los dos últimos años observados: se reentrena
-  cada modelo sin ellos, se proyectan esos años y se comparan contra el valor real mediante el
-  error absoluto medio (MAE) y el error porcentual absoluto medio (MAPE). El método recomendado
-  por serie es el de menor MAPE; sobre él se construyen tres escenarios —tendencial, optimista y
-  pesimista— con un horizonte acotado entre uno y quince años, y para la brecha urbano-rural se
-  estima el año en que la tendencia lineal cruzaría cero. Detalle completo en
-  `data/metadata/METODOLOGIA_PREDICCION.md`.
-- **Predictivo a nivel de hogar (aprendizaje supervisado):** regresión logística con
-  predictores numéricos estandarizados (Hosmer et al., 2013) y bosque aleatorio de 300
-  árboles (Breiman, 2001), entrenados sobre el dataset de microdatos descrito en §3.4 para
-  predecir el acceso a internet del hogar (`vi20`) a partir de características exclusivamente
-  socioeconómicas —se excluye deliberadamente el equipamiento tecnológico para evitar fuga de
-  información—. Partición 75 % entrenamiento / 25 % prueba, estratificada por la variable
-  objetivo y con semilla fija; entrenamiento y evaluación ponderados por el factor de
-  expansión. La regresión logística (`scikit-learn`) está penalizada (L2, C = 1) y no produce
-  errores estándar, por lo que sus coeficientes describen asociaciones y no sirven para contrastar
-  hipótesis; las categorías de referencia son área rural, jefe hombre e instrucción «Ninguno».
-  Se reportan AUC, exactitud, precisión, sensibilidad, especificidad, F1, exactitud balanceada,
-  tasa sin información (exactitud de predecir siempre la clase mayoritaria) y matriz de
-  confusión sobre la partición de prueba; la capacidad discriminativa por ola se resume con
-  la media y el intervalo percentil del AUC en 30 particiones estratificadas, y se verifica en
-  2025 con una validación cruzada de cinco pliegues agrupada por sector (GroupKFold); la
-  calibración se examina por perfiles y por deciles de probabilidad predicha sobre la partición de
-  prueba (puntaje de Brier). Se reportan además los coeficientes estandarizados y *odds ratios*
-  (logística) y las importancias de variables (bosque aleatorio). El modelo se reentrena por
-  ola anual (2022–2025) para examinar la estabilidad temporal de los determinantes.
-- **Tipológico territorial (aprendizaje no supervisado):** agrupamiento K-means
-  (MacQueen, 1967; inicialización k-means++, 10 arranques, semilla fija) de las 24 provincias
-  sobre cuatro rasgos estandarizados de su perfil de brecha digital (acceso total, acceso
-  rural, brecha urbano-rural interna y variación 2022–2025); el número de grupos se
-  selecciona maximizando el coeficiente de silueta (Rousseeuw, 1987) en el rango k = 2–5.
-- **Descomposición no lineal de la brecha (Fairlie, 2005):** extensión de la descomposición de
-  Blinder (1973) y Oaxaca (1973) a resultados binarios, aplicada al acceso a internet del hogar
-  (§4.8). Compara urbano frente a rural y quintil 5 frente a quintil 1 de ingreso per cápita
-  (cortes ponderados por año) en cada ola 2022–2025 y en la muestra agrupada con efectos fijos
-  de año. Se estima un logit ponderado por el factor de expansión con el logaritmo del ingreso
-  per cápita, la instrucción, la edad (y su cuadrado), el sexo, la ocupación y la afiliación a
-  seguro del jefe, el tamaño del hogar, el número de menores, la presencia de estudiantes y la
-  tenencia de la vivienda, sin incluir el área ni la provincia; la parte explicada se calcula con
-  coeficientes agrupados mediante sustitución secuencial de las variables de un grupo por las del
-  otro, emparejando hogares por rango de probabilidad predicha y promediando 1 000 ordenamientos
-  aleatorios de las variables; la parte no explicada es el resto de la brecha. Los intervalos del
-  95 % son percentiles de un *bootstrap* de 1 000 réplicas por conglomerados (sector = ciudad +
-  conglomerado). La sensibilidad se evalúa con otros ordenamientos de grupos, sin las
-  provincias-año inestables y con los coeficientes de cada grupo, y se valida con la
-  descomposición lineal de Oaxaca-Blinder (modelo de probabilidad lineal). Esta descomposición
-  describe asociaciones y no identifica efectos causales.
-- **Validación externa de las estimaciones provinciales (Censo 2022):** las estimaciones
-  provinciales de la ENEMDU-TIC de 2022 se contrastan con el porcentaje de hogares con internet
-  fijo del Censo de Población y Vivienda 2022 (INEC, 2023), calculado como Sí/(Sí + No) en el
-  tabulado «Uso de las Tecnologías de la Información y Comunicación» (sin ponderación adicional,
-  pues es un conteo censal). Se reportan el error absoluto medio (EAM), el sesgo medio y la
-  correlación de Pearson por provincia y, en las estimaciones provincia-año marcadas como
-  inestables (§3.4), se compara el nivel censal con la estimación publicada y con la estimación
-  sin el sector censal dominante. La comparación es una verificación de plausibilidad de nivel y no
-  una validación estricta: difieren la fecha de referencia (el censo se levantó entre noviembre
-  de 2022 y 2023; la ENEMDU-TIC, en julio) y la definición (el censo registra internet fijo en el
-  hogar y la encuesta, acceso a internet del hogar, que puede incluir otras modalidades, de modo
-  que los hogares con acceso solo móvil podrían estar subregistrados en el censo). Script:
-  `data/scripts/validacion_censo_2022.py`.
-- **Contraste externo de proyecciones:** la proyección propia del PIB per cápita se
-  contrasta con el *World Economic Outlook* del FMI (abril de 2026, descargado de su API
-  pública mediante `data/scripts/download_fmi_weo.py`) y las proyecciones de uso y acceso a
-  internet se contrastan con las metas de conectividad universal al 2030 de la UIT y la ONU
-  (umbral del 95 %), distinguiendo entre contraste de plausibilidad (pronóstico contra pronóstico)
-  y valoración normativa (pronóstico contra meta).
+Las técnicas siguen el orden del Capítulo IV; sus hiperparámetros figuran en la Tabla D1 del Anexo D.
+
+#### Descriptivo y de tendencias (§4.1)
+
+Para cada serie se calcula la tasa de crecimiento anual compuesta, CAGR = (*V*final / *V*inicial)^(1/*n*) − 1, donde *n* es el número de años entre ambos puntos, y la variación absoluta por período. La tendencia se estima con una regresión lineal simple del valor sobre el tiempo, de la que se reportan la pendiente anual, el R² y el valor *p*.
+
+#### Diagnóstico de brechas y validación territorial (§4.2)
+
+Los indicadores TIC se desagregan por área, quintil, sexo, instrucción y etnia; la brecha es la diferencia en puntos porcentuales entre dos grupos. Las estimaciones provinciales reagregan los microdatos con el factor de expansión y se evalúan con el criterio de estabilidad de §3.4.
+
+Se contrastan con el porcentaje de hogares con internet fijo del Censo 2022 (INEC, 2023), calculado como Sí/(Sí + No) sin ponderación adicional, por ser un conteo censal. Se reportan el error absoluto medio, el sesgo medio y la correlación de Pearson entre provincias. En las estimaciones inestables se compara además el nivel censal con la estimación sin el sector dominante.
+
+Esa comparación verifica la plausibilidad del nivel y no es una validación estricta. Difieren la fecha de referencia (el censo se levantó entre noviembre de 2022 y 2023; la encuesta, en julio) y la definición (el censo registra internet fijo; la encuesta, acceso del hogar, que puede incluir el acceso solo móvil).
+
+La comparación regional contrasta valores ya publicados, sin reprocesar microdatos de otros países. El uso por tipo de servicio se toma del tabulado oficial, que registra la primera opción declarada.
+
+#### Correlación y regresión múltiple (§4.3)
+
+La asociación entre el uso de internet y cada factor socioeconómico se mide con el coeficiente de Pearson, que capta la asociación lineal, y con el de Spearman, que capta la monótona y es robusto a valores atípicos. Cada correlación usa los años con dato simultáneo del par de series, por lo que su *n* varía y se informa en la Tabla 9.
+
+El modelo explicativo es una regresión lineal múltiple por mínimos cuadrados ordinarios (OLS): uso de internet = β₀ + β₁·PIB per cápita + β₂·pobreza extrema + β₃·gasto en educación, estimada sobre los años con dato simultáneo de las cuatro series. Se reportan el coeficiente, el error estándar, el valor *p* y el factor de inflación de la varianza (VIF) de cada predictor (§2.2.3), y la significancia global.
+
+Como las series anuales comparten tendencia, el contraste se acompaña de pruebas de robustez (§4.3.2). Estas incluyen el modelo con el año como regresor, las correlaciones y el modelo en primeras diferencias, el diagnóstico de influencia (distancia de Cook y apalancamiento) y la estimación sin el año 2000.
+
+**Hipótesis del plano agregado.** Se contrasta Hi1 frente a H01 (§1.5) con un nivel de significancia α = 0,05. Hi1 se valora con las correlaciones y el modelo múltiple de §4.3. H01 se rechaza para un factor cuando su asociación es significativa (*p* < 0,05), lo que respaldaría Hi1 sin demostrar causalidad.
+
+#### Pronóstico y contraste externo (§4.4)
+
+El método central es el suavizado exponencial doble de Holt, apropiado para series anuales, cortas y con tendencia, pero sin estacionalidad (§2.2.3); sus parámetros se estiman minimizando la suma de cuadrados de los errores de predicción a un paso. Lo acompañan dos contrastes. El primero es la regresión lineal simple sobre el tiempo, con intervalos de predicción al 80 % y al 95 % según Draper y Smith (1998), de los que salen los escenarios optimista y pesimista. El segundo es un modelo ARIMA cuyo orden se elige por el criterio de información de Akaike (AIC) entre cuatro candidatos.
+
+Como los candidatos tienen órdenes de diferenciación distintos, sus AIC no son estrictamente comparables (Hyndman & Athanasopoulos, 2021). Por ello la elección entre métodos se basa en el MAPE fuera de muestra, y §4.4.1 incluye una sensibilidad con la diferenciación fijada mediante la prueba KPSS. Holt y ARIMA tratan 2020 y 2022 como años consecutivos, porque la serie TIC carece de 2021; §4.4.1 evalúa ese supuesto. Una media móvil de ventana 3 sirve solo como verificación de cordura y referente mínimo.
+
+Los cuatro métodos se validan con *backtesting*. Se retienen los dos últimos años observados, se reentrena cada modelo sin ellos y se comparan las proyecciones con el valor real mediante el error absoluto medio (MAE) y el error porcentual absoluto medio (MAPE). El método de menor MAPE se recomienda para cada serie y sobre él se construyen tres escenarios —tendencial, optimista y pesimista— con un horizonte de uno a quince años. Para la brecha urbano-rural se estima el año en que la tendencia lineal cruzaría cero.
+
+La proyección del PIB per cápita se contrasta con el *World Economic Outlook* del FMI de abril de 2026. Las de uso y acceso a internet se contrastan con las metas de conectividad universal a 2030 de la UIT y la ONU (umbral del 95 %). Se distingue el contraste de plausibilidad (pronóstico frente a pronóstico) de la valoración normativa (pronóstico frente a meta).
+
+#### Modelos a nivel de hogar (§4.5 y §4.6)
+
+El modelo predictivo estima la probabilidad de que un hogar tenga internet a partir de características exclusivamente socioeconómicas del hogar y de su jefe. Se excluye el equipamiento tecnológico, porque forma parte del mismo constructo que la variable objetivo y produciría fuga de información.
+
+Se comparan una regresión logística penalizada (Hosmer et al., 2013) y un bosque aleatorio (Breiman, 2001), con partición de 75 % para entrenamiento y 25 % para prueba, estratificada, con semilla fija y ponderada por el factor de expansión. La regresión logística no produce errores estándar, de modo que sus coeficientes describen asociaciones y no permiten contrastar hipótesis. Las categorías de referencia son área rural, jefe hombre e instrucción «Ninguno».
+
+Se reportan el AUC, la exactitud, la precisión, la sensibilidad, la especificidad, el F1, la exactitud balanceada, la tasa sin información (exactitud de predecir siempre la clase mayoritaria) y la matriz de confusión. Se informan los coeficientes estandarizados y los *odds ratios*; del bosque, la importancia por reducción media de impureza, que tiende a favorecer a las variables continuas (Strobl et al., 2007), sin calcular la importancia por permutación.
+
+La discriminación por ola se resume con la media y el intervalo percentil del AUC en 30 particiones estratificadas y, en 2025, con una validación cruzada de cinco pliegues agrupada por sector. La calibración se examina por perfiles y por deciles de probabilidad, con el puntaje de Brier. El modelo se reentrena en cada ola (2022–2025) para examinar la estabilidad de los determinantes.
+
+**Hipótesis del plano de los hogares.** Hi2 se valora frente a H02 (§1.5) por el signo y la estabilidad de los coeficientes en las cuatro olas (§4.5) y por los intervalos del 95 % de la descomposición de §4.8. No se aplica una prueba de significancia por coeficiente, porque la regresión logística penalizada no ofrece errores estándar.
+
+**Tipología territorial.** Un agrupamiento K-means (MacQueen, 1967) clasifica las 24 provincias según cuatro rasgos estandarizados: acceso total, acceso rural, brecha urbano-rural interna y variación 2022–2025. El número de grupos, entre 2 y 5, maximiza el coeficiente de silueta (Rousseeuw, 1987).
+
+#### Descomposición no lineal de la brecha (§4.8)
+
+La descomposición de Fairlie (2005) extiende la de Blinder (1973) y Oaxaca (1973) a resultados binarios. Se aplica al acceso a internet del hogar, comparando urbano frente a rural y quintil 5 frente a quintil 1 de ingreso per cápita (cortes ponderados por año). Se estima en cada ola 2022–2025 y en la muestra agrupada con efectos fijos de año.
+
+Se ajusta un logit ponderado con el logaritmo del ingreso per cápita, la instrucción, la edad y su cuadrado, el sexo, la ocupación y el seguro del jefe, el tamaño del hogar, el número de menores, los estudiantes y la tenencia de la vivienda. No se incluyen el área ni la provincia. La parte explicada se calcula con coeficientes agrupados, sustituyendo secuencialmente las variables de un grupo por las del otro. Los hogares se emparejan por rango de probabilidad predicha y se promedian 1 000 ordenamientos aleatorios. La no explicada es el resto de la brecha.
+
+Los intervalos del 95 % son percentiles de un *bootstrap* de 1 000 réplicas por conglomerados (sector = ciudad más conglomerado). La sensibilidad se evalúa con otros ordenamientos de grupos, sin las provincias-año inestables y con los coeficientes de cada grupo, y se valida con la descomposición lineal de Oaxaca-Blinder. Describe asociaciones y no identifica efectos causales.
+
+#### Análisis complementarios (§4.7)
+
+La posición regional en inteligencia artificial compara cifras de fuentes secundarias, ninguna proveniente de encuestas de hogares. La asequibilidad (Anexo H) es un cálculo de escenario: el precio mensual de una suscripción entre el ingreso per cápita mensual medio de cada quintil, con supuestos de 20 y 5 USD.
 
 ### 3.6.4 Herramientas
 
-Todo el análisis se programó en Python 3.12: pandas para la manipulación de datos, scipy para las
-pruebas estadísticas y la regresión simple, statsmodels para OLS, el VIF y Holt, y scikit-learn
-para la regresión logística, el bosque aleatorio y K-means (Pedregosa et al., 2011). Esas
-bibliotecas sostienen los tres servicios de análisis del sistema —`AnalysisService`,
-`ForecastService` y `MLService`—, que se exponen mediante una API REST escrita en FastAPI bajo
-arquitectura limpia (*Clean Architecture*, con capas de dominio, casos de uso y presentación). Un
-tablero interactivo en React consume esa API y presenta los resultados en siete páginas de
-visualización —`Inicio`, `Brechas`, `Correlaciones`, `Tendencias`, `Provincias`, `Proyecciones` y
-`Modelo IA`—, entre ellas mapas coropléticos provinciales trazados sobre los límites
-administrativos de geoBoundaries (Runfola et al., 2020).
+El análisis se programó en Python (3.12 o superior; verificado con la 3.14.6): pandas para los datos, SciPy para las pruebas y la regresión simple, statsmodels para OLS, el VIF, Holt y ARIMA, y scikit-learn para la regresión logística, el bosque aleatorio y K-means (Pedregosa et al., 2011). Esas bibliotecas sostienen tres servicios —análisis, pronóstico y aprendizaje automático— que una API REST en FastAPI expone bajo arquitectura limpia (§3.10).
 
-Que el tablero tenga exactamente esas siete vistas, y no más, es una decisión deliberada de
-alcance. En la colección institucional de Ingeniería en Sistemas de la ULEAM predominan las
-soluciones aplicadas presentadas como trabajos de titulación o proyectos integradores, en las que
-el artefacto cumple una función instrumental y demostrativa frente al problema estudiado, no la
-lógica de expansión funcional de un producto comercial (Universidad Laica "Eloy Alfaro" de Manabí,
-s. f.). Por eso el tablero se limita a las vistas que hacen falta para sostener los cuatro
-objetivos específicos del estudio y su profundización mediante aprendizaje automático (página
-`Modelo IA`). La arquitectura completa se documenta en `data/metadata/ARQUITECTURA.md` y la
-metodología del componente de aprendizaje automático, en `data/metadata/METODOLOGIA_ML.md`.
-
-> Hasta aquí el capítulo ha expuesto el diseño investigativo que sustenta los resultados del
-> Capítulo IV. El producto tecnológico que lo materializa —la API REST y el tablero— y su
-> validación funcional se desarrollan en la segunda parte del capítulo (§3.8–§3.12).
+Un tablero en React consume la API y presenta ocho vistas analíticas y un modo de defensa (§3.8), con mapas coropléticos provinciales sobre los límites de geoBoundaries (Runfola et al., 2020). Se limita a las vistas que sostienen los cuatro objetivos, en línea con el carácter instrumental del artefacto. Las versiones exactas se registran en la Tabla E4 del Anexo E.
 
 ## 3.7 Consideraciones metodológicas y éticas
 
-- Datos oficiales de acceso libre con licencia CC BY 4.0; se respeta la atribución. No se
-  recolectó información directa de personas, por lo que no aplica consentimiento informado
-  ni existen riesgos de identificación individual: todas las cifras utilizadas son
-  agregados estadísticos ya publicados o reagregados a partir de microdatos anonimizados
-  por el propio INEC.
-- Quiebre metodológico ENEMDU 2020–2021 (COVID-19): las comparaciones que involucren ese
-  período se interpretan con cautela; no hay dato TIC 2021.
-- La pobreza del INEC (línea nacional) no es comparable directamente con la del Banco
-  Mundial ($2,15/día PPA); se usan como perspectivas complementarias.
-- El rezago de publicación de 1–2 años en los indicadores macroeconómicos del Banco Mundial
-  implica que, en algunos años recientes, la serie más actualizada disponible es la del
-  INEC; el Capítulo IV señala explícitamente el año de corte de cada cifra para evitar
-  comparaciones entre períodos distintos sin advertencia.
-- La asociación estadística no se interpreta como causalidad (§2.2.3); los hallazgos del
-  Capítulo IV se redactan con expresiones como "se asocia con" o "coincide con".
-- Reproducibilidad: todo el proceso —descarga, limpieza, análisis— es ejecutable de nuevo a
-  partir de los scripts versionados en `data/scripts/` y los logs en `data/logs/`, por lo
-  que las cifras citadas en este documento pueden verificarse de manera independiente.
+Los datos son oficiales y de acceso libre, con licencia CC BY 4.0, y se respeta la atribución. No se recolectó información directa de personas: no aplica consentimiento informado ni existen riesgos de identificación individual, pues las cifras son agregados publicados o reagregados de microdatos anonimizados por el INEC.
+
+El quiebre metodológico de la ENEMDU en 2020–2021 obliga a interpretar con cautela las comparaciones que involucren ese período; no hay dato TIC de 2021. La pobreza por ingresos del INEC (línea nacional) no es comparable con la del Banco Mundial (2,15 USD diarios en PPA), por lo que se usan como perspectivas complementarias.
+
+Por el rezago de publicación del Banco Mundial, el Capítulo IV señala el año de corte de cada cifra. La asociación estadística no se interpreta como causalidad (§2.2.3).
+
+**Reproducibilidad.** La descarga, la limpieza, el análisis y las figuras se ejecutan con programas versionados del repositorio, que conserva también los datos crudos y los registros de descarga, de modo que el procesamiento puede repetirse sin nuevas descargas. No existe un programa maestro: el orden de ejecución se deriva de las dependencias entre entradas y salidas (Tabla B3).
+
+El archivo de requisitos de Python fija solo versiones mínimas y no hay archivo de bloqueo; las versiones instaladas en la verificación se registran en la Tabla E4. Las semillas son fijas: 42 en los modelos de aprendizaje automático y 20260515 en la descomposición de Fairlie. Las API del Banco Mundial, del FMI y de la CEPAL pueden devolver valores revisados, y no se verificó la reproducción con otras versiones de las bibliotecas.
 
 ## 3.8 Descripción de la propuesta
 
-La propuesta es un **sistema de analítica de datos sobre la brecha digital del Ecuador**,
-compuesto por dos aplicaciones que operan de forma integrada: una **interfaz de programación de
-aplicaciones (API) REST** que ejecuta la lógica de análisis y predicción sobre los datos
-oficiales procesados, y un **tablero web interactivo (dashboard)** que consume esa API y presenta
-los resultados en visualizaciones consultables. El sistema atiende el problema de información
-planteado en §1.2: los datos del INEC y del Banco Mundial están dispersos en fuentes y formatos
-heterogéneos que impiden correlacionarlos directamente. El sistema reúne esas fuentes en un solo
-lugar, donde las series históricas, las desagregaciones sociales y territoriales, las
-correlaciones socioeconómicas y las proyecciones se calculan sobre un mismo conjunto de datos
-validado y conservan la referencia a su origen.
+La propuesta es un **sistema de analítica de datos sobre la brecha digital del Ecuador**, compuesto por una **API REST**, que ejecuta el análisis y la predicción sobre los datos oficiales procesados, y un **tablero web interactivo** que consume esa API y presenta los resultados. Atiende el problema de información de §1.2: los datos del INEC y del Banco Mundial están dispersos en fuentes y formatos heterogéneos que impiden correlacionarlos. El sistema los reúne y calcula series históricas, desagregaciones, correlaciones y proyecciones sobre un mismo conjunto de datos validado, que conserva la referencia a su origen. Se dirige a investigadores, estudiantes y tomadores de decisión, como el MINTEL.
 
-El sistema se diseñó para tres perfiles de usuario: investigadores que necesitan verificar o
-extender el diagnóstico, estudiantes que quieran reutilizar el *pipeline* de datos, y tomadores de
-decisión —del MINTEL, por ejemplo— que requieren un panorama focalizado de la brecha para
-priorizar intervenciones. Cada uno de los cuatro objetivos específicos del estudio tiene una
-representación operativa dentro del sistema:
-la evolución histórica (OE1) se observa en la vista de tendencias; el diagnóstico actual (OE2),
-en las vistas de brechas y provincias; la relación socioeconómica (OE3), en la vista de
-correlaciones; y la proyección (OE4), en la vista de proyecciones. A estas vistas se suma una
-séptima —**Modelo IA**— que profundiza los objetivos OE2 y OE3 mediante técnicas de aprendizaje
-automático: un modelo predictivo del acceso a internet a nivel de hogar (regresión logística y
-bosque aleatorio sobre microdatos ENEMDU-TIC) y una tipología territorial de la brecha digital
-obtenida por agrupamiento (K-means), visualizada como mapa coroplético (§4.5 y §4.6). En
-consecuencia, el alcance del producto se delimita deliberadamente a las siete vistas necesarias
-para sostener esos objetivos y su profundización analítica, en línea con el carácter instrumental
-del artefacto discutido en §2.1.3 y §3.6.
+El tablero expone ocho vistas analíticas y un modo de defensa. **Inicio** es una página narrativa que resume los hallazgos y **Detalles** ofrece tarjetas expandibles con el gráfico completo, la desagregación y la fuente de cada indicador. **Brechas** desagrega el acceso por área, quintil y etnia; **Correlaciones** explora la asociación entre pares de indicadores; **Tendencias** cruza pobreza y empleo con el acceso a internet; **Provincias** presenta el mapa y el *ranking* de las 24 provincias; **Proyecciones** muestra pronósticos, validación, modelo explicativo y contraste externo; y **Modelo IA** presenta el modelo predictivo del hogar, el simulador y la tipología territorial. El modo de defensa es una presentación con cifras en vivo.
 
-### 3.8.1 Simulador de hogar de la página Modelo IA
+La interfaz es bilingüe (español e inglés) y ofrece tema claro y oscuro. Dos páginas exploratorias del código, un comparativo de fuentes y un visor de microdatos, no están enlazadas a ninguna ruta.
 
-La página *Modelo IA* incluye un simulador de hogar que devuelve la probabilidad predicha de
-acceso a internet de un hogar hipotético. Opera sobre la regresión logística penalizada de la ola
-ENEMDU-TIC más reciente (2025; 8 526 hogares y 37 predictores, con un AUC de 0,795 en la
-partición de prueba), la misma que se reporta en §4.5. El usuario fija el ingreso per cápita, el
-nivel de instrucción, la edad y el sexo del jefe del hogar, su condición de ocupación y de
-afiliación a un seguro, el número de miembros y de menores, si alguien estudia, la tenencia de la
-vivienda, el área y la provincia. La respuesta contiene la probabilidad del hogar, la línea base
-nacional de la misma ola (71,4 % de los hogares con acceso, ponderado por el factor de expansión)
-y la diferencia entre ambas en puntos porcentuales.
+Cada objetivo tiene una representación operativa: la evolución histórica (OE1) en Tendencias; el diagnóstico actual (OE2) en Brechas y Provincias; la relación socioeconómica (OE3) en Correlaciones y Modelo IA; y la proyección (OE4) en Proyecciones. La correspondencia completa con las rutas de la API y los servicios está en la Tabla E1 del Anexo E.
 
-El simulador se expone mediante dos *endpoints* de la API: `GET /api/ml/simulador/config`, que
-entrega los valores por defecto, los rangos observados, las categorías admisibles, la lista de
-provincias y los perfiles predefinidos, y `POST /api/ml/simular`, que valida el perfil y devuelve
-la probabilidad (`backend/presentation/api.py` y `backend/use_cases/ml_service.py`). Cuatro
-decisiones de diseño acotan su alcance:
+### 3.8.1 Simulador de hogar de la vista Modelo IA
 
-1. El modelo no se reentrena en cada consulta: la regresión logística de cada ola se ajusta una
-   sola vez y se conserva en memoria (caché), de modo que la respuesta solo aplica el modelo ya
-   ajustado.
-2. Los valores numéricos se recortan al rango observado en la muestra (el número de menores,
-   además, no puede exceder el de miembros), para que el simulador no extrapole más allá de los
-   datos con que se estimó el modelo.
-3. Los perfiles predefinidos se derivan de los datos —mediana y moda ponderadas por el factor de
-   expansión de los hogares del grupo— y se descartan si el grupo tiene menos de 30 hogares en la
-   muestra. El perfil rural amazónico excluye las provincias que el criterio de inestabilidad
-   (§3.6.3) marca como poco fiables, y las provincias inestables se señalan como tales en el
-   selector.
-4. La interfaz advierte que el resultado es asociativo y no causal: el modelo describe cómo se
-   relacionan las características del hogar con el acceso observado, no lo que ocurriría si un
-   hogar cambiara de ingreso o de instrucción.
+El simulador devuelve la probabilidad predicha de acceso a internet de un hogar hipotético. Opera sobre la regresión logística penalizada de la ola 2025 (8 526 hogares, 37 predictores y AUC de 0,795 en la partición de prueba), la misma de §4.5. El usuario fija el ingreso per cápita, la instrucción, la edad y el sexo del jefe, su ocupación y afiliación a un seguro, el número de miembros y de menores, si alguien estudia, la tenencia de la vivienda, el área y la provincia. La respuesta incluye la probabilidad del hogar, la línea base nacional de la ola (71,4 %) y la diferencia en puntos porcentuales.
 
-Por esa razón el simulador es una herramienta ilustrativa de las asociaciones del modelo, sujeta
-a su desempeño moderado, y no un instrumento de decisión sobre hogares individuales (§4.9.5).
+Se expone mediante dos servicios de la API: uno entrega los valores por defecto, los rangos observados, las categorías, las provincias y los perfiles predefinidos, y otro valida el perfil y devuelve la probabilidad (Tabla E1). Cuatro decisiones acotan su alcance:
+
+1. El modelo no se reentrena en cada consulta: se ajusta una vez por ola y se conserva en memoria.
+2. Los valores numéricos se recortan al rango observado, y el número de menores no puede exceder el de miembros, para no extrapolar más allá de los datos.
+3. Los perfiles predefinidos se derivan de los datos —mediana y moda ponderadas— y se descartan si el grupo tiene menos de 30 hogares; el perfil rural amazónico excluye las provincias inestables (§3.4), que también se señalan en el selector.
+4. La interfaz advierte que el resultado es asociativo y no causal.
+
+Por ello ilustra las asociaciones del modelo y no es un instrumento de decisión sobre hogares individuales (§4.9.5).
+
+### 3.8.2 Requisitos del sistema
+
+Los requisitos se derivaron de lo que el sistema hace. La Tabla 2 los vincula con objetivos, vistas y grupos de la API.
+
+> **Tabla 2.** *Requisitos funcionales y no funcionales del sistema.*
+
+| Código | Requisito | Objetivo | Vista | Grupo de la API |
+|---|---|---|---|---|
+| RF1 | Presentar la evolución de los indicadores TIC y su cruce con pobreza y empleo | OE1 | Tendencias; Inicio | Análisis; TIC |
+| RF2 | Desagregar el acceso por área, quintil, sexo, instrucción y etnia, y compararlo con la región | OE2 | Brechas; Detalles | Análisis; Banco Mundial |
+| RF3 | Estimar el acceso por provincia y marcar las estimaciones inestables | OE2 | Provincias | Análisis |
+| RF4 | Agrupar las provincias en una tipología de brecha | OE2 | Modelo IA | Aprendizaje automático |
+| RF5 | Medir la correlación entre el uso de internet y los factores socioeconómicos | OE3 | Correlaciones | Análisis |
+| RF6 | Estimar la regresión múltiple del uso de internet, con VIF | OE3 | Proyecciones | Análisis |
+| RF7 | Entrenar y evaluar el modelo de acceso del hogar, por ola | OE3 | Modelo IA | Aprendizaje automático |
+| RF8 | Simular la probabilidad de acceso de un hogar hipotético | OE3 | Modelo IA | Aprendizaje automático |
+| RF9 | Proyectar las series con tres métodos, validación y escenarios | OE4 | Proyecciones | Predicción |
+| RF10 | Estimar el cierre de la brecha urbano-rural y contrastarla con el FMI y la UIT | OE4 | Proyecciones | Predicción |
+| RNF1 | Reproducibilidad: programas versionados, registros con *hash*, semillas fijas | OE1–OE4 | — | — |
+| RNF2 | Tiempo de respuesta: menos de 20 ms por consulta analítica; 1,7 s de carga inicial; 0,3 a 0,9 s en el primer cálculo de aprendizaje automático | OE1–OE4 | — | — |
+| RNF3 | Portabilidad: Python 3.12 o superior y Node.js 18 o superior, sin base de datos | OE1–OE4 | — | — |
+| RNF4 | Mantenibilidad: capas separadas y 103 pruebas del *backend* | OE1–OE4 | — | — |
+| RNF5 | Accesibilidad: objetivo WCAG 2.2 AA; auditoría automatizada de 238 estados sin fallos | OE1–OE4 | Todas | — |
+
+*Nota.* Elaboración propia. Los tiempos de RNF2 son mediciones propias con el cliente de pruebas de FastAPI, sin red, con tres repeticiones por consulta en un equipo de desarrollo. La auditoría de RNF5 no es una certificación de conformidad (§3.12).
 
 ## 3.9 Determinación de recursos
 
-El desarrollo de la propuesta empleó los siguientes recursos:
+- **Recursos humanos.** El equipo de titulación y el tutor asignado.
+- **Recursos de datos.** Los tabulados y microdatos de la ENEMDU (INEC) y los *World Development Indicators* (Banco Mundial), bajo licencia abierta con atribución (§3.6.1); un conjunto de 34 766 hogares construido para el aprendizaje automático; y las proyecciones del FMI como referencia externa.
+- **Recursos tecnológicos.** Python con pandas, SciPy, statsmodels y scikit-learn; FastAPI, Uvicorn y Pydantic para la API; pytest y httpx para las pruebas; React 19 con Vite, Recharts, react-router-dom y lucide-react para el tablero; y Playwright y axe-core para las auditorías de accesibilidad. Todo es de código abierto.
+- **Recursos de hardware.** Un equipo de desarrollo estándar: los archivos procesados que consume la API ocupan unos 10 MB y se cargan en memoria.
 
-- **Recursos humanos.** El equipo de titulación en su rol de análisis de datos y desarrollo de
-  software (diseño de la arquitectura, implementación del *pipeline* de datos, de los servicios
-  de análisis y del *frontend*), con el acompañamiento del tutor asignado.
-- **Recursos de datos.** Fuentes oficiales de acceso libre: los tabulados y microdatos del
-  módulo TIC y de los módulos de empleo y pobreza de la ENEMDU (INEC) y los *World Development
-  Indicators* del Banco Mundial (§3.6.1), bajo licencia abierta con atribución. Para el módulo de
-  aprendizaje automático se construyó adicionalmente un conjunto de 34 766 hogares a partir de los
-  microdatos ENEMDU-TIC 2022–2025 y se incorporaron las proyecciones del *World Economic Outlook*
-  del Fondo Monetario Internacional como referencia de comparación externa (§4.4.5).
-- **Recursos tecnológicos (software).** Python 3.12 con las bibliotecas pandas, SciPy y
-  statsmodels para el procesamiento y el análisis estadístico; scikit-learn para los modelos de
-  aprendizaje automático (regresión logística, bosque aleatorio y K-means); FastAPI y Uvicorn
-  para la API REST; Pydantic para la validación de datos; pytest y httpx para las pruebas; y
-  React 19 con Vite, Recharts, react-router-dom y lucide-react para el *dashboard*. Todo el
-  ecosistema es de código abierto y sin costo de licencia.
-- **Recursos de hardware.** Un equipo de desarrollo estándar; el sistema no requiere
-  infraestructura especializada, pues los cinco datasets analíticos de §3.6.2 (8.400 registros)
-  se mantienen en memoria sin necesidad de una base de datos (§3.11).
+### 3.9.1 Decisiones tecnológicas
+
+**FastAPI como *framework* de la API.** El sistema solo necesita servir resultados como API REST. Django, considerado como alternativa, es un *framework* completo con ORM, plantillas, autenticación y administración, y habría añadido complejidad innecesaria. FastAPI es más ligero, genera documentación automática (OpenAPI) y valida los tipos de los parámetros de forma nativa.
+
+**React y Recharts para el tablero.** El repositorio no documenta una comparación con otras bibliotecas. Se eligió React por su ecosistema de visualización y Recharts porque ofrece, integrados con React, los gráficos de líneas, áreas (bandas de escenarios) y barras que el tablero necesita.
+
+**Archivos CSV en memoria, sin base de datos.** Los archivos procesados son pocos y pequeños, y la API es de solo lectura; una base de datos relacional habría añadido instalación, configuración y migraciones sin beneficio real. Pandas ofrece operaciones vectorizadas de filtrado y agrupación que, con Python puro, exigirían más código y serían más lentas. Si el volumen creciera o se requiriera escritura concurrente, bastaría una nueva implementación del repositorio de datos, sin tocar los servicios.
+
+**Arquitectura limpia.** El patrón (Martin, 2017) separa la lógica de análisis de los detalles del *framework* y del almacenamiento. La documentación del repositorio registra cuatro razones: independencia del *framework* y de la fuente de datos, prueba aislada de cada capa y facilidad para ubicar cada funcionalidad. No registra una arquitectura alternativa evaluada.
 
 ## 3.10 Arquitectura de la propuesta
 
-La Figura 1 resume la arquitectura como una sola cadena que va del dato oficial a la vista del
-tablero, y se lee de izquierda a derecha en cinco bloques. El primero es el *pipeline* de datos ya
-descrito en §3.6.1 y §3.6.2: descarga las series desde la API del Banco Mundial y el portal del
-INEC, las limpia y las consolida en los datasets analíticos de `data/processed/`. El segundo es el
-núcleo de pronóstico, donde el suavizado exponencial doble de Holt opera como método central y la
-regresión lineal (OLS) y ARIMA se ajustan en paralelo sobre la misma serie como contrastes
-(§3.6.3). El tercero es la validación por *backtesting*, que retiene los dos últimos años
-observados, calcula el MAE y el MAPE de cada método y devuelve el recomendado para cada serie; de
-este bloque sale la Tabla 10 del Capítulo IV. El cuarto construye la proyección y los escenarios
-tendencial, optimista y pesimista, estima el cierre de la brecha urbano-rural y contrasta el
-resultado con las proyecciones del FMI y con la meta de conectividad 2030 de la UIT. El quinto
-expone todo lo anterior en la API REST y en las siete vistas del tablero.
+La Figura 1 resume el flujo de datos y de pronóstico, no la arquitectura de software (§3.10.1). Se lee en cinco bloques. El primero es el *pipeline* de §3.6.1 y §3.6.2. El segundo es el núcleo de pronóstico, con Holt como método central y la regresión lineal y ARIMA como contrastes (§3.6.3). El tercero es el *backtesting*, que calcula el MAE y el MAPE de cada método y devuelve el recomendado por serie; de él sale la Tabla 12. El cuarto construye la proyección y los escenarios, estima el cierre de la brecha urbano-rural y la contrasta con el FMI y la meta 2030 de la UIT. El quinto expone todo en la API y el tablero.
 
-Lo que el diagrama hace explícito es que ningún bloque puede producir una cifra que no provenga
-del anterior. Esa dependencia en un solo sentido es la cadena de trazabilidad que sostiene el
-capítulo: cuando el Capítulo IV reporta una proyección, el diagrama indica por qué método se
-calculó, con qué validación se eligió y en qué vista puede volver a consultarse.
-
+Ningún bloque produce una cifra que no provenga del anterior. Esa dependencia unidireccional es la cadena de trazabilidad: cada proyección del Capítulo IV puede rastrearse hasta su método, su validación y su vista.
 
 > **Figura 1.** *Arquitectura de la propuesta: del dato oficial al escenario proyectado y a la vista del tablero.*
 
 ![Figura 1. Arquitectura de la propuesta: del dato oficial al escenario proyectado y a la vista del tablero](figuras/figura1_propuesta.png)
 
-*Nota.* MAE = error absoluto medio; MAPE = error porcentual absoluto medio; OLS = mínimos cuadrados ordinarios; FMI = Fondo Monetario Internacional; UIT = Unión Internacional de Telecomunicaciones. La media móvil de ventana 3 aparece en el segundo bloque como verificación de cordura y no como contraste metodológico (§3.6.3). Las Figuras 2 a 10 de este documento son salidas analíticas del sistema —tendencias, brechas, validación censal, proyección, curva ROC, determinantes, mapa de perfiles y descomposición— y no sustituyen a este diagrama de arquitectura. Elaboración propia; el diagrama se regenera con `data/scripts/generar_figura_propuesta.py` y su fuente editable en Mermaid está en `tesis/figuras/figura1_propuesta.mmd`, de modo que ambos archivos deben actualizarse juntos.
+*Nota.* MAE = error absoluto medio; MAPE = error porcentual absoluto medio; OLS = mínimos cuadrados ordinarios; FMI = Fondo Monetario Internacional; UIT = Unión Internacional de Telecomunicaciones. Elaboración propia.
+
+### 3.10.1 Arquitectura de software por capas
+
+El *backend* sigue la arquitectura limpia (Martin, 2017) en cinco elementos que corresponden a las carpetas del código (esquema en el Anexo E). Las dependencias apuntan hacia el interior: los servicios no conocen el *framework* web ni el formato de almacenamiento.
+
+La **capa de dominio** define las entidades del problema —indicador, serie, brecha digital, resultado de correlación e indicador clave— como modelos con validación de tipos. La **capa de casos de uso** contiene la lógica de negocio en tres servicios (análisis, pronóstico y aprendizaje automático) y define el puerto de lectura de datos, el contrato que esos servicios esperan. La **capa de infraestructura** implementa ese puerto con un repositorio que carga los archivos procesados en memoria al iniciar. La **capa de presentación** publica los servicios como API REST con documentación automática. El **punto de composición**, el programa principal, instancia las dependencias concretas y las inyecta. Esa separación permite probar los servicios sin levantar un servidor (§3.12).
+
+### 3.10.2 Despliegue y seguridad
+
+El sistema se ejecuta en un solo equipo y la API no maneja credenciales ni almacena datos personales.
+
+Los orígenes que CORS permite se leen de una variable de entorno, con los del servidor local por defecto; el servicio no arranca si la lista contiene un comodín o un origen sin esquema HTTP o HTTPS, y no se admiten credenciales. Solo se permiten consultas de lectura y la simulación. Los filtros de texto se interpretan de forma literal y con longitud máxima, y las entradas del simulador se validan por tipo y categoría. La extracción de paquetes comprimidos rechaza rutas fuera del destino, enlaces simbólicos y paquetes que excedan los límites de cantidad, tamaño o compresión. La Tabla E2 relaciona estas medidas con sus pruebas.
+
+La política de seguridad del repositorio fija como condiciones previas a una publicación en Internet el uso de HTTPS tras un proxy inverso, límites de frecuencia y revisión de registros; no están implementadas.
+
+### 3.10.3 Alcance y límites del sistema
+
+El sistema es un artefacto de investigación reproducible, no una plataforma institucional. No cuenta con autenticación, gestión de varios usuarios ni actualización programada: los datos se renuevan volviendo a ejecutar los programas de descarga y limpieza.
+
+La separación en capas se aprovecha solo en parte: las entidades del dominio están definidas, pero ningún servicio las importa, pues operan sobre tablas y devuelven estructuras básicas, y la capa de presentación lee directamente el puerto de datos en consultas simples de catálogo. El simulador y los modelos describen asociaciones y no son instrumentos de decisión sobre hogares individuales (§3.8.1). Estos límites se retoman como trabajo futuro (§4.9.5 y §5.4).
 
 ## 3.11 Etapas de acción para el desarrollo de la propuesta
 
-El producto se construyó siguiendo un **modelo de desarrollo iterativo e incremental con
-construcción de prototipos** (Pressman & Maxim, 2015), adecuado para un proyecto en el que los
-requisitos analíticos se precisan a medida que se exploran los datos: cada dimensión del análisis
-(tendencias, brechas, correlaciones, proyecciones) se implementó como un incremento funcional
-—primero en el servicio de análisis, luego expuesto por la API y finalmente visualizado en el
-*dashboard*— y se refinó tras probarlo con datos reales. Sobre esa lógica incremental, la
-arquitectura del sistema adopta el patrón de **Clean Architecture** (Martin, 2017), que separa la
-lógica de negocio de los detalles de framework y de almacenamiento, de modo que las reglas de
-análisis no dependen de FastAPI ni del formato CSV y pueden probarse de forma aislada.
-
-El desarrollo se organizó en las siguientes etapas, que corresponden al *pipeline* de seis fases
-descrito en §3.6:
-
-1. **Recolección e ingesta.** Scripts automatizados descargan los datos desde la API del Banco
-   Mundial y desde el portal del INEC, registrando en cada descarga la fecha, la URL, el tamaño
-   y el *hash* del archivo para garantizar la reproducibilidad (§3.6.1).
-2. **Procesamiento y limpieza.** Los archivos crudos se homologan (codificación, separadores,
-   encabezados) y se reestructuran a formato largo (*tidy data*), produciendo cinco conjuntos de
-   datos analíticos consolidados en `data/processed/` (§3.6.2).
-3. **Diseño de la arquitectura.** Se definieron las cuatro capas del *backend* —dominio (las
-   entidades `Indicador`, `BrechaDigital`, `ResultadoCorrelacion`, `KPI`, entre otras),
-   casos de uso, infraestructura y presentación— con dependencias que apuntan siempre hacia la
-   capa más interna (Martin, 2017).
-4. **Implementación de los servicios de análisis.** Tres casos de uso concentran la lógica de
-   negocio: `AnalysisService` (correlaciones de Pearson y Spearman, brechas urbano-rural, por
-   quintil y por etnia, tendencias históricas, matriz de correlaciones, perfil de la brecha y
-   comparación regional); `ForecastService` (proyecciones con regresión lineal y suavizado de
-   Holt, *backtesting*, cierre de la brecha urbano-rural, regresión múltiple explicativa y
-   contraste externo con el FMI y las metas UIT); y `MLService` (modelo de acceso por
-   regresión logística y bosque aleatorio, evolución anual de los determinantes y agrupamiento
-   provincial por K-means). Los tres se apoyan en el repositorio de datos y en SciPy, statsmodels
-   y scikit-learn.
-5. **Exposición mediante la API REST.** La capa de presentación publica los resultados en
-   *endpoints* organizados por dominio funcional (estado, Banco Mundial, TIC, empleo, pobreza,
-   análisis, predicción y aprendizaje automático), que devuelven los datos en formato JSON y
-   cuentan con documentación automática (OpenAPI/Swagger).
-6. **Construcción del dashboard.** El *frontend* en React consume la API mediante una única capa
-   de acceso (`services/api.js`) y el *hook* `useApi`, y presenta los resultados en siete vistas
-   con componentes reutilizables y gráficos de Recharts, incluida la vista *Modelo IA* y los mapas
-   coropléticos provinciales construidos sobre los límites administrativos de geoBoundaries. Cada
-   vista se corresponde con un objetivo específico del estudio o con su profundización mediante
-   aprendizaje automático.
-
-La decisión de no emplear una base de datos relacional responde al volumen reducido de los datos
-procesados, que se cargan una sola vez en memoria al iniciar el servidor; de escalar el sistema,
-la arquitectura por capas permitiría migrar a PostgreSQL modificando únicamente la capa de
-infraestructura, sin alterar la lógica de análisis (Martin, 2017). El detalle completo de la
-arquitectura se documenta en el Anexo E.
+El Capítulo II previó un enfoque iterativo e incremental (Pressman & Maxim, 2015). El historial del repositorio, con 112 confirmaciones entre el 9 de abril y el 9 de noviembre de 2026, permite reconstruir cinco incrementos, resumidos con su período, producto y evidencia en la Tabla E3 del Anexo E. Los primeros construyeron el flujo de datos y los servicios de análisis y pronóstico; el segundo añadió el aprendizaje automático y el mapa provincial; el tercero amplió la comparación de modelos y la interfaz bilingüe; el cuarto se dedicó a la accesibilidad y la seguridad; y el quinto, a la profundización analítica, el simulador y la presentación. La agrupación es una reconstrucción posterior por tema y período: el historial no distingue iteraciones formales ni registra requisitos previos.
 
 ## 3.12 Validación funcional de la propuesta
 
-Al no tratarse de un despliegue en producción con usuarios finales, la propuesta se evaluó
-—conforme a la guía de titulación— mediante **experimentos de funcionalidad**, en tres niveles.
+Al no tratarse de un despliegue con usuarios finales, la propuesta se validó —conforme a la guía de titulación— mediante pruebas de funcionalidad en tres niveles.
 
-Primero, la **verificación funcional automatizada**: la suite de pruebas `pytest`
-(`backend/tests/`) ejercita cada método público de los servicios de análisis y de predicción y
-cada *endpoint* de la API de extremo a extremo, usando los datos reales de `data/processed/` con
-las mismas dependencias que ensambla el punto de entrada del sistema. El alcance de esa
-verificación es preciso y no debe sobreestimarse: las pruebas comprueban que los servicios se
-ejecuten sobre los datos reales y que sus salidas sean estructural e internamente consistentes, y
-contrastan el cálculo de los indicadores de error contra valores conocidos, pero no fijan las
-cifras de MAE y MAPE de la Tabla 10, que el servicio de pronóstico recalcula en cada ejecución a
-partir de las series. La correspondencia entre esas cifras y las que reporta el Capítulo IV se
-comprobó consultando los *endpoints* de pronóstico, no mediante la suite de pruebas.
+**Verificación automatizada.** La suite del *backend* consta de 103 pruebas en seis archivos, todas aprobadas en la última ejecución: 27 del servicio de análisis, 12 del de pronóstico, 20 del de aprendizaje automático y del contraste externo, 36 de la API de extremo a extremo, 6 de la extracción segura de paquetes y 2 de la validación de completitud de los datos. El *frontend* suma 13 pruebas de los catálogos de traducción, también aprobadas. Las pruebas usan los datos reales y las mismas dependencias que ensambla el punto de entrada, y verifican la estructura y la consistencia de las salidas, el cálculo sobre series de resultado conocido, el rechazo de entradas inválidas y la reproducibilidad del modelo (Tabla E2).
 
-Segundo, la **verificación de integración y compilación**: se generó el *build* de producción del
-*frontend* con Vite para comprobar que la interfaz compila sin errores y que consume
-correctamente los *endpoints* de la API.
+No fijan los errores de pronóstico de la Tabla 12 ni las cifras de desempeño de los modelos: solo exigen que el AUC supere 0,65. La correspondencia con el Capítulo IV se comprobó consultando los servicios, no mediante la suite.
 
-Tercero, la **evidencia de funcionamiento**: se capturaron las siete vistas del sistema en
-ejecución (Anexo G). Cada captura demuestra que el *dashboard* expone los mismos resultados del
-Capítulo IV de forma interactiva y trazable: los KPIs nacionales y la evolución de los
-indicadores TIC (Figura G1), las brechas por área, quintil y etnia (Figura G2), el explorador de
-correlaciones —donde, por ejemplo, el PIB per cápita frente al uso de internet reproduce
-*r* = 0,927 (Figura G3)—, el cruce de series socioeconómicas y de conectividad (Figura G4), el
-mapa y el *ranking* de las 24 provincias con la brecha territorial (Figura G5), las proyecciones
-al 2030 con la validación por *backtesting* y el modelo explicativo de regresión múltiple, con
-R² = 0,862 (Figura G6), y el modelo predictivo del acceso a internet del hogar con sus
-determinantes, matrices de confusión y mapa de perfiles territoriales, con un AUC de 0,795
-(Figura G7).
+**Integración y accesibilidad.** El *build* de producción del *frontend* con Vite se genera sin errores. Una auditoría automatizada con Playwright y axe-core, documentada en el repositorio con fecha 26 de septiembre de 2026, recorrió 238 estados de páginas y controles sin fallos frente al objetivo WCAG 2.2 AA; no equivale a una certificación de conformidad ni incluyó lectores de pantalla.
 
-Los tres niveles, en conjunto, muestran que el sistema hace lo que la propuesta promete: integra
-las fuentes oficiales, ejecuta el análisis y permite verificar los resultados del Capítulo IV sin
-repetir a mano el proceso de integración. También delimitan lo que el sistema todavía no hace. No
-cuenta con autenticación, ni con gestión de varios usuarios, ni con actualización automática
-programada: son límites propios de un artefacto de investigación reproducible y no de una
-plataforma institucional en producción, y se retoman como líneas de trabajo futuro (§4.9.5
-y §5.4).
+**Evidencia de funcionamiento.** El Anexo G presenta capturas de las vistas con cifras del Capítulo IV: *r* = 0,927 (Correlaciones), R² = 0,862 (Proyecciones) y AUC = 0,795 (Modelo IA).
+
+No se realizó una evaluación de usabilidad con usuarios. En conjunto, los tres niveles muestran que el sistema integra las fuentes, ejecuta el análisis sobre los datos reales y permite verificar el Capítulo IV sin repetir a mano la integración; no acreditan su usabilidad ni su idoneidad para uso institucional (§3.10.3).
