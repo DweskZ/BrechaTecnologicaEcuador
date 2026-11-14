@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { api } from "../services/api";
 import { Card, Loading, ErrorMsg } from "./ui";
 import { useTranslation } from "../i18n/useTranslation";
+import { fmt, fmtPct } from "../services/format";
 
 const DEBOUNCE_MS = 300;
 const BOOLS = [
@@ -47,7 +48,7 @@ export default function HogarSimulador() {
 }
 
 function Simulador({ config }) {
-  const { t, text, language } = useTranslation();
+  const { t, text } = useTranslation();
   const uid = useId();
   const [perfil, setPerfil] = useState(config.por_defecto);
   const [presetActivo, setPresetActivo] = useState(null);
@@ -87,13 +88,10 @@ function Simulador({ config }) {
   const ingresoMax = Math.ceil(r.ingreso_per_capita_p99 / 50) * 50;
   const menoresMax = Math.min(r.n_menores[1], perfil.n_miembros);
   const anios = config.anios_disponibles;
-  const pct = (p) => {
-    const n = Math.round(p * 100);
-    return language === "es" ? `${n} %` : `${n}%`;
-  };
+  const pct = (p) => fmtPct(p * 100);
   const prob = resultado?.probabilidad;
   const base = resultado?.base_nacional ?? config.base_nacional;
-  const diff = resultado ? Math.abs(Math.round(resultado.diferencia_pp)) : null;
+  const diff = resultado ? Math.abs(Math.round(resultado.diferencia_pp * 10) / 10) : null;
   const ocupado = estado === "loading";
 
   const aplicarPreset = (p) => { setPerfil(p.perfil); setPresetActivo(p.id); };
@@ -191,24 +189,24 @@ function Simulador({ config }) {
           <div role="status" aria-live="polite" aria-atomic="true">
             <div className="sim-readout" data-busy={ocupado}
               aria-label={prob != null ? t("sim_result_aria", { value: pct(prob) }) : undefined}>
-              {prob != null ? <>{Math.round(prob * 100)}<span className="sim-unit">%</span></> : "—"}
+              {prob != null ? <>{fmt(prob * 100)}<span className="sim-unit">%</span></> : "—"}
             </div>
             <span className="sr-only">{ocupado ? t("sim_updating") : ""}</span>
           </div>
 
           <div className="sim-bar" role="img"
-            aria-label={`${t("sim_bar_label")}: ${prob != null ? pct(prob) : "—"}; ${t("sim_bar_baseline")}: ${pct(base)}`}>
+            aria-label={`${t("sim_bar_label")}: ${prob != null ? pct(prob) : "—"}; ${t("sim_bar_baseline")}: ${fmtPct(base * 100)}`}>
             <div className="sim-bar-fill" style={{ width: `${Math.round((prob ?? 0) * 100)}%` }} />
             <div className="sim-bar-mark" style={{ left: `calc(${Math.round(base * 100)}% - 1px)` }} />
           </div>
           <div className="sim-bar-legend" aria-hidden="true">
             <span><i style={{ background: "var(--ec-chart-blue)" }} />{t("sim_bar_label")}</span>
-            <span><i style={{ background: "var(--ec-chart-red)" }} />{t("sim_baseline", { anio: config.anio, value: pct(base) })}</span>
+            <span><i style={{ background: "var(--ec-chart-red)" }} />{t("sim_baseline", { anio: config.anio, value: fmtPct(base * 100) })}</span>
           </div>
 
           {resultado && estado !== "error" && estado !== "offline" && (
             <p className="sim-delta">
-              {diff === 0 ? t("sim_vs_equal") : t(resultado.diferencia_pp > 0 ? "sim_vs_above" : "sim_vs_below", { pp: diff })}
+              {diff === 0 ? t("sim_vs_equal") : t(resultado.diferencia_pp > 0 ? "sim_vs_above" : "sim_vs_below", { pp: fmt(diff) })}
             </p>
           )}
           {(estado === "error" || estado === "offline") && (
@@ -223,7 +221,7 @@ function Simulador({ config }) {
       <p className="sim-note">
         <strong>{t("sim_note_label")}</strong>{" "}
         {t("sim_note", {
-          anio: config.anio, auc: config.auc.toLocaleString(language === "es" ? "es-EC" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), hogares: config.hogares.toLocaleString(language === "es" ? "es-EC" : "en-US"),
+          anio: config.anio, auc: fmt(config.auc, 3), hogares: fmt(config.hogares, 0),
           desde: anios[0], hasta: anios[anios.length - 1],
         })}
       </p>

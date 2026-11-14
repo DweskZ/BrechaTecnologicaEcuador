@@ -1,6 +1,6 @@
 import pytest
 
-from use_cases.analysis_service import AnalysisService
+from use_cases.analysis_service import AnalysisService, etiqueta_tendencia_brecha
 
 
 # ── KPIs ──────────────────────────────────────────────────────────────
@@ -145,8 +145,22 @@ def test_analizar_tendencias_estructura(service):
         assert "pendiente_anual" in t
         assert "r2" in t
 
+    etiquetas = {"Sin tendencia significativa", "Tendencia descendente significativa", "Tendencia ascendente significativa"}
     for b in resultado["brechas_urbano_rural"]:
-        assert b["evolucion_brecha"] in {"se está cerrando", "se está ampliando", "estable"}
+        assert b["evolucion_brecha"] in etiquetas
+        assert b["evolucion_brecha"] == etiqueta_tendencia_brecha(b["pendiente_anual"], b["p_value"])
+
+
+@pytest.mark.parametrize("pendiente,p,esperado", [
+    (-0.5, 0.236, "Sin tendencia significativa"),
+    (0.5, 0.867, "Sin tendencia significativa"),
+    (-0.5, 0.05, "Sin tendencia significativa"),
+    (0.0, 0.001, "Sin tendencia significativa"),
+    (-0.5, 0.01, "Tendencia descendente significativa"),
+    (0.5, 0.01, "Tendencia ascendente significativa"),
+])
+def test_etiqueta_tendencia_brecha_no_sobreinterpreta(pendiente, p, esperado):
+    assert etiqueta_tendencia_brecha(pendiente, p) == esperado
 
 
 # ── Matriz de correlaciones (Presente) ──────────────────────────────

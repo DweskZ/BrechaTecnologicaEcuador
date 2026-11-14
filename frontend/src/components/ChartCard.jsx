@@ -38,7 +38,7 @@ export function Notes({ method, source, extra }) {
         <p>{text(method)}</p>
       </div>
       <div className="method">
-        <h4>{text("Fuente y periodo")}</h4>
+        <h4>{text("Fuente y período")}</h4>
         <p>{text(source)}</p>
         {extra && <p style={{ marginTop: 6, color: "var(--ec-muted)" }}>{text(extra)}</p>}
       </div>

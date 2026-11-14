@@ -4,7 +4,7 @@ import { api } from "../services/api";
 import { ResponsiveContainer,
   Card, KpiCard, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote, SegmentedControl, ChartDataTable,
 } from "../components/ui";
-import { axisProps, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
+import { axisProps, gridProps, legendProps, numberTick, responsiveTwoCol } from "../components/chartUtils";
 import { colors, chart, clusterPalette } from "../theme";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell,
@@ -14,6 +14,7 @@ import { Link } from "react-router-dom";
 import EcuadorMap from "../components/EcuadorMap";
 import HogarSimulador from "../components/HogarSimulador";
 import { useTranslation } from "../i18n/useTranslation";
+import { fmt, fmtPct } from "../services/format";
 
 export default function ModeloIA() {
   const { t } = useTranslation();
@@ -26,7 +27,7 @@ export default function ModeloIA() {
     <div>
       <PageHeader
         title="Modelo predictivo (aprendizaje automático)"
-        subtitle="Clasificación supervisada del acceso a internet del hogar a partir de sus características socioeconómicas, entrenada sobre microdatos ENEMDU-TIC ponderados por factor de expansión. Se excluye el equipamiento tecnológico como predictor para evitar fuga de información."
+        subtitle={t("pp_ai_dek")}
       />
       <section className="explainer" aria-labelledby="ai-explainer-title">
         <div className="kicker">{t("ai_explainer_kicker")}</div>
@@ -45,7 +46,7 @@ export default function ModeloIA() {
         </div>
       )}
 
-      <SectionTitle hint="Regresión logística reentrenada por ola anual">
+      <SectionTitle hint={t("pp_ai_sections_hint_evo")}>
         Evolución de los determinantes (2022-2025)
       </SectionTitle>
       {evolucion.loading && <Loading />}
@@ -54,7 +55,7 @@ export default function ModeloIA() {
         <EvolucionDeterminantes data={evolucion.data} />
       )}
 
-      <SectionTitle hint="K-means sobre el perfil de brecha digital provincial (no supervisado)">
+      <SectionTitle hint={t("pp_ai_sections_hint_cluster")}>
         Perfiles territoriales de brecha digital
       </SectionTitle>
       {clustering.loading && <Loading />}
@@ -67,7 +68,7 @@ export default function ModeloIA() {
 }
 
 function ContenidoModelo({ data, anio, setAnio }) {
-  const { text, formatNumber } = useTranslation();
+  const { t, text, formatNumber } = useTranslation();
   const logistica = data.modelos.regresion_logistica;
   const bosque = data.modelos.random_forest;
 
@@ -91,18 +92,19 @@ function ContenidoModelo({ data, anio, setAnio }) {
       <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 24 }}>
         <KpiCard title="Hogares analizados" value={formatNumber(data.datos.hogares)}
           subtitle={`${formatNumber(data.datos.hogares_entrenamiento)} entrenamiento / ${formatNumber(data.datos.hogares_prueba)} prueba`} />
-        <KpiCard title="AUC · Reg. logística" value={logistica.metricas.auc}
+        <KpiCard title="AUC · regresión logística" value={fmt(logistica.metricas.auc, 3)}
           subtitle="Área bajo la curva ROC (prueba)" color={chart[0]} />
-        <KpiCard title="AUC · Random Forest" value={bosque.metricas.auc}
+        <KpiCard title="AUC · bosque aleatorio" value={fmt(bosque.metricas.auc, 3)}
           subtitle="Área bajo la curva ROC (prueba)" color={chart[2]} />
-        <KpiCard title="Hogares con internet" value={data.datos.pct_con_internet_ponderado} unit="%"
-          subtitle={`Ponderado por fexp, ${data.anio}`} color={chart[4]} />
+        <KpiCard title="Hogares con internet (muestra del modelo)" value={fmt(data.datos.pct_con_internet_ponderado, 1)} unit="%"
+          subtitle={t("ai_weighted_sub", { year: data.anio })} color={chart[4]} />
       </div>
 
-      <SectionTitle hint="Evaluadas sobre la partición de prueba (25%), ponderadas por fexp">
+      <SectionTitle hint="Evaluadas sobre la partición de prueba (25 %), ponderadas por el factor de expansión">
         Comparación de modelos
       </SectionTitle>
       <Card style={{ marginBottom: 24 }}>
+        <p className="chart-note">{t("ai_metrics_note")}</p>
         <TablaMetricas logistica={logistica} bosque={bosque} />
         <FuenteNote
           fuente="INEC, microdatos ENEMDU-TIC"
@@ -113,18 +115,11 @@ function ContenidoModelo({ data, anio, setAnio }) {
 
       <div style={{ ...responsiveTwoCol, marginBottom: 24 }}>
         <Card title="Determinantes del acceso — regresión logística" endpoint="/ml/modelo-acceso">
-          <ChartNote>
-            Coeficientes estandarizados: barras a la derecha indican asociación con la clase «con
-            internet»; a la izquierda, asociación negativa. El odds ratio se interpreta respecto a
-            la categoría de referencia cuando corresponde y no equivale a puntos porcentuales de probabilidad.
-          </ChartNote>
+          <ChartNote>{t("pp_ai_coef_note")}</ChartNote>
           <GraficoCoeficientes coeficientes={logistica.coeficientes} />
         </Card>
-        <Card title="Importancia de variables — Random Forest" endpoint="/ml/modelo-acceso">
-          <ChartNote>
-            Importancia por reducción media de impureza (Gini); las barras suman 1. No indica
-            dirección del efecto, solo cuánto usa el modelo cada variable.
-          </ChartNote>
+        <Card title="Importancia de variables — bosque aleatorio" endpoint="/ml/modelo-acceso">
+          <ChartNote>{t("pp_ai_imp_note")}</ChartNote>
           <GraficoImportancias importancias={bosque.importancias} />
         </Card>
       </div>
@@ -133,10 +128,11 @@ function ContenidoModelo({ data, anio, setAnio }) {
         <Card title="Matriz de confusión — regresión logística" endpoint="/ml/modelo-acceso">
           <MatrizConfusion matriz={logistica.metricas.matriz_confusion} />
         </Card>
-        <Card title="Matriz de confusión — Random Forest" endpoint="/ml/modelo-acceso">
+        <Card title="Matriz de confusión — bosque aleatorio" endpoint="/ml/modelo-acceso">
           <MatrizConfusion matriz={bosque.metricas.matriz_confusion} />
         </Card>
       </div>
+      <p className="chart-note" style={{ marginTop: -12, marginBottom: 24 }}>{t("pp_ai_cm_note")}</p>
     </div>
   );
 }
@@ -151,32 +147,37 @@ function TablaMetricas({ logistica, bosque }) {
   const td = { padding: "9px 12px", fontSize: 13.5, color: colors.text, borderBottom: `1px solid ${colors.border}` };
   const num = { ...td, textAlign: "right", fontVariantNumeric: "tabular-nums" };
   const filas = [
-    ["AUC (ROC)", "auc"],
-    ["Exactitud", "exactitud"],
-    ["Precisión", "precision"],
-    ["Sensibilidad (recall)", "sensibilidad"],
-    ["F1", "f1"],
+    ["AUC (ROC)", "auc", 3],
+    ["Exactitud", "exactitud", 3],
+    ["Precisión", "precision", 3],
+    ["Sensibilidad", "sensibilidad", 3],
+    ["Especificidad", "especificidad", 3],
+    ["F1", "f1", 3],
+    ["Tasa sin información (clase mayoritaria)", "tasa_sin_informacion", "pct"],
   ];
   return (
-    <div tabIndex={0} role="region" aria-label={text("Tabla desplazable")} style={{ overflowX: "auto" }}>
+    <div tabIndex={0} role="region" aria-label={text("Tabla desplazable: métricas del modelo")} style={{ overflowX: "auto" }}>
       <table style={{ width: "100%", borderCollapse: "collapse" }}>
         <thead>
           <tr>
             <th scope="col" style={th}>{text("Métrica")}</th>
             <th scope="col" style={{ ...th, textAlign: "right" }}>{text("Regresión logística")}</th>
-            <th scope="col" style={{ ...th, textAlign: "right" }}>{text("Random Forest")}</th>
+            <th scope="col" style={{ ...th, textAlign: "right" }}>{text("Bosque aleatorio")}</th>
           </tr>
         </thead>
         <tbody>
-          {filas.map(([nombre, clave]) => {
+          {filas.map(([nombre, clave, formato]) => {
             const a = logistica.metricas[clave];
             const b = bosque.metricas[clave];
-            const mejorA = a >= b;
+            if (a == null || b == null) return null;
+            const comparable = formato !== "pct";
+            const mejorA = comparable && a >= b;
+            const mostrar = (v) => (formato === "pct" ? fmtPct(v * 100) : fmt(v, 3));
             return (
               <tr key={clave}>
                 <td style={{ ...td, fontWeight: 600 }}>{text(nombre)}</td>
-                <td style={{ ...num, fontWeight: mejorA ? 700 : 400, color: mejorA ? colors.ink : colors.text }}>{a}</td>
-                <td style={{ ...num, fontWeight: mejorA ? 400 : 700, color: mejorA ? colors.text : colors.ink }}>{b}</td>
+                <td style={{ ...num, fontWeight: comparable && mejorA ? 700 : 400, color: comparable && mejorA ? colors.ink : colors.text }}>{mostrar(a)}</td>
+                <td style={{ ...num, fontWeight: comparable && !mejorA ? 700 : 400, color: comparable && !mejorA ? colors.ink : colors.text }}>{mostrar(b)}</td>
               </tr>
             );
           })}
@@ -196,9 +197,9 @@ function GraficoCoeficientes({ coeficientes }) {
     <ResponsiveContainer width="100%" height={Math.max(320, top.length * 30)}>
       <BarChart data={top} layout="vertical" margin={{ left: 10, right: 30 }}>
         <CartesianGrid {...gridProps} horizontal={false} />
-        <XAxis type="number" {...axisProps} />
+        <XAxis type="number" {...axisProps} tickFormatter={numberTick} />
         <YAxis type="category" dataKey="name" {...axisProps} width={210} />
-        <Tooltip formatter={(v, _n, item) => [`coef ${v} · OR ${item.payload.odds}`, text("Efecto")]} />
+        <Tooltip formatter={(v, _n, item) => [`coef. ${fmt(v, 3)} · OR ${fmt(item.payload.odds, 3)}`, text("Coeficiente (asociación)")]} />
         <ReferenceLine x={0} stroke={colors.ink} />
         <Bar dataKey="valor" radius={[0, 4, 4, 0]} isAnimationActive={false}>
           {top.map((d) => (
@@ -220,13 +221,13 @@ function GraficoImportancias({ importancias }) {
     <ResponsiveContainer width="100%" height={Math.max(320, top.length * 30)}>
       <BarChart data={top} layout="vertical" margin={{ left: 10, right: 30 }}>
         <CartesianGrid {...gridProps} horizontal={false} />
-        <XAxis type="number" {...axisProps} />
+        <XAxis type="number" {...axisProps} tickFormatter={numberTick} />
         <YAxis type="category" dataKey="name" {...axisProps} width={210} />
-        <Tooltip formatter={(v) => [v, text("Importancia")]} />
+        <Tooltip formatter={(v) => [fmt(v, 3), text("Importancia")]} />
         <Bar dataKey="valor" fill={chart[2]} radius={[0, 4, 4, 0]} isAnimationActive={false} />
       </BarChart>
     </ResponsiveContainer>
-    <ChartDataTable data={top} caption={text("Importancia de variables — Random Forest")} />
+    <ChartDataTable data={top} caption={text("Importancia de variables — bosque aleatorio")} />
     </>
   );
 }
@@ -255,7 +256,7 @@ function MatrizConfusion({ matriz }) {
             <p style={{ margin: "6px 0 2px", fontSize: 26, fontWeight: 700, color: colors.ink, fontVariantNumeric: "tabular-nums" }}>
               {formatNumber(c.valor)}
               <span style={{ fontSize: 13, fontWeight: 600, color: colors.muted, marginLeft: 6 }}>
-                ({((c.valor / total) * 100).toFixed(1)}%)
+                ({fmtPct((c.valor / total) * 100)})
               </span>
             </p>
             <p style={{ margin: 0, fontSize: 12, color: colors.muted }}>{text(c.desc)}</p>
@@ -268,7 +269,7 @@ function MatrizConfusion({ matriz }) {
 }
 
 function EvolucionDeterminantes({ data }) {
-  const { text } = useTranslation();
+  const { t, text } = useTranslation();
   const variables = data.variables.slice(0, 6);
   const anios = data.anios.map((a) => a.anio);
   const serie = anios.map((anio) => {
@@ -282,17 +283,19 @@ function EvolucionDeterminantes({ data }) {
 
   return (
     <Card style={{ marginBottom: 24 }}>
-      <ChartNote>
-        Coeficientes estandarizados de la regresión logística reentrenada de forma independiente
-        para cada ola anual. Un coeficiente que se acerca a cero pierde peso como determinante;
-        uno que se aleja, lo gana. El signo indica asociación con la clase "con internet"; no representa causalidad. AUC por año: {data.anios.map((a) => `${a.anio}: ${a.auc}`).join(" · ")}.
-      </ChartNote>
+      <ChartNote>{t("pp_ai_evo_note")}</ChartNote>
+      <p className="chart-note">{t("auc_wave_note", {
+        single: data.anios.map((a) => `${a.anio}: ${fmt(a.auc, 3)}`).join(" · "),
+        repeated: data.anios.map((a) => `${a.anio}: ${fmt(a.auc_particiones?.auc_media, 3)}`).join(" · "),
+        n: data.anios[0]?.auc_particiones?.n_particiones ?? "",
+        verdict: aucVerdict(data.anios, t),
+      })}</p>
       <ResponsiveContainer width="100%" height={380}>
         <LineChart data={serie} margin={{ left: 0, right: 30 }}>
           <CartesianGrid {...gridProps} />
           <XAxis dataKey="anio" {...axisProps} />
-          <YAxis {...axisProps} />
-          <Tooltip />
+          <YAxis {...axisProps} tickFormatter={numberTick} />
+          <Tooltip formatter={(v) => fmt(v, 3)} />
           <Legend {...legendProps} />
           <ReferenceLine y={0} stroke={colors.ink} strokeDasharray="4 4" />
           {variables.map((v, i) => (
@@ -307,15 +310,32 @@ function EvolucionDeterminantes({ data }) {
       <FuenteNote
         fuente="INEC, microdatos ENEMDU-TIC ponderados"
         periodo={`${anios[0]}-${anios[anios.length - 1]}`}
-        extra="Las dummies de provincia se incluyen en el modelo como control, pero se omiten del gráfico."
+        extra="Las variables indicadoras de provincia se incluyen en el modelo como control, pero se omiten del gráfico."
       />
     </Card>
   );
 }
 
+// Single-split AUC against the mean over repeated splits: the thesis' reading (§4.5.3) is quoted only when the data show it.
+function aucVerdict(anios, t) {
+  const single = anios.map((a) => a.auc);
+  const repeated = anios.map((a) => a.auc_particiones?.auc_media);
+  const parts = anios.map((a) => a.auc_particiones).filter(Boolean);
+  const falling = (v) => v.every((x, i) => i === 0 || x < v[i - 1]);
+  const rising = (v) => v.every((x, i) => i === 0 || x > v[i - 1]);
+  const overlap = parts.length === anios.length && Math.max(...parts.map((p) => p.auc_p025)) <= Math.min(...parts.map((p) => p.auc_p975));
+  if (single.length > 1 && falling(single) && !falling(repeated) && !rising(repeated) && overlap) {
+    return t("auc_verdict_nonmono", { first: fmt(single[0], 3), last: fmt(single.at(-1), 3), n: parts[0].n_particiones });
+  }
+  return t("auc_verdict_other");
+}
+
 function ClusteringProvincias({ data }) {
-  const { text } = useTranslation();
+  const { t, text } = useTranslation();
   const valueByCode = {};
+  const atipicas = data.clusters.filter((c) => c.estimacion_inestable);
+  // The thesis' sensitivity result (§4.6) holds for the default choice of k, with a single unstable province apart.
+  const sensitivityHolds = Boolean(data.siluetas_por_k) && data.n_clusters === 3 && atipicas.length === 1 && atipicas[0].n_provincias === 1;
   data.clusters.forEach((cluster) => {
     cluster.provincias.forEach((p) => {
       valueByCode[p.provincia_codigo] = { ...p, cluster: cluster.cluster, perfil: cluster.perfil };
@@ -325,17 +345,19 @@ function ClusteringProvincias({ data }) {
   return (
     <div>
       <div style={{ ...responsiveTwoCol, marginBottom: 24 }}>
-        <Card title={`Mapa de perfiles ()`} endpoint="/ml/clustering-provincias">
-          <ChartNote>
-            Cada provincia se colorea según el clúster asignado por K-means (k = {data.n_clusters},
-            coeficiente de silueta {data.coeficiente_silueta}). Rasgos: acceso total, acceso rural,
-            brecha urbano-rural y variación {data.anio_base_variacion}-{data.anio}.
-          </ChartNote>
+        <Card title={`Mapa de perfiles (${data.anio})`} endpoint="/ml/clustering-provincias">
+          <p className="chart-note">{t("cluster_note", { k: data.n_clusters, sil: fmt(data.coeficiente_silueta, 2), from: data.anio_base_variacion, to: data.anio })}</p>
+          {atipicas.map((c) => (
+            <p key={c.cluster} className="warn-note" role="note" style={{ margin: "0 0 12px" }}>
+              <b>{t("cluster_warn_title", { names: c.provincias.map((p) => text(p.provincia)).join(", ") })}</b>{" "}
+              {t(sensitivityHolds ? "cluster_warn_body" : "cluster_warn_base")}
+            </p>
+          ))}
           <EcuadorMap
             valueByCode={valueByCode}
             colorFor={(d) => clusterPalette[d.cluster % clusterPalette.length]}
             labelFor={(nombre, d) => d
-              ? `${nombre} — ${text(d.perfil)} · ${text("acceso")} ${d.acceso_total}% · ${text("rural")} ${d.acceso_rural}% · ${text("brecha U-R")} ${d.brecha_urbano_rural} pp`
+              ? `${nombre} — ${text(d.perfil)} · ${text("acceso")} ${fmtPct(d.acceso_total)} · ${text("rural")} ${fmtPct(d.acceso_rural)} · ${text("brecha U-R")} ${fmt(d.brecha_urbano_rural)} pp`
               : `${nombre} — ${text("sin datos")}`}
           />
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 12 }}>
@@ -361,9 +383,9 @@ function ClusteringProvincias({ data }) {
                 <span style={{ fontWeight: 500, color: colors.muted }}> · {c.n_provincias} {text(c.n_provincias !== 1 ? "provincias" : "provincia")}</span>
               </p>
               <p style={{ margin: "6px 0", fontSize: 12.5, color: colors.muted, lineHeight: 1.5 }}>
-                {text("Acceso total")} {c.promedios.acceso_total}% · {text("rural")} {c.promedios.acceso_rural}% ·
-                {text("brecha U-R")} {c.promedios.brecha_urbano_rural} pp ·
-                {text("variación")} {c.promedios.variacion_total > 0 ? "+" : ""}{c.promedios.variacion_total} pp
+                {text("Acceso total")} {fmtPct(c.promedios.acceso_total)} · {text("rural")} {fmtPct(c.promedios.acceso_rural)} ·{" "}
+                {text("brecha U-R")} {fmt(c.promedios.brecha_urbano_rural)} pp ·{" "}
+                {text("variación")} {c.promedios.variacion_total > 0 ? "+" : ""}{fmt(c.promedios.variacion_total)} pp
               </p>
               <p style={{ margin: 0, fontSize: 12.5, color: colors.text, lineHeight: 1.5 }}>
                 {c.provincias.map((p) => text(p.provincia)).join(", ")}

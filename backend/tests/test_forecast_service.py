@@ -96,9 +96,13 @@ def test_cierre_brecha_internet(forecast):
     assert "error" not in resultado
     assert len(resultado["resultados"]) > 0
     for r in resultado["resultados"]:
-        assert r["tendencia"] in {"se está cerrando", "se está ampliando", "estable"}
         assert isinstance(r["significativo"], bool)
         assert r["significativo"] == (r["p_value"] < 0.05)
+        if r["significativo"]:
+            assert r["tendencia"] in {"Tendencia descendente significativa", "Tendencia ascendente significativa"}
+        else:
+            # Una pendiente no significativa nunca se describe como cierre o ampliación.
+            assert r["tendencia"] == "Sin tendencia significativa"
 
 
 def test_cierre_brecha_indicador_inexistente(forecast):
@@ -125,6 +129,22 @@ def test_regresion_multiple_estructura(forecast):
 
     assert "interpretacion" in resultado
     assert len(resultado["interpretacion"]) > 0
+
+
+def test_regresion_multiple_interpretacion_asociativa_y_control_de_tendencia(forecast):
+    resultado = forecast.regresion_multiple()
+
+    texto = resultado["interpretacion"]
+    for causal in ("incrementa", "reduce en", "impulsan"):
+        assert causal not in texto
+    assert "asociaciones, no efectos causales" in texto
+    assert "." not in texto.split("R² = ")[1].split(";")[0]  # coma decimal en español
+
+    control = resultado["control_tendencia"]
+    assert control["variable"] == "NY.GDP.PCAP.CD"
+    # Con la tendencia añadida el PIB per cápita deja de ser significativo (tesis, §4.3.2).
+    assert control["p_value"] > 0.05
+    assert str(f"{control['p_value']:.3f}").replace(".", ",") in texto
 
 
 def test_regresion_multiple_reporta_vif(forecast):

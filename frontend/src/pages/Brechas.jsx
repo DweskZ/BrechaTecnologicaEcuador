@@ -7,13 +7,15 @@ import { ResponsiveContainer,
 } from "../components/ui";
 import { axisProps, dotShapes, gridProps, legendProps } from "../components/chartUtils";
 import { colors, series, chart as chartPalette } from "../theme";
+import { fmt, fmtPct, fmtAxisPct, periodLabel, periodShort } from "../services/format";
+import { cleanIndicator, cleanLabel } from "../services/labels";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
   LineChart, Line,
 } from "recharts";
 
 export default function Brechas() {
-  const { text } = useTranslation();
+  const { t, text } = useTranslation();
   const [tab, setTab] = useState("urbano-rural");
   const brecha = useApi(() => api.brechaUrbanoRural());
   const quintil = useApi(() => api.brechaQuintil());
@@ -23,7 +25,7 @@ export default function Brechas() {
   const usoInternet = useApi(() => api.ticUsoInternet());
 
   const tabs = [
-    { id: "urbano-rural", label: "Urbano vs Rural" },
+    { id: "urbano-rural", label: "Urbano vs. rural" },
     { id: "quintil", label: "Por quintil de ingreso" },
     { id: "etnia", label: "Por etnia" },
     { id: "sexo-educacion", label: "Sexo y educación" },
@@ -34,8 +36,8 @@ export default function Brechas() {
   return (
     <div>
       <PageHeader
-        title="Analisis de brechas digitales"
-        subtitle="Diferencias en el acceso tecnologico entre grupos poblacionales del Ecuador"
+        title="Análisis de brechas digitales"
+        subtitle={t("pp_gaps_dek")}
       />
 
       <div style={{ marginBottom: 20 }}>
@@ -53,15 +55,13 @@ export default function Brechas() {
 }
 
 function ResumenTic({ data }) {
-  const { text, formatNumber } = useTranslation();
+  const { t, text, formatNumber } = useTranslation();
   if (data.loading) return <Loading />;
   if (data.error) return <ErrorMsg message={data.error} />;
   return (
     <div style={{ display: "grid", gap: 20 }}>
-      <Card title={`Resumen de indicadores TIC ()`} endpoint="/analisis/resumen-tic">
-        <ChartNote>
-          Síntesis de los indicadores incluidos en el informe TIC del INEC, con los conteos de referencia publicados para hogares y población.
-        </ChartNote>
+      <Card title={`Resumen de indicadores TIC (${periodFromRows([{ periodo: data.data.periodo }])})`} endpoint="/analisis/resumen-tic">
+        <ChartNote>{t("pp_gaps_resumen_note")}</ChartNote>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12, marginBottom: 20 }}>
           <SummaryStat label="Total de hogares" value={formatNumber(data.data.hogares.total)} />
           <SummaryStat label="Hogares con internet" value={formatNumber(data.data.hogares.con_acceso_internet)} />
@@ -80,12 +80,12 @@ function ResumenTic({ data }) {
             {data.data.indicadores.map((row) => (
               <tr key={row.indicador} style={{ borderBottom: `1px solid ${colors.border}` }}>
                 <td style={{ padding: "10px 12px" }}>{text(cleanIndicator(row.indicador))}</td>
-                <td style={{ padding: "10px 12px", textAlign: "right", fontWeight: 700 }}>{row.valor}%</td>
+                <td style={{ padding: "10px 12px", textAlign: "right", fontWeight: 700 }}>{fmtPct(row.valor)}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        <FuenteNote fuente={data.data.fuente} periodo={data.data.periodo} unidad="%" />
+        <FuenteNote fuente={data.data.fuente} periodo={periodFromRows([{ periodo: data.data.periodo }])} unidad="%" />
       </Card>
       <Card title="Definiciones metodológicas" endpoint="/analisis/resumen-tic">
         <div style={{ display: "grid", gap: 12 }}>
@@ -112,7 +112,7 @@ function SummaryStat({ label, value }) {
 }
 
 function BrechaSexoEducacion({ data }) {
-  const { text } = useTranslation();
+  const { t, text } = useTranslation();
   const [indicador, setIndicador] = useState("");
   if (data.loading) return <Loading />;
   if (data.error) return <ErrorMsg message={data.error} />;
@@ -120,15 +120,12 @@ function BrechaSexoEducacion({ data }) {
   const selected = indicador || data.data.indicadores[0];
   const sex = data.data.sexo.filter((row) => row.indicador === selected);
   const education = data.data.educacion.filter((row) => row.indicador === selected);
-  const chart = (rows) => rows.map((row) => ({ name: text(row.categoria), valor: row.valor }));
+  const chart = (rows) => rows.map((row) => ({ name: text(cleanLabel(row.categoria)), valor: row.valor }));
 
   return (
     <div>
-      <Card title={`Desagregación por sexo y nivel educativo ()`} endpoint="/analisis/brecha-desagregaciones" style={{ marginBottom: 20 }}>
-        <ChartNote>
-          Complemento del informe TIC de julio de 2025: compara cada indicador según sexo del jefe del hogar y nivel educativo.
-          Las cifras corresponden al porcentaje de cada grupo.
-        </ChartNote>
+      <Card title={`Desagregación por sexo y nivel educativo (${periodFromRows([{ periodo: data.data.periodo }])})`} endpoint="/analisis/brecha-desagregaciones" style={{ marginBottom: 20 }}>
+        <ChartNote>{t("pp_gaps_sex_note")}</ChartNote>
         <label style={{ display: "grid", gap: 7, maxWidth: 440, fontSize: 13, marginBottom: 20 }}>
           <span style={{ fontSize: 11, color: colors.muted, fontWeight: 700, textTransform: "uppercase" }}>{text("Indicador")}</span>
           <select value={selected} onChange={(event) => setIndicador(event.target.value)} style={{ height: 38, border: `1px solid ${colors.border}`, borderRadius: 8, padding: "0 10px", fontSize: 13 }}>
@@ -141,8 +138,8 @@ function BrechaSexoEducacion({ data }) {
               <BarChart data={chart(sex)}>
                 <CartesianGrid {...gridProps} />
                 <XAxis dataKey="name" {...axisProps} />
-                <YAxis {...axisProps} domain={[0, 100]} unit="%" />
-                <Tooltip formatter={(value) => [`${value}%`, text("Porcentaje")]} />
+                <YAxis {...axisProps} domain={[0, 100]} tickFormatter={fmtAxisPct} />
+                <Tooltip formatter={(value) => [fmtPct(value), text("Porcentaje")]} />
                 <Bar dataKey="valor" fill={series.urbano} radius={[4, 4, 0, 0]} name={text("Porcentaje")} />
               </BarChart>
             </ResponsiveContainer>
@@ -152,14 +149,14 @@ function BrechaSexoEducacion({ data }) {
               <BarChart data={chart(education)}>
                 <CartesianGrid {...gridProps} />
                 <XAxis dataKey="name" {...axisProps} angle={-18} textAnchor="end" height={70} />
-                <YAxis {...axisProps} domain={[0, 100]} unit="%" />
-                <Tooltip formatter={(value) => [`${value}%`, text("Porcentaje")]} />
+                <YAxis {...axisProps} domain={[0, 100]} tickFormatter={fmtAxisPct} />
+                <Tooltip formatter={(value) => [fmtPct(value), text("Porcentaje")]} />
                 <Bar dataKey="valor" fill={series.quintilAlto} radius={[4, 4, 0, 0]} name={text("Porcentaje")} />
               </BarChart>
             </ResponsiveContainer>
           </Card>
         </div>
-        <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={data.data.periodo} unidad="%" extra="Población y hogares según el indicador" />
+        <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodFromRows([{ periodo: data.data.periodo }])} unidad="%" extra="Población y hogares según el indicador" />
       </Card>
       <Card title="Notas metodológicas del informe TIC">
         <ul style={{ margin: 0, paddingLeft: 20, color: colors.muted, fontSize: 13, lineHeight: 1.7 }}>
@@ -174,7 +171,7 @@ function BrechaSexoEducacion({ data }) {
 }
 
 function BrechaUrbanoRural({ data }) {
-  const { text } = useTranslation();
+  const { t, text } = useTranslation();
   if (data.loading) return <Loading />;
   if (data.error) return <ErrorMsg message={data.error} />;
 
@@ -195,15 +192,13 @@ function BrechaUrbanoRural({ data }) {
         const label = cleanIndicator(ind);
         return (
           <Card key={ind} title={label} endpoint="/analisis/brecha-urbano-rural">
-            <ChartNote>
-              Compara el indicador en area urbana y rural; la linea punteada muestra la brecha en puntos porcentuales.
-            </ChartNote>
+            <ChartNote>{t("pp_gaps_ur_note")}</ChartNote>
             <ResponsiveContainer width="100%" height={260}>
               <LineChart data={chartData}>
                 <CartesianGrid {...gridProps} />
                 <XAxis dataKey="anio" {...axisProps} />
-                <YAxis {...axisProps} unit="%" />
-                <Tooltip formatter={(v, n) => [`${v}${n === "Brecha" || n === "Gap" ? " pp" : "%"}`, n]} />
+                <YAxis {...axisProps} tickFormatter={fmtAxisPct} />
+                <Tooltip formatter={(v, n) => [n === "Brecha" || n === "Gap" ? `${fmt(v)} pp` : fmtPct(v), n]} />
                 <Legend {...legendProps} />
                 <Line type="monotone" dataKey="urbana" stroke={series.urbano} strokeWidth={2.25} name={text("Urbana")} dot={dotShapes[0]} legendType="circle" />
                 <Line type="monotone" dataKey="rural" stroke={series.rural} strokeWidth={2.25} name={text("Rural")} dot={dotShapes[1]} legendType="square" />
@@ -219,48 +214,46 @@ function BrechaUrbanoRural({ data }) {
 }
 
 function BrechaQuintil({ data }) {
-  const { text } = useTranslation();
+  const { t, text } = useTranslation();
   if (data.loading) return <Loading />;
   if (data.error) return <ErrorMsg message={data.error} />;
 
   const chart = data.data.map((d) => ({
     name: text(cleanIndicator(d.indicador)),
-    "Q1 (mas pobre)": d.quintil_1,
-    "Q5 (mas rico)": d.quintil_5,
+    "Q1 (más pobre)": d.quintil_1,
+    "Q5 (más rico)": d.quintil_5,
     Brecha: d.brecha_absoluta,
-    "Ratio Q5/Q1": d.ratio_q5_q1,
+    "Razón Q5/Q1": d.ratio_q5_q1,
   }));
   const periodo = periodFromRows(data.data);
 
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 20 }}>
-      <Card title={`Acceso tecnologico por quintil de ingreso ()`} endpoint="/analisis/brecha-quintil">
-        <ChartNote>
-          Cada barra contrasta el 20% de hogares mas pobres (Q1) con el 20% mas rico (Q5).
-        </ChartNote>
+      <Card title={`Acceso tecnológico por quintil de ingreso (${periodo})`} endpoint="/analisis/brecha-quintil">
+        <ChartNote>{t("pp_gaps_q_note")}</ChartNote>
         <ResponsiveContainer width="100%" height={350}>
           <BarChart data={chart} layout="vertical">
             <CartesianGrid {...gridProps} />
-            <XAxis type="number" {...axisProps} domain={[0, 100]} unit="%" />
+            <XAxis type="number" {...axisProps} domain={[0, 100]} tickFormatter={fmtAxisPct} />
             <YAxis type="category" dataKey="name" {...axisProps} width={160} />
-            <Tooltip formatter={(v) => `${v}%`} />
+            <Tooltip formatter={(v) => fmtPct(v)} />
             <Legend {...legendProps} />
-            <Bar dataKey="Q1 (mas pobre)" name={text("Q1 (mas pobre)")} fill={series.quintilBajo} radius={[0, 4, 4, 0]} />
-            <Bar dataKey="Q5 (mas rico)" name={text("Q5 (mas rico)")} fill={series.quintilAlto} radius={[0, 4, 4, 0]} />
+            <Bar dataKey="Q1 (más pobre)" name={text("Q1 (más pobre)")} fill={series.quintilBajo} radius={[0, 4, 4, 0]} />
+            <Bar dataKey="Q5 (más rico)" name={text("Q5 (más rico)")} fill={series.quintilAlto} radius={[0, 4, 4, 0]} />
           </BarChart>
         </ResponsiveContainer>
         <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodo} unidad="%" extra="n muestral: no disponible en tabulado porcentual" />
       </Card>
 
-      <Card title="Ratio Q5/Q1" endpoint="/analisis/brecha-quintil">
+      <Card title="Razón Q5/Q1" endpoint="/analisis/brecha-quintil">
         <p style={{ fontSize: 12, color: colors.muted, marginBottom: 12 }}>
-          {text("Cuantas veces mas acceso tiene el quintil mas rico respecto al mas pobre.")}
+          {t("pp_gaps_ratio")}
         </p>
-        {chart.filter((d) => d["Ratio Q5/Q1"] > 0).map((d) => (
+        {chart.filter((d) => d["Razón Q5/Q1"] > 0).map((d) => (
           <div key={d.name} style={{ marginBottom: 12, padding: "10px 14px", background: "var(--ec-control)", borderRadius: 8 }}>
             <div style={{ fontSize: 12, color: colors.text }}>{d.name}</div>
-            <div style={{ fontSize: 24, fontWeight: 700, color: series.quintilAlto }}>{d["Ratio Q5/Q1"]}x</div>
-            <div style={{ fontSize: 12, color: colors.muted }}>{text("Brecha")}: {d.Brecha} pp</div>
+            <div style={{ fontSize: 24, fontWeight: 700, color: series.quintilAlto }}>{fmt(d["Razón Q5/Q1"], 2)}×</div>
+            <div style={{ fontSize: 12, color: colors.muted }}>{text("Brecha")}: {fmt(d.Brecha)} pp</div>
           </div>
         ))}
       </Card>
@@ -269,7 +262,7 @@ function BrechaQuintil({ data }) {
 }
 
 function BrechaEtnia({ data }) {
-  const { text } = useTranslation();
+  const { t, text } = useTranslation();
   if (data.loading) return <Loading />;
   if (data.error) return <ErrorMsg message={data.error} />;
 
@@ -285,19 +278,17 @@ function BrechaEtnia({ data }) {
   const periodo = periodFromRows(data.data);
 
   return (
-    <Card title={`Acceso tecnologico por autoidentificacion etnica ()`} endpoint="/analisis/brecha-etnia">
-      <ChartNote>
-        Acceso a cada tecnologia segun autoidentificacion etnica del hogar; permite ver que grupos quedan rezagados frente al promedio.
-      </ChartNote>
+    <Card title={`Acceso tecnológico por autoidentificación étnica (${periodo})`} endpoint="/analisis/brecha-etnia">
+      <ChartNote>{t("pp_gaps_e_note")}</ChartNote>
       <ResponsiveContainer width="100%" height={400}>
         <BarChart data={chart} layout="vertical">
           <CartesianGrid {...gridProps} />
-          <XAxis type="number" {...axisProps} domain={[0, 100]} unit="%" />
+          <XAxis type="number" {...axisProps} domain={[0, 100]} tickFormatter={fmtAxisPct} />
           <YAxis type="category" dataKey="name" {...axisProps} width={170} />
-          <Tooltip formatter={(v) => `${v}%`} />
+          <Tooltip formatter={(v) => fmtPct(v)} />
           <Legend {...legendProps} />
           <Bar dataKey="Mestizo" name={text("Mestizo")} fill={series.mestizo} radius={[0, 3, 3, 0]} />
-          <Bar dataKey="Indigena" name={text("Indigena")} fill={series.indigena} radius={[0, 3, 3, 0]} />
+          <Bar dataKey="Indigena" name={text("Indígena")} fill={series.indigena} radius={[0, 3, 3, 0]} />
           <Bar dataKey="Afroecuatoriano" name={text("Afroecuatoriano")} fill={series.afroecuatoriano} radius={[0, 3, 3, 0]} />
           <Bar dataKey="Montubio" name={text("Montubio")} fill={series.montubio} radius={[0, 3, 3, 0]} />
         </BarChart>
@@ -308,7 +299,7 @@ function BrechaEtnia({ data }) {
 }
 
 function UsoInternet({ data }) {
-  const { text } = useTranslation();
+  const { t, text } = useTranslation();
   if (data.loading) return <Loading />;
   if (data.error) return <ErrorMsg message={data.error} />;
 
@@ -322,7 +313,7 @@ function UsoInternet({ data }) {
   const distribucion = rows
     .filter((d) => d.periodo === ultimo)
     .sort((a, b) => b.valor - a.valor)
-    .map((d) => ({ name: text(d.categoria), Participacion: d.valor }));
+    .map((d) => ({ name: text(cleanLabel(d.categoria)), Participacion: d.valor }));
 
   const evolucion = periodos.map((p) => {
     const fila = { periodo: p };
@@ -332,42 +323,35 @@ function UsoInternet({ data }) {
 
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", maxWidth: 1240, gap: 20 }}>
-      <Card title={`Razon principal de uso de internet ()`} endpoint="/tic/uso-internet">
-        <ChartNote>
-          Distribucion porcentual de la primera opcion de uso declarada por la poblacion de 5
-          anios y mas que utilizo internet. Aproxima la dimension de aprovechamiento (segundo
-          nivel de la brecha digital).
-        </ChartNote>
+      <Card title={`Razón principal de uso de internet (${periodLabel(ultimo)})`} endpoint="/tic/uso-internet">
+        <ChartNote>{t("pp_gaps_uso_note1")}</ChartNote>
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={distribucion} layout="vertical">
             <CartesianGrid {...gridProps} />
-            <XAxis type="number" {...axisProps} domain={[0, 100]} unit="%" />
+            <XAxis type="number" {...axisProps} domain={[0, 100]} tickFormatter={fmtAxisPct} />
             <YAxis type="category" dataKey="name" {...axisProps} width={190} />
-            <Tooltip formatter={(v) => `${v}%`} />
-            <Bar dataKey="Participacion" fill={series.acceso} radius={[0, 4, 4, 0]} name={text("Participacion")} />
+            <Tooltip formatter={(v) => fmtPct(v)} />
+            <Bar dataKey="Participacion" fill={series.acceso} radius={[0, 4, 4, 0]} name={text("Participación")} />
           </BarChart>
         </ResponsiveContainer>
-        <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={ultimo} unidad="%" extra="Solo registra la primera opcion de uso; no excluye usos secundarios" />
+        <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodLabel(ultimo)} unidad="%" extra="Solo registra la primera opción de uso; no excluye usos secundarios" />
       </Card>
 
-      <Card title="Evolucion de la razon principal de uso" endpoint="/tic/uso-internet">
-        <ChartNote>
-          Cambio en la participacion de cada uso entre los periodos disponibles; educacion cayo
-          tras la pandemia mientras el entretenimiento crecio.
-        </ChartNote>
+      <Card title="Evolución de la razón principal de uso" endpoint="/tic/uso-internet">
+        <ChartNote>{t("pp_gaps_uso_note2")}</ChartNote>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={evolucion}>
             <CartesianGrid {...gridProps} />
-            <XAxis dataKey="periodo" {...axisProps} />
-            <YAxis {...axisProps} unit="%" />
-            <Tooltip formatter={(v) => `${v}%`} />
+            <XAxis dataKey="periodo" {...axisProps} tickFormatter={periodShort} />
+            <YAxis {...axisProps} tickFormatter={fmtAxisPct} />
+            <Tooltip formatter={(v) => fmtPct(v)} labelFormatter={periodShort} />
             <Legend {...legendProps} />
             {categorias.map((cat, i) => (
               <Line
                 key={cat}
                 type="monotone"
                 dataKey={cat}
-                name={text(cat)}
+                name={text(cleanLabel(cat))}
                 stroke={chartPalette[i % chartPalette.length]}
                 strokeWidth={2.25}
                 dot={dotShapes[i % dotShapes.length]}
@@ -375,7 +359,7 @@ function UsoInternet({ data }) {
             ))}
           </LineChart>
         </ResponsiveContainer>
-        <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodos.join(", ")} unidad="%" />
+        <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodos.map(periodLabel).join(", ")} unidad="%" />
       </Card>
     </div>
   );
@@ -386,17 +370,13 @@ function periodYear(periodo) {
   return match ? Number(match[1]) : 0;
 }
 
-function cleanIndicator(value) {
-  return String(value || "").replace(/ \(.*/, "").replace(/[a-c]$/, "").trim();
-}
-
 function periodFromRows(rows) {
   const periods = [...new Set((rows || []).map((row) => row.periodo).filter(Boolean))];
-  return periods.length ? periods.join(", ") : "segun tabulado";
+  return periods.length ? periods.map(periodLabel).join(", ") : "según tabulado";
 }
 
 function periodFromYears(rows) {
   const years = (rows || []).map((row) => row.anio).filter(Boolean);
-  if (!years.length) return "sin periodo";
+  if (!years.length) return "sin período";
   return `${Math.min(...years)}-${Math.max(...years)}`;
 }

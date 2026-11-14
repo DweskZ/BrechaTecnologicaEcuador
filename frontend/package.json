@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "audit:a11y": "node scripts/audit-accessibility.mjs",
-    "test": "node --test src/i18n/translation.test.js"
+    "test": "node --test src/i18n/translation.test.js src/services/format.test.js"
   },
   "dependencies": {
     "lucide-react": "^1.8.0",

@@ -3,7 +3,7 @@ import { ResponsiveContainer } from "./ui";
 import { axisProps, gridProps } from "./chartUtils";
 import { colors } from "../theme";
 import { scaleColor } from "../services/mapScale";
-import { fmt } from "../services/format";
+import { fmtPct, fmtAxisPct } from "../services/format";
 import { useTranslation } from "../i18n/useTranslation";
 
 // Horizontal ranking of household internet access by province, with the national
@@ -19,11 +19,11 @@ export default function ProvinceRanking({ data: chartData, nacional, selectedNam
     <ResponsiveContainer width="100%" height={height ?? Math.max(420, chartData.length * 26)}>
       <BarChart data={chartData} layout="vertical" margin={{ left: 10, right: 30 }}>
         <CartesianGrid {...gridProps} horizontal={false} />
-        <XAxis type="number" domain={[0, 100]} {...axis} unit="%" />
+        <XAxis type="number" domain={[0, 100]} {...axis} tickFormatter={fmtAxisPct} />
         <YAxis type="category" dataKey="name" {...axis} width={labelWidth} interval={0} />
-        <Tooltip formatter={(v) => [`${fmt(v)}%`, text("Hogares con internet")]} />
+        <Tooltip formatter={(v) => [fmtPct(v), text("Hogares con internet")]} />
         <ReferenceLine x={nacional} stroke={colors.ink} strokeDasharray="4 4"
-          label={{ value: `${text("Nacional")} ${nacional}%`, position: "top", fontSize: tickSize ?? 12, fill: colors.ink }} />
+          label={{ value: `${text("Nacional")} ${fmtPct(nacional)}`, position: "top", fontSize: tickSize ?? 12, fill: colors.ink }} />
         <Bar dataKey="valor" radius={[0, 4, 4, 0]} isAnimationActive={false}>
           {chartData.map((d) => (
             <Cell key={d.name} fill={scaleColor(d.valor, min, max, nacional)}

@@ -82,12 +82,12 @@ export const countryPalette = [chart[2], chart[3], chart[4], chart[5]];
 export const aboveAverageScale = [1, 2, 3, 4, 5].map((i) => `var(--ec-div-up-${i})`);
 export const belowAverageScale = [1, 2, 3, 4, 5].map((i) => `var(--ec-div-dn-${i})`);
 
-// Confiabilidad de una estimación provincial según el tamaño muestral n.
+// Tamaño de muestra n de una estimación provincial (la estabilidad por peso de expansión es otro criterio).
 // El color nunca es la única señal: cada nivel lleva símbolo y regla.
 export const reliability = {
-  high: { key: "high", color: "var(--ec-positive)", label: "Confiable", symbol: "●", rule: "n ≥ 300" },
-  medium: { key: "medium", color: "var(--ec-warning)", label: "Moderada", symbol: "▲", rule: "n 150–299" },
-  low: { key: "low", color: "var(--ec-danger)", label: "Inestable", symbol: "■", rule: "n < 150" },
+  high: { key: "high", color: "var(--ec-positive)", label: "Muestra amplia", symbol: "●", rule: "n ≥ 300" },
+  medium: { key: "medium", color: "var(--ec-warning)", label: "Muestra moderada", symbol: "▲", rule: "n 150–299" },
+  low: { key: "low", color: "var(--ec-danger)", label: "Muestra pequeña", symbol: "■", rule: "n < 150" },
 };
 
 export function reliabilityOf(n) {

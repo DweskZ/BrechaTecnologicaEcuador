@@ -250,8 +250,8 @@ class MLService:
                     "coeficientes": coeficientes,
                     "nota": (
                         "Coeficientes sobre predictores estandarizados: su magnitud es "
-                        "comparable entre variables; odds ratio > 1 aumenta la probabilidad "
-                        "de acceso, < 1 la reduce. Regresión logística penalizada (L2, C = 1) "
+                        "comparable entre variables; odds ratio > 1 se asocia con mayor probabilidad "
+                        "de acceso, < 1 con menor probabilidad. Regresión logística penalizada (L2, C = 1) "
                         "sin errores estándar: describe asociaciones, no contrasta hipótesis. "
                         "Referencias: área rural, jefe hombre, instrucción \"Ninguno\"."
                     ),
@@ -264,7 +264,7 @@ class MLService:
                 },
             },
             "metodologia": {
-                "particion": f"{int((1-TEST_SIZE)*100)}% entrenamiento / {int(TEST_SIZE*100)}% prueba, estratificada por la variable objetivo",
+                "particion": f"{int((1-TEST_SIZE)*100)} % entrenamiento / {int(TEST_SIZE*100)} % prueba, estratificada por la variable objetivo",
                 "ponderacion": "Factor de expansión muestral (fexp) como peso de cada hogar",
                 "exclusiones": (
                     "Se excluye el equipamiento tecnológico del hogar como predictor "
@@ -498,7 +498,7 @@ class MLService:
 
             for col, c in zip(X.columns, modelo.coef_[0]):
                 # Las provincias se omiten de la comparación temporal: son 23
-                # dummies de control que dificultan la lectura del gráfico.
+                # variables indicadoras de control que dificultan la lectura del gráfico.
                 if col.startswith("provincia_"):
                     continue
                 por_variable.setdefault(col, {"variable": _etiqueta(col), "serie": []})
@@ -517,7 +517,7 @@ class MLService:
             "nota": (
                 "Coeficientes de regresión logística sobre predictores estandarizados, "
                 "reentrenada de forma independiente para cada ola anual ENEMDU-TIC "
-                "(las dummies de provincia se incluyen en el modelo como control, "
+                "(las variables indicadoras de provincia se incluyen en el modelo como control, "
                 "pero se omiten de esta comparación)."
             ),
         }
@@ -526,7 +526,12 @@ class MLService:
 
     # ── 3. Clustering de provincias ──────────────────────────────────
 
-    def clustering_provincias(self, n_clusters: int | None = None) -> dict:
+    def anio_clustering(self) -> int:
+        """Año de las estimaciones provinciales que alimentan el agrupamiento."""
+        return int(self._repo.tic_provincias["anio"].max())
+
+    def clustering_provincias(self, n_clusters: int | None = None,
+                              provincias_inestables: list[str] | None = None) -> dict:
         """
         Agrupa las provincias por su perfil de brecha digital con K-means.
 
@@ -534,8 +539,15 @@ class MLService:
         brecha urbano-rural (puntos porcentuales) y variación del acceso
         total desde el primer año disponible. Si no se indica k, se elige el
         de mayor coeficiente de silueta en el rango 2-5.
+
+        `provincias_inestables` (opcional) son las provincias cuya estimación se
+        marca como inestable por concentración del peso de expansión; un grupo
+        compuesto solo por ellas se rotula "Perfil atípico (estimación
+        inestable)". Si no se informa, un grupo de una sola provincia se trata
+        como atípico por su tamaño.
         """
-        clave = ("clustering", n_clusters)
+        inestables = None if provincias_inestables is None else frozenset(provincias_inestables)
+        clave = ("clustering", n_clusters, inestables and tuple(sorted(inestables)))
         if clave in self._cache:
             return self._cache[clave]
 
@@ -583,21 +595,40 @@ class MLService:
         mapa_orden = {old: new for new, old in enumerate(orden.index)}
         rasgos["cluster"] = rasgos["cluster"].map(mapa_orden)
 
-        nombres_perfil = {
-            0: "Conectividad alta",
-            1: "Conectividad media",
-            2: "Conectividad baja / rezago rural",
-            3: "Rezago crítico",
-            4: "Perfil atípico",
-            5: "Perfil atípico 2",
-        }
+        nombres_perfil = [
+            "Conectividad alta",
+            "Conectividad media con rezago rural",
+            "Conectividad baja con rezago rural",
+        ]
+
+        def _es_atipico(grupo) -> bool:
+            nombres = {idx[1] for idx in grupo.index}
+            if inestables is None:
+                return len(grupo) == 1
+            return len(grupo) == 1 or nombres <= inestables
+
+        grupos = {int(c): rasgos[rasgos["cluster"] == c] for c in sorted(rasgos["cluster"].unique())}
+        atipicos = [c for c, g in grupos.items() if _es_atipico(g)]
+        etiquetas = {}
+        regulares = 0
+        for c in grupos:
+            if c in atipicos:
+                nombres = {idx[1] for idx in grupos[c].index}
+                base = "Perfil atípico" if len(atipicos) == 1 else f"Perfil atípico {atipicos.index(c) + 1}"
+                inestable = inestables is None or nombres <= inestables
+                etiquetas[c] = f"{base} (estimación inestable)" if inestable else base
+            else:
+                etiquetas[c] = nombres_perfil[regulares] if regulares < len(nombres_perfil) else f"Grupo {regulares + 1}"
+                regulares += 1
 
         clusters = []
-        for c in sorted(rasgos["cluster"].unique()):
-            grupo = rasgos[rasgos["cluster"] == c]
+        for c, grupo in grupos.items():
             clusters.append({
                 "cluster": int(c),
-                "perfil": nombres_perfil.get(int(c), f"Grupo {c}"),
+                "perfil": etiquetas[c],
+                "estimacion_inestable": bool(
+                    inestables is not None and {idx[1] for idx in grupo.index} <= inestables
+                ),
                 "n_provincias": int(len(grupo)),
                 "promedios": {
                     "acceso_total": round(float(grupo["acceso_total"].mean()), 2),

@@ -2,20 +2,16 @@
 export const simulatorEs = {
   ai_explainer_kicker: "Antes de leer",
   ai_explainer_title: "¿Qué predice este modelo?",
-  ai_explainer_body:
-    "Estima la probabilidad de que un hogar con ciertas características tenga internet y muestra qué características pesan más. No pronostica años futuros.",
   ai_explainer_link: "Ver proyecciones a 2030 →",
 
   sim_title: "Simulador de hogar",
-  sim_lead: "Describe un hogar y el modelo estima la probabilidad de que tenga internet.",
+  sim_lead: "Describa un hogar y el modelo estimará la probabilidad de que tenga internet.",
   sim_whatif_title: "Cambiar un factor",
-  sim_whatif:
-    "Mueve un solo control y observa cómo cambia la probabilidad con todo lo demás igual. Es la forma más rápida de ver cuánto pesa cada característica.",
   sim_presets: "Perfiles de ejemplo",
   sim_preset_rural_amazonico: "Hogar rural amazónico, jefe con educación básica",
   sim_preset_urbano_pichincha: "Hogar urbano de Pichincha, jefe con educación superior",
   sim_preset_basis: "Valores típicos (mediana o moda ponderada) de {n} hogares de la muestra {anio}.",
-  sim_reset: "Hogar típico nacional",
+  sim_reset: "Hogar típico de la muestra",
   sim_income: "Ingreso per cápita (USD/mes)",
   sim_age: "Edad del jefe de hogar",
   sim_members: "Miembros del hogar",
@@ -31,39 +27,37 @@ export const simulatorEs = {
   sim_owned: "Vivienda propia",
   sim_result_label: "Probabilidad estimada de tener internet",
   sim_result_aria: "Probabilidad estimada: {value}",
-  sim_baseline: "Promedio nacional {anio}: {value}",
+  sim_baseline: "Promedio nacional {anio} (hogares con información completa): {value}",
   sim_vs_above: "{pp} puntos porcentuales por encima del promedio nacional",
   sim_vs_below: "{pp} puntos porcentuales por debajo del promedio nacional",
   sim_vs_equal: "Igual al promedio nacional",
   sim_bar_label: "Hogar simulado",
   sim_bar_baseline: "Promedio nacional",
   sim_updating: "Actualizando…",
-  sim_error: "No se pudo calcular la probabilidad. Revisa los valores e inténtalo de nuevo.",
+  sim_error: "No se pudo calcular la probabilidad. Revise los valores e inténtelo de nuevo.",
   sim_offline: "Sin conexión con el servidor. Se mostrará el resultado cuando vuelva.",
   sim_retry: "Reintentar",
   sim_config_error: "No se pudo cargar el simulador.",
   sim_note_label: "Nota.",
   sim_note:
-    "Modelo asociacional, no causal: describe qué características suelen acompañar a tener internet, no qué ocurriría si un hogar cambiara de verdad. Regresión logística de la ola {anio} (AUC {auc} en la muestra de prueba), entrenada con {hogares} hogares; microdatos ENEMDU-TIC {desde}–{hasta}, ponderados por factor de expansión. La probabilidad es un promedio para hogares parecidos, no una predicción individual.",
+    "Modelo asociacional, no causal: describe qué características suelen acompañar a tener internet, no qué ocurriría si un hogar cambiara de verdad. Regresión logística de la ola {anio} (AUC = {auc} en la muestra de prueba), entrenada con {hogares} hogares; microdatos ENEMDU-TIC {desde}–{hasta}, ponderados por el factor de expansión. La probabilidad es un promedio para hogares parecidos, no una predicción individual.",
+  ai_explainer_body: "Estima la probabilidad de que un hogar con ciertas características tenga internet y muestra qué características se asocian más con ese resultado. No pronostica años futuros ni establece causas.",
+  sim_whatif: "Mueva un solo control y observe cómo cambia la probabilidad con todo lo demás igual. Es la forma más directa de ver qué tan fuerte es la asociación de cada característica con el acceso.",
 };
 
 export const simulatorEn = {
   ai_explainer_kicker: "Before you read",
   ai_explainer_title: "What does this model predict?",
-  ai_explainer_body:
-    "It estimates the probability that a household with given characteristics has internet, and shows which characteristics weigh most. It does not forecast future years.",
   ai_explainer_link: "See projections to 2030 →",
 
   sim_title: "Household simulator",
   sim_lead: "Describe a household and the model estimates the probability that it has internet.",
   sim_whatif_title: "Change one factor",
-  sim_whatif:
-    "Move a single control and watch how the probability changes with everything else held equal. It is the quickest way to see how much each characteristic weighs.",
   sim_presets: "Example profiles",
   sim_preset_rural_amazonico: "Rural Amazon household, head with basic education",
   sim_preset_urbano_pichincha: "Urban Pichincha household, head with higher education",
   sim_preset_basis: "Typical values (weighted median or mode) of {n} sampled households, {anio}.",
-  sim_reset: "Typical national household",
+  sim_reset: "Typical sample household",
   sim_income: "Per capita income (USD/month)",
   sim_age: "Age of household head",
   sim_members: "Household members",
@@ -79,7 +73,7 @@ export const simulatorEn = {
   sim_owned: "Owned home",
   sim_result_label: "Estimated probability of having internet",
   sim_result_aria: "Estimated probability: {value}",
-  sim_baseline: "National average {anio}: {value}",
+  sim_baseline: "National average {anio} (households with complete information): {value}",
   sim_vs_above: "{pp} percentage points above the national average",
   sim_vs_below: "{pp} percentage points below the national average",
   sim_vs_equal: "Equal to the national average",
@@ -92,7 +86,9 @@ export const simulatorEn = {
   sim_config_error: "The simulator could not be loaded.",
   sim_note_label: "Note.",
   sim_note:
-    "Associational model, not causal: it describes which characteristics tend to accompany having internet, not what would happen if a household actually changed. Logistic regression for the {anio} wave (AUC {auc} on the test sample), trained on {hogares} households; ENEMDU-TIC microdata {desde}–{hasta}, weighted by expansion factor. The probability is an average for similar households, not an individual prediction.",
+    "Associational model, not causal: it describes which characteristics tend to accompany having internet, not what would happen if a household actually changed. Logistic regression for the {anio} wave (AUC = {auc} on the test sample), trained on {hogares} households; ENEMDU-TIC microdata {desde}–{hasta}, weighted by the expansion factor. The probability is an average for similar households, not an individual prediction.",
+  ai_explainer_body: "It estimates the probability that a household with given characteristics has internet, and shows which characteristics are most strongly associated with that outcome. It neither forecasts future years nor establishes causes.",
+  sim_whatif: "Move a single control and watch how the probability changes with everything else held equal. It is the most direct way to see how strongly each characteristic is associated with access.",
 };
 
 export const simulatorText = {

@@ -8,6 +8,7 @@ import { useInView } from "../hooks/useInView";
 import { useCountUp } from "../hooks/useCountUp";
 import { colors, font } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
+import { fmtCell } from "../services/format";
 
 // Height multiplier for charts inside an expanded ("Ampliar") figure.
 const FigureScaleContext = createContext(1);
@@ -78,7 +79,7 @@ export function ResponsiveContainer({ children, height, ...props }) {
   return <div aria-hidden="true"><ChartFrame {...props} height={h}>{visual}</ChartFrame></div>;
 }
 
-// APA-style footnote: "Nota. Fuente: ... · Periodo: ..."
+// APA-style footnote: "Nota. Fuente: ... · Período: ..."
 export function FuenteNote({ fuente, periodo, unidad, extra }) {
   const { t, text } = useTranslation();
   const parts = [
@@ -294,7 +295,7 @@ export function ChartDataTable({ data, caption }) {
 }
 
 function formatChartCell(value, text) {
-  if (typeof value === "number") return String(value);
+  if (typeof value === "number") return fmtCell(value);
   return text(String(value));
 }
 

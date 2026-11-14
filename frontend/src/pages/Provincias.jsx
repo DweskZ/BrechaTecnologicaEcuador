@@ -6,14 +6,15 @@ import {
   Card, KpiCard, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote, SegmentedControl,
 } from "../components/ui";
 import { aboveAverageScale, belowAverageScale, colors } from "../theme";
-import { scaleColor, isUnstable, provinceCallouts, provinceRankingRows } from "../services/mapScale";
+import { scaleColor, isUnstable, provinceCallouts, provinceRankingRows, stableExtremes } from "../services/mapScale";
 import ProvinceTooltip from "../components/ProvinceTooltip";
-import { fmt } from "../services/format";
+import { fmt, fmtPct } from "../services/format";
 import EcuadorMap from "../components/EcuadorMap";
 import ProvinceRanking from "../components/ProvinceRanking";
 import { useTranslation } from "../i18n/useTranslation";
 
 export default function Provincias() {
+  const { t } = useTranslation();
   const [anio, setAnio] = useState(null);
   const { data, loading, refreshing, error } = useApi(() => api.brechaProvincia(anio), [anio]);
 
@@ -22,7 +23,7 @@ export default function Provincias() {
       <PageHeader
         kicker="Territorio"
         title="Brecha digital por provincia"
-        subtitle="Acceso a internet en el hogar por provincia, re-agregado desde microdatos ENEMDU-TIC con factor de expansion."
+        subtitle={t("pp_prov_dek")}
       />
       {loading && <Loading />}
       {error && <ErrorMsg message={error} />}
@@ -36,7 +37,7 @@ export default function Provincias() {
 }
 
 function Contenido({ data, anio, setAnio }) {
-  const { text } = useTranslation();
+  const { t, text } = useTranslation();
   const { provincias, resumen, nacional, anios_disponibles, anio: anioActual, indicador } = data;
   const valores = provincias.map((p) => p.total);
   const min = Math.min(...valores);
@@ -45,6 +46,11 @@ function Contenido({ data, anio, setAnio }) {
   const [selected, setSelected] = useState(() => (/^#\d{2}$/.test(hash) ? hash.slice(1) : null));
   const selectedName = selected ? provincias.find((p) => String(p.provincia_codigo).padStart(2, "0") === selected)?.provincia : null;
   const estables = stableExtremes(provincias, resumen);
+  // Same province in the first available survey wave: the small Amazonian samples fluctuate between years.
+  const anioBase = anios_disponibles?.[0];
+  const base = useApi(() => api.brechaProvincia(anioBase), [anioBase]);
+  const previo = anioBase !== anioActual ? base.data?.provincias?.find((p) => p.provincia === estables.peor.provincia) : null;
+  const notaBaja = estables.peor.n_muestra != null && estables.peor.n_muestra < 150;
 
   return (
     <div>
@@ -66,16 +72,29 @@ function Contenido({ data, anio, setAnio }) {
         </p>
       </div>
 
+      {estables.nEstables > 0 && (
+        <p className="chart-note" style={{ marginTop: 0, marginBottom: 20 }}>{t("pp_prov_lead", {
+          year: anioActual, lo: fmtPct(estables.peor.total), lo_name: text(estables.peor.provincia),
+          hi: fmtPct(estables.mejor.total), hi_name: text(estables.mejor.provincia), range: fmt(estables.brecha), n: estables.nEstables,
+        })}</p>
+      )}
+
       <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 24 }}>
-        <KpiCard title="Promedio nacional" value={nacional} unit="%" subtitle={`Hogares con internet, ${anioActual}`} />
-        <KpiCard title="Mayor acceso" value={estables.mejor.total} unit="%" subtitle={text(estables.mejor.provincia)} color={colors.positive} />
-        <KpiCard title="Menor acceso (estimación estable)" value={estables.peor.total} unit="%" subtitle={text(estables.peor.provincia)} color={colors.danger} />
-        <KpiCard title="Brecha territorial" value={estables.brecha} unit="pp" subtitle="Entre la mejor y la peor provincia con estimación estable" color={colors.danger} />
+        <KpiCard title="Promedio nacional" value={fmt(nacional)} unit="%" subtitle={`Hogares con internet, ${anioActual}`} />
+        <KpiCard title="Mayor acceso" value={fmt(estables.mejor.total)} unit="%" subtitle={text(estables.mejor.provincia)} color={colors.positive} />
+        <KpiCard title="Menor acceso (estimación estable)" value={fmt(estables.peor.total)} unit="%" subtitle={`${text(estables.peor.provincia)}${estables.peor.n_muestra != null ? ` · n = ${estables.peor.n_muestra}` : ""}`} color={colors.danger} />
+        <KpiCard title="Rango entre provincias extremas" value={fmt(estables.brecha)} unit="pp" subtitle={t("prov_range_sub", { n: estables.nEstables })} color={colors.danger} />
       </div>
+      {notaBaja && (
+        <p style={{ fontSize: 12, color: colors.muted, margin: "-12px 0 20px", lineHeight: 1.5 }}>
+          {t("prov_low_note", { name: text(estables.peor.provincia), n: estables.peor.n_muestra })}
+          {previo ? ` ${t("prov_low_note_prev", { year: anioBase, value: fmtPct(previo.total) })}` : ""}
+        </p>
+      )}
       {estables.excluidas.length > 0 && (
         <p style={{ fontSize: 12, color: colors.muted, margin: "-12px 0 20px", lineHeight: 1.5 }}>
           {text("Excluidas de mayor/menor acceso y de la brecha por ser estimaciones inestables:")}{" "}
-          {estables.excluidas.map((p) => `${text(p.provincia)} (${fmt(p.total)} %)`).join(", ")}.
+          {estables.excluidas.map((p) => `${text(p.provincia)} (${fmtPct(p.total)})`).join(", ")}.
         </p>
       )}
 
@@ -83,7 +102,7 @@ function Contenido({ data, anio, setAnio }) {
       <Card title="Mapa del acceso a internet en el hogar" endpoint="/analisis/brecha-provincia">
         <ChartNote>
           Rojo: debajo del promedio nacional; el resto de la escala, por encima (más intenso, más lejos del promedio). Trama: estimación inestable (un solo sector censal concentra más del 40 % del peso de expansión provincial).
-          Pasa el cursor o usa el teclado sobre una provincia; clic o Enter la fija y la resalta en el ranking.
+          Pase el cursor o use el teclado sobre una provincia; el clic o Enter la fija y la resalta en el ranking.
         </ChartNote>
         <MapaAcceso provincias={provincias} min={min} max={max} nacional={nacional} anio={anioActual} selected={selected} onSelect={setSelected} />
         <FuenteNote fuente="INEC, ENEMDU-TIC microdatos ponderados" periodo={String(anioActual)} unidad="%" />
@@ -98,8 +117,9 @@ function Contenido({ data, anio, setAnio }) {
       </Card>
       </div>
 
-      <Card title="Detalle por provincia y area" kind="table" expandable={false}>
+      <Card title="Detalle por provincia y área" kind="table" expandable={false}>
         <TablaProvincias provincias={provincias} min={min} max={max} nacional={nacional} selectedName={selectedName} height={Math.max(420, provincias.length * 26)} />
+        <p className="chart-note" style={{ marginTop: 10 }}>{t("pp_prov_table_note")}</p>
       </Card>
     </div>
   );
@@ -123,18 +143,18 @@ function MapaAcceso({ provincias, min, max, nacional, anio, selected, onSelect }
         onSelect={onSelect}
         tooltipFor={(name, p) => <ProvinceTooltip name={name} p={p} nacional={nacional} />}
         labelFor={(nombre, p) => p
-          ? `${nombre} — ${fmt(p.total)}% ${text("de hogares con internet")} (${anio})${p.brecha_urbano_rural != null ? ` · ${text("brecha U-R")} ${fmt(p.brecha_urbano_rural)} pp` : ""}`
+          ? `${nombre} — ${fmtPct(p.total)} ${text("de hogares con internet")} (${anio})${p.brecha_urbano_rural != null ? ` · ${text("brecha U-R")} ${fmt(p.brecha_urbano_rural)} pp` : ""}`
           : `${nombre} — ${text("sin datos")}`}
       />
       <div style={{ display: "flex", alignItems: "center", gap: 4, marginTop: 10, justifyContent: "center" }}>
-        <span style={{ fontSize: 12, color: colors.muted, marginRight: 4 }}>{min}%</span>
+        <span style={{ fontSize: 12, color: colors.muted, marginRight: 4 }}>{fmtPct(min)}</span>
         {leyenda.map((c, i) => (
           <span key={`${c}-${i}`} style={{ width: 24, height: 12, background: c, display: "inline-block", borderRadius: 2 }} />
         ))}
-        <span style={{ fontSize: 12, color: colors.muted, marginLeft: 4 }}>{max}%</span>
+        <span style={{ fontSize: 12, color: colors.muted, marginLeft: 4 }}>{fmtPct(max)}</span>
       </div>
       <p style={{ fontSize: 11, color: colors.muted, textAlign: "center", margin: "6px 0 0" }}>
-        {text("Rojo: por debajo del promedio nacional")} ({nacional}%) · {text("resto de la escala: por encima.")}
+        {text("Rojo: por debajo del promedio nacional")} ({fmtPct(nacional)}) · {text("resto de la escala: por encima.")}
       </p>
     </div>
   );
@@ -151,7 +171,7 @@ function TablaProvincias({ provincias, min, max, nacional, selectedName }) {
   const num = { ...td, textAlign: "right", fontVariantNumeric: "tabular-nums" };
 
   return (
-    <div tabIndex={0} role="region" aria-label={text("Tabla desplazable")} style={{ overflowX: "auto" }}>
+    <div tabIndex={0} role="region" aria-label={text("Tabla desplazable: detalle por provincia")} style={{ overflowX: "auto" }}>
       <table style={{ width: "100%", borderCollapse: "collapse" }}>
         <thead>
           <tr>
@@ -175,11 +195,11 @@ function TablaProvincias({ provincias, min, max, nacional, selectedName }) {
                 }} />
                 {text(p.provincia)}
               </td>
-              <td style={{ ...num, fontWeight: 700, color: colors.ink }}>{p.total}%</td>
-              <td style={num}>{p.urbana ?? "-"}{p.urbana != null ? "%" : ""}</td>
-              <td style={num}>{p.rural ?? "-"}{p.rural != null ? "%" : ""}</td>
+              <td style={{ ...num, fontWeight: 700, color: colors.ink }}>{fmtPct(p.total)}</td>
+              <td style={num}>{p.urbana != null ? fmtPct(p.urbana) : "-"}</td>
+              <td style={num}>{p.rural != null ? fmtPct(p.rural) : "-"}</td>
               <td style={{ ...num, color: p.brecha_urbano_rural > 20 ? colors.danger : colors.muted, fontWeight: 600 }}>
-                {p.brecha_urbano_rural != null ? `${p.brecha_urbano_rural} pp` : "-"}
+                {p.brecha_urbano_rural != null ? `${fmt(p.brecha_urbano_rural)} pp` : "-"}
               </td>
               <td style={num}>{p.n_muestra ?? "-"}</td>
             </tr>
@@ -188,28 +208,4 @@ function TablaProvincias({ provincias, min, max, nacional, selectedName }) {
       </table>
     </div>
   );
-}
-
-// Extremes over provinces with a stable estimate (thesis §4.2.5): those flagged by
-// the backend (`inestable`: one census sector holds > 40 % of the provincial
-// expansion weight) would otherwise inflate the territorial gap.
-function stableExtremes(provincias, resumen) {
-  const valid = provincias.filter((p) => p.total != null);
-  const stable = valid.filter((p) => !isUnstable(p));
-  if (!stable.length) {
-    return {
-      mejor: { provincia: resumen.provincia_mayor_acceso, total: resumen.valor_mayor },
-      peor: { provincia: resumen.provincia_menor_acceso, total: resumen.valor_menor },
-      brecha: resumen.brecha_territorial_pp,
-      excluidas: [],
-    };
-  }
-  const mejor = stable.reduce((a, b) => (b.total > a.total ? b : a));
-  const peor = stable.reduce((a, b) => (b.total < a.total ? b : a));
-  return {
-    mejor,
-    peor,
-    brecha: Math.round((mejor.total - peor.total) * 100) / 100,
-    excluidas: valid.filter((p) => isUnstable(p)).sort((a, b) => a.total - b.total),
-  };
 }

@@ -7,19 +7,20 @@ import MiniBars from "../MiniBars";
 import { UrbanRuralGapChart } from "../storyCharts";
 import { chart as PALETTE, series } from "../../theme";
 import { KEYS, seriesByArea, norm, longPeriod } from "../../services/ticData";
-import { fmt, fmtPp, round1 } from "../../services/format";
+import { fmt, fmtPct, fmtPp, round1, fmtAxisPct } from "../../services/format";
 import { useTranslation } from "../../i18n/useTranslation";
+import { cleanIndicator } from "../../services/labels";
 
 const SHORT = {
   [KEYS.hogaresInternet]: "Hogares con internet",
   [KEYS.personasInternet]: "Personas que usan internet",
-  [KEYS.smartphone]: "Personas con smartphone",
+  [KEYS.smartphone]: "Personas con teléfono inteligente",
   [KEYS.analfabetismo]: "Analfabetismo digital",
 };
 const TICK = { fontSize: 12.5, fill: "var(--ec-muted)" };
 
 export function EvolucionTicCard({ tic, openId, onToggle }) {
-  const { text } = useTranslation();
+  const { t, text } = useTranslation();
   const keys = Object.keys(SHORT);
   const perIndicator = keys.map((k) => ({ k, rows: seriesByArea(tic.data, k) }));
   const years = [...new Set(perIndicator.flatMap((p) => p.rows.map((r) => r.anio)))].sort((a, b) => a - b);
@@ -34,14 +35,14 @@ export function EvolucionTicCard({ tic, openId, onToggle }) {
   return (
     <ChartCard
       id="evolucion-tic" endpoint="/tic/series" eyebrow="Panorama nacional" title="Evolución de los indicadores TIC"
-      description={text("Las líneas que suben reflejan mayor adopción de tecnología; el analfabetismo digital es la excepción: ahí bajar es mejorar.")}
+      description={years.length ? t("pp_evo_tic_desc", { y0: years[0], y1: years.at(-1) }) : ""}
       preview={<MiniBars items={latest.map((l, i) => ({ ...l, color: PALETTE[i % PALETTE.length] }))} />}
       loading={tic.loading} error={tic.error} open={openId === "evolucion-tic"} onToggle={() => onToggle("evolucion-tic")} color="var(--ec-blue)"
     >
       <TrendChart rows={wide} height={360} ariaLabel={`${text("Evolución de los indicadores TIC")}, ${period}`} domain={[0, 100]}
         lines={Object.values(SHORT).map((name, i) => ({ key: name, color: PALETTE[i % PALETTE.length], width: 2.5 }))} />
       <Notes
-        method="Cada línea es el total nacional de un indicador de la ENEMDU-TIC. Los cuatro se expresan como porcentaje, por lo que pueden compararse en una misma escala."
+        method={t("pp_evo_tic_method")}
         source={`INEC, ENEMDU-TIC · ${period}.`}
         extra="No existe dato de 2021 (pandemia): las líneas unen 2020 con 2022."
       />
@@ -60,13 +61,13 @@ export function BrechaTerritorialCard({ tic, openId, onToggle }) {
   return (
     <ChartCard
       id="brecha-territorial" endpoint="/tic/series" eyebrow="Panorama territorial" title="Brecha urbano–rural"
-      description={last ? t("desc_gap", { g0: fmt(first.Brecha), g1: fmt(last.Brecha), g1r: fmt(last.Brecha, 0) }) : ""}
+      description={last ? t("desc_gap", { g0: fmt(first.Brecha), g1: fmt(last.Brecha), y0: first.anio, y1: last.anio }) : ""}
       preview={last && <MiniBars items={[{ label: "Urbana", value: last.Urbana, color: series.urbano }, { label: "Rural", value: last.Rural, color: series.rural }]} />}
       loading={tic.loading} error={tic.error} open={openId === "brecha-territorial"} onToggle={() => onToggle("brecha-territorial")} color={series.brecha}
     >
       <UrbanRuralGapChart rows={rows} height={380} />
       <Notes
-        method="La brecha es la diferencia, en puntos porcentuales (pp), entre el % de hogares urbanos y el % de hogares rurales con internet. La franja gris la dibuja entre las dos líneas."
+        method={t("pp_gap_method")}
         source={last ? `INEC, ENEMDU-TIC · ${first.anio}–${last.anio}.` : ""}
         extra="No existe dato de 2021 (pandemia): las líneas unen 2020 con 2022."
       />
@@ -75,7 +76,7 @@ export function BrechaTerritorialCard({ tic, openId, onToggle }) {
   );
 }
 
-const cleanName = (s) => s.replace(/\s*\(.*/, "").replace(/\*/g, "").replace(/(?<=[a-zé])[a-c]$/, "").trim();
+const cleanName = cleanIndicator;
 
 export function QuintilCard({ quintil, openId, onToggle }) {
   const { t, text } = useTranslation();
@@ -97,9 +98,9 @@ export function QuintilCard({ quintil, openId, onToggle }) {
         <ChartFrame width="100%" height={Math.max(300, rows.length * 70)}>
           <BarChart data={rows} layout="vertical" margin={{ left: 0, right: 24 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--ec-grid)" />
-            <XAxis type="number" domain={[0, 100]} unit="%" tick={TICK} />
+            <XAxis type="number" domain={[0, 100]} tickFormatter={fmtAxisPct} tick={TICK} />
             <YAxis type="category" dataKey="name" width={150} tick={{ fontSize: 12.5, fill: "var(--ec-text)" }} tickFormatter={(v) => text(v)} />
-            <Tooltip formatter={(v) => `${fmt(v)} %`} />
+            <Tooltip formatter={(v) => fmtPct(v)} />
             <Legend wrapperStyle={{ fontSize: 13 }} formatter={(v) => text(v)} />
             <Bar dataKey="Quintil 1" fill={series.quintilBajo} radius={[0, 2, 2, 0]} />
             <Bar dataKey="Quintil 5" fill={series.quintilAlto} radius={[0, 2, 2, 0]} />
@@ -108,7 +109,7 @@ export function QuintilCard({ quintil, openId, onToggle }) {
         </div>
       </div>
       <Notes
-        method="Los hogares se ordenan por ingreso y se dividen en cinco grupos iguales. El Quintil 1 es el 20 % más pobre; el Quintil 5, el 20 % más rico. La razón Q5/Q1 indica cuántas veces mayor es el acceso del grupo rico."
+        method={t("pp_quintil_method")}
         source={`INEC, ENEMDU-TIC · ${periodo}.`}
       />
       <DataTable caption="Acceso por quintil" decimals={2} rows={rows}

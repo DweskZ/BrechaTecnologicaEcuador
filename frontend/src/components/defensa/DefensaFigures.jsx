@@ -5,7 +5,7 @@ import {
 import ChartFrame from "../ChartFrame";
 import { CENSUS_2022, CENSUS_FOCUS, FAIRLIE, PASTAZA_2025 } from "../../services/defensaData";
 import { useTranslation } from "../../i18n/useTranslation";
-import { fmt } from "../../services/format";
+import { fmt, fmtAxisPct } from "../../services/format";
 
 // Screen-reader presentation of each chart (the slide hides the visual with aria-hidden).
 export function ChartDataTable({ data, caption }) {
@@ -44,9 +44,9 @@ export function CensusScatter({ height = 520 }) {
         <ChartFrame width="100%" height={height}>
           <ScatterChart margin={{ top: 12, right: 24, left: 8, bottom: 40 }}>
             <CartesianGrid stroke="var(--ec-grid)" strokeDasharray="3 3" />
-            <XAxis type="number" dataKey="censo" domain={[30, 85]} tick={TICK} unit="%" name={t("def_s8_census")}
+            <XAxis type="number" dataKey="censo" domain={[30, 85]} tick={TICK} tickFormatter={fmtAxisPct} name={t("def_s8_census")}
               label={{ value: t("def_s8_axis_x"), position: "insideBottom", offset: -24, fontSize: 20, fill: "var(--ec-muted)" }} />
-            <YAxis type="number" dataKey="encuesta" domain={[15, 85]} tick={TICK} unit="%" width={80} name="ENEMDU-TIC"
+            <YAxis type="number" dataKey="encuesta" domain={[15, 85]} tick={TICK} tickFormatter={fmtAxisPct} width={80} name="ENEMDU-TIC"
               label={{ value: t("def_s8_axis_y"), angle: -90, position: "insideLeft", offset: 4, fontSize: 20, fill: "var(--ec-muted)" }} />
             <ZAxis range={[110, 110]} />
             <ReferenceLine segment={[{ x: 30, y: 30 }, { x: 85, y: 85 }]} stroke="var(--ec-ink)" strokeDasharray="6 5" strokeWidth={2}

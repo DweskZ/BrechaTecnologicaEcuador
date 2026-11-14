@@ -1,5 +1,5 @@
 import { scaleColor, isUnstable, provinceCallouts } from "../services/mapScale";
-import { fmt } from "../services/format";
+import { fmtPct } from "../services/format";
 import ProvinceTooltip from "./ProvinceTooltip";
 import EcuadorMap from "./EcuadorMap";
 import { useTranslation } from "../i18n/useTranslation";
@@ -22,7 +22,7 @@ export default function ProvinceMap({ data, pinned, setPinned }) {
       callouts={provinceCallouts(provincias, text, t("unstable_short"))}
       selected={pinned}
       onSelect={setPinned}
-      labelFor={(name, p) => (p ? `${name}: ${fmt(p.total)} %${isUnstable(p) ? ` (${t("unstable_short")})` : ""}` : `${name}: ${t("no_data_short")}`)}
+      labelFor={(name, p) => (p ? `${name}: ${fmtPct(p.total)}${isUnstable(p) ? ` (${t("unstable_short")})` : ""}` : `${name}: ${t("no_data_short")}`)}
       tooltipFor={(name, p) => <ProvinceTooltip name={name} p={p} nacional={nacional} />}
     />
   );

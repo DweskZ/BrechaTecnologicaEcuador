@@ -5,7 +5,7 @@ import {
 import ChartFrame from "./ChartFrame";
 import { ChartDataTable } from "./ui";
 import { series } from "../theme";
-import { fmt, fmtPct, fmtPp, round1 } from "../services/format";
+import { fmt, fmtPct, fmtPp, round1, fmtAxisPct } from "../services/format";
 import { useTranslation } from "../i18n/useTranslation";
 
 const GRID = { strokeDasharray: "3 3", stroke: "var(--ec-grid)" };
@@ -83,7 +83,7 @@ export function UrbanRuralGapChart({ rows, height = 400, withTable = true }) {
         <ComposedChart data={data} margin={{ top: 12, right: 112, left: 0, bottom: 4 }}>
           <CartesianGrid {...GRID} />
           <XAxis type="number" dataKey="anio" domain={[first.anio, last.anio]} ticks={ticks.filter((tick) => tick % 2 === first.anio % 2 || tick === last.anio)} tick={TICK} />
-          <YAxis domain={[0, 100]} ticks={[0, 20, 40, 60, 80, 100]} tickFormatter={(v) => `${v}%`} tick={TICK} width={46} />
+          <YAxis domain={[0, 100]} ticks={[0, 20, 40, 60, 80, 100]} tickFormatter={fmtAxisPct} tick={TICK} width={46} />
           <Tooltip content={<GapTooltip labels={labels} />} />
           <Area dataKey="band" type="linear" stroke="none" fill="var(--ec-faint)" fillOpacity={0.2} tooltipType="none" activeDot={false} />
           {jump && years.includes(jump.anio) && (
@@ -115,7 +115,7 @@ export function GroupsBarChart({ items, height, withTable = true }) {
   const { t, text } = useTranslation();
   if (!items?.length) return null;
   const h = height ?? items.length * 40 + 24;
-  const summary = t("groups_chart_summary", { list: items.map((i) => `${text(i.name)} ${fmt(i.valor)} %`).join("; ") });
+  const summary = t("groups_chart_summary", { list: items.map((i) => `${text(i.name)} ${fmtPct(i.valor)}`).join("; ") });
   return (
     <div>
       <p className="sr-only">{summary}</p>
@@ -147,7 +147,7 @@ export function RegionBarChart({ items, height, withTable = true }) {
   if (!items?.length) return null;
   const h = height ?? items.length * 40 + 24;
   const fill = (it) => (it.ecuador ? "var(--ec-chart-blue)" : it.reference ? "var(--ec-control)" : "var(--ec-chart-slate)");
-  const summary = t("region_chart_summary", { list: items.map((i) => `${text(i.name)} ${fmt(i.valor)} %`).join("; ") });
+  const summary = t("region_chart_summary", { list: items.map((i) => `${text(i.name)} ${fmtPct(i.valor)}`).join("; ") });
   return (
     <div>
       <p className="sr-only">{summary}</p>

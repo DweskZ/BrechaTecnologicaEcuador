@@ -4,6 +4,7 @@ import { ResponsiveContainer, Card, Loading, ErrorMsg, PageHeader, SectionTitle,
 import { axisProps, dotShapes, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
 import { colors, chart } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
+import { fmt, fmtPct } from "../services/format";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
 } from "recharts";
@@ -15,7 +16,7 @@ export default function Comparativo() {
   return (
     <div>
       <PageHeader
-        title="Comparativo de Fuentes"
+        title="Comparativo de fuentes"
         subtitle="Banco Mundial (internacional) frente al INEC (nacional): dos fuentes que miden los mismos conceptos con metodologías distintas"
       />
 
@@ -26,7 +27,7 @@ export default function Comparativo() {
             <p style={{ fontSize: 13, color: colors.muted, margin: "0 0 16px", lineHeight: 1.5 }}>
               {text("Ambas fuentes describen Ecuador, pero difieren en granularidad, cobertura temporal y metodología de medición. Por eso sus cifras no siempre coinciden.")}
             </p>
-            <div tabIndex={0} role="region" aria-label={text("Tabla desplazable")} style={{ overflowX: "auto" }}>
+            <div tabIndex={0} role="region" aria-label={text("Tabla desplazable: fuentes de datos")} style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
                 <thead>
                   <tr style={{ textAlign: "left", color: colors.faint, borderBottom: `2px solid ${colors.border}` }}>
@@ -57,7 +58,7 @@ export default function Comparativo() {
           <SectionTitle hint="Misma realidad, dos mediciones superpuestas">Indicadores en común</SectionTitle>
           <div style={responsiveTwoCol}>
             {comp.data.comparaciones.map((c) => (
-              <Card key={c.clave} title={` ()`} endpoint="/comparativo/fuentes">
+              <Card key={c.clave} title={`${text(c.titulo)} (${text(c.unidad)})`} endpoint="/comparativo/fuentes">
                 <p style={{ fontSize: 12, color: colors.muted, margin: "0 0 12px", lineHeight: 1.5 }}>
                   {text(c.descripcion)}
                 </p>
@@ -66,7 +67,7 @@ export default function Comparativo() {
                     <CartesianGrid {...gridProps} />
                     <XAxis dataKey="anio" {...axisProps} />
                     <YAxis {...axisProps} />
-                    <Tooltip formatter={(v) => v == null ? text("Sin dato") : `${v}${c.unidad === "%" ? "%" : ""}`} />
+                    <Tooltip formatter={(v) => v == null ? text("Sin dato") : (c.unidad === "%" ? fmtPct(v) : fmt(v))} />
                     <Legend {...legendProps} />
                     <Line type="monotone" dataKey="banco_mundial" stroke={chart[0]} strokeWidth={2.5}
                       name={text("Banco Mundial")} dot={dotShapes[0]} legendType="circle" connectNulls />
@@ -89,6 +90,6 @@ const td = { padding: "11px 12px", verticalAlign: "top", color: "var(--ec-contro
 
 function periodFromSerie(rows) {
   const years = (rows || []).map((row) => row.anio).filter(Boolean);
-  if (!years.length) return "sin periodo";
+  if (!years.length) return "sin período";
   return `${Math.min(...years)}-${Math.max(...years)}`;
 }

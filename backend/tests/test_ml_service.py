@@ -126,6 +126,33 @@ def test_clustering_k_fijo(ml):
     assert resultado["siluetas_por_k"] is None
 
 
+def test_clustering_etiquetas_del_perfil(ml):
+    resultado = ml.clustering_provincias(n_clusters=3, provincias_inestables=["Pastaza"])
+
+    perfiles = [c["perfil"] for c in resultado["clusters"]]
+    assert perfiles[0] == "Conectividad alta"
+    assert perfiles[1] == "Conectividad media con rezago rural"
+    assert "Rezago crítico" not in " ".join(perfiles)
+    atipico = next(c for c in resultado["clusters"] if c["n_provincias"] == 1)
+    assert atipico["perfil"] == "Perfil atípico (estimación inestable)"
+    assert atipico["estimacion_inestable"] is True
+    assert [p["provincia"] for p in atipico["provincias"]] == ["Pastaza"]
+
+
+def test_clustering_atipico_sin_bandera_de_inestabilidad(ml):
+    # Con la bandera disponible pero sin provincias inestables, el grupo de una
+    # sola provincia sigue siendo atípico, pero no se rotula como inestable.
+    resultado = ml.clustering_provincias(n_clusters=3, provincias_inestables=[])
+    atipico = next(c for c in resultado["clusters"] if c["n_provincias"] == 1)
+    assert atipico["perfil"] == "Perfil atípico"
+    assert atipico["estimacion_inestable"] is False
+
+    # Sin información de inestabilidad se usa el tamaño del grupo (una provincia).
+    resultado = ml.clustering_provincias(n_clusters=3)
+    atipico = next(c for c in resultado["clusters"] if c["n_provincias"] == 1)
+    assert atipico["perfil"] == "Perfil atípico (estimación inestable)"
+
+
 # ── Validación externa (ForecastService) ──────────────────────────────
 
 

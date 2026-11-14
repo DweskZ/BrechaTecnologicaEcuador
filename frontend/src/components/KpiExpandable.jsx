@@ -6,7 +6,7 @@ import TrendChart from "./TrendChart";
 import DataTable from "./DataTable";
 import { Skeleton, Tabs } from "./ui";
 import { chart as PALETTE, series } from "../theme";
-import { fmt, fmtPp, round1 } from "../services/format";
+import { fmt, fmtPp, round1, periodLabel } from "../services/format";
 import { porcentajesByCategory } from "../services/ticData";
 import { useTranslation } from "../i18n/useTranslation";
 
@@ -34,7 +34,7 @@ export default function KpiExpandable({ def, model, porc, loading, open, onToggl
   const improved = def.lowerIsBetter ? delta < 0 : delta > 0;
   const arrow = delta > 0 ? "▲" : delta < 0 ? "▼" : "■";
   const tone = delta === 0 ? "neutral" : improved ? "good" : "bad";
-  const sentence = t(`kpi_${def.slug}_sentence`, { fx: firstRow.anio, fv: fmt(firstRow.Total), lv: fmt(lastRow.Total), label: lastRow.label ?? lastRow.anio });
+  const sentence = t(`kpi_${def.slug}_sentence`, { fx: firstRow.anio, fv: fmt(firstRow.Total), lv: fmt(lastRow.Total), label: periodLabel(lastRow.label) || lastRow.anio });
   const points = valid.map((r) => ({ x: r.anio, y: r.Total }));
 
   const summary = (

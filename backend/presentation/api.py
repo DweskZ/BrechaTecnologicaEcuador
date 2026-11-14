@@ -459,7 +459,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
     def get_ml_clustering_provincias(
         k: Optional[int] = Query(None, ge=2, le=6, description="Número de clústeres (por defecto, el de mayor silueta)"),
     ):
-        resultado = ml.clustering_provincias(k)
+        resultado = ml.clustering_provincias(k, _inestables(ml.anio_clustering()))
         if "error" in resultado:
             raise HTTPException(status_code=400, detail=resultado["error"])
         return resultado

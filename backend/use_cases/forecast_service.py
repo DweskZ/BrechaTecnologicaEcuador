@@ -30,6 +30,7 @@ from statsmodels.tsa.holtwinters import Holt
 from statsmodels.api import OLS, add_constant
 from statsmodels.stats.outliers_influence import variance_inflation_factor
 
+from use_cases.analysis_service import etiqueta_tendencia_brecha
 from use_cases.data_port import DataPort
 
 
@@ -52,7 +53,7 @@ class ForecastService:
         "suscripciones_moviles": ("IT.CEL.SETS.P2", "Suscripciones móviles (por 100 hab.)"),
         "banda_ancha": ("IT.NET.BBND.P2", "Banda ancha fija (por 100 hab.)"),
         "pib_per_capita": ("NY.GDP.PCAP.CD", "PIB per cápita (USD)"),
-        "pobreza_internacional": ("SI.POV.DDAY", "Pobreza < $2.15/día (%)"),
+        "pobreza_internacional": ("SI.POV.DDAY", "Pobreza < 2,15 USD/día (%)"),
         "desempleo_bm": ("SL.UEM.TOTL.ZS", "Desempleo, Banco Mundial (%)"),
         "alfabetizacion": ("SE.ADT.LITR.ZS", "Alfabetización de adultos (%)"),
         "gasto_educacion": ("SE.XPD.TOTL.GD.ZS", "Gasto público en educación (% PIB)"),
@@ -410,7 +411,7 @@ class ForecastService:
                 "anio_actual": ultimo_anio,
                 "brecha_actual_pp": round(ultima_brecha, 3),
                 "pendiente_anual_pp": round(float(slope), 4),
-                "tendencia": "se está cerrando" if slope < 0 else ("se está ampliando" if slope > 0 else "estable"),
+                "tendencia": etiqueta_tendencia_brecha(float(slope), float(p)),
                 "anio_estimado_cierre": anio_cierre,
                 "brecha_proyectada_2030_pp": round(proyeccion_2030, 3),
                 "r2": round(float(r ** 2), 4),
@@ -527,7 +528,7 @@ class ForecastService:
             "referencia": (
                 "UIT y Oficina del Enviado de Tecnología del Secretario General de la ONU "
                 "(2022), metas de conectividad universal y significativa al 2030: la meta "
-                "se considera cumplida o casi cumplida desde el 95%."
+                "se considera cumplida o casi cumplida desde el 95 %."
             ),
             "resultados": resultados,
         }
@@ -536,17 +537,18 @@ class ForecastService:
 
     def regresion_multiple(self) -> dict:
         """
-        Modelo OLS que explica el uso de internet (Banco Mundial) en
-        función de factores socioeconómicos: PIB per cápita, pobreza
-        internacional y gasto público en educación. Cuantifica el
-        impacto de cada factor sobre el acceso tecnológico.
+        Modelo OLS del uso de internet (Banco Mundial) en función de
+        factores socioeconómicos: PIB per cápita, pobreza internacional y
+        gasto público en educación. Describe la asociación estadística de
+        cada factor con el uso de internet (no un efecto causal) e incluye
+        el control por tendencia lineal.
         """
         col_y = "IT.NET.USER.ZS"
         cols_x = ["NY.GDP.PCAP.CD", "SI.POV.DDAY", "SE.XPD.TOTL.GD.ZS"]
         etiquetas = {
-            "const": "Intercepto",
+            "const": "Constante",
             "NY.GDP.PCAP.CD": "PIB per cápita (USD)",
-            "SI.POV.DDAY": "Pobreza < $2.15/día (%)",
+            "SI.POV.DDAY": "Pobreza < 2,15 USD/día (%)",
             "SE.XPD.TOTL.GD.ZS": "Gasto público en educación (% PIB)",
         }
 
@@ -570,6 +572,8 @@ class ForecastService:
             except Exception:
                 vif[nombre_col] = None
 
+        control_tendencia = self._p_control_tendencia(y, X, "NY.GDP.PCAP.CD", sub["anio"].values)
+
         coeficientes = []
         for nombre_col in X.columns:
             coeficientes.append({
@@ -590,24 +594,61 @@ class ForecastService:
             "f_pvalue": round(float(modelo.f_pvalue), 6),
             "coeficientes": coeficientes,
             "vif": vif,
-            "interpretacion": self._interpretar_regresion(coeficientes, modelo),
+            "control_tendencia": control_tendencia,
+            "interpretacion": self._interpretar_regresion(coeficientes, modelo, control_tendencia),
         }
 
     @staticmethod
-    def _interpretar_regresion(coeficientes: list[dict], modelo) -> str:
+    def _p_control_tendencia(y, X_niveles, columna: str, anios) -> dict | None:
+        """
+        Robustez frente a la tendencia común: reestima el modelo añadiendo el
+        año como regresor y devuelve el coeficiente y el valor p de `columna`.
+        """
+        try:
+            X = X_niveles.copy()
+            X["anio"] = np.asarray(anios, dtype=float)
+            m = OLS(y, X).fit()
+            return {
+                "variable": columna,
+                "coeficiente": round(float(m.params[columna]), 6),
+                "p_value": round(float(m.pvalues[columna]), 6),
+                "r2": round(float(m.rsquared), 4),
+            }
+        except Exception:
+            return None
+
+    @staticmethod
+    def _num_es(valor: float, decimales: int) -> str:
+        return f"{valor:.{decimales}f}".replace(".", ",")
+
+    @classmethod
+    def _interpretar_regresion(cls, coeficientes: list[dict], modelo, control_tendencia: dict | None = None) -> str:
+        """
+        Texto en términos de asociación (no de efecto causal), con números en
+        formato español. La interfaz compone su propia versión a partir de los
+        campos numéricos; este texto es la descripción autónoma de la API.
+        """
+        n = cls._num_es
         partes = []
         for c in coeficientes:
             if c["codigo"] == "const":
                 continue
-            signo = "incrementa" if c["coeficiente"] > 0 else "reduce"
-            sig = "estadísticamente significativo" if c["significativo"] else "no significativo"
+            signo = "positivo" if c["coeficiente"] > 0 else "negativo"
+            sig = "significativo" if c["significativo"] else "no significativo"
             partes.append(
-                f"Por cada unidad adicional de {c['variable']}, el uso de internet "
-                f"{signo} en {abs(c['coeficiente']):.4f} puntos porcentuales "
-                f"(p={c['p_value']:.4f}, {sig})."
+                f"{c['variable']}: coeficiente {signo} ({n(c['coeficiente'], 4)}; "
+                f"p = {n(c['p_value'], 3)}; {sig})."
             )
         resumen = (
-            f"El modelo explica el {modelo.rsquared * 100:.1f}% de la variación en el uso "
-            f"de internet (R²={modelo.rsquared:.4f}, p del modelo={modelo.f_pvalue:.6f})."
+            f"El modelo ajusta el {n(modelo.rsquared * 100, 1)} % de la variación observada del uso "
+            f"de internet (R² = {n(modelo.rsquared, 2)}; n = {int(modelo.nobs)}). "
+            "Los coeficientes describen asociaciones, no efectos causales."
         )
-        return resumen + " " + " ".join(partes)
+        cierre = ""
+        if control_tendencia:
+            cierre = (
+                f" Con una tendencia lineal añadida, el valor p del PIB per cápita pasa a "
+                f"{n(control_tendencia['p_value'], 3)}: la asociación en niveles no se distingue "
+                "de una tendencia común."
+            )
+        return resumen + " " + " ".join(partes) + cierre

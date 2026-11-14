@@ -7,6 +7,7 @@ import { ResponsiveContainer,
 import { axisProps, gridProps } from "../components/chartUtils";
 import { chart, colors, font } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
+import { fmtPct, fmtAxisPct } from "../services/format";
 import {
   BarChart, Bar, CartesianGrid, Tooltip, XAxis, YAxis,
 } from "recharts";
@@ -65,7 +66,7 @@ export default function Microdatos() {
   return (
     <div>
       <PageHeader
-        title="Microdatos INEC"
+        title="Microdatos del INEC"
         subtitle="Capa analítica ponderada desde bases persona y hogar, conectada al backend sin reemplazar los tabulados oficiales"
       />
 
@@ -117,24 +118,24 @@ export default function Microdatos() {
         <ErrorMsg message={catalogo.error || microdata.error} />
       ) : (
         <div className="microdata-results-grid">
-          <Card title="Valores ponderados" endpoint={`/microdatos/`}>
+          <Card title="Valores ponderados" endpoint={`/microdatos/${source}`}>
             <ChartNote>
               Valores ponderados con factor de expansión para la variable y dimensión seleccionadas, ordenados de mayor a menor; refleja el cálculo directo sobre los microdatos.
             </ChartNote>
             <ResponsiveContainer width="100%" height={360}>
               <BarChart data={chartData} layout="vertical" margin={{ left: 20, right: 20 }}>
                 <CartesianGrid {...gridProps} />
-                <XAxis type="number" {...axisProps} unit="%" />
+                <XAxis type="number" {...axisProps} tickFormatter={fmtAxisPct} />
                 <YAxis type="category" dataKey="name" {...axisProps} width={170} />
-                <Tooltip formatter={(value) => [`${Number(value).toFixed(2)}%`, text("Valor")]} />
+                <Tooltip formatter={(value) => [fmtPct(value, 2), text("Valor")]} />
                 <Bar dataKey="valor" fill={source === "tic" ? chart[0] : chart[2]} radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>
             <FuenteNote fuente={source === "tic" ? "INEC, ENEMDU-TIC microdatos" : "INEC, ENEMDU-Empleo microdatos"} periodo={selectedYear} unidad="%" extra={`n visible en la tabla filtrada`} />
           </Card>
 
-          <Card title="Muestra filtrada" endpoint={`/microdatos/`}>
-            <div tabIndex={0} role="region" aria-label={text("Resultados desplazables")} style={{ maxHeight: 360, overflow: "auto" }}>
+          <Card title="Muestra filtrada" endpoint={`/microdatos/${source}`}>
+            <div tabIndex={0} role="region" aria-label={text("Resultados desplazables: muestra filtrada")} style={{ maxHeight: 360, overflow: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
                 <thead>
                   <tr style={{ borderBottom: `2px solid ${colors.border}`, color: colors.faint, textAlign: "left" }}>
@@ -165,7 +166,7 @@ export default function Microdatos() {
       <SectionTitle hint="Archivos crudos que alimentan la capa micro">Inventario</SectionTitle>
       {inventario.loading ? <Loading /> : inventario.error ? <ErrorMsg message={inventario.error} /> : (
         <Card>
-          <div tabIndex={0} role="region" aria-label={text("Tabla desplazable")} style={{ overflowX: "auto" }}>
+          <div tabIndex={0} role="region" aria-label={text("Tabla desplazable: inventario de archivos")} style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
               <thead>
                 <tr style={{ borderBottom: `2px solid ${colors.border}`, color: colors.faint, textAlign: "left" }}>
@@ -228,7 +229,7 @@ function buildChartData(rows, dimension) {
 
 function formatPercent(value) {
   const number = Number(value);
-  return Number.isFinite(number) ? `${number.toFixed(2)}%` : "Sin dato";
+  return Number.isFinite(number) ? fmtPct(number, 2) : "Sin dato";
 }
 
 function rowLabel(row, dimension) {
@@ -257,7 +258,7 @@ function labelFor(value) {
 
 function shortText(value, max) {
   const text = String(value ?? "");
-  return text.length > max ? `${text.slice(0, max - 1)}...` : text;
+  return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }
 
 const selectStyle = {

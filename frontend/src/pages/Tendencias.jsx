@@ -7,12 +7,13 @@ import { ResponsiveContainer,
 import { axisProps, dotShapes, gridProps, lastPointLabel, legendProps, responsiveTwoCol } from "../components/chartUtils";
 import { series } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
+import { fmt, fmtP, fmtPct, fmtAxisPct } from "../services/format";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
 } from "recharts";
 
 export default function Tendencias() {
-  const { text } = useTranslation();
+  const { t, text } = useTranslation();
   const pobrezaInternet = useApi(() => api.pobrezaVsInternet());
   const empleoInternet = useApi(() => api.empleoVsInternet());
   const pobreza = useApi(() => api.pobreza({ tipo: "Pobreza" }));
@@ -31,23 +32,20 @@ export default function Tendencias() {
     <div>
       <PageHeader
         title="Tendencias temporales"
-        subtitle="Evolucion de indicadores socioeconomicos y tecnologicos a lo largo del tiempo"
+        subtitle={t("pp_trend_dek")}
       />
 
       <div id="smartphone" style={{ marginBottom: 20, scrollMarginTop: 16 }}>
         <Card title="Tenencia de teléfono inteligente por área" endpoint="/tic/series?indicador=inteligente">
           {smartphone.loading ? <Loading /> : smartphone.error ? <ErrorMsg message={smartphone.error} /> : (
             <div>
-              <ChartNote>
-                Porcentaje de personas de 5 años y más con teléfono inteligente; la distancia entre
-                la línea urbana y la rural muestra la brecha territorial en la tenencia del dispositivo.
-              </ChartNote>
+              <ChartNote>{t("pp_trend_smart_note")}</ChartNote>
               <ResponsiveContainer width="100%" height={320}>
                 <LineChart data={buildTicByArea(smartphone.data)}>
                   <CartesianGrid {...gridProps} />
                   <XAxis dataKey="anio" {...axisProps} />
-                  <YAxis {...axisProps} domain={[0, 100]} unit="%" />
-                  <Tooltip formatter={(v) => `${v}%`} />
+                  <YAxis {...axisProps} domain={[0, 100]} tickFormatter={fmtAxisPct} />
+                  <Tooltip formatter={(v) => fmtPct(v)} />
                   <Legend {...legendProps} />
                   <Line type="monotone" dataKey="Total" name={text("Total")} stroke={series.nacional} strokeWidth={2.5} dot={dotShapes[0]} legendType="circle"
                     label={lastPointLabel(buildTicByArea(smartphone.data), "Total", series.nacional, "%")} />
@@ -62,18 +60,16 @@ export default function Tendencias() {
       </div>
 
       <div style={{ ...responsiveTwoCol, marginBottom: 20 }}>
-        <Card title="Pobreza vs acceso a internet" endpoint="/analisis/pobreza-vs-internet">
+        <Card title="Pobreza vs. acceso a internet" endpoint="/analisis/pobreza-vs-internet">
           {pobrezaInternet.loading ? <Loading /> : pobrezaInternet.error ? <ErrorMsg message={pobrezaInternet.error} /> : (
             <div>
-              <ChartNote>
-                La relación visual se contrasta con Pearson: {formatCorr(corrPobrezaInternet.data)}.
-              </ChartNote>
+              <ChartNote>{t("pp_trend_pov_note", { corr: formatCorr(corrPobrezaInternet.data) })}</ChartNote>
               <ResponsiveContainer width="100%" height={300}>
                 <LineChart data={pobrezaInternet.data}>
                   <CartesianGrid {...gridProps} />
                   <XAxis dataKey="anio" {...axisProps} />
-                  <YAxis {...axisProps} domain={[0, 100]} unit="%" />
-                  <Tooltip formatter={(v) => `${v}%`} />
+                  <YAxis {...axisProps} domain={[0, 100]} tickFormatter={fmtAxisPct} />
+                  <Tooltip formatter={(v) => fmtPct(v)} />
                   <Legend {...legendProps} />
                   <Line type="monotone" dataKey="pobreza" stroke={series.pobreza} strokeWidth={2.5}
                     name={text("Pobreza (%)")} dot={dotShapes[1]} legendType="square"
@@ -88,18 +84,16 @@ export default function Tendencias() {
           )}
         </Card>
 
-        <Card title="Empleo adecuado vs acceso a internet" endpoint="/analisis/empleo-vs-internet">
+        <Card title="Empleo adecuado vs. acceso a internet" endpoint="/analisis/empleo-vs-internet">
           {empleoInternet.loading ? <Loading /> : empleoInternet.error ? <ErrorMsg message={empleoInternet.error} /> : (
             <div>
-              <ChartNote>
-                El empleo adecuado se compara con el acceso a internet sin asumir causalidad directa.
-              </ChartNote>
+              <ChartNote>{t("pp_trend_emp_note")}</ChartNote>
               <ResponsiveContainer width="100%" height={300}>
                 <LineChart data={empleoInternet.data}>
                   <CartesianGrid {...gridProps} />
                   <XAxis dataKey="anio" {...axisProps} />
-                  <YAxis {...axisProps} domain={[0, 100]} unit="%" />
-                  <Tooltip formatter={(v) => `${v}%`} />
+                  <YAxis {...axisProps} domain={[0, 100]} tickFormatter={fmtAxisPct} />
+                  <Tooltip formatter={(v) => fmtPct(v)} />
                   <Legend {...legendProps} />
                   <Line type="monotone" dataKey="empleo_adecuado" stroke={series.empleo} strokeWidth={2.5}
                     name={text("Empleo adecuado (%)")} dot={dotShapes[2]} legendType="triangle" />
@@ -113,18 +107,16 @@ export default function Tendencias() {
         </Card>
       </div>
 
-      <Card title="Evolucion de la pobreza por area geografica" endpoint="/pobreza?tipo=Pobreza">
+      <Card title="Evolución de la pobreza por área geográfica" endpoint="/pobreza?tipo=Pobreza">
         {pobreza.loading ? <Loading /> : pobreza.error ? <ErrorMsg message={pobreza.error} /> : (
           <div>
-            <ChartNote>
-              La pobreza rural se mantiene por encima de la urbana y nacional; la lectura se muestra como brecha estructural, no como explicacion causal unica.
-            </ChartNote>
+            <ChartNote>{t("pp_trend_povarea_note")}</ChartNote>
             <ResponsiveContainer width="100%" height={350}>
               <LineChart data={buildPobrezaByArea(pobreza.data)}>
                 <CartesianGrid {...gridProps} />
                 <XAxis dataKey="anio" {...axisProps} />
-                <YAxis {...axisProps} domain={[0, 70]} unit="%" />
-                <Tooltip formatter={(v) => `${v}%`} />
+                <YAxis {...axisProps} domain={[0, 70]} tickFormatter={fmtAxisPct} />
+                <Tooltip formatter={(v) => fmtPct(v)} />
                 <Legend {...legendProps} />
                 <Line type="monotone" dataKey="Nacional" name={text("Nacional")} stroke={series.nacional} strokeWidth={2.5} dot={dotShapes[0]} legendType="circle" />
                 <Line type="monotone" dataKey="Urbana" name={text("Urbana")} stroke={series.urbano} strokeWidth={2} dot={dotShapes[2]} legendType="triangle" />
@@ -161,12 +153,12 @@ function buildPobrezaByArea(data) {
 }
 
 function formatCorr(data) {
-  if (!data?.pearson) return "estadistico cargando";
-  return `r = ${data.pearson.r}, p = ${data.pearson.p_value}, n = ${data.n_observaciones}`;
+  if (!data?.pearson) return "Estadístico en carga…";
+  return `r = ${fmt(data.pearson.r, 3).replace("-", "−")}, p ${fmtP(data.pearson.p_value)}, n = ${data.n_observaciones}`;
 }
 
 function periodFromYears(rows) {
   const years = (rows || []).map((row) => row.anio).filter(Boolean);
-  if (!years.length) return "sin periodo";
+  if (!years.length) return "sin período";
   return `${Math.min(...years)}-${Math.max(...years)}`;
 }

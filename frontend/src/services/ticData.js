@@ -1,6 +1,8 @@
 // Pure helpers that reshape API rows (INEC ENEMDU-TIC, World Bank) for charts.
 // Nothing is hardcoded here: every figure comes from the rows passed in.
 
+import { periodLabel } from "./format";
+
 export const norm = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 // Indicator keywords (matched against the normalized indicator label; the CSVs
@@ -47,8 +49,8 @@ export function latestPeriod(rows) {
   return periods.sort((a, b) => periodSortKey(a) - periodSortKey(b)).at(-1);
 }
 
-// "jul-25" -> "jul-2025"
-export const longPeriod = (p) => (p ? String(p).replace(/-(\d{2})$/, "-20$1") : "");
+// "jul-25" -> "julio de 2025" / "July 2025"
+export const longPeriod = (p) => periodLabel(p);
 
 // Ranked "who is left behind" list for the latest period of households with internet.
 export function groupsRanking(porcRows) {

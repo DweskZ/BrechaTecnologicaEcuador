@@ -4,7 +4,7 @@ import { AlertTriangle } from "lucide-react";
 import ChartCard, { Notes } from "../ChartCard";
 import DataTable from "../DataTable";
 import { reliability, reliabilityOf } from "../../theme";
-import { fmt, fmtPct } from "../../services/format";
+import { fmt, fmtPct, fmtAxisPct } from "../../services/format";
 import { isUnstable } from "../../services/mapScale";
 import { useTranslation } from "../../i18n/useTranslation";
 
@@ -52,7 +52,7 @@ export default function ProvinceCard({ prov, openId, onToggle }) {
       }
       loading={prov.loading} error={prov.error || prov.data?.error} open={openId === "territorio-provincias"} onToggle={() => onToggle("territorio-provincias")} color="var(--ec-warning)"
     >
-      <div className="legend-row" aria-label={text("Confiabilidad según tamaño de muestra")}>
+      <div className="legend-row" aria-label={text("Tamaño de muestra (n)")}>
         {Object.values(reliability).map((r) => (
           <span key={r.key}><b style={{ color: r.color }}>{r.symbol}</b> {text(r.label)} ({r.rule})</span>
         ))}
@@ -68,14 +68,14 @@ export default function ProvinceCard({ prov, openId, onToggle }) {
       ))}
 
       <div>
-        <p className="sr-only">{`${text("Hogares con internet por provincia")}, ${anio}. ${rows.map((r) => `${text(r.provincia)} ${fmt(r.total)} %, ${text(r.rel.label)}`).join("; ")}`}</p>
+        <p className="sr-only">{`${text("Hogares con internet por provincia")}, ${anio}. ${rows.map((r) => `${text(r.provincia)} ${fmtPct(r.total)}, ${text(r.rel.label)}`).join("; ")}`}</p>
         <div aria-hidden="true">
         <ChartFrame width="100%" height={rows.length * 30 + 20}>
           <BarChart data={rows} layout="vertical" margin={{ top: 0, right: 56, left: 0, bottom: 0 }} barCategoryGap={4}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--ec-grid)" horizontal={false} />
-            <XAxis type="number" domain={[0, 100]} unit="%" tick={{ fontSize: 12.5, fill: "var(--ec-muted)" }} />
+            <XAxis type="number" domain={[0, 100]} tickFormatter={fmtAxisPct} tick={{ fontSize: 12.5, fill: "var(--ec-muted)" }} />
             <YAxis type="category" dataKey="provincia" width={176} tick={<Tick rows={rows} />} interval={0} axisLine={false} tickLine={false} />
-            <Tooltip formatter={(v, _n, item) => [`${fmt(v)} % · n = ${item.payload.n_muestra} · ${text(item.payload.rel.label)}`, text("Hogares con internet")]} />
+            <Tooltip formatter={(v, _n, item) => [`${fmtPct(v)} · n = ${item.payload.n_muestra} · ${text(item.payload.rel.label)}`, text("Hogares con internet")]} />
             <Bar dataKey="total" radius={[0, 2, 2, 0]}>
               {rows.map((r) => <Cell key={r.provincia} fill={r.rel.color} fillOpacity={r.flagged ? 0.55 : 1} stroke={r.flagged ? r.rel.color : "none"} strokeDasharray={r.flagged ? "4 3" : undefined} strokeWidth={r.flagged ? 2 : 0} />)}
               <LabelList dataKey="total" position="right" formatter={(v) => fmt(v)} style={{ fontSize: 12.5, fontWeight: 700, fill: "var(--ec-ink)" }} />
@@ -86,12 +86,12 @@ export default function ProvinceCard({ prov, openId, onToggle }) {
       </div>
 
       <Notes
-        method="Porcentaje de hogares con acceso a internet en cada provincia. El color indica la confiabilidad de la estimación según el número de hogares encuestados (n): cuanto menor es la muestra, mayor es la incertidumbre."
+        method={t("pp_province_method")}
         source={t("province_source", { year: anio ?? "", nat: fmtPct(prov.data?.nacional) })}
-        extra="Una estimación se marca como inestable cuando un solo sector censal concentra más del 40 % del peso de expansión de la provincia; n se muestra como información. Las estimaciones inestables deben leerse como orden de magnitud, no como posición exacta en el ranking."
+        extra={t("pp_province_extra")}
       />
       <DataTable caption="Hogares con internet por provincia" rows={rows}
-        columns={[{ key: "provincia", label: "Provincia" }, { key: "total", label: "Total (%)", text: (r) => fmt(r.total) }, { key: "urbana", label: "Urbana (%)", text: (r) => (r.urbana == null ? "—" : fmt(r.urbana)) }, { key: "rural", label: "Rural (%)", text: (r) => (r.rural == null ? "—" : fmt(r.rural)) }, { key: "n_muestra", label: "n", text: (r) => String(r.n_muestra) }, { key: "rel", label: "Confiabilidad", text: (r) => `${r.rel.symbol} ${r.flagged ? t("unstable_concentrated") : text(r.rel.label)}` }]} />
+        columns={[{ key: "provincia", label: "Provincia" }, { key: "total", label: "Total (%)", text: (r) => fmt(r.total) }, { key: "urbana", label: "Urbana (%)", text: (r) => (r.urbana == null ? "—" : fmt(r.urbana)) }, { key: "rural", label: "Rural (%)", text: (r) => (r.rural == null ? "—" : fmt(r.rural)) }, { key: "n_muestra", label: "n", text: (r) => String(r.n_muestra) }, { key: "rel", label: "Tamaño de muestra y estabilidad", text: (r) => `${r.rel.symbol} ${text(r.rel.label)}${r.flagged ? ` · ${t("unstable_concentrated")}` : ""}` }]} />
     </ChartCard>
   );
 }

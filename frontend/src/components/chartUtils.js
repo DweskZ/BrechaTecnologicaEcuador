@@ -1,5 +1,8 @@
 import { createElement } from "react";
 import { colors, font } from "../theme";
+import { fmt, fmtPct, fmtTick } from "../services/format";
+
+export const numberTick = fmtTick;
 
 export const axisProps = { fontSize: font.axis, tick: { fill: colors.muted } };
 export const legendProps = { wrapperStyle: { fontSize: font.legend, color: colors.text } };
@@ -32,7 +35,7 @@ export function lastPointLabel(data, key, color, unidad = "") {
     return createElement(
       "text",
       { x: x + 8, y: y + 4, fontSize: 12, fontWeight: 700, fill: color },
-      `${value}${unidad}`,
+      unidad === "%" ? fmtPct(value) : `${fmt(value)}${unidad}`,
     );
   };
 }

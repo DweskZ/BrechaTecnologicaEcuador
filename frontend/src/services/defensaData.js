@@ -38,6 +38,8 @@ export const PASTAZA_2025 = { published: 20.3, withoutSector: 52.8, census: 53.7
 
 // Thesis section 4.8 and Table 18 (pooled sample 2022-2025, descomposicion_fairlie*.csv).
 export const FAIRLIE = {
+  // Households of the pooled sample (thesis abstract and section 4.8).
+  households: 34766,
   urbanRural: { gap: 24.9, explained: 15.0, unexplained: 9.9, explainedPct: 60, ci: [7.4, 12.4] },
   quintiles: { gap: 37.3, explained: 36.7, unexplained: 0.6, explainedPct: 98 },
   // Contribution of each variable group to the explained part, in percentage points.

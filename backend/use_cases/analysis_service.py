@@ -16,6 +16,20 @@ from scipy import stats
 from use_cases.data_port import DataPort
 
 
+ALFA_TENDENCIA = 0.05
+
+
+def etiqueta_tendencia_brecha(pendiente: float, p_value: float) -> str:
+    """
+    Describe la tendencia lineal de una brecha sin sobreinterpretar: solo
+    habla de descenso o ascenso cuando la pendiente es estadísticamente
+    significativa; en caso contrario indica que no hay tendencia significativa.
+    """
+    if p_value is None or not p_value < ALFA_TENDENCIA or pendiente == 0:
+        return "Sin tendencia significativa"
+    return "Tendencia descendente significativa" if pendiente < 0 else "Tendencia ascendente significativa"
+
+
 class AnalysisService:
     """Servicio central de análisis estadístico."""
 
@@ -302,7 +316,7 @@ class AnalysisService:
                     "clave": "internet",
                     "titulo": "Uso de Internet",
                     "unidad": "%",
-                    "descripcion": "Banco Mundial (ITU, % población, últimos 3 meses) "
+                    "descripcion": "Banco Mundial (UIT, % población, últimos 3 meses) "
                                    "vs INEC (personas 5+ años, últimos 12 meses)",
                     "serie": self._serie_comparada(
                         bm_codigo="IT.NET.USER.ZS",
@@ -313,7 +327,7 @@ class AnalysisService:
                     "clave": "pobreza",
                     "titulo": "Pobreza",
                     "unidad": "%",
-                    "descripcion": "Banco Mundial (SI.POV.DDAY, $2.15/día PPA) "
+                    "descripcion": "Banco Mundial (SI.POV.DDAY, 2,15 USD/día PPA) "
                                    "vs INEC (pobreza por ingresos, línea nacional)",
                     "serie": self._serie_comparada(
                         bm_codigo="SI.POV.DDAY",
@@ -353,7 +367,7 @@ class AnalysisService:
                 "registros": len(bm),
                 "indicadores": int(bm["indicador_codigo"].nunique()),
                 "granularidad": "País · anual",
-                "metodologia": "ITU / OIT / Banco Mundial — estimaciones a nivel país",
+                "metodologia": "UIT / OIT / Banco Mundial — estimaciones a nivel país",
             },
             {
                 "fuente": "INEC (ENEMDU / Multipropósito)",
@@ -485,12 +499,9 @@ class AnalysisService:
             if len(sub) < 3:
                 continue
             tendencia = self._calcular_tendencia(sub["anio"].values, sub["brecha"].values, ind)
-            if tendencia["pendiente_anual"] < 0:
-                tendencia["evolucion_brecha"] = "se está cerrando"
-            elif tendencia["pendiente_anual"] > 0:
-                tendencia["evolucion_brecha"] = "se está ampliando"
-            else:
-                tendencia["evolucion_brecha"] = "estable"
+            tendencia["evolucion_brecha"] = etiqueta_tendencia_brecha(
+                tendencia["pendiente_anual"], tendencia["p_value"]
+            )
             resultados.append(tendencia)
         return resultados
 

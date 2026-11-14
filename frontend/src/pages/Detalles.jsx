@@ -3,6 +3,7 @@ import { BookOpen } from "lucide-react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
 import { seriesByArea, latestPeriod, longPeriod } from "../services/ticData";
+import { periodLabel } from "../services/format";
 import { KPI_DEFS } from "../services/kpiDefs";
 import { useOpenCard } from "../hooks/useOpenCard";
 import KpiExpandable from "../components/KpiExpandable";
@@ -114,8 +115,8 @@ function buildModels({ tic, porc, pobreza, empleo, t }) {
     const last = rows.at(-1);
     models.pobreza = {
       rows,
-      sourceChip: `INEC ENEMDU · ${last?.label}`,
-      sourceFull: t("kpi_source_pobreza", { y0: rows[0]?.anio, y1: last?.anio, latest: last?.label }),
+      sourceChip: `INEC ENEMDU · ${periodLabel(last?.label)}`,
+      sourceFull: t("kpi_source_pobreza", { y0: rows[0]?.anio, y1: last?.anio, latest: periodLabel(last?.label) }),
     };
   }
 
@@ -127,8 +128,8 @@ function buildModels({ tic, porc, pobreza, empleo, t }) {
     const last = rows.at(-1);
     models.desempleo = {
       rows,
-      sourceChip: `INEC ENEMDU · ${last?.label}`,
-      sourceFull: t("kpi_source_empleo", { y0: rows[0]?.anio, y1: last?.anio, latest: last?.label }),
+      sourceChip: `INEC ENEMDU · ${periodLabel(last?.label)}`,
+      sourceFull: t("kpi_source_empleo", { y0: rows[0]?.anio, y1: last?.anio, latest: periodLabel(last?.label) }),
     };
   }
   return models;

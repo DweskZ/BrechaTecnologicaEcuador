@@ -7,12 +7,12 @@ import { fmt } from "../../services/format";
 import { useTranslation } from "../../i18n/useTranslation";
 
 export function FuentesCard({ comp, openId, onToggle }) {
-  const { text } = useTranslation();
+  const { t, text } = useTranslation();
   const meta = comp.data?.metadatos || [];
   return (
     <ChartCard
       id="fuentes-metadatos" endpoint="/comparativo/fuentes" eyebrow="Consistencia de fuentes" title="INEC y Banco Mundial en esta investigación"
-      description={text("El INEC aporta el detalle nacional y social; el Banco Mundial, la comparabilidad internacional y el contexto macroeconómico.")}
+      description={t("pp_sources_desc")}
       preview={<span className="preview blk">{meta.map((m) => <span key={m.fuente} className="chip" style={{ marginRight: 6 }}>{text(m.fuente)} · {text(m.cobertura)}</span>)}</span>}
       loading={comp.loading} error={comp.error} open={openId === "fuentes-metadatos"} onToggle={() => onToggle("fuentes-metadatos")} color={series.inec}
     >
@@ -33,7 +33,7 @@ export function FuentesCard({ comp, openId, onToggle }) {
 }
 
 export function ComparacionFuentesCard({ comp, openId, onToggle }) {
-  const { text } = useTranslation();
+  const { t, text } = useTranslation();
   const item = comp.data?.comparaciones?.find((c) => c.clave?.includes("internet"));
   const rows = (item?.serie || []).map((r) => ({ anio: r.anio, "Banco Mundial": r.banco_mundial, INEC: r.inec }));
   const bm = rows.filter((r) => r["Banco Mundial"] != null).map((r) => ({ x: r.anio, y: r["Banco Mundial"] }));
@@ -41,7 +41,7 @@ export function ComparacionFuentesCard({ comp, openId, onToggle }) {
   return (
     <ChartCard
       id="fuentes-comparacion" endpoint="/comparativo/fuentes" eyebrow="Consistencia de fuentes" title="Uso de internet: misma realidad, distinta medición"
-      description={text("Las dos series difieren por la definición del indicador, no porque una de ellas se contradiga.")}
+      description={t("pp_sources_cmp_desc")}
       preview={
         <span className="preview" style={{ display: "flex", gap: 14 }}>
           <span><Sparkline points={bm} color={series.bancoMundial} width={110} height={40} label={text("Banco Mundial")} /><span className="blk" style={{ fontSize: 12 }}>{text("Banco Mundial")}</span></span>
@@ -52,7 +52,7 @@ export function ComparacionFuentesCard({ comp, openId, onToggle }) {
     >
       <TrendChart rows={rows} height={340} domain={[0, 100]} ariaLabel={text("Uso de internet según Banco Mundial e INEC")}
         lines={[{ key: "Banco Mundial", color: series.bancoMundial }, { key: "INEC", color: series.inec }]} />
-      <Notes method={item?.descripcion || ""} source="Banco Mundial (WDI) e INEC (ENEMDU-TIC)." extra="Esta lectura metodológica evita confundir diferencias de fuente con contradicciones del fenómeno." />
+      <Notes method={item?.descripcion || ""} source="Banco Mundial (WDI) e INEC (ENEMDU-TIC)." extra={t("pp_sources_cmp_extra")} />
       <DataTable caption="Uso de internet por fuente" rows={rows} columns={[{ key: "anio", label: "Año" }, { key: "Banco Mundial", label: "Banco Mundial (%)", text: (r) => (r["Banco Mundial"] == null ? "—" : fmt(r["Banco Mundial"])) }, { key: "INEC", label: "INEC (%)", text: (r) => (r.INEC == null ? "—" : fmt(r.INEC)) }]} />
     </ChartCard>
   );

@@ -1,7 +1,7 @@
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
 import ChartFrame from "./ChartFrame";
 import DataTable from "./DataTable";
-import { fmt } from "../services/format";
+import { fmt, fmtPct, fmtAxisPct, periodShort } from "../services/format";
 import { useTranslation } from "../i18n/useTranslation";
 
 const TICK = { fontSize: 12.5, fill: "var(--ec-muted)" };
@@ -27,9 +27,10 @@ export default function TrendChart({ rows, xKey = "anio", xType = "number", line
             ticks={numeric ? [...new Set(xs)] : undefined}
             tick={TICK}
             interval={numeric ? "preserveStartEnd" : 0}
+            tickFormatter={numeric ? undefined : periodShort}
           />
-          <YAxis domain={domain} tick={TICK} width={46} tickFormatter={(v) => `${v}${unit === "%" ? "%" : ""}`} />
-          <Tooltip formatter={(v, n) => [v == null ? t("no_data_short") : `${fmt(v, decimals)} ${unit}`, text(n)]} labelFormatter={(l) => (numeric ? t("year", { year: l }) : l)} />
+          <YAxis domain={domain} tick={TICK} width={46} tickFormatter={unit === "%" ? fmtAxisPct : undefined} />
+          <Tooltip formatter={(v, n) => [v == null ? t("no_data_short") : unit === "%" ? fmtPct(v, decimals) : `${fmt(v, decimals)} ${unit}`, text(n)]} labelFormatter={(l) => (numeric ? t("year", { year: l }) : periodShort(l))} />
           {lines.length > 1 && <Legend wrapperStyle={{ fontSize: 13 }} formatter={(v) => text(v)} />}
           {lines.map((l, i) => (
             <Line
@@ -52,7 +53,7 @@ export default function TrendChart({ rows, xKey = "anio", xType = "number", line
       </div>
       {tableCaption && (
         <DataTable caption={tableCaption} rows={rows} decimals={decimals}
-          columns={[{ key: xKey, label: numeric ? "Año" : "Periodo", text: (r) => String(r[xKey]) },
+          columns={[{ key: xKey, label: numeric ? "Año" : "Período", text: (r) => String(r[xKey]) },
             ...lines.map((l) => ({ key: l.key, label: l.name || l.key, text: (r) => (r[l.key] == null ? "—" : fmt(r[l.key], decimals)) }))]} />
       )}
     </div>
