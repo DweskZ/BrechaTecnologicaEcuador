@@ -1,26 +1,26 @@
 # Preliminary pages
 
-## Front page
+## Cover
 
 <div align="center">
 
-**ELOY ALFARO LAY UNIVERSITY OF MANABÍ**
+**UNIVERSIDAD LAICA ELOY ALFARO DE MANABÍ** (Eloy Alfaro Secular University of Manabí)
 
-FACULTY OF LIFE SCIENCES AND TECHNOLOGIES
-SOFTWARE ENGINEERING CAREER
+FACULTAD CIENCIAS DE LA VIDA Y TECNOLOGÍAS (Faculty of Life Sciences and Technologies)
+CARRERA DE INGENIERÍA EN SOFTWARE (Software Engineering Program)
 
 ---
 
-**ANALYTICS OF DATA ON SOCIOECONOMIC FACTORS AND THEIR IMPACT ON ACCESS TO TECHNOLOGICAL RESOURCES IN ECUADOR**
+**DATA ANALYTICS ON SOCIOECONOMIC FACTORS AND THEIR IMPACT ON ACCESS TO TECHNOLOGICAL RESOURCES IN ECUADOR**
 
-Curriculum Integration Work — Integrative Project
-prior to obtaining the title of Software Engineer
+Curricular Integration Work — Integrative Project
+prior to obtaining the degree of Software Engineer
 
 **Authors:**
 Luis Emilio Figueroa Arteaga
 Carlos Chile Silva
 
-**Tutor:** To be confirmed
+**Advisor:** Ing. Jorge Sergio Herrera Tapia
 
 Manta — Ecuador
 2026
@@ -29,92 +29,96 @@ Manta — Ecuador
 
 ---
 
-## Certification of the degree work director
+## Certification of the thesis director
 
-As a tutor teacher of the Faculty of Life Sciences and Technologies of the
-"Eloy Alfaro" Secular University of Manabí, I CERTIFY: having directed and reviewed the work of
-degree under the authorship of the students **Luis Emilio Figueroa Arteaga** and **Carlos Chile
-Silva**, legally enrolled in the Software career, academic period 2025-2026, under the
-Integrative Project degree option, whose topic is "*Data analysis on factors
-socioeconomic conditions and their impact on access to technological resources in Ecuador*". The present
-research has been developed in accordance with the academic requirements demanded by the
-Academic Regime Regulations, meeting sufficient merits to be submitted to the
-evaluation of the titling court.
+As faculty advisor of the Faculty of Life Sciences and Technologies of the
+Universidad Laica "Eloy Alfaro" de Manabí, I CERTIFY that I have directed and reviewed the degree
+work authored by the students **Luis Emilio Figueroa Arteaga** and **Carlos Chile
+Silva**, legally enrolled in the Software Engineering program, academic period 2025-2026, under the
+Integrative Project degree option, whose topic is "*Data analytics on socioeconomic
+factors and their impact on access to technological resources in Ecuador*". This
+research has been carried out in compliance with the academic requirements demanded by the
+Academic Regime Regulations, and it has sufficient merit to be submitted to the
+evaluation of the degree committee.
 
 Manta, ____ of ____________ 2026.
 
 I certify it,
 
-Eng. ____________________ — Teacher Tutor *(to be confirmed)*
+Ing. Jorge Sergio Herrera Tapia — Faculty advisor
 
-## Support court
+## Defense committee
 
-Degree work in the Integrative Project modality, prior to obtaining the degree
-**Software Engineer**. Examining board that declares the work APPROVED:
+Degree work, Integrative Project modality, prior to obtaining the degree of
+**Software Engineer**. Examining committee that declares the work APPROVED:
 
-- President of the court: ____________________
-- Member of the court: ____________________
-- Member of the court: ____________________
+- Committee chair: ____________________
+- Committee member: ____________________
+- Committee member: ____________________
 
 Manta, ____ of ____________ 2026.
 
 ## Express declaration of authorship
 
 We, **Luis Emilio Figueroa Arteaga** (C.I.: __________) and **Carlos Chile Silva**
-(C.I.: __________), students of the "Eloy Alfaro" Secular University of Manabí, Faculty of
-Life Sciences and Technologies, Software career, we freely and voluntarily declare that
-the degree work "*Data analysis on socioeconomic factors and their impact on the
-access to technological resources in Ecuador*" is our exclusive responsibility, except
-those parts that are duly cited.
+(C.I.: __________), students of the Universidad Laica "Eloy Alfaro" de Manabí, Faculty of
+Life Sciences and Technologies, Software Engineering program, freely and voluntarily declare that
+the degree work "*Data analytics on socioeconomic factors and their impact on access to
+technological resources in Ecuador*" is our exclusive responsibility, except
+for those parts that are duly cited.
 
 ## Dedication
 
-*(Dedication text to be incorporated by the authors.)*
+*(Dedication text to be added by the authors.)*
 
-## Gratitude
+## Acknowledgments
 
-*(Text of thanks to be incorporated by the authors.)*
+*(Acknowledgments text to be added by the authors.)*
 
-## General index
+## Table of contents
 
-> [It is generated automatically when compiling the final document.]
+> [Generated automatically when the final document is compiled.]
 
-## Table index
+## List of tables
 
-> The page number is assigned when consolidating the final document.
+> The page number is assigned when the final document is consolidated.
 
-- Table 1. Trend metrics of the main ICT and context indicators (§4.1).
-- Table 2. Technological access by income quintile (§4.2.1).
-- Table 3. Technological access by ethnic self-identification (§4.2.3).
-- Table 4. Internet access at home by province: extreme provinces (§4.2.5).
-- Table 5. Provincial ENEMDU-TIC estimates versus the 2022 Census (§4.2.6).
-- Table 7. Correlation between Internet use and socioeconomic factors (§4.3.1).
-- Table 8. Coefficients of the multiple regression model (§4.3.2).
-- Table 9. Robustness of the multiple regression model of internet use (§4.3.2).
-- Table 10. Projection of access indicators to the year 2030 (§4.4.1).
-- Table 11. Own projection of GDP per capita compared to the IMF's World Economic Outlook (§4.4.3).
-- Table 12. Comparison of Internet use projection models (§4.4.4).
-- Table 13. Performance of the classification models on the test partition (§4.5.1).
-- Table 14. Main determinants of home Internet access according to both models (§4.5.2).
-- Table 15. Probability of internet access predicted by the model for contrasting household profiles (§4.5.2).
-- Table 16. Territorial profiles of digital divide identified by K-means (§4.6).
-- Table 17. Cost of an AI subscription as a proportion of per capita income by quintile (§4.7).
-- Table 18. Ecuador's position relative to its Andean neighbours in AI diffusion and readiness (§4.7).
-- Table 19. Fairlie decomposition of the household internet access gap, 2022–2025 (§4.8).
-- Table 20. Policy targeting strategy according to the territorial profile (Recommendations).
+- Table 1. Operationalization of variables (§3.5).
+- Table 2. Functional and non-functional requirements of the system (§3.8.2).
+- Table 3. Trend metrics of the main ICT indicators (2014–2025) and context indicators (2000–2024) (§4.1.3).
+- Table 4. Technological access by income quintile (§4.2.1).
+- Table 5. Technological access by ethnic self-identification (§4.2.3).
+- Table 6. Household internet access by province: extreme provinces (§4.2.5).
+- Table 7. ENEMDU-ICT estimates for Pastaza, Napo, and Morona Santiago (2022–2025) compared with the 2022 Census level (§4.2.6).
+- Table 8. Households with internet access by area and by income quintile: Ecuador and reference countries, latest common year available (§4.2.7).
+- Table 9. Correlation (Pearson and Spearman) between internet use and socioeconomic factors, 2000–2024 (§4.3.1).
+- Table 10. Coefficients of the multiple regression model of internet use (§4.3.2).
+- Table 11. Robustness of the multiple regression model of internet use (World Bank): coefficients by specification (§4.3.2).
+- Table 12. Retrospective validation error (hold-out of the last two years) by method and series (§4.4.2).
+- Table 13. Projection to 2030 of the access indicators: contrast between methods and scenarios (§4.4.3).
+- Table 14. Own projection of GDP per capita compared with the IMF World Economic Outlook, current USD (§4.4.5).
+- Table 15. Performance of the classification models on the test partition, July 2025 wave (§4.5.1).
+- Table 16. Main determinants of household internet access according to both models, July 2025 wave (§4.5.2).
+- Table 17. Internet access probability predicted by the model for contrasting household profiles, July 2025 wave (§4.5.2).
+- Table 18. Territorial digital divide profiles identified by K-means, group averages, 2025 (§4.6).
+- Table 19. Ecuador's position relative to its Andean neighbors in artificial intelligence diffusion and readiness (§4.7).
+- Table 20. Fairlie decomposition of the household internet access gap (percentage points and percentage of the gap), 2022–2025 (§4.8).
+- Table 21. Suggested policy targeting strategy by identified territorial profile (§5.3).
 
-## Index of figures
+## List of figures
 
-> The page number is assigned when consolidating the final document.
+> The page number is assigned when the final document is consolidated.
 
-- Figure 1. Evolution of Internet access and use with the urban-rural divide (§4.1).
-- Figure 2. Digital divide by province and regional comparison (§4.2).
-- Figure 4. Projection of internet access to 2030 with scenario band (§4.4).
-- Figure 5. Projection of internet use to 2030: comparison of models (§4.4.4).
-- Figure 6. ROC curve of the home internet access model (§4.5).
-- Figure 7. Socioeconomic determinants of home Internet access according to both models (§4.5).
-- Figure 8. Map of the territorial profiles of the digital divide identified by K-means (§4.6).
-- Figure 9. Decomposition of the household internet access gap by variable group (§4.8).
+- Figure 1. Architecture of the proposal: from official data to the projected scenario and the dashboard view (§3.10).
+- Figure 2. Evolution of internet access and use in Ecuador, 2014–2025, with the urban-rural gap (§4.1.3).
+- Figure 3. Validation of the provincial ENEMDU-ICT estimates against the 2022 Census (§4.2.6).
+- Figure 4. Digital divide by province and regional comparison, 2024–2025 (§4.2.7).
+- Figure 5. Internet use: contrast between forecasting methods and their validation error (§4.4.2).
+- Figure 6. Projection of internet access to 2030 with a scenario band (§4.4.3).
+- Figure 7. ROC curve of the household internet access model, 2025 (§4.5.1).
+- Figure 8. Socioeconomic determinants of household internet access according to logistic regression and Random Forest, 2025 (§4.5.2).
+- Figure 9. Map of the territorial digital divide profiles identified by K-means, 2025 (§4.6).
+- Figure 10. Decomposition of the household internet access gap: contribution of each group of variables and unexplained component, by contrast and year (§4.8).
 
 ---
 
@@ -122,70 +126,95 @@ those parts that are duly cited.
 
 | Acronym | Meaning |
 |-------|-------------|
-| API | Application Programming Interface (*Application Programming Interface*) |
+| AIC | Akaike Information Criterion |
+| API | Application Programming Interface |
+| ARCOTEL | Agencia de Regulación y Control de las Telecomunicaciones (Telecommunications Regulation and Control Agency) |
+| ARIMA | AutoRegressive Integrated Moving Average model |
 | AUC | Area Under the ROC Curve (*Area Under the Curve*) |
-| BM | World Bank |
-| CAGR | Compound Annual Growth Rate (*Compound Annual Growth Rate*) |
-| ECLAC | Economic Commission for Latin America and the Caribbean |
-| ENEMDU | National Survey of Employment, Unemployment and Underemployment |
-| IMF | International Monetary Fund |
-| IC | Confidence Interval |
-| INEC | National Institute of Statistics and Censuses |
-| MAE | Mean Absolute Error (*Mean Absolute Error*) |
-| MAPE | Mean Absolute Percentage Error (*Mean Absolute Percentage Error*) |
-| ML | Automatic Learning (*Machine Learning*) |
-| OE | Specific Objective |
-| OLS | Ordinary Least Squares (*Ordinary Least Squares*) |
-| OR | Odds Ratio (*Odds Ratio*) |
-| GDP | Gross Domestic Product |
+| BM | World Bank (*Banco Mundial*) |
+| CAGR | Compound Annual Growth Rate |
+| CEPAL | Comisión Económica para América Latina y el Caribe (Economic Commission for Latin America and the Caribbean, ECLAC) |
+| ENEMDU | Encuesta Nacional de Empleo, Desempleo y Subempleo (National Survey of Employment, Unemployment, and Underemployment) |
+| FMI | International Monetary Fund (*Fondo Monetario Internacional*, IMF) |
+| H01, H02 | Null hypotheses of the aggregate level and of the household level |
+| Hi1, Hi2 | Research hypotheses of the aggregate level and of the household level |
+| IA | Artificial Intelligence (*Inteligencia Artificial*, AI) |
+| IC | Confidence Interval (CI) |
+| INEC | Instituto Nacional de Estadística y Censos (National Institute of Statistics and Censuses) |
+| KPSS | Kwiatkowski, Phillips, Schmidt, and Shin stationarity test |
+| MAE | Mean Absolute Error |
+| MAPE | Mean Absolute Percentage Error |
+| MINTEL | Ministerio de Telecomunicaciones y de la Sociedad de la Información (Ministry of Telecommunications and the Information Society) |
+| ML | Machine Learning |
+| OE | Specific Objective (*Objetivo Específico*, SO) |
+| OLS | Ordinary Least Squares |
+| ONU | United Nations (*Organización de las Naciones Unidas*, UN) |
+| OR | Odds Ratio |
+| PIB | Gross Domestic Product (*Producto Interno Bruto*, GDP) |
 | pp | Percentage points |
-| Q1/Q5 | First/fifth income quintile (poorest/richest) |
-| R² | Determination coefficient |
-| RF | Random Forest (*Random Forest*) |
-| ROC | Receiver Operating Characteristic (*Receiver Operating Characteristic*) |
-| ICT | Information and Communication Technologies |
-| ITU | International Telecommunications Union |
-| VIF | Variance Inflation Factor (*Variance Inflation Factor*) |
-| WCAG | Web Content Accessibility Guidelines (*Web Content Accessibility Guidelines*) |
+| Q1 / Q5 | First / fifth income quintile (poorest / richest) |
+| R² | Coefficient of determination |
+| RF | Random Forest |
+| ROC | Receiver Operating Characteristic |
+| TIC | Information and Communication Technologies (*Tecnologías de la Información y la Comunicación*, ICT) |
+| UIT | International Telecommunication Union (*Unión Internacional de Telecomunicaciones*, ITU) |
+| ULEAM | Universidad Laica Eloy Alfaro de Manabí |
+| VIF | Variance Inflation Factor |
+| WCAG | Web Content Accessibility Guidelines |
+
 
 ---
 
 ## Summary
 
-The digital divide constitutes a technological manifestation of inequalities
-socioeconomic and a determinant of development. In Ecuador, the information necessary to
-analyzing the relationship between socioeconomic conditions and technological access is found
-dispersed in heterogeneous official sources, which makes its integrated study difficult. The present
-work aimed to analyze the influence of socioeconomic factors on access
-to technological resources in Ecuador through data analytics techniques applied to
-sources from INEC and the World Bank. A quantitative scoping approach was adopted
-descriptive, correlational and prospective, with longitudinal non-experimental design (2000–2025),
-integrating secondary data into a reproducible system and applying trend analysis,
-correlation, multiple linear regression, projection models validated by backtesting and
-machine learning techniques (supervised classification on 34,766 households in the
-ENEMDU-TIC microdata 2022–2025 and K-means clustering of the 24 provinces). The
-Results show that household internet access grew from 32.4% (2014) to 71.3%
-(2025) and individual use from 45.6% to 80.1%, although pronounced inequalities persist: a
-urban-rural gap of 17.9 percentage points, a gap by income quintile of 33.5
-points and a territorial gap of 30.9 points between the most and least connected province with a stable estimate (Azuay and Napo; a point estimate that includes Pastaza reaches 66.0 points but rests on a single census sector holding 61.6 % of its expansion weight). The
-Internet use is very strongly associated with GDP per capita (r = 0.93) and negatively associated with
-poverty (r = −0.71); the multiple regression model was significant (R² = 0.86;
-p < 0.001), so the null hypothesis was rejected. At the household level, the variables
-Socioeconomic variables alone predict Internet access with an AUC close to 0.80, with the
-per capita income, the education of the head of the household and the composition of the household as
-main determinants, and the territorial grouping identifies two consolidated provincial profiles of the digital divide and one atypical case (Pastaza) that depends on an unstable estimate; own projections are consistent with the IMF forecast and
-with the ITU 2030 connectivity goals. It is concluded that the socioeconomic factors
-—especially income, education and territory— are significantly associated with the
-technological access, and that closing the urban-rural gap requires focused policies,
-since it would not occur by the mere continuation of current trends.
+In Ecuador, the data for studying the digital divide and its socioeconomic factors are
+scattered across official sources. The relationship between socioeconomic factors and
+access to technological resources was analyzed with data from INEC and the World Bank. With a quantitative,
+non-experimental, descriptive, correlational, and prospective approach, based on annual series (2000–2025) and
+repeated cross-sections, secondary data were integrated into a reproducible system, and trends,
+regression, projections validated by *backtesting*, supervised classification on
+34,766 households from the 2022–2025 ENEMDU-ICT, clustering of provinces (two consolidated profiles and one
+outlier), and a Fairlie decomposition were applied. Household internet access grew from 32.4%
+(2014) to 71.3% (2025). In 2025 the gaps were 17.9 percentage points between urban and
+rural areas and 33.5 between income quintiles; the range observed between extreme provinces with a
+stable estimate was 30.9. At the aggregate level, hypothesis Hi1 holds only in levels
+(r = 0.93 with GDP per capita), not after controlling for the trend. Among households, Hi2 receives descriptive
+support: income and the household head's education keep their sign across four waves and the model discriminates
+access with an AUC close to 0.80. In the pooled 2022–2025 sample, the gap between the extreme quintiles is
+associated almost entirely (98%) with observed characteristics, partly mechanically,
+whereas about 40% of the urban-rural gap (9.9 of 24.9 points; 95% CI: 7.4–12.4)
+remains unexplained, compatible with territorial supply factors that are not demonstrated. In 2030 household
+access would stand between 89.0% and 94.5%, below the ITU threshold (95%), and the closure of the
+urban-rural gap cannot be estimated. The results describe associations, not causal
+effects.
 
-**Keywords:** digital divide, socioeconomic factors, internet access,
-data analytics, machine learning, Ecuador.
+**Keywords:** digital divide, socioeconomic factors, internet access, Fairlie
+decomposition, Ecuador.
 
 ---
 
 ## Abstract
 
-The digital divide is associated with socioeconomic inequalities, but in Ecuador the data needed to study it are scattered across heterogeneous official sources. This work analyzed the relationship between socioeconomic factors and access to technological resources using data analytics applied to INEC and World Bank sources. A quantitative approach with descriptive, correlational, and prospective scope and a non-experimental longitudinal design (2000–2025) was adopted, integrating secondary data into a reproducible system and applying trend analysis, regression, forecasts validated through backtesting, supervised classification on 34,766 households from the 2022–2025 ENEMDU-ICT microdata, K-means grouping of provinces (two consolidated profiles and one outlier), and a Fairlie decomposition. Household internet access grew from 32.4 % (2014) to 71.3 % (2025), with gaps of 17.9 percentage points between urban and rural areas, 33.5 between income quintiles, and 30.9 between the extreme provinces with a stable estimate, whose level is plausible against the 2022 Census. The aggregate association of internet use with GDP per capita (r = 0.93) allows rejecting the null hypothesis only in levels: it does not hold after controlling for a trend or in first differences. At the household level, socioeconomic variables discriminate access with an AUC close to 0.80. The decomposition indicates that the gap between the extreme quintiles is almost entirely associated (98 %) with observed household characteristics, partly mechanically, whereas about 40 % of the urban-rural gap (9.9 points; 95 % CI: 7.4–12.4) remains unexplained, which is compatible with, but does not demonstrate, territorial supply factors. Projections place household access in 2030 between 89.0 % and 94.5 %, below the ITU 95 % threshold, and the urban-rural gap would not close through the mere continuation of the trend. The results describe associations, not causal effects.
+In Ecuador, the data needed to study the digital divide and its socioeconomic factors are scattered
+across official sources. The relationship between socioeconomic factors and access to technological
+resources was analyzed using INEC and World Bank data. With a quantitative, non-experimental,
+descriptive, correlational, and prospective approach, based on annual series (2000–2025) and
+repeated cross-sections, secondary data were integrated into a reproducible system, and trend
+analysis, regression, forecasts validated through backtesting, supervised classification on 34,766
+households from the 2022–2025 ENEMDU-ICT microdata, clustering of provinces (two consolidated
+profiles and one outlier), and a Fairlie decomposition were applied. Household internet access grew
+from 32.4% (2014) to 71.3% (2025). In 2025, the gaps were 17.9 percentage points between urban and
+rural areas and 33.5 between income quintiles; the observed range between extreme provinces with a
+stable estimate was 30.9. At the aggregate level, hypothesis Hi1 holds only in levels (r = 0.93 with
+GDP per capita), not after controlling for the trend. Among households, Hi2 receives descriptive
+support: income and the household head's education keep their sign across four waves, and the model
+discriminates access with an AUC close to 0.80. In the pooled 2022–2025 sample, the gap between the
+extreme quintiles is almost entirely associated (98%) with observed characteristics, partly
+mechanically, whereas about 40% of the urban-rural gap (9.9 of 24.9 points; 95% CI: 7.4–12.4)
+remains unexplained, compatible with territorial supply factors that are not demonstrated. In 2030,
+household access would stand between 89.0% and 94.5%, below the ITU threshold (95%), and the
+closure of the urban-rural gap cannot be estimated. The results describe associations, not causal
+effects.
 
-**Keywords:** digital divide, socioeconomic factors, internet access, Fairlie decomposition, Ecuador.
+**Keywords:** digital divide, socioeconomic factors, internet access, Fairlie decomposition,
+Ecuador.

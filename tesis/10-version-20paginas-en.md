@@ -1,129 +1,194 @@
-# Technological gap in Ecuador: access, use and digital inequalities
+# Technological divide in Ecuador: access, use, and digital inequalities
 
-## Front page
+## Cover
 
-**Author:** Carlos Chile
+**Authors:** Luis Emilio Figueroa Arteaga and Carlos Chile Silva
 
-**Career:** Information Technology
+**Program:** Software Engineering
 
-**Institution:** Eloy Alfaro Secular University of Manabí
+**Institution:** Universidad Laica Eloy Alfaro de Manabí
 
-**Subject:** Research Methodology
+**Modality:** Integrative Project (condensed version of the degree work)
 
-**Date:** July 5, 2026
+**Advisor:** Ing. Jorge Sergio Herrera Tapia
+
+**Date:** November 2026
 
 ## Summary
 
-The research analyzes the technological gap in Ecuador based on indicators of access and use of digital technologies. The study focuses on urban-rural differences, by income, by ethnicity, by province and in regional comparison. The problem is relevant because access to the internet, technological equipment and smart phones conditions the educational, economic and social participation of the population. When these resources are distributed unequally, digital transformation can amplify previous disadvantages rather than reduce them.
+In Ecuador, the data for studying the digital divide and its socioeconomic factors are
+scattered across official sources. The relationship between socioeconomic factors and
+access to technological resources was analyzed with data from INEC and the World Bank. With a quantitative,
+non-experimental, descriptive, correlational, and prospective approach, based on annual series (2000–2025) and
+repeated cross-sections, secondary data were integrated into a reproducible system, and trends,
+regression, projections validated by *backtesting*, supervised classification on
+34,766 households from the 2022–2025 ENEMDU-ICT, clustering of provinces (two consolidated profiles and one
+outlier), and a Fairlie decomposition were applied. Household internet access grew from 32.4%
+(2014) to 71.3% (2025). In 2025 the gaps were 17.9 percentage points between urban and
+rural areas and 33.5 between income quintiles; the range observed between extreme provinces with a
+stable estimate was 30.9. At the aggregate level, hypothesis Hi1 holds only in levels
+(r = 0.93 with GDP per capita), not after controlling for the trend. Among households, Hi2 receives descriptive
+support: income and the household head's education keep their sign across four waves and the model discriminates
+access with an AUC close to 0.80. In the pooled 2022–2025 sample, the gap between the extreme quintiles is
+associated almost entirely (98%) with observed characteristics, partly mechanically,
+whereas about 40% of the urban-rural gap (9.9 of 24.9 points; 95% CI: 7.4–12.4)
+remains unexplained, compatible with territorial supply factors that are not demonstrated. In 2030 household
+access would stand between 89.0% and 94.5%, below the ITU threshold (95%), and the closure of the
+urban-rural gap cannot be estimated. The results describe associations, not causal
+effects.
 
-The approach is quantitative, documentary, descriptive and comparative. Secondary data from INEC's ENEMDU-TIC, World Bank series and regional data from international organizations were used. The information was organized, processed and visualized through a technological product composed of an API in FastAPI and a web dashboard in React. The results show that Ecuador has steadily improved in Internet access and use, but maintains persistent differences between urban and rural areas, between income quintiles and between provinces.
-
-It is concluded that the Ecuadorian digital divide does not depend only on the technical availability of connectivity, but also on territorial, socioeconomic factors and capacity of use. Therefore, public policies must combine infrastructure, affordability, digital literacy and permanent statistical monitoring.
-
-**Keywords:** digital divide, Ecuador, internet, technological inequality, dashboard.
+**Keywords:** digital divide, socioeconomic factors, internet access, Fairlie decomposition, Ecuador.
 
 ## Introduction
 
-Digitalization has become a basic condition for studying, working, accessing public services, entrepreneurship and participating in social life. In Ecuador, the advance of the internet and mobile telephony has allowed us to expand the connectivity of millions of people; However, access is not distributed evenly. There are households with a stable connection, adequate equipment and digital skills, while others depend on limited services or lack sufficient devices.
-
-This difference constitutes a technological gap. It is not just about having or not having the internet, but about the real ability to take advantage of digital technologies in useful, frequent and meaningful conditions. The gap is expressed in the territory, especially between urban and rural areas; on income, when comparing poor and rich households; in ethnicity; and in the provincial distribution of access.
-
-The purpose of this work is to analyze the evolution and characteristics of the technological gap in Ecuador through recent statistical data and interactive visualizations. The study seeks to answer how internet access has changed, which groups are lagging behind the most and what territorial patterns are observed. In addition, a technological product is incorporated that allows consulting the results through API and dashboard, fulfilling the applied component of the integrative project.
+Internet access in Ecuador grew strongly over the last decade, but the data for studying who is left out and why are scattered across different official sources. This work integrates them into a reproducible system and analyzes how socioeconomic factors are related to access to technological resources. Only the first level of the digital divide (access and use) is measured, not the skills or the outcomes of use, and all the findings describe associations, not causes (Hilbert, 2011).
 
 ## Problem statement
 
-Although Ecuador registers important advances in connectivity, digital inequality continues to affect specific sectors of the population. Urban households usually have better levels of access than rural ones; The highest income quintiles have a greater availability of equipment, internet and smartphones; and some provinces maintain lags compared to the national average. This situation limits educational and employment opportunities and access to information.
+**Central question:** how are socioeconomic factors related to access to technological resources in Ecuador during the study period? The national average conceals inequalities by area, income, education, ethnicity, and province, and the official figures cannot be easily crossed. The work answers four guiding questions: how access evolved, what the current state of the divide is, what association exists with socioeconomic factors, and what the trends indicate for the future.
 
-The central problem is formulated as follows: **How ​​is the technological gap manifested in Ecuador according to territory, income, ethnicity and province, and how can it be represented through a technological system of data analysis and visualization?**
+## Objectives
 
-The research is justified because reducing the digital divide is necessary for effective social inclusion. Measuring the problem allows us to identify priority groups and guide public policies. Furthermore, the developed dashboard transforms statistical data into understandable information for students, teachers and decision makers.
+**General objective**
 
-### General objective
+To analyze the relationship between socioeconomic factors and access to technological
+resources in Ecuador, using data analytics techniques applied to official
+INEC and World Bank sources, in order to characterize the digital divide in
+its historical, current, explanatory, and prospective dimensions.
 
-Analyze the technological gap in Ecuador through indicators of access and use of digital technologies, integrating an interactive dashboard to visualize territorial, socioeconomic and regional differences.
+**Specific objectives**
 
-### Specific objectives
+1. **To characterize** the historical evolution of access to technological resources in
+   Ecuador, identifying trends, growth rates, and the trajectory of the urban-rural
+   digital divide. *(Dimension: past.)*
+2. **To describe** the current digital divide, disaggregated by area, income quintile, sex,
+   ethnicity, and province, and to compare it with that of the region. *(Dimension: present.)*
+3. **To estimate and test** the association between socioeconomic factors and internet
+   access, at the aggregate level and at the household level, through correlation analysis,
+   multiple regression, a household-level model, and a decomposition of the gap.
+   *(Dimension: explanatory.)*
+4. **To project** the future evolution of the main technological access indicators
+   and assess whether the observed trend allows estimating the horizon for closing the urban-rural
+   gap. *(Dimension: future.)*
 
-1. Identify the evolution of Internet access and use in Ecuador.
-2. Compare digital indicators between urban and rural areas.
-3. Examine technological differences between income quintiles.
-4. Describe provincial and regional connectivity patterns.
-5. Develop a technological product that facilitates consultation of results.
+## Hypotheses
 
-## Summary theoretical framework
+The study is quantitative and of correlational-explanatory scope; it therefore formulates associational hypotheses in two pairs, one for each level of analysis, with a significance level α = 0.05 (§1.5 of the complete thesis).
 
-The digital divide is understood as inequality in access, use and exploitation of information and communication technologies. This inequality has several dimensions. The first is material, related to connectivity, devices and available services. The second is economic, linked to the ability to pay for internet, equipment and maintenance. The third is use, referring to the skills, frequency and purpose with which people use digital tools.
+**Aggregate level (annual national series).**
 
-In Latin American contexts, the digital divide is associated with previous structural inequalities. Rural areas face higher infrastructure costs and lower availability of services. Low-income households have more difficulty purchasing devices and paying for connections. Historically excluded groups may have less access to training, relevant content and digital services adapted to their reality.
+- **Research hypothesis 1 (Hi1):** Higher levels of GDP per capita and of public spending
+  on education, and lower levels of poverty, are significantly associated with greater
+  internet access, measured in the aggregate series by the percentage of people who use it.
+- **Null hypothesis 1 (H01):** There is no statistically significant association between these
+  socioeconomic factors and internet access in the aggregate series.
 
-From a methodological perspective, quantitative analysis allows measuring trends and comparing groups. Official statistical sources are suitable for this type of study because they offer series, national coverage and comparable variables. However, the data should be interpreted with caution, as they describe general patterns and do not always explain the social causes of inequality on their own.
+**Household level (ENEMDU-ICT microdata).**
+
+- **Research hypothesis 2 (Hi2):** Household per capita income and the household head's
+  level of education are positively associated with the probability that the household has
+  internet access, controlling for the other household characteristics (composition, occupation and
+  affiliation of the head, housing tenure, area, and province).
+- **Null hypothesis 2 (H02):** Controlling for those characteristics, per capita income and the
+  head's education are not associated with the household's probability of access.
+
+## Summarized theoretical framework
+
+The digital divide is inequality in the access to, use of, and outcomes of use of technologies (Hilbert, 2011); income, education, and territory are among its determinants (Chinn & Fairlie, 2007). The Fairlie (2005) decomposition separates a gap into a part explained by characteristics and an unexplained part, without identifying causal effects. The diffusion of a technology follows an S-shaped curve with saturation (Rogers, 2003), so an extrapolated line may overestimate access.
 
 ## Methodology
 
-The research uses a quantitative approach because it works with numerical indicators of technological access and use. It is documentary type because it uses secondary data from official sources; descriptive because it characterizes the situation of the technological gap; comparative because it contrasts territorial, economic and regional groups; and longitudinal because it incorporates time series.
-
-The main sources were ENEMDU-TIC from INEC, indicators from the World Bank and regional bases used to contrast Ecuador's position. The unit of analysis corresponds to aggregate indicators of households, people, provinces and countries. No own surveys were applied, so the sample depends on the statistical designs of the data-producing institutions.
-
-The procedure had four phases. First, relevant databases and series were compiled. Second, the data was cleaned and organized to standardize names, years and units. Third, gaps, averages, and comparisons were calculated. Fourth, a technological product was developed with a backend in FastAPI and a frontend in React to visualize results using graphs.
-
-The technology product includes summary views, trends, urban-rural gaps, comparison by income, provincial ranking, correlations and projections. Functional validation was carried out through backend testing, frontend compilation and updated dashboard screenshots.
+The design is non-experimental, with annual series (2000–2025) and repeated cross-sections of different households, not a panel. The data are secondary: INEC (2025b) and World Bank (2026) indicators and the microdata of the ENEMDU ICT module from July 2022 to 2025 (34,766 households), with the INEC expansion factor. A provincial estimate is unstable if a single sector concentrates more than 40% of the weight (4 of 96). Correlation and multiple regression were applied, along with projections with Holt, linear regression, and ARIMA validated by *backtesting* (Hyndman & Athanasopoulos, 2021), logistic regression, random forest, K-means, and the Fairlie decomposition. The product is a REST API and a dashboard of eight analytical views and a defense mode, with 103 *backend* tests passing and no usability evaluation.
 
 ## Results
 
-The results show a sustained improvement in Internet use in Ecuador during the last decades. The national trend shows growth, although with variable rhythms depending on the period. This confirms that the country has advanced in technological incorporation, but does not eliminate internal differences.
-
-In the urban-rural comparison, the urban area maintains better values ​​in internet access, technological equipment and use of digital services. The rural area also improves, but it starts from lower levels and its growth does not always close the gap. This indicates that the territorial gap continues to be one of the main challenges.
-
-By income, the comparison between Quintile 1 and Quintile 5 shows clear separations. Higher-income households have more access to the Internet, greater availability of equipment, and a greater presence of smartphones. The difference is not limited to the connection service: it also involves the quality of the devices available to study, work or carry out procedures.
-
-In the provincial analysis, the provinces with greater access are located above the national average, while others remain behind. The ranking allows us to observe that connectivity is not distributed uniformly in the territory. This information is useful to prioritize local interventions and design differentiated strategies.
-
-The regional comparison shows that Ecuador occupies an intermediate position compared to neighboring countries. National progress is positive, but countries with greater connectivity show that there is room for improvement. The region as a whole shares challenges related to inequality, affordability, infrastructure and digital literacy.
-
-The developed dashboard allowed the results to be integrated into a searchable tool. The API organizes the data and the frontend presents bar charts, lines, rankings and comparative analysis. This product adds value because it makes it easier to interpret information and turns statistical analysis into a visual resource for academic decision-making.
+Household access went from 32.4% to 71.3% between 2014 and 2025 and internet use by people, from 45.6% to 80.1%. In 2025 the gap was 17.9 pp between areas and 33.5 pp between quintiles; households whose head has no education had 38.0% access compared with 88.5% with higher education. Among provinces with a stable estimate, the observed range was 30.9 pp (Azuay, 86.3%, and Napo, 55.4%); Pastaza is an unstable estimate. The household model has an AUC of 0.795. In 2030 household access would stand between 89.0% and 94.5%. The detail and the contrasts appear in the conclusions.
 
 ## Discussion
 
-The findings confirm that the technological gap in Ecuador is multidimensional. The growth of internet access does not mean automatic digital equality. A person may have connection, but lack adequate equipment, sufficient skills, or financial stability to maintain service. Therefore, reducing the gap requires comprehensive policies.
-
-The territorial factor remains important. In rural areas, infrastructure and coverage challenges are combined with socioeconomic conditions that make access difficult. The income factor is also determining: poor households face simultaneous barriers of connectivity, devices and training. At the provincial level, heterogeneity shows that the national average can hide internal inequalities.
-
-The technological product strengthens the study because it allows the gaps to be clearly visualized. However, the research has limitations. When using secondary data, it depends on the periodicity and coverage of the sources. Furthermore, quantitative indicators describe differences, but do not fully capture individual experiences, service quality, or specific uses of technology.
+The growth of access does not imply equality: income and education are consistently associated with household access, and the aggregate association with GDP is compatible with a common trend. The main limitations are the short series, the small provincial subsamples, a model of moderate performance, and inference without the full complex sampling design.
 
 ## Conclusions
 
-The technological gap in Ecuador has decreased in some indicators, but persists in territorial, economic and provincial dimensions. The growth of internet access is evident, although it is not distributed equitably.
+**C1 (fulfillment of SO1 — historical evolution).** The objective was met on the
+2014–2025 series. Household internet access went from 32.4% to 71.3% and use by people, from
+45.6% to 80.1%, with slopes of 3.80 and 3.06 pp per year (R² = 0.96; §4.1.1). The urban-rural
+gap reached its minimum in 2025 (17.9 pp in households), but its reduction does not constitute a
+robust linear trend (R² = 0.15; *p* = 0.236; §4.1.2). It is concluded that the country advanced on the
+first level of the digital divide without this ensuring a consolidated territorial convergence.
 
-The urban area maintains advantages over the rural area. This difference affects educational and employment opportunities and access to digital services, which is why it must be treated as a public policy priority.
+**C2 (fulfillment of SO2 — current diagnosis).** The objective of describing the 2025 gap was
+met with the July wave. Access increases with income (33.5 pp between quintiles Q1 and Q5),
+is lower in the rural area (17.9 pp) and among the Indigenous population (28.9 pp relative to the Mestizo), and
+the level of education is the axis of greatest inequality (up to 61.3 pp in individual internet
+use; §4.2.4). The gender gap is small and of varying direction. The profile of the digitally
+excluded accumulates disadvantages: rural household, of the poorest quintile, Indigenous, and with low education.
 
-Higher-income households have better technological conditions than poor households. Income inequality influences the possibility of contracting the Internet, purchasing equipment, and using technology productively.
+At the regional level, Ecuador ranks last among the six World Bank benchmarks
+in internet use (77.2% in 2024; §4.2.7). At the territorial level, household access ranged over
+30.9 pp between the extreme provinces with a stable estimate (Azuay and Napo), a range observed between
+estimates with small subsamples and not an estimate of the territorial gap. Napo (55.4%),
+Morona Santiago (61.8%), and Orellana (62.8%) are among those with the lowest stable access, and the
+typology of §4.6 distinguishes high-connectivity provinces, provinces with rural lag, and an
+atypical case, Pastaza, whose estimate is unstable (§4.2.5, §4.2.6).
 
-The provincial analysis confirms that there are territories below the national average. This requires targeted interventions and not just general strategies.
+**C3 (fulfillment of SO3 — socioeconomic association).** The objective was met with a result
+more nuanced than expected. At the aggregate level (Hi1), internet use correlates with GDP
+per capita (*r* = 0.93) and with extreme poverty (*r* = −0.71), and the multiple regression is
+significant (R² = 0.86; *p* < 0.001), so H01 is rejected only in levels: with a
+trend added, GDP per capita ceases to be significant (*p* = 0.883) and in first
+differences no predictor is (§4.3). The support for Hi1 is partial and weak, and
+the multicollinearity and the brevity of the series limit the reading of the coefficients.
 
-The developed dashboard fulfills the function of the technological product of the integrative project. The tool allows you to consult data, visualize gaps and support the interpretation of results through a reproducible system.
+At the household level (Hi2), with 34,766 households from the 2022–2025 ENEMDU-ICT, per capita income
+and the head's education keep a positive sign and order of magnitude in the four
+waves, and the socioeconomic variables discriminate access with an AUC close to 0.80 (§4.5). The
+Fairlie decomposition on the pooled sample attributes to household characteristics
+98% of the gap between the extreme quintiles, partly mechanically because income
+defines the quintiles, and 60% of the urban-rural gap (§4.8). Hi2 thus has
+support that is consistent in sign and stability, although without a per-coefficient significance test
+or standard errors from the sampling design (§5.2). The findings describe associations and do not
+authorize inferring causality.
+
+**C4 (fulfillment of SO4 — future).** The objective was met with projections evaluated by
+*backtesting*: Holt as the central method, with OLS and ARIMA as contrasts (§4.4.2). If
+trends are maintained, in 2030 household access would stand between 89.0% and 94.5% depending on the method,
+below the ITU threshold of 95%, and internet use by people between 95.4% and 97.5%;
+with 2021 as a missing or interpolated value, the household projection falls to between 89.4% and
+89.8% (§4.4.1, §4.4.3). The observed trend does not allow estimating the closing horizon of the
+urban-rural gap (R² = 0.15; *p* = 0.236): the year 2081 from the extrapolation is flagged as not
+reliable (§4.4.4). Its closing, therefore, cannot be taken for granted.
+
+**General conclusion (answers the central question).** Socioeconomic factors are associated
+with access to technological resources in Ecuador. Income and education do so consistently
+among households; poverty and provincial location, less solidly, since
+poverty loses significance in the multivariate model (§4.3.2) and the provincial estimates
+come from small subsamples (§4.2.5). In the pooled 2022–2025 sample, household
+characteristics account almost entirely for the gap between extreme quintiles, whereas about
+40% of the urban-rural gap (9.9 of 24.9 pp) persists among comparable households, which is
+compatible with a role for territorial supply but does not demonstrate it (§4.8). Access grew
+strongly between 2014 and 2025, but the underlying inequalities persist, so that reducing them
+appears to require policies targeted at the most lagging groups and territories and not reliance on
+a spontaneous diffusion of the technology.
+
+**Technological conclusion of the integrative project.** The product converts scattered information into a functional system (*backend*, statistical services, and a dashboard of eight analytical views) that makes it possible to reproduce the central results and verify the figures, within the scope of a functional validation and without a usability evaluation with users.
 
 ## Recommendations
 
-Strengthen rural connectivity programs with criteria of sustainability, maintenance and quality of service.
-
-Implement affordability policies for low-income households, including social internet plans, community access, and support for device acquisition.
-
-Develop digital literacy programs aimed at students, families, older adults and rural communities.
-
-Use provincial indicators to prioritize investments and evaluate progress periodically.
-
-Continue expanding the dashboard with new data, filters and downloads to improve its academic and institutional usefulness.
+To MINTEL: target investment at rural households, the poorest quintile, and the Indigenous population, and prioritize Napo, Morona Santiago, and Orellana; to INEC: expand the provincial subsample or produce small-area estimates; to ARCOTEL: make coverage and price data available; to ULEAM: prepare a deployable version of the dashboard. The § references correspond to the complete thesis.
 
 ## References
 
-World Bank. (2024). *World Development Indicators*. https://data.worldbank.org
+Chinn, M. D., & Fairlie, R. W. (2007). The determinants of the global digital divide: A cross-country analysis of computer and internet penetration. *Oxford Economic Papers, 59*(1), 16–44. https://doi.org/10.1093/oep/gpl024
 
-Bernal, C. A. (2010). *Research methodology* (3rd ed.). Pearson Education.
+Fairlie, R. W. (2005). An extension of the Blinder-Oaxaca decomposition technique to logit and probit models. *Journal of Economic and Social Measurement, 30*(4), 305–316. https://doi.org/10.3233/JEM-2005-0259
 
-National Institute of Statistics and Censuses. (2025). *National Employment, Unemployment and Underemployment Survey: ICT module*. https://www.ecuadorencifras.gob.ec
+Hilbert, M. (2011). The end justifies the definition: The manifold outlooks on the digital divide and their practical usefulness for policy-making. *Telecommunications Policy, 35*(8), 715–736. https://doi.org/10.1016/j.telpol.2011.06.012
 
-United Nations Educational, Scientific and Cultural Organization. (2023). *Technology in education: a tool on whose terms*. UNESCO.
+Hyndman, R. J., & Athanasopoulos, G. (2021). *Forecasting: Principles and practice* (3rd ed.). OTexts. https://otexts.com/fpp3/
 
-Sampieri, R. H., Fernández Collado, C., & Baptista Lucio, P. (2014). *Research methodology* (6th ed.). McGraw-Hill.
+Instituto Nacional de Estadística y Censos. (2025b). *Tecnologías de la Información y Comunicación (TIC): Resultados julio 2025* [Data set]. Retrieved April 9, 2026, from https://www.ecuadorencifras.gob.ec/tecnologias-de-la-informacion-y-comunicacion-tic
 
-International Telecommunications Union. (2024). *Measuring digital development: Facts and figures*. https://www.itu.int
+Rogers, E. M. (2003). *Diffusion of innovations* (5th ed.). Free Press.
+
+World Bank. (2026). *World Development Indicators* [Data set]. Retrieved April 9, 2026 (regional comparison: June 12, 2026), from https://data.worldbank.org/indicator

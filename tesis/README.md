@@ -30,6 +30,15 @@ integra en el Cap. IV y sus limitaciones pasan al Cap. V—.
 | **`TESIS-COMPLETA.md`** | **Documento consolidado extenso** (todos los capítulos en orden) | 🟢 Generado con `consolidar.py` |
 | **`TESIS-APA7-70.md`** | **Versión de entrega APA 7 con tope de 70 páginas** | 🟢 Cuerpo (capítulos I a V) de 67 páginas; 110 con preliminares, referencias y anexos A–H (nov-2026) |
 
+### Versión en inglés
+
+La versión en inglés refleja uno a uno la estructura española (mismas secciones, tablas 1–21,
+figuras 1–10, anexos A–H y citas), con el mismo nombre de archivo más el sufijo `-en`:
+`00-portada-preliminares-en.md` a `07-anexos-en.md` y la versión corta `10-version-20paginas-en.md`.
+**`TESIS-COMPLETA-en.md`** los consolida y también se genera con `consolidar.py`. Los archivos en
+español son la fuente de verdad; los ingleses se traducen a mano y deben actualizarse cuando cambie
+el capítulo español.
+
 Leyenda: 🟢 listo para refinar · 🟡 estructura puesta, falta contenido/datos · 🔴 por hacer.
 
 > **Figura 1 (diagrama de la propuesta).** El Cap. III (§3.10) y la versión de entrega incrustan

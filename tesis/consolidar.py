@@ -36,16 +36,13 @@ print("OK TESIS-COMPLETA.md")
 # ── Versión en inglés ──
 ARCHIVOS_EN = [
     "00-portada-preliminares-en.md",
-    "01-introduccion-en.md",
-    "02-capitulo1-problema-en.md",
-    "03-capitulo2-marco-teorico-en.md",
-    "04-capitulo3-metodologia-en.md",
-    "05-capitulo4-resultados-en.md",
-    "06-capitulo5-discusion-en.md",
-    "06-marco-propositivo-en.md",
-    "07-conclusiones-recomendaciones-en.md",
-    "08-referencias-en.md",
-    "09-anexos-en.md",
+    "01-capitulo1-introduccion-problema-en.md",
+    "02-capitulo2-marco-teorico-en.md",
+    "03-capitulo3-propuesta-en.md",
+    "04-capitulo4-resultados-en.md",
+    "05-capitulo5-conclusiones-en.md",
+    "06-referencias-en.md",
+    "07-anexos-en.md",
 ]
 partes = ["# Consolidated thesis document\n\n"]
 for f in ARCHIVOS_EN:
