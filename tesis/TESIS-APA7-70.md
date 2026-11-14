@@ -433,7 +433,7 @@ Los datos son oficiales y de acceso libre, con licencia CC BY 4.0, y se respeta 
 
 La propuesta es un **sistema de analítica de datos sobre la brecha digital del Ecuador**, compuesto por una **API REST**, que ejecuta el análisis y la predicción sobre los datos oficiales procesados, y un **tablero web interactivo** que consume esa API. Atiende el problema de información de §1.2.1 al reunir los datos del INEC y del Banco Mundial en un conjunto validado que conserva la referencia a su origen, y se dirige a investigadores, estudiantes y tomadores de decisión, como el MINTEL.
 
-El tablero expone ocho vistas analíticas y un modo de defensa (una presentación con cifras en vivo): **Inicio** y **Detalles** resumen los hallazgos y la fuente de cada indicador; **Brechas** desagrega el acceso por área, quintil y etnia; **Correlaciones** explora la asociación entre indicadores; **Tendencias** cruza pobreza y empleo con el acceso; **Provincias** presenta el mapa y el *ranking* de las 24 provincias; **Proyecciones** muestra pronósticos, validación, modelo explicativo y contraste externo; y **Modelo IA** presenta el modelo del hogar, el simulador y la tipología. La interfaz es bilingüe y ofrece tema claro y oscuro. La Tabla E1 vincula cada objetivo con las vistas, las rutas de la API y los servicios.
+El tablero expone ocho vistas analíticas y un modo de defensa (una presentación con cifras en vivo): **Narrativa** expone la investigación desde el problema hasta la conclusión, con cada sección encabezada por su hallazgo y con las cifras leídas desde la API; **Detalles** muestra la serie, la desagregación y la fuente de cada indicador; **Brechas** desagrega el acceso por área, quintil y etnia; **Correlaciones** explora la asociación entre indicadores; **Tendencias** cruza pobreza y empleo con el acceso; **Provincias** presenta el mapa y el *ranking* de las 24 provincias; **Proyecciones** muestra pronósticos, validación, modelo explicativo y contraste externo; y **Modelo IA** presenta el modelo del hogar, el simulador y la tipología. La interfaz es bilingüe y ofrece tema claro y oscuro. La Tabla E1 vincula cada objetivo con las vistas, las rutas de la API y los servicios.
 
 ### 3.8.1 Simulador de hogar
 
@@ -1358,7 +1358,7 @@ inyecta en create_router
 | Objetivo | Vista | Rutas de la API | Servicio |
 |---|---|---|---|
 | OE1 | Tendencias (/tendencias) | /api/analisis/pobreza-vs-internet; /api/analisis/empleo-vs-internet; /api/pobreza; /api/tic/series | AnalysisService.evolucion_pobreza_vs_internet, evolucion_empleo_vs_internet |
-| OE1 | Inicio (/) y Detalles (/detalles) | /api/kpis; /api/tic/series; /api/tic/porcentajes; /api/analisis/brecha-quintil; /api/analisis/brecha-provincia; /api/banco-mundial/comparacion-regional; /api/comparativo/fuentes | AnalysisService.calcular_kpis, brecha_por_quintil, brecha_provincia, comparacion_regional |
+| OE1 | Narrativa (/) y Detalles (/detalles) | /api/kpis; /api/tic/series; /api/tic/porcentajes; /api/analisis/brecha-quintil; /api/analisis/brecha-provincia; /api/banco-mundial/comparacion-regional; /api/comparativo/fuentes | AnalysisService.calcular_kpis, brecha_por_quintil, brecha_provincia, comparacion_regional |
 | OE1 | Sin vista dedicada | /api/analisis/tendencias | AnalysisService.analizar_tendencias |
 | OE2 | Brechas (/brechas) | /api/analisis/brecha-urbano-rural; brecha-quintil; brecha-etnia; brecha-desagregaciones; resumen-tic; /api/tic/uso-internet | AnalysisService.brecha_urbano_rural, brecha_por_quintil, brecha_por_etnia, desagregaciones_tic, resumen_tic |
 | OE2 | Provincias (/provincias) | /api/analisis/brecha-provincia | AnalysisService.brecha_provincia |
@@ -1403,7 +1403,7 @@ inyecta en create_router
 | 2 | 2 a 6 de julio de 2026 | Rediseño de la interfaz; servicio de aprendizaje automático; vista Modelo IA y mapa coroplético; validación externa con FMI y UIT; VIF y curva ROC | ded4bab, 6bb4c3f, 42a523c, 6cd2b3b, 890f965 |
 | 3 | 20 de julio a 25 de agosto de 2026 | Comparación de modelos de proyección; ARIMA y media móvil; URL base de la API configurable; interfaz bilingüe | 82761a5, 73a73d3, 90226ba, dbd7989, 1f33424 |
 | 4 | 13 a 26 de septiembre de 2026 | Identidad visual; temas claro y oscuro; accesibilidad y auditoría de 238 estados; CORS y filtros seguros; extracción segura de paquetes; puerto de datos; carga diferida de rutas | 4c25a68, 4748329, e05d328, 6cfb0b1, c047e45, 76f38c6 |
-| 5 | 8 y 9 de noviembre de 2026 | Rediseño editorial (Inicio y Detalles); marcado de estimaciones inestables; validación con el Censo 2022; descomposición de Fairlie; simulador de hogar; reestimaciones; modo de defensa; indicadores andinos de la CEPAL | 50c87dd, 4c40a93, 9c0d5f3, f24b3d6, 7e0bc8b, 6a911f5, fd6c048, 9686519 |
+| 5 | 8 y 9 de noviembre de 2026 | Rediseño editorial (Narrativa y Detalles); marcado de estimaciones inestables; validación con el Censo 2022; descomposición de Fairlie; simulador de hogar; reestimaciones; modo de defensa; indicadores andinos de la CEPAL | 50c87dd, 4c40a93, 9c0d5f3, f24b3d6, 7e0bc8b, 6a911f5, fd6c048, 9686519 |
 
 *Nota.* Elaboración propia a partir del historial de versiones del repositorio (historial de versiones). Los incrementos son una agrupación posterior por tema y período.
 
@@ -1481,41 +1481,41 @@ inyecta en create_router
 
 ## Anexo G — Capturas del tablero en ejecución
 
-Las capturas se obtuvieron el 13 de noviembre de 2026 con el sistema en ejecución (API local y cliente de desarrollo), en español, tema claro y ventana de escritorio de 1 440 × 900 píxeles, con la página completa. Corresponden a la interfaz posterior al rediseño de noviembre de 2026 e incluyen las ocho vistas analíticas y el simulador de hogar. Muestran cifras citadas en el cuerpo del documento (por ejemplo, 71,3 % de hogares con internet, *r* = 0,927 en Correlaciones, R² = 0,862 en Proyecciones, AUC = 0,795 en Modelo IA y brecha territorial de 30,9 pp en Provincias).
+Las capturas se obtuvieron el 14 de noviembre de 2026 con el sistema en ejecución (API local y cliente de desarrollo), en español, tema claro y ventana de escritorio de 1 440 px de ancho. Cada imagen muestra la región más informativa de la vista, de hasta unos 1 100 px de alto. Corresponden a la interfaz posterior a la revisión editorial de noviembre de 2026 e incluyen las ocho vistas analíticas y el simulador de hogar. Muestran cifras citadas en el cuerpo del documento (por ejemplo, 71,3 % de hogares con internet, *r* = 0,927 en Correlaciones, AUC = 0,795 en Modelo IA y rango provincial de 30,9 pp en Provincias).
 
-> **Figura G1.** *Vista Inicio (Narrativa).* Página narrativa con el hallazgo central, el mapa de hogares con internet por provincia, la evolución del acceso urbano y rural, los grupos rezagados y la comparación con los países vecinos.
+> **Figura G1.** *Vista Narrativa (página de entrada).* Titular con el resultado principal, introducción del problema y de los datos, mapa de hogares con internet por provincia y encabezado de la primera sección (acceso urbano y rural, 2014–2025). El resto de la página recorre, con cada sección encabezada por su hallazgo, las brechas actuales, la posición regional, la asociación con los factores socioeconómicos, la descomposición, las proyecciones, los límites, las implicaciones y la conclusión.
 
-![Anexo G1. Vista Inicio (Narrativa)](figuras/anexo_g/dashboard.png)
+![Anexo G1. Vista Narrativa (página de entrada)](figuras/anexo_g/dashboard.png)
 
-> **Figura G2.** *Vista Detalles.* Tarjetas de los indicadores clave (hogares con internet, 71,3 %; personas que usan internet, 80,1 %; teléfono inteligente, 59,3 %) y paneles de evolución, desigualdad, territorio y contexto regional, expandibles.
+> **Figura G2.** *Vista Detalles.* Introducción de la vista y tarjetas de los seis indicadores clave (hogares con internet, 71,3 %; personas que usan internet, 80,1 %; teléfono inteligente, 59,3 %; analfabetismo digital, 2,1 %; pobreza por ingresos, 21,4 %; desempleo, 3,1 %), cada una con su fuente y su período. Debajo, los paneles de evolución, desigualdad, territorio, contexto regional y fuentes.
 
 ![Anexo G2. Vista Detalles](figuras/anexo_g/detalles.png)
 
-> **Figura G3.** *Vista Brechas.* Comparación urbano-rural de los seis indicadores TIC principales, con pestañas para quintil de ingreso, etnia, sexo y educación.
+> **Figura G3.** *Vista Brechas.* Introducción de la vista y comparación urbano-rural de los indicadores TIC (pestaña inicial), con pestañas para quintil de ingreso, etnia, sexo y educación, resumen 2025 y uso de internet.
 
 ![Anexo G3. Vista Brechas](figuras/anexo_g/brechas.png)
 
-> **Figura G4.** *Vista Correlaciones.* Explorador de correlación de Pearson y Spearman entre pares de variables (PIB per cápita frente a uso de internet: *r* = 0,927; *n* = 25).
+> **Figura G4.** *Vista Correlaciones.* Introducción y explorador de correlación de Pearson y Spearman entre pares de variables (PIB per cápita frente a uso de internet: *r* = 0,927; *n* = 25), con la lectura del valor *p* y la advertencia sobre las correlaciones espurias.
 
 ![Anexo G4. Vista Correlaciones](figuras/anexo_g/correlaciones.png)
 
-> **Figura G5.** *Vista Tendencias.* Cruce de series: teléfono inteligente por área, pobreza frente a internet, empleo adecuado frente a internet y pobreza por área (2007–2025).
+> **Figura G5.** *Vista Tendencias.* Introducción y cruce de series: teléfono inteligente por área, pobreza frente a internet, empleo adecuado frente a internet y pobreza por área (2007–2025).
 
 ![Anexo G5. Vista Tendencias](figuras/anexo_g/tendencias.png)
 
-> **Figura G6.** *Vista Provincias.* Mapa coroplético del acceso a internet en el hogar por provincia (2025), *ranking* de las 24 provincias, indicadores de mayor y menor acceso y brecha territorial (30,93 pp) y tabla de detalle urbano-rural.
+> **Figura G6.** *Vista Provincias.* Rango observado entre provincias con estimación estable (30,9 pp; no es una estimación de la brecha territorial), indicadores de mayor y menor acceso, mapa coroplético del acceso a internet en el hogar (2025) y *ranking* de las 24 provincias; más abajo, la tabla de detalle urbano-rural.
 
 ![Anexo G6. Vista Provincias](figuras/anexo_g/provincias.png)
 
-> **Figura G7.** *Vista Proyecciones.* Proyección al 2030 con banda de confianza, comparación de modelos por *backtesting* (MAE y MAPE), cierre de la brecha urbano-rural, modelo explicativo (R² = 0,862), contraste externo con el *World Economic Outlook* del FMI y metas 2030 de la UIT y la ONU.
+> **Figura G7.** *Vista Proyecciones.* Introducción, proyección al 2030 con las líneas de Holt, OLS y ARIMA y la banda de confianza del 80 %, y panel de metodología y validación retrospectiva (*backtesting*; MAE y MAPE). Más abajo, el cierre de la brecha urbano-rural, la regresión múltiple asociacional (R² = 0,86), el contraste externo con el *World Economic Outlook* del FMI y las metas 2030 de la UIT y la ONU.
 
 ![Anexo G7. Vista Proyecciones](figuras/anexo_g/proyecciones.png)
 
-> **Figura G8.** *Vista Modelo IA.* Modelo predictivo del acceso a internet del hogar (regresión logística y bosque aleatorio): simulador, métricas (AUC = 0,795 y 0,798), determinantes e importancias, matrices de confusión, evolución 2022–2025 y perfiles territoriales de K-means.
+> **Figura G8.** *Vista Modelo IA.* Selector de ola, tamaño de la muestra, AUC de la regresión logística y del bosque aleatorio (0,795 y 0,798), tabla comparativa de métricas y determinantes e importancias. Más arriba, el simulador; más abajo, las matrices de confusión, la evolución 2022–2025 y los perfiles territoriales de K-means.
 
 ![Anexo G8. Vista Modelo IA](figuras/anexo_g/modelo_ia.png)
 
-> **Figura G9.** *Vista Simulador de hogar (vista Modelo IA).* Perfil predefinido «Hogar rural amazónico, jefe con educación básica», con la probabilidad estimada de tener internet (62 %) frente al promedio nacional de la ola 2025 (71 %); el resultado es asociativo y no causal (§3.8.1).
+> **Figura G9.** *Vista Simulador de hogar (vista Modelo IA).* Hogar típico de la muestra (jefe con instrucción básica, área urbana, Guayas), con la probabilidad estimada de tener internet (76,3 %) frente al promedio nacional de la ola 2025 (71,4 %, hogares con información completa), 4,9 pp por encima; el resultado es asociativo y no causal (§3.8.1).
 
 ![Anexo G9. Vista Simulador de hogar (vista Modelo IA)](figuras/anexo_g/simulador.png)
 

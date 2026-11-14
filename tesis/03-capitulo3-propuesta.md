@@ -168,7 +168,7 @@ El archivo de requisitos de Python fija solo versiones mínimas y no hay archivo
 
 La propuesta es un **sistema de analítica de datos sobre la brecha digital del Ecuador**, compuesto por una **API REST**, que ejecuta el análisis y la predicción sobre los datos oficiales procesados, y un **tablero web interactivo** que consume esa API y presenta los resultados. Atiende el problema de información de §1.2: los datos del INEC y del Banco Mundial están dispersos en fuentes y formatos heterogéneos que impiden correlacionarlos. El sistema los reúne y calcula series históricas, desagregaciones, correlaciones y proyecciones sobre un mismo conjunto de datos validado, que conserva la referencia a su origen. Se dirige a investigadores, estudiantes y tomadores de decisión, como el MINTEL.
 
-El tablero expone ocho vistas analíticas y un modo de defensa. **Inicio** es una página narrativa que resume los hallazgos y **Detalles** ofrece tarjetas expandibles con el gráfico completo, la desagregación y la fuente de cada indicador. **Brechas** desagrega el acceso por área, quintil y etnia; **Correlaciones** explora la asociación entre pares de indicadores; **Tendencias** cruza pobreza y empleo con el acceso a internet; **Provincias** presenta el mapa y el *ranking* de las 24 provincias; **Proyecciones** muestra pronósticos, validación, modelo explicativo y contraste externo; y **Modelo IA** presenta el modelo predictivo del hogar, el simulador y la tipología territorial. El modo de defensa es una presentación con cifras en vivo.
+El tablero expone ocho vistas analíticas y un modo de defensa. **Narrativa** expone la investigación desde el problema hasta la conclusión, con cada sección encabezada por su hallazgo y con las cifras leídas desde la API, y **Detalles** ofrece tarjetas expandibles con el gráfico completo, la desagregación y la fuente de cada indicador. **Brechas** desagrega el acceso por área, quintil y etnia; **Correlaciones** explora la asociación entre pares de indicadores; **Tendencias** cruza pobreza y empleo con el acceso a internet; **Provincias** presenta el mapa y el *ranking* de las 24 provincias; **Proyecciones** muestra pronósticos, validación, modelo explicativo y contraste externo; y **Modelo IA** presenta el modelo predictivo del hogar, el simulador y la tipología territorial. El modo de defensa es una presentación con cifras en vivo.
 
 La interfaz es bilingüe (español e inglés) y ofrece tema claro y oscuro. Dos páginas exploratorias del código, un comparativo de fuentes y un visor de microdatos, no están enlazadas a ninguna ruta.
 
@@ -195,7 +195,7 @@ Los requisitos se derivaron de lo que el sistema hace. La Tabla 2 los vincula co
 
 | Código | Requisito | Objetivo | Vista | Grupo de la API |
 |---|---|---|---|---|
-| RF1 | Presentar la evolución de los indicadores TIC y su cruce con pobreza y empleo | OE1 | Tendencias; Inicio | Análisis; TIC |
+| RF1 | Presentar la evolución de los indicadores TIC y su cruce con pobreza y empleo | OE1 | Tendencias; Narrativa | Análisis; TIC |
 | RF2 | Desagregar el acceso por área, quintil, sexo, instrucción y etnia, y compararlo con la región | OE2 | Brechas; Detalles | Análisis; Banco Mundial |
 | RF3 | Estimar el acceso por provincia y marcar las estimaciones inestables | OE2 | Provincias | Análisis |
 | RF4 | Agrupar las provincias en una tipología de brecha | OE2 | Modelo IA | Aprendizaje automático |

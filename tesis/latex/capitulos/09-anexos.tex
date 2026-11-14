@@ -707,7 +707,7 @@ OE1 & Tendencias (/tendencias) & /api/analisis/pobreza-vs-internet;
 /api/analisis/empleo-vs-internet; /api/pobreza; /api/tic/series &
 AnalysisService.evolucion\_pobreza\_vs\_internet,
 evolucion\_empleo\_vs\_internet \\
-OE1 & Inicio (/) y Detalles (/detalles) & /api/kpis; /api/tic/series;
+OE1 & Narrativa (/) y Detalles (/detalles) & /api/kpis; /api/tic/series;
 /api/tic/porcentajes; /api/analisis/brecha-quintil;
 /api/analisis/brecha-provincia; /api/banco-mundial/comparacion-regional;
 /api/comparativo/fuentes & AnalysisService.calcular\_kpis,
@@ -861,11 +861,11 @@ interfaz bilingüe & 82761a5, 73a73d3, 90226ba, dbd7989, 1f33424 \\
 oscuro; accesibilidad y auditoría de 238 estados; CORS y filtros
 seguros; extracción segura de paquetes; puerto de datos; carga diferida
 de rutas & 4c25a68, 4748329, e05d328, 6cfb0b1, c047e45, 76f38c6 \\
-5 & 8 y 9 de noviembre de 2026 & Rediseño editorial (Inicio y Detalles);
-marcado de estimaciones inestables; validación con el Censo 2022;
-descomposición de Fairlie; simulador de hogar; reestimaciones; modo de
-defensa; indicadores andinos de la CEPAL & 50c87dd, 4c40a93, 9c0d5f3,
-f24b3d6, 7e0bc8b, 6a911f5, fd6c048, 9686519 \\
+5 & 8 y 9 de noviembre de 2026 & Rediseño editorial (Narrativa y
+Detalles); marcado de estimaciones inestables; validación con el Censo
+2022; descomposición de Fairlie; simulador de hogar; reestimaciones;
+modo de defensa; indicadores andinos de la CEPAL & 50c87dd, 4c40a93,
+9c0d5f3, f24b3d6, 7e0bc8b, 6a911f5, fd6c048, 9686519 \\
 \end{longtable}
 }
 
@@ -987,34 +987,41 @@ ejecución}
 \addcontentsline{toc}{section}{Anexo G --- Capturas del tablero en
 ejecución}\label{anexo-g-capturas-del-tablero-en-ejecuciuxf3n}
 
-Las capturas se obtuvieron el 13 de noviembre de 2026 con el sistema en
+Las capturas se obtuvieron el 14 de noviembre de 2026 con el sistema en
 ejecución (API local y cliente de desarrollo), en español, tema claro y
-ventana de escritorio de 1 440 \ensuremath{\times} 900 píxeles, con la página completa.
-Corresponden a la interfaz posterior al rediseño de noviembre de 2026 e
-incluyen las ocho vistas analíticas y el simulador de hogar. Muestran
-cifras citadas en el cuerpo del documento (por ejemplo, 71,3 \% de
-hogares con internet, \emph{r} = 0,927 en Correlaciones, R² = 0,862 en
-Proyecciones, AUC = 0,795 en Modelo IA y brecha territorial de 30,9 pp
-en Provincias).
+ventana de escritorio de 1 440 px de ancho. Cada imagen muestra la
+región más informativa de la vista, de hasta unos 1 100 px de alto.
+Corresponden a la interfaz posterior a la revisión editorial de
+noviembre de 2026 e incluyen las ocho vistas analíticas y el simulador
+de hogar. Muestran cifras citadas en el cuerpo del documento (por
+ejemplo, 71,3 \% de hogares con internet, \emph{r} = 0,927 en
+Correlaciones, AUC = 0,795 en Modelo IA y rango provincial de 30,9 pp en
+Provincias).
 
 \begin{quote}
-\textbf{Figura G1.} \emph{Vista Inicio (Narrativa).} Página narrativa
-con el hallazgo central, el mapa de hogares con internet por provincia,
-la evolución del acceso urbano y rural, los grupos rezagados y la
-comparación con los países vecinos.
+\textbf{Figura G1.} \emph{Vista Narrativa (página de entrada).} Titular
+con el resultado principal, introducción del problema y de los datos,
+mapa de hogares con internet por provincia y encabezado de la primera
+sección (acceso urbano y rural, 2014--2025). El resto de la página
+recorre, con cada sección encabezada por su hallazgo, las brechas
+actuales, la posición regional, la asociación con los factores
+socioeconómicos, la descomposición, las proyecciones, los límites, las
+implicaciones y la conclusión.
 \end{quote}
 
 \begin{figure}[H]
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Anexo G1. Vista Inicio (Narrativa)}]{figuras/anexo_g/dashboard.png}}
-\caption*{Anexo G1. Vista Inicio (Narrativa)}\addcontentsline{lof}{figure}{Anexo G1. Vista Inicio (Narrativa)}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Anexo G1. Vista Narrativa (página de entrada)}]{figuras/anexo_g/dashboard.png}}
+\caption*{Anexo G1. Vista Narrativa (página de entrada)}\addcontentsline{lof}{figure}{Anexo G1. Vista Narrativa (página de entrada)}
 \end{figure}
 
 \begin{quote}
-\textbf{Figura G2.} \emph{Vista Detalles.} Tarjetas de los indicadores
-clave (hogares con internet, 71,3 \%; personas que usan internet, 80,1
-\%; teléfono inteligente, 59,3 \%) y paneles de evolución, desigualdad,
-territorio y contexto regional, expandibles.
+\textbf{Figura G2.} \emph{Vista Detalles.} Introducción de la vista y
+tarjetas de los seis indicadores clave (hogares con internet, 71,3 \%;
+personas que usan internet, 80,1 \%; teléfono inteligente, 59,3 \%;
+analfabetismo digital, 2,1 \%; pobreza por ingresos, 21,4 \%; desempleo,
+3,1 \%), cada una con su fuente y su período. Debajo, los paneles de
+evolución, desigualdad, territorio, contexto regional y fuentes.
 \end{quote}
 
 \begin{figure}[H]
@@ -1024,9 +1031,10 @@ territorio y contexto regional, expandibles.
 \end{figure}
 
 \begin{quote}
-\textbf{Figura G3.} \emph{Vista Brechas.} Comparación urbano-rural de
-los seis indicadores TIC principales, con pestañas para quintil de
-ingreso, etnia, sexo y educación.
+\textbf{Figura G3.} \emph{Vista Brechas.} Introducción de la vista y
+comparación urbano-rural de los indicadores TIC (pestaña inicial), con
+pestañas para quintil de ingreso, etnia, sexo y educación, resumen 2025
+y uso de internet.
 \end{quote}
 
 \begin{figure}[H]
@@ -1036,9 +1044,11 @@ ingreso, etnia, sexo y educación.
 \end{figure}
 
 \begin{quote}
-\textbf{Figura G4.} \emph{Vista Correlaciones.} Explorador de
-correlación de Pearson y Spearman entre pares de variables (PIB per
-cápita frente a uso de internet: \emph{r} = 0,927; \emph{n} = 25).
+\textbf{Figura G4.} \emph{Vista Correlaciones.} Introducción y
+explorador de correlación de Pearson y Spearman entre pares de variables
+(PIB per cápita frente a uso de internet: \emph{r} = 0,927; \emph{n} =
+25), con la lectura del valor \emph{p} y la advertencia sobre las
+correlaciones espurias.
 \end{quote}
 
 \begin{figure}[H]
@@ -1048,9 +1058,9 @@ cápita frente a uso de internet: \emph{r} = 0,927; \emph{n} = 25).
 \end{figure}
 
 \begin{quote}
-\textbf{Figura G5.} \emph{Vista Tendencias.} Cruce de series: teléfono
-inteligente por área, pobreza frente a internet, empleo adecuado frente
-a internet y pobreza por área (2007--2025).
+\textbf{Figura G5.} \emph{Vista Tendencias.} Introducción y cruce de
+series: teléfono inteligente por área, pobreza frente a internet, empleo
+adecuado frente a internet y pobreza por área (2007--2025).
 \end{quote}
 
 \begin{figure}[H]
@@ -1060,10 +1070,11 @@ a internet y pobreza por área (2007--2025).
 \end{figure}
 
 \begin{quote}
-\textbf{Figura G6.} \emph{Vista Provincias.} Mapa coroplético del acceso
-a internet en el hogar por provincia (2025), \emph{ranking} de las 24
-provincias, indicadores de mayor y menor acceso y brecha territorial
-(30,93 pp) y tabla de detalle urbano-rural.
+\textbf{Figura G6.} \emph{Vista Provincias.} Rango observado entre
+provincias con estimación estable (30,9 pp; no es una estimación de la
+brecha territorial), indicadores de mayor y menor acceso, mapa
+coroplético del acceso a internet en el hogar (2025) y \emph{ranking} de
+las 24 provincias; más abajo, la tabla de detalle urbano-rural.
 \end{quote}
 
 \begin{figure}[H]
@@ -1073,10 +1084,12 @@ provincias, indicadores de mayor y menor acceso y brecha territorial
 \end{figure}
 
 \begin{quote}
-\textbf{Figura G7.} \emph{Vista Proyecciones.} Proyección al 2030 con
-banda de confianza, comparación de modelos por \emph{backtesting} (MAE y
-MAPE), cierre de la brecha urbano-rural, modelo explicativo (R² =
-0,862), contraste externo con el \emph{World Economic Outlook} del FMI y
+\textbf{Figura G7.} \emph{Vista Proyecciones.} Introducción, proyección
+al 2030 con las líneas de Holt, OLS y ARIMA y la banda de confianza del
+80 \%, y panel de metodología y validación retrospectiva
+(\emph{backtesting}; MAE y MAPE). Más abajo, el cierre de la brecha
+urbano-rural, la regresión múltiple asociacional (R² = 0,86), el
+contraste externo con el \emph{World Economic Outlook} del FMI y las
 metas 2030 de la UIT y la ONU.
 \end{quote}
 
@@ -1087,11 +1100,11 @@ metas 2030 de la UIT y la ONU.
 \end{figure}
 
 \begin{quote}
-\textbf{Figura G8.} \emph{Vista Modelo IA.} Modelo predictivo del acceso
-a internet del hogar (regresión logística y bosque aleatorio):
-simulador, métricas (AUC = 0,795 y 0,798), determinantes e importancias,
-matrices de confusión, evolución 2022--2025 y perfiles territoriales de
-K-means.
+\textbf{Figura G8.} \emph{Vista Modelo IA.} Selector de ola, tamaño de
+la muestra, AUC de la regresión logística y del bosque aleatorio (0,795
+y 0,798), tabla comparativa de métricas y determinantes e importancias.
+Más arriba, el simulador; más abajo, las matrices de confusión, la
+evolución 2022--2025 y los perfiles territoriales de K-means.
 \end{quote}
 
 \begin{figure}[H]
@@ -1102,10 +1115,11 @@ K-means.
 
 \begin{quote}
 \textbf{Figura G9.} \emph{Vista Simulador de hogar (vista Modelo IA).}
-Perfil predefinido «Hogar rural amazónico, jefe con educación básica»,
-con la probabilidad estimada de tener internet (62 \%) frente al
-promedio nacional de la ola 2025 (71 \%); el resultado es asociativo y
-no causal (§3.8.1).
+Hogar típico de la muestra (jefe con instrucción básica, área urbana,
+Guayas), con la probabilidad estimada de tener internet (76,3 \%) frente
+al promedio nacional de la ola 2025 (71,4 \%, hogares con información
+completa), 4,9 pp por encima; el resultado es asociativo y no causal
+(§3.8.1).
 \end{quote}
 
 \begin{figure}[H]
