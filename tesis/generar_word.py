@@ -160,7 +160,7 @@ def heading(text, level, page_break=False):
     p.paragraph_format.space_before = Pt(0 if APA70 else (6 if MINIMO else (10 if COMPACTO else (18 if level == 1 else 12))))
     p.paragraph_format.space_after = Pt(0 if APA70 else (2 if MINIMO else (3 if COMPACTO else 6)))
     p.paragraph_format.keep_with_next = True
-    if APA70 and level == 1 and (text in ("Resumen", "Referencias") or is_body_title):
+    if APA70 and level == 1 and (text in ("Resumen", "Bibliografía") or is_body_title):
         p.paragraph_format.page_break_before = True
     elif (level == 1 or page_break) and not APA70:
         p.paragraph_format.page_break_before = should_page_break or page_break
@@ -433,7 +433,7 @@ def render_file(path, is_portada=False, is_referencias=False):
             m = re.match(r"^(#{1,6})\s+(.*)$", stripped)
             level = len(m.group(1))
             text = m.group(2).strip()
-            if APA70 and text == "Referencias":
+            if APA70 and text == "Bibliografía":
                 is_referencias = True
             heading(text, min(level, 3), page_break=is_portada and text.startswith("Certificación del director"))
             in_lista = False

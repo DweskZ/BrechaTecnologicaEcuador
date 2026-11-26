@@ -8,6 +8,7 @@ frameworks web ni de detalles de presentación.
 """
 
 import re
+from functools import lru_cache
 
 import pandas as pd
 import numpy as np
@@ -35,6 +36,7 @@ class AnalysisService:
 
     # ── KPIs ────────────────────────────────────────────────────────
 
+    @lru_cache(maxsize=1)
     def calcular_kpis(self) -> dict:
         """Genera los indicadores clave de rendimiento para el dashboard."""
         kpis = {}
@@ -65,6 +67,7 @@ class AnalysisService:
 
     # ── Correlaciones ───────────────────────────────────────────────
 
+    @lru_cache(maxsize=128)
     def correlacion_indicadores(self, var_x: str, var_y: str) -> dict:
         """
         Calcula correlación de Pearson y Spearman entre dos indicadores
@@ -96,6 +99,7 @@ class AnalysisService:
 
     # ── Brechas digitales ───────────────────────────────────────────
 
+    @lru_cache(maxsize=64)
     def brecha_urbano_rural(self, indicador: str = None) -> list[dict]:
         """
         Calcula la brecha entre áreas urbana y rural para indicadores TIC.
@@ -143,6 +147,7 @@ class AnalysisService:
 
         return max(valores, key=lambda p: (anio(p), str(p)))
 
+    @lru_cache(maxsize=1)
     def brecha_por_quintil(self) -> list[dict]:
         """
         Calcula la brecha entre el quintil más rico (Q5) y el más pobre (Q1)
@@ -173,6 +178,7 @@ class AnalysisService:
 
         return results
 
+    @lru_cache(maxsize=1)
     def brecha_por_etnia(self) -> list[dict]:
         """Compara indicadores TIC por autoidentificación étnica."""
         etnia = self._repo.tic_porcentajes[self._repo.tic_porcentajes["categoria_tipo"] == "Etnia"]
@@ -190,6 +196,7 @@ class AnalysisService:
 
         return results
 
+    @lru_cache(maxsize=32)
     def desagregaciones_tic(self, periodo: str | None = None) -> dict:
         """Devuelve los indicadores TIC desagregados por sexo y educación."""
         df = self._repo.tic_porcentajes
@@ -215,6 +222,7 @@ class AnalysisService:
             "educacion": rows("Educacion"),
         }
 
+    @lru_cache(maxsize=1)
     def resumen_tic(self) -> dict:
         """Resumen 2025 de los indicadores TIC y referencias del informe INEC."""
         periodo = "jul-25"
@@ -247,6 +255,7 @@ class AnalysisService:
 
     # ── Comparaciones temporales ────────────────────────────────────
 
+    @lru_cache(maxsize=1)
     def evolucion_pobreza_vs_internet(self) -> list[dict]:
         """
         Combina la evolución de pobreza con el acceso a internet.
@@ -267,6 +276,7 @@ class AnalysisService:
         merged = pd.merge(pobreza_nac, internet, on="anio", how="inner")
         return merged.sort_values("anio").to_dict(orient="records")
 
+    @lru_cache(maxsize=1)
     def evolucion_empleo_vs_internet(self) -> list[dict]:
         """
         Combina la evolución del empleo adecuado con el acceso a internet.
@@ -287,6 +297,7 @@ class AnalysisService:
 
     # ── Comparativo de fuentes (Banco Mundial vs INEC) ──────────────
 
+    @lru_cache(maxsize=1)
     def comparacion_fuentes(self) -> dict:
         """
         Confronta las dos fuentes del proyecto (Banco Mundial e INEC) sobre
@@ -423,6 +434,7 @@ class AnalysisService:
 
     # ── Análisis de tendencias (Pasado) ─────────────────────────────
 
+    @lru_cache(maxsize=1)
     def analizar_tendencias(self) -> dict:
         """
         Cuantifica la evolución histórica de los indicadores: tasa de
@@ -538,6 +550,7 @@ class AnalysisService:
 
     # ── Matriz de correlaciones (Presente) ──────────────────────────
 
+    @lru_cache(maxsize=1)
     def matriz_correlaciones(self) -> dict:
         """
         Calcula la correlación de Pearson entre todos los pares de
@@ -571,6 +584,7 @@ class AnalysisService:
 
     # ── Perfil de la brecha digital (Presente) ──────────────────────
 
+    @lru_cache(maxsize=1)
     def perfil_brecha_digital(self) -> dict:
         """
         Combina, para cada indicador TIC, las desagregaciones por área,
@@ -620,6 +634,7 @@ class AnalysisService:
 
     # ── Brecha por provincia (Presente) ─────────────────────────────
 
+    @lru_cache(maxsize=16)
     def brecha_provincia(self, anio: int = None) -> dict:
         """
         Acceso a internet del hogar por provincia para un año dado (por
@@ -742,6 +757,7 @@ class AnalysisService:
 
     # ── Comparación regional (Presente) ─────────────────────────────
 
+    @lru_cache(maxsize=1)
     def comparacion_regional(self) -> dict:
         """
         Compara a Ecuador con países vecinos (Colombia, Perú, Bolivia,

@@ -80,21 +80,16 @@ export function firstLast(rows, key) {
   return { first: valid[0], last: valid.at(-1), all: valid };
 }
 
-// World Bank "individuals using the internet": latest comparable year for countries,
-// plus the regional (ALC) reference, which may come from a later year.
+// World Bank "individuals using the internet": latest comparable year for countries.
 export function regionRanking(data) {
   const ranking = data?.ranking_actual?.find((r) => r.indicador_codigo === "IT.NET.USER.ZS");
   if (!ranking) return { items: [], source: "Fuente: Banco Mundial, WDI." };
   const items = ranking.paises
     .filter((p) => p.pais_codigo !== "LAC")
     .map((p) => ({ name: p.pais, valor: p.valor, ecuador: p.pais_codigo === "ECU" }));
-  const evo = data.evolucion_uso_internet || [];
-  const lac = evo.findLast((r) => r.LAC != null);
-  if (lac) items.push({ name: `ALC (${lac.anio})`, valor: lac.LAC, reference: true });
   items.sort((a, b) => b.valor - a.valor);
-  const lacNote = lac && lac.anio !== ranking.anio ? ` El dato de América Latina y el Caribe (ALC) corresponde a ${lac.anio}, el último publicado.` : "";
   return {
     items,
-    source: `Fuente: Banco Mundial, WDI (IT.NET.USER.ZS) · ${ranking.anio}.${lacNote} Mide a toda la población con uso de internet en los últimos 3 meses, por lo que no es comparable directamente con las cifras del INEC.`,
+    source: `Fuente: Banco Mundial, WDI (IT.NET.USER.ZS) · ${ranking.anio}. Mide a toda la población con uso de internet en los últimos 3 meses, por lo que no es comparable directamente con las cifras del INEC.`,
   };
 }

@@ -1,6 +1,7 @@
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { ResponsiveContainer, Card, Loading, ErrorMsg, PageHeader, SectionTitle, FuenteNote } from "../components/ui";
+import { Card, Loading, ErrorMsg, PageHeader, SectionTitle, FuenteNote } from "../components/ui";
+import { ResponsiveContainer } from "../components/ResponsiveContainer";
 import { axisProps, dotShapes, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
 import { colors, chart } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";

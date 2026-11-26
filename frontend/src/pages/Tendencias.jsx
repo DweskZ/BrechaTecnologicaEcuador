@@ -1,9 +1,8 @@
 import { useEffect } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { ResponsiveContainer,
-  Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote,
-} from "../components/ui";
+import { Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote } from "../components/ui";
+import { ResponsiveContainer } from "../components/ResponsiveContainer";
 import { axisProps, dotShapes, gridProps, lastPointLabel, legendProps, responsiveTwoCol } from "../components/chartUtils";
 import { series } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";

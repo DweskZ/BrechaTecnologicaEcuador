@@ -1,9 +1,8 @@
 import { useMemo, useState } from "react";
 import { api } from "../services/api";
 import { useApi } from "../services/useApi";
-import { ResponsiveContainer,
-  Card, ChartNote, ErrorMsg, KpiCard, Loading, PageHeader, SectionTitle, FuenteNote, SegmentedControl,
-} from "../components/ui";
+import { Card, ChartNote, ErrorMsg, KpiCard, Loading, PageHeader, SectionTitle, FuenteNote, SegmentedControl } from "../components/ui";
+import { ResponsiveContainer } from "../components/ResponsiveContainer";
 import { axisProps, gridProps } from "../components/chartUtils";
 import { chart, colors, font } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";

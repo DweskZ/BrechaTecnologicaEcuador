@@ -22,7 +22,7 @@ para proyectarse; si no las tiene, `proyectar()` devuelve un error explícito.
 
 ## 2. Métodos de proyección
 
-Para cada serie se calculan **dos proyecciones independientes**:
+Para cada serie se calculan proyecciones con regresión lineal, Holt, ARIMA y una media móvil usada como referencia ingenua:
 
 ### 2.1 Regresión lineal simple (OLS) con intervalos de predicción
 
@@ -61,18 +61,12 @@ estacionalidad marcada, como las de este proyecto (datos anuales).
 
 ## 3. Validación: backtesting
 
-Para elegir entre regresión lineal y Holt, cada serie se valida con
-**backtesting**: se reentrena cada modelo usando todos los datos *excepto
-los últimos 2 años*, se proyectan esos 2 años y se comparan contra los
-valores reales mediante:
+Cada serie se valida con **backtesting de origen creciente**. Se toman hasta cinco puntos de corte cronológicos repartidos en el tramo final; en cada corte se entrena solo con los datos anteriores y se predicen los dos años siguientes. Se agregan los errores de todas las predicciones para calcular:
 
 - **MAE** (error absoluto medio): `mean(|real - predicho|)`
 - **MAPE** (error porcentual absoluto medio): `mean(|real - predicho| / real) · 100`
 
-El **método recomendado** (`validacion.metodo_recomendado`) es el que
-obtiene menor MAPE en este backtest. Si una serie es demasiado corta para
-backtestear Holt (`n - 2 < 4`) o la regresión (`n - 2 < 3`), ese backtest
-se omite y se usa el método disponible.
+También se reportan RMSE, sMAPE, número de cortes válidos y horizonte evaluado. El **método recomendado** (`validacion.metodo_recomendado`) es el que obtiene menor MAPE agregado. Cada método exige un mínimo de entrenamiento: 3 observaciones para OLS, 4 para Holt y 5 para ARIMA; la media móvil requiere al menos tres.
 
 Este resultado se expone íntegramente en la respuesta de
 `GET /api/prediccion/{serie_id}` (campo `validacion`) y se muestra en el

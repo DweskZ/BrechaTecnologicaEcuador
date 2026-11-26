@@ -2,9 +2,8 @@ import { useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
 import { useTranslation } from "../i18n/useTranslation";
-import { ResponsiveContainer,
-  Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote, SegmentedControl,
-} from "../components/ui";
+import { Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote, SegmentedControl } from "../components/ui";
+import { ResponsiveContainer } from "../components/ResponsiveContainer";
 import { axisProps, dotShapes, gridProps, legendProps } from "../components/chartUtils";
 import { colors, series, chart as chartPalette } from "../theme";
 import {

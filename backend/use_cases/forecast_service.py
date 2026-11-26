@@ -21,6 +21,7 @@ Métodos empleados:
 """
 
 import warnings
+from functools import lru_cache
 
 import numpy as np
 import pandas as pd
@@ -122,6 +123,7 @@ class ForecastService:
 
     # ── Proyección principal ───────────────────────────────────────
 
+    @lru_cache(maxsize=64)
     def proyectar(self, serie_id: str, horizonte: int = 5) -> dict:
         """
         Proyecta una serie hacia el futuro con tres métodos (regresión
@@ -287,7 +289,7 @@ class ForecastService:
             ],
         }
 
-    # ── Backtesting (validación) ─────────────────────────────────────
+    # ── Backtesting (validación de origen creciente) ──────────────────
 
     @staticmethod
     def _metricas_error(real: np.ndarray, pred: np.ndarray) -> dict:
@@ -306,43 +308,60 @@ class ForecastService:
         smape = round(float(np.mean(smape_values)) * 100, 2) if len(smape_values) > 0 else None
         return {"mae": round(mae, 4), "rmse": round(rmse, 4), "mape": mape, "smape": smape, "n_test": len(real)}
 
-    def _backtest_lineal(self, anios: np.ndarray, valores: np.ndarray, n_test: int = 2) -> dict | None:
-        n = len(anios)
-        if n - n_test < 3:
+    @staticmethod
+    def _origenes_backtest(n: int, n_test: int, min_entrenamiento: int) -> list[int]:
+        """Índices de corte para backtest temporal, siempre antes del bloque probado."""
+        ultimo = n - n_test
+        if ultimo < min_entrenamiento:
+            return []
+        # Como máximo cinco orígenes contiguos al final del tramo disponible.
+        primero = max(min_entrenamiento, ultimo - 4)
+        return list(range(primero, ultimo + 1))
+
+    @classmethod
+    def _backtest_temporal(cls, anios: np.ndarray, valores: np.ndarray, metodo: str, n_test: int = 2, ventana: int = 3) -> dict | None:
+        """Evalúa varios cortes cronológicos; agrega el error de todas las predicciones."""
+        minimos = {"regresion_lineal": 3, "holt": 4, "arima": 5, "media_movil": ventana}
+        cortes = cls._origenes_backtest(len(valores), n_test, minimos[metodo])
+        reales, predichos = [], []
+        for corte in cortes:
+            train = valores[:corte]
+            try:
+                if metodo == "regresion_lineal":
+                    slope, intercept, *_ = stats.linregress(anios[:corte], train)
+                    pred = intercept + slope * anios[corte:corte + n_test]
+                elif metodo == "holt":
+                    pred = Holt(train, initialization_method="estimated").fit(optimized=True).forecast(n_test)
+                elif metodo == "arima":
+                    ajuste = cls._ajustar_arima(train)
+                    if ajuste is None:
+                        continue
+                    with warnings.catch_warnings():
+                        warnings.simplefilter("ignore")
+                        pred = ajuste.forecast(n_test)
+                else:
+                    pred = np.repeat(np.mean(train[-ventana:]), n_test)
+            except Exception:
+                continue
+            reales.extend(valores[corte:corte + n_test])
+            predichos.extend(np.asarray(pred, dtype=float))
+        if not reales:
             return None
-        slope, intercept, *_ = stats.linregress(anios[:-n_test], valores[:-n_test])
-        pred = intercept + slope * anios[-n_test:]
-        return self._metricas_error(valores[-n_test:], pred)
+        resultado = cls._metricas_error(np.asarray(reales), np.asarray(predichos))
+        resultado.update({"n_origenes": len(reales) // n_test, "horizonte_backtest": n_test})
+        return resultado
+
+    def _backtest_lineal(self, anios: np.ndarray, valores: np.ndarray, n_test: int = 2) -> dict | None:
+        return self._backtest_temporal(anios, valores, "regresion_lineal", n_test)
 
     def _backtest_holt(self, valores: np.ndarray, n_test: int = 2) -> dict | None:
-        n = len(valores)
-        if n - n_test < 4:
-            return None
-        try:
-            modelo = Holt(valores[:-n_test], initialization_method="estimated").fit(optimized=True)
-            pred = modelo.forecast(n_test)
-        except Exception:
-            return None
-        return self._metricas_error(valores[-n_test:], pred)
+        return self._backtest_temporal(np.arange(len(valores), dtype=float), valores, "holt", n_test)
 
     def _backtest_arima(self, valores: np.ndarray, n_test: int = 2) -> dict | None:
-        n = len(valores)
-        if n - n_test < 5:
-            return None
-        ajuste = self._ajustar_arima(valores[:-n_test])
-        if ajuste is None:
-            return None
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            pred = np.asarray(ajuste.forecast(n_test))
-        return self._metricas_error(valores[-n_test:], pred)
+        return self._backtest_temporal(np.arange(len(valores), dtype=float), valores, "arima", n_test)
 
     def _backtest_media_movil(self, valores: np.ndarray, n_test: int = 2, ventana: int = 3) -> dict | None:
-        if len(valores) - n_test < ventana:
-            return None
-        train = valores[:-n_test]
-        pred = np.repeat(np.mean(train[-ventana:]), n_test)
-        return self._metricas_error(valores[-n_test:], pred)
+        return self._backtest_temporal(np.arange(len(valores), dtype=float), valores, "media_movil", n_test, ventana)
 
     # ── Escenarios optimista / tendencial / pesimista ────────────────
 
@@ -368,6 +387,7 @@ class ForecastService:
 
     # ── Cierre de la brecha urbano-rural ─────────────────────────────
 
+    @lru_cache(maxsize=32)
     def cierre_brecha(self, indicador: str = "internet") -> dict:
         """
         Para cada indicador TIC que tenga datos urbano/rural, ajusta una
@@ -431,6 +451,7 @@ class ForecastService:
     META_UIT_PCT = 95.0
     ANIO_META = 2030
 
+    @lru_cache(maxsize=1)
     def validacion_externa(self) -> dict:
         """
         Contrasta las proyecciones propias del sistema con referencias
@@ -534,6 +555,7 @@ class ForecastService:
 
     # ── Modelo explicativo: regresión múltiple ───────────────────────
 
+    @lru_cache(maxsize=1)
     def regresion_multiple(self) -> dict:
         """
         Modelo OLS que explica el uso de internet (Banco Mundial) en

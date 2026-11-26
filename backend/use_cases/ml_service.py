@@ -208,7 +208,9 @@ class MLService:
 
         # Random Forest sobre predictores originales.
         bosque = RandomForestClassifier(
-            n_estimators=300, min_samples_leaf=5, random_state=RANDOM_STATE, n_jobs=-1
+            # Render Free asigna 0.1 CPU: evita crear un worker por cada CPU
+            # visible en el host y limita la sobrecarga del entrenamiento.
+            n_estimators=300, min_samples_leaf=5, random_state=RANDOM_STATE, n_jobs=1
         )
         bosque.fit(Xtr, ytr, sample_weight=wtr)
 

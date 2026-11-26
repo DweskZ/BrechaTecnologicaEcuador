@@ -2,29 +2,16 @@
 
 ## 1.1 Introducción
 
-La transformación digital ha situado a las tecnologías de la información y la comunicación
-(TIC) en el centro del desarrollo socioeconómico contemporáneo. El acceso a internet dejó de
-ser un servicio accesorio para convertirse en una condición de participación plena en la
-educación, el trabajo, los servicios financieros y la vida pública. En este escenario, la
-desigualdad en el acceso, el uso y la apropiación de las TIC —conocida como brecha digital—
-se ha consolidado como un determinante del desarrollo y un amplificador de las desigualdades
-socioeconómicas preexistentes (Hilbert, 2011; Norris, 2001). Lejos de cerrarse de manera
-automática con la expansión de la conectividad, la brecha digital tiende a reproducir, en el
-plano tecnológico, las divisiones de ingreso, educación y territorio (van Dijk, 2020). La
-evidencia internacional es convergente en este punto: desde los estudios pioneros que
-comparaban países (Norris, 2001; Chinn & Fairlie, 2007) hasta los análisis comparativos más
-recientes (Močnik & Širec, 2010; Vicente & López, 2011; Cruz-Jesus et al., 2016), el ingreso,
-la educación, la infraestructura y la ubicación geográfica aparecen de forma recurrente entre los
-determinantes más relevantes, lo que sugiere que la brecha digital no es un fenómeno tecnológico
-autónomo, sino un fenómeno estrechamente asociado a desigualdades socioeconómicas ya existentes.
+El acceso a internet facilita la participación en la educación, el trabajo, los servicios y
+la vida pública. Sin embargo, su expansión no garantiza que todos los hogares dispongan de las
+mismas oportunidades. Esta desigualdad motiva la pregunta central de la investigación: cómo se
+relacionan las condiciones socioeconómicas con el acceso a recursos tecnológicos en el Ecuador.
+Los antecedentes y las explicaciones de esa relación se desarrollan en el capítulo II.
 
-América Latina y el Caribe no escapan a este patrón. La Comisión Económica para América
-Latina y el Caribe (CEPAL, 2025b) documenta que, pese al crecimiento sostenido del acceso en la
-región, persisten brechas de acceso por ingreso y por área geográfica superiores a los 30
-puntos porcentuales, además de un rezago marcado en habilidades digitales —Ecuador figura
-entre los países de la región con menor penetración de habilidades básicas—. Este marco
-regional es relevante porque sitúa el caso ecuatoriano dentro de un problema estructural
-compartido, y no como una particularidad aislada del país.
+En América Latina y el Caribe también persisten diferencias de acceso por ingreso y territorio
+(Comisión Económica para América Latina y el Caribe [CEPAL], 2025b). En este contexto, el caso
+ecuatoriano forma parte de un problema regional y requiere un diagnóstico que permita observar
+sus desigualdades internas.
 
 En el Ecuador, el acceso a recursos tecnológicos ha crecido de forma sostenida pero desigual.
 Para 2025, el 71,3 % de los hogares disponía de acceso a internet y el 80,1 % de las personas
@@ -80,34 +67,25 @@ están más excluidos digitalmente, un insumo directo para la Agenda de Transfor
 del Ecuador 2022-2025 (§2.3), cuyos ejes de infraestructura y de inclusión digital dependen de
 un diagnóstico focalizado para asignar recursos con eficacia.
 
-El presente trabajo se organiza en cinco capítulos. El Capítulo I introduce el tema y plantea el
-problema, la pregunta de investigación, los objetivos, la justificación, la hipótesis, la
-delimitación y las variables del estudio. El Capítulo II desarrolla el marco teórico, revisando
-los antecedentes internacionales, regionales y nacionales, las bases teóricas y el marco legal y
-de política pública. El Capítulo III expone la propuesta: el diseño metodológico de la
-investigación y, sobre él, el sistema de analítica construido —su descripción, su arquitectura,
-sus recursos, sus etapas de desarrollo y su validación funcional—. El Capítulo IV presenta y
-analiza los resultados organizados según los cuatro objetivos específicos —complementados con un
-modelo predictivo a nivel de hogar, una tipología territorial, una validación de las estimaciones
-provinciales con el Censo 2022, un análisis de escenarios de asequibilidad de la inteligencia
-artificial y una descomposición de la brecha— y los discute a la luz del marco teórico. El Capítulo V expone las conclusiones ancladas al cumplimiento de cada
-objetivo, las limitaciones del estudio, las recomendaciones y las líneas de investigación futura.
-Finalmente se incluyen las referencias bibliográficas y los anexos que documentan las fuentes, el
-procesamiento de datos y la arquitectura del sistema desarrollado.
+El presente trabajo se organiza en cinco capítulos. El primero introduce el tema y plantea el
+problema, la pregunta de investigación, los objetivos, la justificación, la hipótesis y la
+delimitación del estudio. El segundo desarrolla el marco teórico. El tercero presenta la
+propuesta, que comprende el diseño metodológico de la investigación, la arquitectura del
+sistema de analítica construido, sus etapas de desarrollo y su validación funcional. El cuarto
+aborda la presentación, el análisis y la discusión de los resultados en función de los cuatro
+objetivos específicos. Finalmente, el quinto expone las conclusiones vinculadas al cumplimiento
+de cada objetivo, así como las limitaciones y recomendaciones.
 
 ## 1.2 Planteamiento y formulación del problema
 
 ### 1.2.1 Planteamiento del problema (análisis macro, meso y micro)
 
 
-**Nivel macro (contexto global).** La brecha digital —entendida como la desigualdad en el acceso, uso y
-apropiación de las TIC— se ha consolidado como un determinante del desarrollo y un
-amplificador de las desigualdades socioeconómicas preexistentes (Hilbert, 2011). Desde los
-primeros estudios comparativos entre países (Norris, 2001; Chinn & Fairlie, 2007) hasta la
-evidencia comparativa más reciente (Močnik & Širec, 2010; Cruz-Jesus et al., 2016), la
-literatura converge en que el ingreso, la educación, la infraestructura y el área de residencia
-se asocian de forma sistemática con el acceso a las TIC, y que esta desigualdad tecnológica no se corrige
-automáticamente por la sola expansión de la infraestructura (§2.1, §2.2).
+**Nivel macro (contexto global).** La expansión de internet abre oportunidades educativas,
+laborales y de participación, pero su distribución desigual puede ampliar desventajas previas.
+Por ello, el problema requiere examinar el acceso junto con las condiciones económicas y
+territoriales de la población; el capítulo II desarrolla la evidencia que fundamenta esta
+relación (§2.1, §2.2).
 
 **Nivel meso (América Latina y el Caribe).** América Latina no es ajena a este patrón. La CEPAL (2025b) reporta
 que la región mantiene brechas de acceso por ingreso y por área geográfica superiores a los
@@ -223,30 +201,33 @@ sus dimensiones histórica, actual y prospectiva.
 
 ## 1.4 Justificación
 
-- **Teórica:** Aporta evidencia local a la discusión sobre los determinantes
-  socioeconómicos de la brecha digital, contrastando el caso ecuatoriano con el marco
-  conceptual internacional (§2.1, §2.2). A diferencia de los antecedentes nacionales
-  disponibles —transversales, dispersos entre fuentes o acotados a un sector (§2.1.3)—,
-  este estudio integra la trayectoria histórica, el diagnóstico actual, la relación
-  estadística y la proyección en un mismo marco analítico, lo que permite valorar si los
-  determinantes identificados en la literatura internacional se sostienen también cuando
-  se observan a lo largo del tiempo y no solo en un corte transversal.
-- **Práctica:** Integra en un único sistema reproducible datos hasta hoy dispersos entre el
-  INEC y el Banco Mundial, y ofrece un instrumento analítico (API REST + dashboard
-  interactivo) para explorar la brecha digital sin depender de hojas de cálculo manuales;
-  este instrumento puede ser reutilizado por investigadores, estudiantes o funcionarios
-  públicos para actualizar el diagnóstico a medida que se publiquen nuevos datos.
-- **Social:** Identifica qué grupos poblacionales están más excluidos digitalmente —por
-  área, quintil de ingreso, sexo, etnia y provincia—, un insumo directo para priorizar el
-  diseño y la focalización de políticas públicas de conectividad e inclusión digital, en
-  particular frente a los ejes de infraestructura digital y de cultura e inclusión digital
-  de la Agenda de Transformación Digital del Ecuador 2022-2025 (§2.3).
-- **Metodológica:** Demuestra la aplicación de técnicas de analítica de datos (integración
-  de fuentes, análisis de tendencias, correlación, regresión múltiple con diagnóstico de
-  multicolinealidad, y modelos de proyección con validación por backtesting) sobre datos
-  secundarios oficiales, con un proceso íntegramente documentado y reproducible (Capítulo
-  III), lo que puede servir de referencia metodológica para estudios similares sobre otras
-  dimensiones de desigualdad en el país.
+La investigación se justifica, en primer lugar, por la necesidad de comprender cómo se
+relacionan las condiciones socioeconómicas con el acceso a internet en el Ecuador. Los
+antecedentes nacionales revisados suelen limitarse a un corte temporal, una fuente o un sector
+(§2.1.3). Por ello, integrar la evolución histórica, el diagnóstico actual, el análisis
+estadístico y las proyecciones permite examinar si los factores señalados por la literatura
+internacional también aparecen en el caso ecuatoriano (§2.1, §2.2). Este aporte es teórico:
+amplía la evidencia local sin atribuir causalidad a asociaciones observacionales.
+
+Asimismo, la integración de datos del INEC y del Banco Mundial responde a una necesidad
+práctica. Sus indicadores se publican por separado y con distintas periodicidades, lo que
+dificulta comparar dimensiones sociales y tecnológicas. El sistema reproducible, compuesto por
+una API y un tablero interactivo, facilita actualizar y explorar el diagnóstico cuando se
+disponga de nuevos datos. De este modo, investigadores, estudiantes y responsables públicos
+pueden consultar resultados y revisar los procedimientos que los sustentan.
+
+En el plano social, la desagregación por área, quintil de ingreso, sexo, etnia y provincia
+permite reconocer a los grupos y territorios con menor acceso. Esta evidencia puede orientar
+la priorización de acciones de conectividad e inclusión digital relacionadas con la Agenda de
+Transformación Digital del Ecuador 2022-2025 (§2.3); sin embargo, los resultados por sí solos
+no determinan la eficacia de una intervención concreta.
+
+Por último, el estudio tiene una justificación metodológica: documenta la integración de
+fuentes oficiales, el análisis de tendencias y asociaciones, el diagnóstico de
+multicolinealidad y la validación retrospectiva de los modelos de proyección (Capítulo III).
+Esta trazabilidad permite reproducir el análisis y adaptar el procedimiento a otras
+dimensiones de desigualdad, dentro de los límites de cobertura y comparabilidad de las
+fuentes empleadas.
 
 ### Impactos esperados
 

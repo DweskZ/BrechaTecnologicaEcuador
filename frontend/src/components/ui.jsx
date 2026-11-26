@@ -1,17 +1,14 @@
 import { Link, useLocation } from "react-router-dom";
-import { Children, cloneElement, createContext, isValidElement, useContext, useEffect, useId, useState } from "react";
+import { Children, isValidElement, useEffect, useId, useState } from "react";
 import { Maximize2, Minimize2, Link2, Download, Check } from "lucide-react";
 import Reveal from "./Reveal";
-import ChartFrame from "./ChartFrame";
+import { FigureScaleContext, EXPANDED_SCALE } from "./figureScale";
 import { withViewTransition } from "../hooks/viewTransition";
 import { useInView } from "../hooks/useInView";
 import { useCountUp } from "../hooks/useCountUp";
 import { colors, font } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
-
-// Height multiplier for charts inside an expanded ("Ampliar") figure.
-const FigureScaleContext = createContext(1);
-const EXPANDED_SCALE = 1.35;
+import { fmt } from "../services/format";
 
 // Encabezado de página: sobrecabeza (kicker), titular centrado y bajada en cursiva.
 export function PageHeader({ title, subtitle, kicker }) {
@@ -68,14 +65,6 @@ export function KpiRow({ children }) {
 export function ChartNote({ children }) {
   const { text } = useTranslation();
   return <p className="chart-note">{text(children)}</p>;
-}
-
-// The adjacent data table is the screen-reader presentation of each chart.
-export function ResponsiveContainer({ children, height, ...props }) {
-  const scale = useContext(FigureScaleContext);
-  const visual = isValidElement(children) ? cloneElement(children, { accessibilityLayer: false }) : children;
-  const h = typeof height === "number" ? Math.round(height * scale) : height;
-  return <div aria-hidden="true"><ChartFrame {...props} height={h}>{visual}</ChartFrame></div>;
 }
 
 // APA-style footnote: "Nota. Fuente: ... · Periodo: ..."
@@ -243,7 +232,7 @@ function findChartHeight(children) {
   let found = null;
   Children.forEach(children, (child) => {
     if (found != null || !isValidElement(child)) return;
-    if ((child.type === ResponsiveContainer || Array.isArray(child.props.data)) && typeof child.props.height === "number") { found = child.props.height; return; }
+    if ((child.type?.displayName === "ResponsiveContainer" || Array.isArray(child.props.data)) && typeof child.props.height === "number") { found = child.props.height; return; }
     found = findChartHeight(child.props?.children);
   });
   return found;
@@ -294,7 +283,7 @@ export function ChartDataTable({ data, caption }) {
 }
 
 function formatChartCell(value, text) {
-  if (typeof value === "number") return String(value);
+  if (typeof value === "number") return fmt(value, Number.isInteger(value) ? 0 : 1);
   return text(String(value));
 }
 

@@ -1,26 +1,12 @@
 # Capítulo II — Marco teórico
 
-Este capítulo establece la base conceptual del estudio. Primero se revisan los antecedentes
-—internacionales, regionales y nacionales— que han abordado la relación entre los factores
-socioeconómicos y la brecha digital (§2.1); luego se desarrollan las bases teóricas que
-definen el fenómeno, sus determinantes y las técnicas analíticas empleadas (§2.2); y,
-finalmente, se sitúa el estudio en el marco conceptual y de política pública pertinente
-(§2.3). El propósito no es yuxtaponer citas, sino construir un argumento: la brecha digital
-es una manifestación tecnológica de desigualdades socioeconómicas estructurales y, por
-tanto, su análisis exige integrar datos sociales y tecnológicos a lo largo del tiempo.
-
-La revisión de antecedentes cubre tres escalas —internacional, regional y nacional— porque cada
-una aporta un tipo distinto de evidencia: los estudios internacionales (§2.1.1) establecen, con
-muestras grandes de países, qué factores explican la brecha en general; los estudios regionales
-(§2.1.2) sitúan a América Latina y a Ecuador dentro de un patrón compartido de desigualdad por
-ingreso y área geográfica; y los estudios nacionales (§2.1.3) muestran cómo ese patrón se expresa
-en microdatos ecuatorianos, aunque de forma fragmentada por año, sector o metodología. Las bases
-teóricas (§2.2) traducen esa evidencia en un aparato conceptual operacional —niveles de brecha,
-determinantes, técnicas analíticas e indicadores— que el Capítulo III retoma para diseñar la
-metodología y el Capítulo IV para interpretar los resultados. El marco de política pública (§2.3),
-finalmente, no es un añadido protocolario: fija el estándar normativo (acceso universal) frente al
-cual se evalúa, en las conclusiones, si la trayectoria observada en Ecuador se aproxima o se aleja
-de ese estándar.
+Este capítulo examina la evidencia que sustenta la relación planteada en el capítulo I. Los
+antecedentes internacionales, regionales y nacionales permiten identificar hallazgos y vacíos
+en el estudio de la brecha digital (§2.1). A partir de ellos, las bases teóricas precisan los
+niveles de brecha, los factores socioeconómicos y los indicadores utilizados (§2.2). Por
+último, el marco legal y de política pública sitúa el problema ecuatoriano frente al objetivo
+de acceso universal (§2.3). Estos fundamentos orientan el diseño metodológico y la
+interpretación de los resultados en los capítulos siguientes.
 
 ## 2.1 Antecedentes / Estado del arte
 

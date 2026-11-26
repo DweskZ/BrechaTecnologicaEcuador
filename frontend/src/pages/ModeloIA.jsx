@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { ResponsiveContainer,
-  Card, KpiCard, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote, SegmentedControl, ChartDataTable,
-} from "../components/ui";
+import { Card, KpiCard, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote, SegmentedControl, ChartDataTable } from "../components/ui";
+import { ResponsiveContainer } from "../components/ResponsiveContainer";
 import { axisProps, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
 import { colors, chart, clusterPalette } from "../theme";
 import {
@@ -14,13 +13,16 @@ import { Link } from "react-router-dom";
 import EcuadorMap from "../components/EcuadorMap";
 import HogarSimulador from "../components/HogarSimulador";
 import { useTranslation } from "../i18n/useTranslation";
+import { useInView } from "../hooks/useInView";
 
 export default function ModeloIA() {
   const { t } = useTranslation();
   const [anio, setAnio] = useState(null);
+  const [evolucionRef, evolucionVisible] = useInView({ rootMargin: "320px" });
+  const [clusteringRef, clusteringVisible] = useInView({ rootMargin: "320px" });
   const modelo = useApi(() => api.mlModeloAcceso(anio), [anio]);
-  const evolucion = useApi(() => api.mlEvolucionDeterminantes(), []);
-  const clustering = useApi(() => api.mlClusteringProvincias(), []);
+  const evolucion = useApi(() => api.mlEvolucionDeterminantes(), [evolucionVisible], evolucionVisible);
+  const clustering = useApi(() => api.mlClusteringProvincias(), [clusteringVisible], clusteringVisible);
 
   return (
     <div>
@@ -45,23 +47,27 @@ export default function ModeloIA() {
         </div>
       )}
 
-      <SectionTitle hint="Regresión logística reentrenada por ola anual">
-        Evolución de los determinantes (2022-2025)
-      </SectionTitle>
-      {evolucion.loading && <Loading />}
-      {evolucion.error && <ErrorMsg message={evolucion.error} />}
-      {evolucion.data && !evolucion.loading && !evolucion.error && (
-        <EvolucionDeterminantes data={evolucion.data} />
-      )}
+      <section ref={evolucionRef}>
+        <SectionTitle hint="Regresión logística reentrenada por ola anual">
+          Evolución de los determinantes (2022-2025)
+        </SectionTitle>
+        {evolucion.loading && <Loading />}
+        {evolucion.error && <ErrorMsg message={evolucion.error} />}
+        {evolucion.data && !evolucion.loading && !evolucion.error && (
+          <EvolucionDeterminantes data={evolucion.data} />
+        )}
+      </section>
 
-      <SectionTitle hint="K-means sobre el perfil de brecha digital provincial (no supervisado)">
-        Perfiles territoriales de brecha digital
-      </SectionTitle>
-      {clustering.loading && <Loading />}
-      {clustering.error && <ErrorMsg message={clustering.error} />}
-      {clustering.data && !clustering.loading && !clustering.error && (
-        <ClusteringProvincias data={clustering.data} />
-      )}
+      <section ref={clusteringRef}>
+        <SectionTitle hint="K-means sobre el perfil de brecha digital provincial (no supervisado)">
+          Perfiles territoriales de brecha digital
+        </SectionTitle>
+        {clustering.loading && <Loading />}
+        {clustering.error && <ErrorMsg message={clustering.error} />}
+        {clustering.data && !clustering.loading && !clustering.error && (
+          <ClusteringProvincias data={clustering.data} />
+        )}
+      </section>
     </div>
   );
 }

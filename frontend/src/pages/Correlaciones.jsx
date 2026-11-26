@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { ResponsiveContainer, Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote } from "../components/ui";
+import { Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote } from "../components/ui";
+import { ResponsiveContainer } from "../components/ResponsiveContainer";
 import { axisProps, gridProps } from "../components/chartUtils";
 import { colors, series } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";

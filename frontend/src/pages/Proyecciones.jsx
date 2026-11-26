@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { ResponsiveContainer, Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote } from "../components/ui";
+import { Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote } from "../components/ui";
+import { ResponsiveContainer } from "../components/ResponsiveContainer";
 import { axisProps, gridProps, legendProps, responsiveTwoCol } from "../components/chartUtils";
 import { colors, series, chart as chartPalette } from "../theme";
 import { useTranslation } from "../i18n/useTranslation";
@@ -260,6 +261,7 @@ function MetricasModelos({ validacion, recomendado }) {
               <th scope="col" style={{ padding: "7px 8px" }}>MAPE (%)</th>
               <th scope="col" style={{ padding: "7px 8px" }}>RMSE</th>
               <th scope="col" style={{ padding: "7px 8px" }}>sMAPE (%)</th>
+              <th scope="col" style={{ padding: "7px 8px" }}>{text("Orígenes")}</th>
             </tr>
           </thead>
           <tbody>
@@ -278,6 +280,7 @@ function MetricasModelos({ validacion, recomendado }) {
                   </td>
                   <td style={{ padding: "7px 8px", textAlign: "right" }}>{formatNumber(metricas.rmse, { maximumFractionDigits: 3 })}</td>
                   <td style={{ padding: "7px 8px", textAlign: "right" }}>{formatNumber(metricas.smape, { maximumFractionDigits: 3 })}</td>
+                  <td style={{ padding: "7px 8px", textAlign: "right" }}>{metricas.n_origenes ?? "—"}</td>
                 </tr>
               );
             })}
@@ -285,7 +288,7 @@ function MetricasModelos({ validacion, recomendado }) {
         </table>
       </div>
       <p style={{ fontSize: 11, color: "var(--ec-muted)", margin: "8px 0 0" }}>
-        {text("Menor valor = menor error. La validación usa los últimos dos años disponibles como prueba. La media móvil se incluye como verificación de cordura frente a una base ingenua, no como algoritmo de contraste.")}
+        {text("Menor valor = menor error. La validación agrega predicciones de hasta cinco cortes temporales; cada corte prueba los dos años siguientes. La media móvil se incluye como verificación de cordura frente a una base ingenua, no como algoritmo de contraste.")}
       </p>
     </div>
   );
@@ -401,7 +404,7 @@ function MetodologiaPanel({ data }) {
       </MetodoBloque>
 
       <p style={{ fontSize: 12, color: "var(--ec-muted)", margin: 0 }}>
-        {text("Los tres métodos se ajustan sobre la misma serie: Holt es el método central del pronóstico y OLS y ARIMA actúan como algoritmos de contraste que acotan su resultado. Backtesting: se entrena con todos los datos excepto los últimos 2 años y se compara la predicción contra el valor real (MAE = error absoluto medio, MAPE = error porcentual absoluto medio). El orden ARIMA se selecciona por AIC entre candidatos aptos para series anuales cortas. La media móvil de tres años acompaña el comparativo como verificación de cordura, no como contraste.")}
+        {text("Los tres métodos se ajustan sobre la misma serie: Holt es el método central del pronóstico y OLS y ARIMA son algoritmos de contraste. Backtesting de origen creciente: hasta cinco cortes temporales, con dos años de prueba por corte; MAE = error absoluto medio y MAPE = error porcentual absoluto medio, agregados sobre todas las predicciones. El orden ARIMA se selecciona por AIC entre candidatos aptos para series anuales cortas. La media móvil de tres años acompaña el comparativo como verificación de cordura, no como contraste.")}
       </p>
     </div>
   );

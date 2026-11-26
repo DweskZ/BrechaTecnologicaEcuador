@@ -107,8 +107,9 @@ export function UrbanRuralGapChart({ rows, height = 400, withTable = true }) {
 const barColor = (item) => (item.nacional ? "var(--ec-ink)" : item.valor < 60 ? "var(--ec-chart-red)" : item.valor >= 80 ? "var(--ec-chart-blue)" : "var(--ec-chart-slate)");
 
 function CategoryLabel({ x, y, payload }) {
-  const { text } = useTranslation();
-  return <text x={x} y={y} dy={4} textAnchor="end" fontSize={13} fill="var(--ec-text)">{text(payload.value)}</text>;
+  const { t, text } = useTranslation();
+  const label = payload.value === "Quintil 1" ? t("income_low_short") : payload.value === "Quintil 5" ? t("income_high_short") : text(payload.value);
+  return <text x={x} y={y} dy={4} textAnchor="end" fontSize={13} fill="var(--ec-text)">{label}</text>;
 }
 
 export function GroupsBarChart({ items, height, withTable = true }) {
@@ -123,7 +124,7 @@ export function GroupsBarChart({ items, height, withTable = true }) {
       <ChartFrame width="100%" height={h}>
         <BarChart data={items} layout="vertical" margin={{ top: 4, right: 52, left: 0, bottom: 4 }} barCategoryGap={6}>
           <XAxis type="number" domain={[0, 100]} hide />
-          <YAxis type="category" dataKey="name" width={118} tick={<CategoryLabel />} axisLine={false} tickLine={false} />
+          <YAxis type="category" dataKey="name" width={150} tick={<CategoryLabel />} axisLine={false} tickLine={false} />
           <Bar dataKey="valor" radius={[0, 2, 2, 0]} background={{ fill: "var(--ec-control)" }}>
             {items.map((it) => <Cell key={it.name} fill={barColor(it)} />)}
             <LabelList dataKey="valor" position="right" formatter={(v) => fmtPct(v)} style={{ fontSize: 13, fontWeight: 700, fill: "var(--ec-ink)" }} />
@@ -131,7 +132,7 @@ export function GroupsBarChart({ items, height, withTable = true }) {
         </BarChart>
       </ChartFrame>
       </div>
-      {withTable && <ChartDataTable caption={text("Datos del gráfico")} data={items.map((i) => ({ [t("chart_table_group")]: text(i.name), "%": i.valor }))} />}
+      {withTable && <ChartDataTable caption={text("Datos del gráfico")} data={items.map((i) => ({ [t("chart_table_group")]: i.name === "Quintil 1" ? t("income_low_short") : i.name === "Quintil 5" ? t("income_high_short") : text(i.name), "%": i.valor }))} />}
       <div className="legend-row">
         <span><i className="swatch" style={{ background: "var(--ec-chart-red)" }} /> {t("legend_lt60")}</span>
         <span><i className="swatch" style={{ background: "var(--ec-chart-slate)" }} /> {t("legend_60_79")}</span>

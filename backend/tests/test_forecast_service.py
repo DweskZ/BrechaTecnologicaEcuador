@@ -159,6 +159,17 @@ def test_metricas_error():
     assert resultado["n_test"] == 2
 
 
+def test_backtest_temporal_usa_cortes_cronologicos_agrupados():
+    anios = np.arange(2000.0, 2012.0)
+    valores = 5.0 + 2.0 * np.arange(len(anios))
+
+    resultado = ForecastService._backtest_temporal(anios, valores, "regresion_lineal", n_test=2)
+
+    assert resultado["n_origenes"] > 1
+    assert resultado["n_test"] == resultado["n_origenes"] * 2
+    assert resultado["mae"] == pytest.approx(0.0, abs=1e-8)
+
+
 def test_proyeccion_lineal_tendencia_perfecta():
     anios = np.array([2020.0, 2021.0, 2022.0, 2023.0])
     valores = np.array([10.0, 20.0, 30.0, 40.0])

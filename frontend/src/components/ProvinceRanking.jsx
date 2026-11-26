@@ -1,5 +1,5 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell, ReferenceLine } from "recharts";
-import { ResponsiveContainer } from "./ui";
+import { ResponsiveContainer } from "./ResponsiveContainer";
 import { axisProps, gridProps } from "./chartUtils";
 import { colors } from "../theme";
 import { scaleColor } from "../services/mapScale";
