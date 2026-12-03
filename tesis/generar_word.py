@@ -40,7 +40,7 @@ ORDEN_ULTRA = [
     "10-version-20paginas.md",
 ]
 
-ORDEN_APA70 = ["TESIS-APA7-70.md"]
+ORDEN_APA70 = [os.environ.get("TESIS_APA70_SOURCE", "TESIS-ESTUDIANTES-SOFTWARE.md")]
 
 FUENTE = "Times New Roman"
 # La versión predeterminada usa APA 7 y no supera 70 páginas.
@@ -49,6 +49,7 @@ COMPACTO = os.environ.get("TESIS_COMPACTO", "1") == "1"
 MINIMO = os.environ.get("TESIS_MINIMO") == "1"
 ULTRA = os.environ.get("TESIS_ULTRA") == "1"
 APA70 = os.environ.get("TESIS_APA70", "1") == "1"
+JUSTIFICAR = os.environ.get("TESIS_JUSTIFICAR", "0") == "1"
 doc = Document()
 TABLE_COUNT = 0
 
@@ -160,7 +161,12 @@ def heading(text, level, page_break=False):
     p.paragraph_format.space_before = Pt(0 if APA70 else (6 if MINIMO else (10 if COMPACTO else (18 if level == 1 else 12))))
     p.paragraph_format.space_after = Pt(0 if APA70 else (2 if MINIMO else (3 if COMPACTO else 6)))
     p.paragraph_format.keep_with_next = True
-    if APA70 and level == 1 and (text in ("Resumen", "Bibliografía") or is_body_title):
+    chapter_new_page = os.environ.get("TESIS_CHAPTER_NEW_PAGE", "0") == "1"
+    if APA70 and level == 1 and (
+        text in ("Resumen", "Referencias", "Bibliografía")
+        or is_body_title
+        or (chapter_new_page and text.startswith("Capítulo "))
+    ):
         p.paragraph_format.page_break_before = True
     elif (level == 1 or page_break) and not APA70:
         p.paragraph_format.page_break_before = should_page_break or page_break
@@ -313,6 +319,7 @@ def add_code_block(code_lines):
     """Bloque de codigo/formula: fuente monoespaciada, sin sangria, sin justificar."""
     for code_line in code_lines:
         p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.LEFT
         p.paragraph_format.left_indent = Cm(0.5)
         p.paragraph_format.space_after = Pt(0)
         run = p.add_run(code_line if code_line else " ")
@@ -422,6 +429,7 @@ def render_file(path, is_portada=False, is_referencias=False):
                 continue
             # resto: nota en cursiva
             p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY if JUSTIFICAR else (WD_ALIGN_PARAGRAPH.LEFT if APA70 else WD_ALIGN_PARAGRAPH.JUSTIFY)
             p.paragraph_format.left_indent = Cm(1.0)
             run = p.add_run(texto)
             run.italic = True
@@ -433,7 +441,7 @@ def render_file(path, is_portada=False, is_referencias=False):
             m = re.match(r"^(#{1,6})\s+(.*)$", stripped)
             level = len(m.group(1))
             text = m.group(2).strip()
-            if APA70 and text == "Bibliografía":
+            if APA70 and text in ("Referencias", "Bibliografía"):
                 is_referencias = True
             heading(text, min(level, 3), page_break=is_portada and text.startswith("Certificación del director"))
             in_lista = False
@@ -457,6 +465,7 @@ def render_file(path, is_portada=False, is_referencias=False):
         m = re.match(r"^[-*]\s+(.*)$", stripped)
         if m:
             p = doc.add_paragraph(style="List Bullet")
+            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY if JUSTIFICAR else (WD_ALIGN_PARAGRAPH.LEFT if APA70 else WD_ALIGN_PARAGRAPH.JUSTIFY)
             add_run_rich(p, m.group(1))
             in_lista = True
             i += 1
@@ -466,6 +475,7 @@ def render_file(path, is_portada=False, is_referencias=False):
         m = re.match(r"^(\d+)\.\s+(.*)$", stripped)
         if m:
             p = doc.add_paragraph(style="List Number")
+            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY if JUSTIFICAR else (WD_ALIGN_PARAGRAPH.LEFT if APA70 else WD_ALIGN_PARAGRAPH.JUSTIFY)
             add_run_rich(p, m.group(2))
             in_lista = True
             i += 1
@@ -503,18 +513,17 @@ def render_file(path, is_portada=False, is_referencias=False):
             i += 1
         p = doc.add_paragraph()
         if is_referencias:
-            # APA 7: sangria francesa, alineado a la izquierda (sin justificar
-            # ni sangria de primera linea).
+            # La bibliografía mantiene sangría francesa y alineación izquierda para evitar huecos en las URL.
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT
             p.paragraph_format.left_indent = Cm(1.27)
             p.paragraph_format.first_line_indent = Cm(-1.27)
             p.paragraph_format.space_after = Pt(0 if APA70 else 8)
         else:
-            p.alignment = WD_ALIGN_PARAGRAPH.LEFT if APA70 else WD_ALIGN_PARAGRAPH.JUSTIFY
+            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY if JUSTIFICAR else (WD_ALIGN_PARAGRAPH.LEFT if APA70 else WD_ALIGN_PARAGRAPH.JUSTIFY)
             p.paragraph_format.first_line_indent = Cm(1.27 if APA70 else 1.25)
         paragraph_text = " ".join(paragraph_lines)
         if APA70 and paragraph_text.startswith("*Nota.*"):
-            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY if JUSTIFICAR else WD_ALIGN_PARAGRAPH.LEFT
             p.paragraph_format.first_line_indent = Cm(0)
             p.add_run("Nota.").italic = True
             add_run_rich(p, " " + paragraph_text[len("*Nota.*"):].strip())
@@ -525,22 +534,33 @@ def render_file(path, is_portada=False, is_referencias=False):
 
 if APA70:
     title = "Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador"
-    for value, bold in [
-        (title, True),
-        ("Luis Emilio Figueroa Arteaga y Carlos Chile Silva", False),
-        ("Tutor: Ing. Jorge Sergio Herrera Tapia", False),
-        ("Universidad Laica Eloy Alfaro de Manabí", False),
-        ("Facultad de Ciencias de la Vida y Tecnologías", False),
-        ("Carrera de Ingeniería en Software", False),
-        ("Trabajo de Integración Curricular", False),
-        ("2026", False),
-    ]:
+    def cover_line(value, *, bold=False, before=0, after=0, size=12):
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        if bold:
-            p.paragraph_format.space_before = Pt(110)
+        p.paragraph_format.line_spacing = 1.15
+        p.paragraph_format.space_before = Pt(before)
+        p.paragraph_format.space_after = Pt(after)
+        p.paragraph_format.keep_with_next = False
         run = p.add_run(value)
         run.bold = bold
+        run.font.name = FUENTE
+        run.font.size = Pt(size)
+        return p
+
+    cover_line("UNIVERSIDAD LAICA ELOY ALFARO DE MANABÍ", bold=True, after=8)
+    cover_line("Facultad de Ciencias de la Vida y Tecnologías", after=3)
+    cover_line("Carrera de Ingeniería en Software")
+
+    cover_line("TRABAJO DE INTEGRACIÓN CURRICULAR", bold=True, before=78, after=25)
+    cover_line(title, bold=True, size=14, after=62)
+
+    cover_line("Autores", bold=True, after=7)
+    cover_line("Luis Emilio Figueroa Arteaga")
+    cover_line("Carlos Chile Silva", after=20)
+    cover_line("Tutor", bold=True, after=7)
+    cover_line("Ing. Jorge Sergio Herrera Tapia")
+    cover_line("2026", before=66)
+
     header = doc.sections[0].header.paragraphs[0]
     header.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     field = OxmlElement("w:fldSimple")

@@ -27,8 +27,8 @@ integra en el Cap. IV y sus limitaciones pasan al Cap. V—.
 | `05-capitulo5-conclusiones.md` | Cap. V — Conclusiones, limitaciones, recomendaciones y líneas futuras | 🟢 Redactado |
 | `06-referencias.md` | Referencias con estructura APA 7 | 🟢 Referencias verificadas contra sus fuentes |
 | `07-anexos.md` | Anexos | 🟢 Anexo F con datos; Anexo G con 7 capturas |
-| **`TESIS-COMPLETA.md`** | **Documento consolidado extenso** (todos los capítulos en orden) | 🟢 Generado con `consolidar.py` |
-| **`TESIS-APA7-70.md`** | **Versión de entrega APA 7 con tope de 70 páginas** | 🟢 70 páginas |
+| **`TESIS-ESTUDIANTES-SOFTWARE.md`** | **Tesis de estudiantes; cuerpo alineado a la izquierda y sección Referencias** | 🟢 Versión conservada |
+| **`TESIS-ESTUDIANTES-JUSTIFICADA-BIBLIOGRAFIA.md`** | **Copia con cuerpo justificado y sección Bibliografía** | 🟢 Versión conservada |
 
 Leyenda: 🟢 listo para refinar · 🟡 estructura puesta, falta contenido/datos · 🔴 por hacer.
 
@@ -45,9 +45,8 @@ Leyenda: 🟢 listo para refinar · 🟡 estructura puesta, falta contenido/dato
 
 | Archivo | Para qué sirve |
 |---|---|
-| **`TESIS-PRIMERA-REVISION-CON-ENLACES.docx` / `.pdf`** | Versión de entrega al tutor (generada desde `TESIS-APA7-70.md`) |
-| `TESIS-APA7-70.docx` / `.pdf` | Copia idéntica de la anterior con el nombre histórico |
-| `latex/main.pdf` | Versión extensa en LaTeX (se compila localmente; no se versiona) |
+| **`TESIS-ESTUDIANTES-SOFTWARE.docx` / `.pdf`** | Tesis de estudiantes, con sección Referencias |
+| **`TESIS-ESTUDIANTES-JUSTIFICADA-BIBLIOGRAFIA.docx` / `.pdf`** | Tesis de estudiantes con cuerpo justificado y sección Bibliografía |
 | `CAMBIOS-PARA-TUTOR.md` / `.docx` | Resumen de cambios y consultas para el tutor |
 | `REVISION-RIGUROSA.md` | Informe de revisión verificado (correcciones aplicadas y preguntas del tribunal) |
 | `GUIA-ESTUDIO.md` / `.docx` | Guía para estudiar la tesis capítulo por capítulo |
@@ -55,8 +54,12 @@ Leyenda: 🟢 listo para refinar · 🟡 estructura puesta, falta contenido/dato
 
 ### Generar los documentos
 
+**Alineación de la versión de entrega:** el cuerpo y las listas se alinean a la
+izquierda, con borde derecho irregular, como establece APA 7. Las referencias
+conservan sangría francesa; títulos, tablas y figuras usan sus estilos propios.
+
 ```bash
-# Versión de entrega APA 7 (<= 70 páginas); es el modo por defecto.
+# La versión de estudiantes es la fuente predeterminada.
 python tesis/generar_word.py                     # -> tesis/TESIS.docx
 
 # Versión extensa a partir de los capítulos sueltos.
@@ -67,22 +70,13 @@ El índice general se inserta como campo TOC nativo: Word lo rellena al abrir el
 obtener un PDF con el índice ya calculado sin pasar por Word, use el exportador por LibreOffice:
 
 ```bash
-python tesis/exportar_pdf.py tesis/TESIS-APA7-70.docx tesis/TESIS-APA7-70.pdf
+python tesis/exportar_pdf.py tesis/TESIS-ESTUDIANTES-SOFTWARE.docx tesis/TESIS-ESTUDIANTES-SOFTWARE.pdf
 ```
 
 Las figuras del Capítulo IV se regeneran desde la API en ejecución con
 `python data/scripts/generar_figuras_tesis.py`. La Figura 1 del Capítulo III (diagrama de la
 propuesta) no depende de la API y se regenera con
 `python data/scripts/generar_figura_propuesta.py`.
-
-### Documento consolidado extenso
-
-Para entregar o imprimir la versión extensa en un solo archivo, use **`TESIS-COMPLETA.md`**. Tras
-editar cualquier capítulo individual, regenérelo con:
-
-```bash
-python tesis/consolidar.py
-```
 
 El resultado de la última revisión y los pendientes se documentan en `REVISION-RIGUROSA.md` y
 `CAMBIOS-PARA-TUTOR.md`.

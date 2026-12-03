@@ -1,4 +1,4 @@
-# Bibliografía
+# Referencias
 
 Banco Mundial. (2024). *Economía digital para América Latina y el Caribe: Diagnóstico de país, Ecuador*. https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099028101262416449
 
