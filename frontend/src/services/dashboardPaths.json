@@ -11,5 +11,17 @@
     "/pobreza",
     "/empleo?indicador=Desempleo&anio_min=2014",
     "/comparativo/fuentes"
+  ],
+  "proyecciones": [
+    "/prediccion/catalogo",
+    "/prediccion/cierre-brecha?indicador=internet",
+    "/analisis/regresion-multiple",
+    "/prediccion/validacion-externa"
+  ],
+  "modelo": [
+    "/ml/modelo-acceso",
+    "/ml/simulador/config",
+    "/ml/evolucion-determinantes",
+    "/ml/clustering-provincias"
   ]
 }

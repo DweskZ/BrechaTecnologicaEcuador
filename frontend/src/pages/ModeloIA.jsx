@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
 import { Card, KpiCard, Loading, ErrorMsg, PageHeader, SectionTitle, ChartNote, FuenteNote, SegmentedControl, ChartDataTable } from "../components/ui";
@@ -10,10 +10,11 @@ import {
   LineChart, Line, Legend, ReferenceLine,
 } from "recharts";
 import { Link } from "react-router-dom";
-import EcuadorMap from "../components/EcuadorMap";
 import HogarSimulador from "../components/HogarSimulador";
 import { useTranslation } from "../i18n/useTranslation";
 import { useInView } from "../hooks/useInView";
+
+const EcuadorMap = lazy(() => import("../components/EcuadorMap"));
 
 export default function ModeloIA() {
   const { t } = useTranslation();
@@ -337,13 +338,15 @@ function ClusteringProvincias({ data }) {
             coeficiente de silueta {data.coeficiente_silueta}). Rasgos: acceso total, acceso rural,
             brecha urbano-rural y variación {data.anio_base_variacion}-{data.anio}.
           </ChartNote>
-          <EcuadorMap
-            valueByCode={valueByCode}
-            colorFor={(d) => clusterPalette[d.cluster % clusterPalette.length]}
-            labelFor={(nombre, d) => d
-              ? `${nombre} — ${text(d.perfil)} · ${text("acceso")} ${d.acceso_total}% · ${text("rural")} ${d.acceso_rural}% · ${text("brecha U-R")} ${d.brecha_urbano_rural} pp`
-              : `${nombre} — ${text("sin datos")}`}
-          />
+          <Suspense fallback={<Loading height={380} />}>
+            <EcuadorMap
+              valueByCode={valueByCode}
+              colorFor={(d) => clusterPalette[d.cluster % clusterPalette.length]}
+              labelFor={(nombre, d) => d
+                ? `${nombre} — ${text(d.perfil)} · ${text("acceso")} ${d.acceso_total}% · ${text("rural")} ${d.acceso_rural}% · ${text("brecha U-R")} ${d.brecha_urbano_rural} pp`
+                : `${nombre} — ${text("sin datos")}`}
+            />
+          </Suspense>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 12 }}>
             {data.clusters.map((c) => (
               <span key={c.cluster} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12.5, color: colors.text }}>

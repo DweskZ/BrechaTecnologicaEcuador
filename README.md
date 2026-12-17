@@ -93,9 +93,9 @@ El plan gratuito se suspende tras 15 minutos de inactividad.
 
 ## Frontend (Dashboard)
 
-El build de producción incluye una copia estática de los datos que usan la
-portada y Detalles. Si esos archivos no están disponibles, la aplicación
-consulta la API. Cuando cambien los CSV procesados o las respuestas de esas
+El build de producción incluye datos estáticos para la portada, Detalles,
+Proyecciones y Modelo IA. La aplicación consulta la API si faltan esos archivos
+o al simular un perfil de hogar personalizado. Cuando cambien los CSV procesados o las respuestas de esas
 secciones, ejecuta `python backend/export_dashboard.py` desde la raíz, con
 las dependencias de `requirements.txt` instaladas, e incluye los JSON
 regenerados en el despliegue del frontend. El servidor de desarrollo usa la API.
