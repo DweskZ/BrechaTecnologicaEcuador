@@ -1,11 +1,30 @@
 import { createRequestCache } from "./requestCache";
+import dashboardPaths from "./dashboardPaths.json";
+import portadaUrl from "../assets/dashboard-portada.json?url";
+import detallesUrl from "../assets/dashboard-detalles.json?url";
 
 const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000/api";
-const cachedGet = createRequestCache();
+const cachedGet = createRequestCache({ ttlMs: 5 * 60_000 });
+const dashboardFiles = { portada: portadaUrl, detalles: detallesUrl };
+
+async function dashboardSnapshot(path) {
+  if (!import.meta.env.PROD) return undefined;
+  const section = Object.keys(dashboardPaths).find((key) => dashboardPaths[key].includes(path));
+  if (!section) return undefined;
+  const url = dashboardFiles[section];
+  const snapshot = await cachedGet(url, async () => {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Dashboard snapshot error: ${response.status}`);
+    return response.json();
+  });
+  return snapshot[path];
+}
 
 async function fetchJson(path) {
   const url = `${API_BASE}${path}`;
   return cachedGet(url, async () => {
+    const snapshot = await dashboardSnapshot(path).catch(() => undefined);
+    if (snapshot !== undefined) return snapshot;
     const res = await fetch(url);
     if (!res.ok) throw new Error(`API error: ${res.status}`);
     return res.json();

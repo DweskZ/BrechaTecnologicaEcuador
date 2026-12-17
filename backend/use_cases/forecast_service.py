@@ -26,10 +26,6 @@ from functools import lru_cache
 import numpy as np
 import pandas as pd
 from scipy import stats
-from statsmodels.tsa.arima.model import ARIMA
-from statsmodels.tsa.holtwinters import Holt
-from statsmodels.api import OLS, add_constant
-from statsmodels.stats.outliers_influence import variance_inflation_factor
 
 from use_cases.data_port import DataPort
 
@@ -68,8 +64,9 @@ class ForecastService:
         "pobreza_extrema_nacional": ("Pobreza Extrema", "Nacional"),
     }
 
-    def __init__(self, repo: DataPort):
+    def __init__(self, repo: DataPort, proyecciones: dict | None = None):
         self._repo = repo
+        self._proyecciones = proyecciones or {}
 
     # ── Catálogo ────────────────────────────────────────────────────
 
@@ -123,14 +120,34 @@ class ForecastService:
 
     # ── Proyección principal ───────────────────────────────────────
 
-    @lru_cache(maxsize=64)
+    HORIZONTE_MAXIMO = 15
+
     def proyectar(self, serie_id: str, horizonte: int = 5) -> dict:
         """
         Proyecta una serie hacia el futuro con tres métodos (regresión
         lineal, Holt y ARIMA), valida los tres con backtesting y construye
         escenarios optimista/tendencial/pesimista.
         """
-        horizonte = max(1, min(int(horizonte), 15))
+        horizonte = max(1, min(int(horizonte), self.HORIZONTE_MAXIMO))
+        resultado = self._proyecciones.get(serie_id)
+        if resultado is None:
+            resultado = self._proyectar_serie(serie_id)
+        if "error" in resultado or horizonte == self.HORIZONTE_MAXIMO:
+            return resultado
+
+        ajustado = {**resultado, "horizonte": horizonte}
+        for metodo in ("regresion_lineal", "holt", "arima", "media_movil"):
+            modelo = resultado[metodo]
+            if "proyeccion" in modelo:
+                ajustado[metodo] = {**modelo, "proyeccion": modelo["proyeccion"][:horizonte]}
+        ajustado["escenarios"] = {
+            nombre: valores[:horizonte] for nombre, valores in resultado["escenarios"].items()
+        }
+        return ajustado
+
+    @lru_cache(maxsize=32)
+    def _proyectar_serie(self, serie_id: str) -> dict:
+        horizonte = self.HORIZONTE_MAXIMO
         info = self._resolver_serie(serie_id)
         if info is None:
             return {"error": f"Serie no encontrada: '{serie_id}'", "disponibles": [i["id"] for i in self.catalogo()]}
@@ -218,6 +235,8 @@ class ForecastService:
 
     @staticmethod
     def _proyeccion_holt(valores: np.ndarray, anios: np.ndarray, horizonte: int) -> dict:
+        from statsmodels.tsa.holtwinters import Holt
+
         try:
             modelo = Holt(valores, initialization_method="estimated").fit(optimized=True)
             pred = modelo.forecast(horizonte)
@@ -243,6 +262,8 @@ class ForecastService:
     @classmethod
     def _ajustar_arima(cls, valores: np.ndarray):
         """Ajusta ARIMA probando los órdenes candidatos; devuelve el de menor AIC o None."""
+        from statsmodels.tsa.arima.model import ARIMA
+
         mejor = None
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
@@ -331,6 +352,8 @@ class ForecastService:
                     slope, intercept, *_ = stats.linregress(anios[:corte], train)
                     pred = intercept + slope * anios[corte:corte + n_test]
                 elif metodo == "holt":
+                    from statsmodels.tsa.holtwinters import Holt
+
                     pred = Holt(train, initialization_method="estimated").fit(optimized=True).forecast(n_test)
                 elif metodo == "arima":
                     ajuste = cls._ajustar_arima(train)
@@ -563,6 +586,9 @@ class ForecastService:
         internacional y gasto público en educación. Cuantifica el
         impacto de cada factor sobre el acceso tecnológico.
         """
+        from statsmodels.api import OLS, add_constant
+        from statsmodels.stats.outliers_influence import variance_inflation_factor
+
         col_y = "IT.NET.USER.ZS"
         cols_x = ["NY.GDP.PCAP.CD", "SI.POV.DDAY", "SE.XPD.TOTL.GD.ZS"]
         etiquetas = {

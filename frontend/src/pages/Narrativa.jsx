@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, AlertTriangle, ExternalLink } from "lucide-react";
 import { useApi } from "../services/useApi";
@@ -7,10 +7,12 @@ import { KEYS, seriesByArea, groupsRanking, longPeriod, regionRanking, norm } fr
 import { fmt, fmtPct, round1 } from "../services/format";
 import { ARTICLE_URL } from "../services/kpiDefs";
 import StoryStep from "../components/StoryStep";
-import ProvinceMap from "../components/ProvinceMap";
+import { useInView } from "../hooks/useInView";
 import { Skeleton, ErrorMsg } from "../components/ui";
 import { UrbanRuralGapChart, GroupsBarChart, RegionBarChart } from "../components/storyCharts";
 import { useTranslation } from "../i18n/useTranslation";
+
+const ProvinceMap = lazy(() => import("../components/ProvinceMap"));
 
 export default function Narrativa() {
   const { t, text } = useTranslation();
@@ -20,6 +22,7 @@ export default function Narrativa() {
   const prov = useApi(() => api.brechaProvincia(), []);
   const quintil = useApi(() => api.brechaQuintil(), []);
   const [pinned, setPinned] = useState(null);
+  const [mapRef, mapVisible] = useInView({ rootMargin: "300px" });
 
   const hogares = seriesByArea(tic.data, KEYS.hogaresInternet);
   const first = hogares.find((r) => r.Total != null);
@@ -74,9 +77,13 @@ export default function Narrativa() {
             <span className="fig-num" data-label={t("figure_label")} aria-hidden="true" />
             <h2 className="fig-title">{t("map_title", { year: prov.data?.anio ?? "" })}</h2>
             <p className="figure-note" style={{ margin: "2px 0 6px" }}>{prov.data ? t("map_subtitle", { nat: fmtPct(prov.data.nacional) }) : ""}</p>
-            {prov.loading ? <Skeleton height={380} /> : prov.error ? <ErrorMsg message={prov.error} /> : prov.data && (
-              <ProvinceMap data={prov.data} pinned={pinned} setPinned={setPinned} />
-            )}
+            <div ref={mapRef}>
+              {prov.error ? <ErrorMsg message={prov.error} /> : prov.loading || !mapVisible ? <Skeleton height={380} /> : prov.data && (
+                <Suspense fallback={<Skeleton height={380} />}>
+                  <ProvinceMap data={prov.data} pinned={pinned} setPinned={setPinned} />
+                </Suspense>
+              )}
+            </div>
             <p className="figure-note"><b>{t("note_label")}</b> {t("map_note")}</p>
             <code className="api-chip" style={{ display: "inline-block", margin: "2px 0 8px" }} title={t("fig_api_endpoint")}>GET /api/analisis/brecha-provincia</code>
             <Link to="/provincias" className="link-cta">{t("see_provinces")} <ArrowRight size={15} aria-hidden="true" /></Link>

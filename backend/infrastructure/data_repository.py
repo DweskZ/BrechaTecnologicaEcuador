@@ -7,8 +7,11 @@ Esta capa es la única que conoce los detalles de cómo se almacenan los datos
 sin saber de dónde provienen.
 """
 
-import pandas as pd
+from functools import cached_property
 from pathlib import Path
+from threading import Lock
+
+import pandas as pd
 
 
 class DataRepository:
@@ -22,6 +25,8 @@ class DataRepository:
     def __init__(self, data_dir: Path):
         self._data_dir = data_dir
         self._loaded = False
+        self._dataset_lock = Lock()
+        self._datasets = {}
 
         self.banco_mundial = pd.DataFrame()
         self.banco_mundial_pivot = pd.DataFrame()
@@ -33,9 +38,6 @@ class DataRepository:
         self.empleo = pd.DataFrame()
         self.pobreza = pd.DataFrame()
         self.micro_inventario = pd.DataFrame()
-        self.micro_tic = pd.DataFrame()
-        self.micro_empleo = pd.DataFrame()
-        self.ml_hogares = pd.DataFrame()
         self.concentracion_peso = pd.DataFrame()
         self.fmi_weo = pd.DataFrame()
 
@@ -55,11 +57,6 @@ class DataRepository:
         self.empleo = pd.read_csv(self._data_dir / "inec_empleo_tasas.csv")
         self.pobreza = pd.read_csv(self._data_dir / "inec_pobreza.csv")
         self.micro_inventario = pd.read_csv(self._data_dir / "inventario_microdatos.csv")
-        self.micro_tic = pd.read_csv(self._data_dir / "inec_tic_micro_agregados.csv")
-        self.micro_empleo = pd.read_csv(self._data_dir / "inec_empleo_micro_agregados.csv")
-        self.ml_hogares = pd.read_csv(
-            self._data_dir / "ml_hogares_tic.csv", dtype={"provincia_codigo": str}
-        )
         self.fmi_weo = pd.read_csv(self._data_dir / "fmi_weo_ecuador.csv")
         conc = self._data_dir / "concentracion_peso_provincial.csv"
         if conc.exists():
@@ -68,12 +65,23 @@ class DataRepository:
         self._normalizar_indicadores_tic()
 
         self._loaded = True
-        total = sum(len(df) for df in [
-            self.banco_mundial, self.tic_series, self.tic_porcentajes,
-            self.tic_provincias, self.empleo, self.pobreza, self.micro_inventario,
-            self.micro_tic, self.micro_empleo
-        ])
-        print(f"[DataRepository] {total:,} registros cargados desde {self._data_dir}")
+    def _load_dataset(self, filename: str, **kwargs) -> pd.DataFrame:
+        with self._dataset_lock:
+            if filename not in self._datasets:
+                self._datasets[filename] = pd.read_csv(self._data_dir / filename, **kwargs)
+            return self._datasets[filename]
+
+    @property
+    def micro_tic(self) -> pd.DataFrame:
+        return self._load_dataset("inec_tic_micro_agregados.csv")
+
+    @property
+    def micro_empleo(self) -> pd.DataFrame:
+        return self._load_dataset("inec_empleo_micro_agregados.csv")
+
+    @property
+    def ml_hogares(self) -> pd.DataFrame:
+        return self._load_dataset("ml_hogares_tic.csv", dtype={"provincia_codigo": str})
 
     def _normalizar_indicadores_tic(self):
         """Corrige typos conocidos para estandarizar etiquetas en la API."""
@@ -88,7 +96,7 @@ class DataRepository:
                 .str.strip()
             )
 
-    @property
+    @cached_property
     def summary(self) -> dict:
         def _range(df, col="anio"):
             if len(df) == 0:

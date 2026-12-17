@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, CornerDownLeft } from "lucide-react";
-import geo from "../assets/ecuador_provincias.json";
+import provinces from "../assets/provincia-indice.json";
 import { KPI_DEFS } from "../services/kpiDefs";
 import { useTranslation } from "../i18n/useTranslation";
 
@@ -42,7 +42,7 @@ export default function CommandPalette({ onClose }) {
     ...ACTIONS.map(([to, key]) => ({ id: `a${to}`, group: t("palette_actions"), label: t(key), to })),
     ...KPI_DEFS.map((d) => ({ id: `k${d.id}`, group: t("palette_indicators"), label: t(`kpi_${d.slug}_title`), to: `/detalles#${d.id}` })),
     ...FIGURES.map(([id, label]) => ({ id: `f${id}`, group: t("palette_figures"), label: text(label), to: `/detalles#${id}` })),
-    ...geo.features.map((f) => ({ id: `v${f.properties.provincia_codigo}`, group: t("palette_provinces"), label: text(f.properties.provincia), to: `/provincias#${f.properties.provincia_codigo}` })),
+    ...provinces.map(({ provincia_codigo, provincia }) => ({ id: `v${provincia_codigo}`, group: t("palette_provinces"), label: text(provincia), to: `/provincias#${provincia_codigo}` })),
   ], [t, text]);
   const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const results = useMemo(() => {

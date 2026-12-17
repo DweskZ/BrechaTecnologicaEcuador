@@ -76,7 +76,29 @@ fixtures definidas en `backend/conftest.py`) y cubren los servicios de
 análisis (`AnalysisService`), de predicción (`ForecastService`) y los
 endpoints de la API.
 
+### Render Free
+
+El archivo `render.yaml` define un servicio Python gratuito. En un servicio
+existente, usa el directorio raíz del repositorio y copia los comandos de
+build y arranque, la ruta de salud y las variables de ese archivo. Configura
+`ALLOWED_ORIGINS` con el origen HTTPS del frontend.
+
+El build vuelve a generar las proyecciones, las métricas de modelos, los
+parámetros del simulador y el resumen de datasets a partir de los CSV de esa
+revisión. En Render, el simulador usa esos parámetros para calcular cada perfil.
+La ruta `/api/health` comprueba el servicio sin cargar los microdatos.
+
+El plan gratuito se suspende tras 15 minutos de inactividad.
+[Documentación de Render Free](https://render.com/docs/free)
+
 ## Frontend (Dashboard)
+
+El build de producción incluye una copia estática de los datos que usan la
+portada y Detalles. Si esos archivos no están disponibles, la aplicación
+consulta la API. Cuando cambien los CSV procesados o las respuestas de esas
+secciones, ejecuta `python backend/export_dashboard.py` desde la raíz, con
+las dependencias de `requirements.txt` instaladas, e incluye los JSON
+regenerados en el despliegue del frontend. El servidor de desarrollo usa la API.
 
 1. Instalar dependencias:
 

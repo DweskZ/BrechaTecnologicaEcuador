@@ -52,6 +52,7 @@ export default function Microdatos() {
   const microdata = useApi(
     () => source === "tic" ? api.microdatosTic(query) : api.microdatosEmpleo(query),
     [source, selectedYear, dimension, selectedVariable],
+    Boolean(selectedYear && selectedVariable),
   );
 
   const inventario = useApi(() => api.microdatosInventario({ limit: 80 }));

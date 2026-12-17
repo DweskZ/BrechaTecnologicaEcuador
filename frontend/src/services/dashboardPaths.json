@@ -1,0 +1,15 @@
+{
+  "portada": [
+    "/kpis",
+    "/tic/series",
+    "/tic/porcentajes",
+    "/banco-mundial/comparacion-regional",
+    "/analisis/brecha-provincia",
+    "/analisis/brecha-quintil"
+  ],
+  "detalles": [
+    "/pobreza",
+    "/empleo?indicador=Desempleo&anio_min=2014",
+    "/comparativo/fuentes"
+  ]
+}

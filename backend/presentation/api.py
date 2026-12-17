@@ -9,18 +9,20 @@ Define los endpoints HTTP del sistema. Esta capa solo se encarga de:
 No contiene lógica de negocio ni acceso directo a datos.
 """
 
-from fastapi import APIRouter, Query, HTTPException
+from fastapi import APIRouter, Query, HTTPException, Request
+from starlette.concurrency import run_in_threadpool
+from fastapi.routing import APIRoute
 from pydantic import BaseModel, Field
-from typing import Literal, Optional
+from typing import Callable, Literal, Optional, TYPE_CHECKING
 import pandas as pd
 
 from use_cases.analysis_service import AnalysisService
 from use_cases.forecast_service import ForecastService
-from use_cases.ml_service import MLService
 from use_cases.data_port import DataPort
+from use_cases.household_inference import simular_hogar
 
-router = APIRouter(prefix="/api")
-
+if TYPE_CHECKING:
+    from use_cases.ml_service import MLService
 
 class HogarSimulado(BaseModel):
     """Perfil de hogar para el simulador. Los numéricos se recortan al rango observado."""
@@ -69,7 +71,7 @@ def filter_microdata(
     edad_grupo: Optional[str] = None,
     limit: int = 500,
 ):
-    data = df.copy()
+    data = df
     if fuente_tipo and "tipo_microdato" in data.columns:
         data = data[data["tipo_microdato"] == fuente_tipo]
     if anio is not None and "anio" in data.columns:
@@ -101,13 +103,45 @@ def filter_microdata(
     return data.head(limit)
 
 
-def create_router(service: AnalysisService, forecast: ForecastService, ml: MLService, repo: DataPort) -> APIRouter:
+class AnalyticsRoute(APIRoute):
+    def get_route_handler(self):
+        handle = super().get_route_handler()
+
+        async def cached(request: Request):
+            response = await handle(request)
+            if (
+                request.method == "GET"
+                and response.status_code == 200
+                and self.path not in {"/api/health", "/api/status"}
+            ):
+                response.headers["Cache-Control"] = "private, max-age=300"
+            return response
+
+        return cached
+
+
+def create_router(
+    service: AnalysisService,
+    forecast: ForecastService,
+    get_ml: Callable[[], "MLService"],
+    repo: DataPort,
+    precomputed: dict,
+) -> APIRouter:
+    router = APIRouter(prefix="/api", route_class=AnalyticsRoute)
+
+    async def calcular_modelo(request: Request, calcular: Callable):
+        async with request.app.state.model_slots:
+            return await run_in_threadpool(calcular)
+
+    @router.get("/health")
+    async def health():
+        return {"status": "ok"}
 
     # ── Estado ──────────────────────────────────────────────────
 
     @router.get("/status")
     def status():
-        return {"status": "ok", "datasets": repo.summary}
+        return {"status": "ok", "datasets": precomputed.get("resumen_datasets") or repo.summary}
 
     @router.get("/kpis")
     def get_kpis():
@@ -121,7 +155,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         anio_min: Optional[int] = Query(None),
         anio_max: Optional[int] = Query(None),
     ):
-        df = repo.banco_mundial.copy()
+        df = repo.banco_mundial
         if indicador:
             df = df[df["indicador_codigo"] == indicador]
         if anio_min:
@@ -155,7 +189,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         indicador: Optional[str] = Query(None, max_length=100),
         area: Optional[str] = Query(None, description="Total, Urbana o Rural"),
     ):
-        df = repo.tic_series.copy()
+        df = repo.tic_series
         if indicador:
             df = df[df["indicador"].str.contains(indicador, case=False, na=False, regex=False)]
         if area:
@@ -171,7 +205,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         indicador: Optional[str] = Query(None, max_length=100),
         categoria_tipo: Optional[str] = Query(None, description="Nacional, Area, Sexo, Quintil, Educacion, Etnia"),
     ):
-        df = repo.tic_porcentajes.copy()
+        df = repo.tic_porcentajes
         if indicador:
             df = df[df["indicador"].str.contains(indicador, case=False, na=False, regex=False)]
         if categoria_tipo:
@@ -183,7 +217,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         periodo: Optional[str] = Query(None, description="Ej.: jul-25"),
     ):
         """Distribución porcentual de la razón (primera opción) de uso de internet."""
-        df = repo.tic_uso_internet.copy()
+        df = repo.tic_uso_internet
         if periodo:
             df = df[df["periodo"] == periodo]
         return df.to_dict(orient="records")
@@ -198,7 +232,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         anio_max: Optional[int] = Query(None),
         solo_diciembre: bool = Query(False),
     ):
-        df = repo.empleo.copy()
+        df = repo.empleo
         if indicador:
             df = df[df["indicador"].str.contains(indicador, case=False, na=False, regex=False)]
         if desagregacion:
@@ -222,7 +256,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         tipo: Optional[str] = Query(None, description="Pobreza o Pobreza Extrema"),
         area: Optional[str] = Query(None, description="Nacional, Urbana o Rural"),
     ):
-        df = repo.pobreza.copy()
+        df = repo.pobreza
         if tipo:
             df = df[df["tipo"] == tipo]
         if area:
@@ -259,7 +293,7 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         anio: Optional[int] = Query(None),
         limit: int = Query(200, ge=1, le=1000),
     ):
-        df = repo.micro_inventario.copy()
+        df = repo.micro_inventario
         if tipo:
             df = df[df["tipo"] == tipo]
         if anio is not None:
@@ -395,8 +429,8 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         return service.brecha_provincia(anio)
 
     @router.get("/analisis/regresion-multiple")
-    def get_regresion_multiple():
-        return forecast.regresion_multiple()
+    async def get_regresion_multiple(request: Request):
+        return precomputed.get("regresion") or await calcular_modelo(request, forecast.regresion_multiple)
 
     # ── Predicción ──────────────────────────────────────────────
 
@@ -405,24 +439,31 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         return forecast.catalogo()
 
     @router.get("/prediccion/cierre-brecha")
-    def get_prediccion_cierre_brecha(indicador: str = Query("internet", max_length=100)):
-        return forecast.cierre_brecha(indicador)
+    async def get_prediccion_cierre_brecha(request: Request, indicador: str = Query("internet", max_length=100)):
+        return precomputed.get("cierre", {}).get(indicador) or await calcular_modelo(request, lambda: forecast.cierre_brecha(indicador))
 
     @router.get("/prediccion/validacion-externa")
-    def get_prediccion_validacion_externa():
-        return forecast.validacion_externa()
+    async def get_prediccion_validacion_externa(request: Request):
+        return precomputed.get("validacion") or await calcular_modelo(request, forecast.validacion_externa)
 
     @router.get("/prediccion/{serie_id}")
-    def get_prediccion(serie_id: str, horizonte: int = Query(5, ge=1, le=15)):
-        return forecast.proyectar(serie_id, horizonte)
+    async def get_prediccion(request: Request, serie_id: str, horizonte: int = Query(5, ge=1, le=15)):
+        if serie_id in precomputed.get("proyecciones", {}):
+            return forecast.proyectar(serie_id, horizonte)
+        return await calcular_modelo(request, lambda: forecast.proyectar(serie_id, horizonte))
 
     # ── Aprendizaje automático (ML) ─────────────────────────────
 
     @router.get("/ml/modelo-acceso")
-    def get_ml_modelo_acceso(
+    async def get_ml_modelo_acceso(
+        request: Request,
         anio: Optional[int] = Query(None, description="Ola ENEMDU-TIC (por defecto, la más reciente)"),
     ):
-        resultado = ml.modelo_acceso(anio)
+        resultado = precomputed.get("modelos", {}).get(str(anio))
+        if resultado is None:
+            if "modelos" in precomputed:
+                raise HTTPException(status_code=400, detail=f"Año no disponible: {anio}")
+            resultado = await calcular_modelo(request, lambda: get_ml().modelo_acceso(anio))
         if "error" in resultado:
             raise HTTPException(status_code=400, detail=resultado["error"])
         return resultado
@@ -435,31 +476,49 @@ def create_router(service: AnalysisService, forecast: ForecastService, ml: MLSer
         return list(resumen.get("provincias_inestables", []))
 
     @router.get("/ml/simulador/config")
-    def get_ml_simulador_config(anio: Optional[int] = Query(None)):
+    async def get_ml_simulador_config(request: Request, anio: Optional[int] = Query(None)):
         try:
-            anio_ok = ml.anio_simulador(anio)
-            return ml.simulador_config(anio_ok, _inestables(anio_ok))
+            config = precomputed.get("simulador", {}).get(str(anio))
+            if config is not None:
+                return config
+            if "simulador" in precomputed:
+                raise ValueError(f"Año no disponible: {anio}")
+
+            def calcular():
+                ml = get_ml()
+                anio_ok = ml.anio_simulador(anio)
+                return ml.simulador_config(anio_ok, _inestables(anio_ok))
+
+            return await calcular_modelo(request, calcular)
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc))
 
     @router.post("/ml/simular")
-    def post_ml_simular(hogar: HogarSimulado):
+    async def post_ml_simular(request: Request, hogar: HogarSimulado):
         datos = hogar.model_dump()
         anio = datos.pop("anio")
         try:
-            return ml.simular(datos, anio)
+            modelos = precomputed.get("inferencia_simulador")
+            if modelos is None:
+                return await calcular_modelo(request, lambda: get_ml().simular(datos, anio))
+            anio = precomputed["ultimo_anio_simulador"] if anio is None else anio
+            modelo = modelos.get(str(anio))
+            if modelo is None:
+                raise ValueError(f"Año no disponible: {anio}")
+            return simular_hogar(datos, anio, modelo)
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc))
 
     @router.get("/ml/evolucion-determinantes")
-    def get_ml_evolucion_determinantes():
-        return ml.evolucion_determinantes()
+    async def get_ml_evolucion_determinantes(request: Request):
+        return precomputed.get("evolucion") or await calcular_modelo(request, lambda: get_ml().evolucion_determinantes())
 
     @router.get("/ml/clustering-provincias")
-    def get_ml_clustering_provincias(
+    async def get_ml_clustering_provincias(
+        request: Request,
         k: Optional[int] = Query(None, ge=2, le=6, description="Número de clústeres (por defecto, el de mayor silueta)"),
     ):
-        resultado = ml.clustering_provincias(k)
+        resultado = precomputed.get("clusters", {}).get(str(k)) or await calcular_modelo(request, lambda: get_ml().clustering_provincias(k))
         if "error" in resultado:
             raise HTTPException(status_code=400, detail=resultado["error"])
         return resultado

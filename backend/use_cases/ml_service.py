@@ -47,6 +47,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
 from use_cases.data_port import DataPort
+from use_cases.household_inference import simular_hogar
 
 RANDOM_STATE = 42
 TEST_SIZE = 0.25
@@ -308,7 +309,7 @@ class MLService:
             perfil[col] = str(self._moda_ponderada(df[col], w))
         return perfil
 
-    def _simulador(self, anio: int) -> dict:
+    def modelo_simulador(self, anio: int) -> dict:
         """Regresión logística del año, entrenada una sola vez (con caché)."""
         clave = ("simulador", anio)
         if clave in self._cache:
@@ -331,7 +332,9 @@ class MLService:
             "n_menores": [int(df["n_menores"].min()), int(df["n_menores"].max())],
         }
         resultado = {
-            "modelo": modelo, "scaler": scaler, "columnas": list(X.columns), "auc": auc,
+            "columnas": list(X.columns), "auc": auc,
+            "media": scaler.mean_.tolist(), "escala": scaler.scale_.tolist(),
+            "coeficientes": modelo.coef_[0].tolist(), "intercepto": float(modelo.intercept_[0]),
             "base_nacional": float((wt * df["tiene_internet"]).sum() / wt.sum()),
             "hogares": int(len(df)), "rangos": rangos, "tipico": self._perfil_de(df),
             "provincias": sorted(df["provincia"].unique()),
@@ -352,7 +355,7 @@ class MLService:
     def simulador_config(self, anio: int | None = None, provincias_inestables: list[str] | None = None) -> dict:
         """Valores por defecto, rangos, categorías y presets del simulador de hogar."""
         anio = self.anio_simulador(anio)
-        sim = self._simulador(anio)
+        sim = self.modelo_simulador(anio)
         df = self._dataset(anio)
         inestables = set(provincias_inestables or [])
 
@@ -402,43 +405,8 @@ class MLService:
         Los valores numéricos se recortan al rango observado.
         """
         anio = self.anio_simulador(anio)
-        sim = self._simulador(anio)
-        r = sim["rangos"]
-        if perfil["provincia"] not in sim["provincias"]:
-            raise ValueError(f"Provincia no válida: {perfil['provincia']}")
-
-        def acotar(valor, lo, hi):
-            return min(max(float(valor), lo), hi)
-
-        fila = {c: 0.0 for c in sim["columnas"]}
-        ingreso = acotar(perfil["ingreso_per_capita"], *r["ingreso_per_capita"])
-        fila["log_ingreso"] = float(np.log1p(ingreso))
-        fila["jefe_edad"] = acotar(perfil["jefe_edad"], *r["jefe_edad"])
-        fila["n_miembros"] = acotar(perfil["n_miembros"], *r["n_miembros"])
-        fila["n_menores"] = acotar(perfil["n_menores"], r["n_menores"][0], min(r["n_menores"][1], fila["n_miembros"]))
-        for col in ("jefe_ocupado", "jefe_afiliado_seguro", "alguien_estudia", "vivienda_propia"):
-            fila[col] = 1.0 if perfil[col] else 0.0
-        for col in ("area_label", "provincia", "jefe_sexo", "jefe_nivel_instruccion"):
-            dummy = f"{col}_{perfil[col]}"
-            if dummy in fila:
-                fila[dummy] = 1.0
-        x = sim["scaler"].transform(pd.DataFrame([fila], columns=sim["columnas"]))
-        p = float(sim["modelo"].predict_proba(x)[0, 1])
-        return {
-            "anio": anio,
-            "probabilidad": round(p, 4),
-            "base_nacional": round(sim["base_nacional"], 4),
-            "diferencia_pp": round((p - sim["base_nacional"]) * 100, 1),
-            "auc": round(sim["auc"], 4),
-            "hogares": sim["hogares"],
-            "perfil_usado": {
-                **perfil,
-                "ingreso_per_capita": ingreso,
-                "jefe_edad": int(fila["jefe_edad"]),
-                "n_miembros": int(fila["n_miembros"]),
-                "n_menores": int(fila["n_menores"]),
-            },
-        }
+        sim = self.modelo_simulador(anio)
+        return simular_hogar(perfil, anio, sim)
 
     # ── 2. Evolución de determinantes ────────────────────────────────
 
