@@ -1,4 +1,5 @@
 import { createRequestCache } from "./requestCache";
+import { simulateHousehold } from "./householdInference";
 import dashboardPaths from "./dashboardPaths.json";
 import portadaUrl from "../assets/dashboard-portada.json?url";
 import detallesUrl from "../assets/dashboard-detalles.json?url";
@@ -146,10 +147,11 @@ export const api = {
   mlSimular: async (perfil, signal) => {
     const results = await loadDashboard("modelo");
     signal?.throwIfAborted();
-    const predefined = results?.simulaciones_predefinidas?.find(({ perfil: candidate }) =>
-      Object.entries(candidate).every(([key, value]) => perfil[key] === value),
-    );
-    if (predefined) return predefined.resultado;
+    const year = perfil.anio ?? results?.["/ml/simulador/config"]?.anio;
+    const model = results?.inferencia_simulador?.[year];
+    if (model && model.provincias.includes(perfil.provincia)) {
+      return simulateHousehold(perfil, year, model);
+    }
     const res = await fetch(`${API_BASE}/ml/simular`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
