@@ -1,0 +1,116 @@
+.thesis-results {
+  margin-block: 28px 36px;
+  scroll-margin-top: 24px;
+}
+
+.thesis-results > h2 {
+  color: var(--ec-headline);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  line-height: 1.15;
+}
+
+.thesis-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.thesis-result {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--ec-border);
+  border-top: 3px solid var(--ec-chart-blue);
+  border-radius: 6px;
+  padding: clamp(12px, 2.2vw, 22px);
+}
+
+.thesis-result h3 {
+  color: var(--ec-headline);
+  margin-bottom: 10px;
+  font-size: 1.14rem;
+  line-height: 1.25;
+}
+
+.thesis-indicator {
+  display: grid;
+  gap: 4px;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.thesis-indicator select {
+  width: 100%;
+  font: inherit;
+  padding: 7px;
+  border: 1px solid var(--ec-border);
+  border-radius: 4px;
+  background: var(--ec-control);
+  color: var(--ec-text);
+}
+
+.thesis-bars, .thesis-pairs {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+  font-size: .87rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.thesis-bars li {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr) minmax(4.8em, auto);
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+}
+
+.thesis-track {
+  position: relative;
+  display: block;
+  height: 8px;
+  background: var(--ec-control);
+  border-radius: 6px;
+}
+
+.thesis-fill, .thesis-range {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ec-chart-blue);
+}
+
+.thesis-range {
+  position: absolute;
+  background: var(--ec-chart-slate);
+}
+
+.thesis-point {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--ec-chart-slate);
+}
+
+.thesis-point-end {
+  background: var(--ec-chart-blue);
+}
+
+.thesis-pairs li + li {
+  margin-top: 12px;
+}
+
+.thesis-pair-heading, .thesis-pair-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block: 4px;
+}
+
+.thesis-pair-labels {
+  color: var(--ec-muted);
+  font-size: .8rem;
+}

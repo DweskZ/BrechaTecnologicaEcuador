@@ -6,6 +6,7 @@ import { api } from "../services/api";
 import { KEYS, seriesByArea, groupsRanking, longPeriod, regionRanking, norm } from "../services/ticData";
 import { fmt, fmtPct, round1 } from "../services/format";
 import { ARTICLE_URL } from "../services/kpiDefs";
+import ThesisResults from "../components/ThesisResults";
 import StoryStep from "../components/StoryStep";
 import { useInView } from "../hooks/useInView";
 import { Skeleton, ErrorMsg } from "../components/ui";
@@ -61,6 +62,8 @@ export default function Narrativa() {
         ) : <Skeleton height={120} style={{ marginTop: 16 }} />}
       </header>
       <p className="byline">{t("byline")}</p>
+
+      <ThesisResults data={porc} />
 
       <div className="front-cols">
         <div className="prose">
