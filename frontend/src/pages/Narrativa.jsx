@@ -3,20 +3,20 @@ import { Link } from "react-router-dom";
 import { ArrowRight, AlertTriangle, ExternalLink } from "lucide-react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
-import { KEYS, seriesByArea, groupsRanking, longPeriod, regionRanking, norm } from "../services/ticData";
+import { KEYS, seriesByArea, groupsRanking, regionRanking, norm } from "../services/ticData";
 import { fmt, fmtPct, round1 } from "../services/format";
 import { ARTICLE_URL } from "../services/kpiDefs";
-import ThesisResults from "../components/ThesisResults";
+import ThesisResults, { ThesisQuintiles, ThesisTerritorialResources } from "../components/ThesisResults";
 import StoryStep from "../components/StoryStep";
 import { useInView } from "../hooks/useInView";
 import { Skeleton, ErrorMsg } from "../components/ui";
-import { UrbanRuralGapChart, GroupsBarChart, RegionBarChart } from "../components/storyCharts";
+import { UrbanRuralGapChart, RegionBarChart } from "../components/storyCharts";
 import { useTranslation } from "../i18n/useTranslation";
 
 const ProvinceMap = lazy(() => import("../components/ProvinceMap"));
 
 export default function Narrativa() {
-  const { t, text } = useTranslation();
+  const { t } = useTranslation();
   const tic = useApi(() => api.ticSeries(), []);
   const porc = useApi(() => api.ticPorcentajes(), []);
   const regional = useApi(() => api.comparacionRegional(), []);
@@ -63,8 +63,6 @@ export default function Narrativa() {
       </header>
       <p className="byline">{t("byline")}</p>
 
-      <ThesisResults data={porc} />
-
       <div className="front-cols">
         <div className="prose">
           {hasHero && <p className="body drop">{t("front_p1", { y0: first.anio, v0: fmt(first.Total, 0), years, v1: fmtPct(last.Total), mult: last.Total / first.Total > 2 ? t("mult_double") : t("mult_times", { x: fmt(last.Total / first.Total) }) })}</p>}
@@ -106,18 +104,40 @@ export default function Narrativa() {
       </StoryStep>
 
       <StoryStep
+        id="resultados-tesis"
         number={2}
         title={t("story2_title")}
-        lead={groupsLead(ranking.items, t, text)}
-        to="/detalles#brecha-quintil"
+        lead={groupsLead(ranking.items, t) || t("thesis_factors_lead")}
+        to="/brechas?vista=factores"
         endpoint="/tic/porcentajes"
-        source={t("story2_source", { period: longPeriod(ranking.periodo) || "jul-2025" })}
       >
-        {porc.loading ? <Skeleton height={380} /> : <GroupsBarChart items={ranking.items} />}
+        <ThesisResults data={porc} showTitle={false} />
       </StoryStep>
 
       <StoryStep
+        id="hallazgo-quintiles"
         number={3}
+        title={t("thesis_quintile_chart")}
+        lead={t("thesis_quintile_lead")}
+        to="/brechas?vista=quintil"
+        endpoint="/tic/porcentajes"
+      >
+        <ThesisQuintiles data={porc} showTitle={false} />
+      </StoryStep>
+
+      <StoryStep
+        id="resultados-brecha-territorial"
+        number={4}
+        title={t("thesis_territory_finding")}
+        lead={t("thesis_territory_lead")}
+        to="/brechas?vista=urbano-rural"
+        endpoint="/tic/porcentajes"
+      >
+        <ThesisTerritorialResources data={porc} showTitle={false} />
+      </StoryStep>
+
+      <StoryStep
+        number={5}
         title={t("story3_title")}
         lead={t("story3_lead")}
         to="/detalles#contexto-regional"

@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import ThesisResults, { ThesisQuintiles, ThesisTerritorialResources } from "../components/ThesisResults";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
 import { useTranslation } from "../i18n/useTranslation";
@@ -12,8 +14,8 @@ import {
 } from "recharts";
 
 export default function Brechas() {
-  const { text } = useTranslation();
-  const [tab, setTab] = useState("urbano-rural");
+  const { t, text } = useTranslation();
+  const [params, setParams] = useSearchParams();
   const brecha = useApi(() => api.brechaUrbanoRural());
   const quintil = useApi(() => api.brechaQuintil());
   const etnia = useApi(() => api.brechaEtnia());
@@ -23,12 +25,16 @@ export default function Brechas() {
 
   const tabs = [
     { id: "urbano-rural", label: "Urbano vs Rural" },
+    { id: "factores", label: t("thesis_factor_tab") },
     { id: "quintil", label: "Por quintil de ingreso" },
     { id: "etnia", label: "Por etnia" },
     { id: "sexo-educacion", label: "Sexo y educación" },
     { id: "resumen", label: "Resumen 2025" },
     { id: "uso", label: "Uso de internet" },
   ];
+  const view = params.get("vista");
+  const tab = tabs.some(({ id }) => id === view) ? view : "urbano-rural";
+  const porcentajes = useApi(() => api.ticPorcentajes(), [], ["factores", "urbano-rural", "quintil"].includes(tab));
 
   return (
     <div>
@@ -38,11 +44,26 @@ export default function Brechas() {
       />
 
       <div style={{ marginBottom: 20 }}>
-        <SegmentedControl items={tabs} value={tab} onChange={setTab} ariaLabel={text("Tipo de brecha")} />
+        <SegmentedControl items={tabs} value={tab} onChange={(id) => setParams((previous) => {
+          const next = new URLSearchParams(previous);
+          next.set("vista", id);
+          return next;
+        })} ariaLabel={text("Tipo de brecha")} />
       </div>
 
-      {tab === "urbano-rural" && <BrechaUrbanoRural data={brecha} />}
-      {tab === "quintil" && <BrechaQuintil data={quintil} />}
+      {tab === "factores" && <ThesisResults data={porcentajes} />}
+      {tab === "urbano-rural" && (
+        <>
+          <ThesisTerritorialResources data={porcentajes} />
+          <BrechaUrbanoRural data={brecha} />
+        </>
+      )}
+      {tab === "quintil" && (
+        <>
+          <ThesisQuintiles data={porcentajes} />
+          <BrechaQuintil data={quintil} />
+        </>
+      )}
       {tab === "etnia" && <BrechaEtnia data={etnia} />}
       {tab === "sexo-educacion" && <BrechaSexoEducacion data={desagregaciones} />}
       {tab === "resumen" && <ResumenTic data={resumen} />}

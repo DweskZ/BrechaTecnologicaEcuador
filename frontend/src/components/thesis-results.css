@@ -1,116 +1,77 @@
-.thesis-results {
-  margin-block: 28px 36px;
+#resultados-tesis {
   scroll-margin-top: 24px;
 }
 
-.thesis-results > h2 {
-  color: var(--ec-headline);
-  font-size: clamp(1.45rem, 2.6vw, 2rem);
-  line-height: 1.15;
+.thesis-main-figure,
+.thesis-companion-chart {
+  margin-inline: 0;
 }
 
-.thesis-results-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 18px;
-  margin-top: 14px;
+.thesis-companion-chart {
+  margin-top: 20px;
 }
 
-.thesis-result {
-  min-width: 0;
-  margin: 0;
-  border: 1px solid var(--ec-border);
-  border-top: 3px solid var(--ec-chart-blue);
-  border-radius: 6px;
-  padding: clamp(12px, 2.2vw, 22px);
+.thesis-selector {
+  align-items: center;
+  margin-block: 10px 18px;
 }
 
-.thesis-result h3 {
-  color: var(--ec-headline);
-  margin-bottom: 10px;
-  font-size: 1.14rem;
-  line-height: 1.25;
-}
-
-.thesis-indicator {
-  display: grid;
-  gap: 4px;
-  font-size: .85rem;
-  font-weight: 700;
-}
-
-.thesis-indicator select {
-  width: 100%;
-  font: inherit;
-  padding: 7px;
+.thesis-selector select {
+  padding: 5px 8px;
   border: 1px solid var(--ec-border);
   border-radius: 4px;
-  background: var(--ec-control);
   color: var(--ec-text);
+  background: var(--ec-control);
+  font: inherit;
 }
 
-.thesis-bars, .thesis-pairs {
-  list-style: none;
-  padding: 0;
-  margin: 14px 0;
-  font-size: .87rem;
+.thesis-dot-scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ec-faint);
+  font-size: .75rem;
   font-variant-numeric: tabular-nums;
 }
 
-.thesis-bars li {
-  display: grid;
-  grid-template-columns: 2em minmax(0, 1fr) minmax(4.8em, auto);
-  align-items: center;
-  gap: 8px;
-  min-height: 34px;
+.thesis-dot-plot {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: .875rem;
 }
 
-.thesis-track {
+.thesis-dot-plot li {
+  padding: 9px 0 5px;
+  border-top: 1px solid var(--ec-border);
+}
+
+.thesis-dot-track {
   position: relative;
-  display: block;
-  height: 8px;
-  background: var(--ec-control);
-  border-radius: 6px;
+  margin: 8px 4px 3px;
+  height: 4px;
+  background: var(--ec-grid);
 }
 
-.thesis-fill, .thesis-range {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--ec-chart-blue);
-}
-
-.thesis-range {
+.thesis-dot-range {
   position: absolute;
-  background: var(--ec-chart-slate);
+  inset-block: 0;
+  background: var(--ec-chart-comparator);
 }
 
-.thesis-point {
+.thesis-dot {
   position: absolute;
   top: 50%;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
+  width: 9px;
+  height: 9px;
   transform: translate(-50%, -50%);
+  border-radius: 50%;
   background: var(--ec-chart-slate);
 }
 
-.thesis-point-end {
-  background: var(--ec-chart-blue);
+.thesis-swatch {
+  background: var(--ec-chart-slate);
 }
 
-.thesis-pairs li + li {
-  margin-top: 12px;
-}
-
-.thesis-pair-heading, .thesis-pair-labels {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-block: 4px;
-}
-
-.thesis-pair-labels {
-  color: var(--ec-muted);
-  font-size: .8rem;
+.thesis-dot-alt {
+  background: var(--ec-cat-1);
 }
