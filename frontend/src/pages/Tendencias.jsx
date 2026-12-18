@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
 import { Card, Loading, ErrorMsg, PageHeader, ChartNote, FuenteNote } from "../components/ui";
@@ -17,6 +17,8 @@ export default function Tendencias() {
   const pobreza = useApi(() => api.pobreza({ tipo: "Pobreza" }));
   const corrPobrezaInternet = useApi(() => api.correlacion("SI.POV.DDAY", "IT.NET.USER.ZS"));
   const smartphone = useApi(() => api.ticSeries({ indicador: "inteligente" }));
+  const smartphoneByArea = useMemo(() => buildTicByArea(smartphone.data), [smartphone.data]);
+  const povertyByArea = useMemo(() => buildPobrezaByArea(pobreza.data), [pobreza.data]);
 
   // Si se llega con ancla (p. ej. desde la tarjeta KPI del Dashboard),
   // desplaza la vista hasta el gráfico correspondiente una vez cargado.
@@ -42,19 +44,19 @@ export default function Tendencias() {
                 la línea urbana y la rural muestra la brecha territorial en la tenencia del dispositivo.
               </ChartNote>
               <ResponsiveContainer width="100%" height={320}>
-                <LineChart data={buildTicByArea(smartphone.data)}>
+                <LineChart data={smartphoneByArea}>
                   <CartesianGrid {...gridProps} />
                   <XAxis dataKey="anio" {...axisProps} />
                   <YAxis {...axisProps} domain={[0, 100]} unit="%" />
                   <Tooltip formatter={(v) => `${v}%`} />
                   <Legend {...legendProps} />
                   <Line type="monotone" dataKey="Total" name={text("Total")} stroke={series.nacional} strokeWidth={2.5} dot={dotShapes[0]} legendType="circle"
-                    label={lastPointLabel(buildTicByArea(smartphone.data), "Total", series.nacional, "%")} />
+                    label={lastPointLabel(smartphoneByArea, "Total", series.nacional, "%")} />
                   <Line type="monotone" dataKey="Urbana" name={text("Urbana")} stroke={series.urbano} strokeWidth={2} dot={dotShapes[2]} legendType="triangle" />
                   <Line type="monotone" dataKey="Rural" name={text("Rural")} stroke={series.rural} strokeWidth={2} dot={dotShapes[1]} legendType="square" />
                 </LineChart>
               </ResponsiveContainer>
-              <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodFromYears(buildTicByArea(smartphone.data))} unidad="%" />
+              <FuenteNote fuente="INEC, ENEMDU-TIC" periodo={periodFromYears(smartphoneByArea)} unidad="%" />
             </div>
           )}
         </Card>
@@ -119,7 +121,7 @@ export default function Tendencias() {
               La pobreza rural se mantiene por encima de la urbana y nacional; la lectura se muestra como brecha estructural, no como explicacion causal unica.
             </ChartNote>
             <ResponsiveContainer width="100%" height={350}>
-              <LineChart data={buildPobrezaByArea(pobreza.data)}>
+              <LineChart data={povertyByArea}>
                 <CartesianGrid {...gridProps} />
                 <XAxis dataKey="anio" {...axisProps} />
                 <YAxis {...axisProps} domain={[0, 70]} unit="%" />
@@ -130,7 +132,7 @@ export default function Tendencias() {
                 <Line type="monotone" dataKey="Rural" name={text("Rural")} stroke={series.rural} strokeWidth={2} dot={dotShapes[1]} legendType="square" />
               </LineChart>
             </ResponsiveContainer>
-            <FuenteNote fuente="INEC, ENEMDU-Pobreza" periodo={periodFromYears(buildPobrezaByArea(pobreza.data))} unidad="%" />
+            <FuenteNote fuente="INEC, ENEMDU-Pobreza" periodo={periodFromYears(povertyByArea)} unidad="%" />
           </div>
         )}
       </Card>

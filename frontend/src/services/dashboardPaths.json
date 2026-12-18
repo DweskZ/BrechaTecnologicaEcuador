@@ -12,6 +12,13 @@
     "/empleo?indicador=Desempleo&anio_min=2014",
     "/comparativo/fuentes"
   ],
+  "tendencias": [
+    "/analisis/pobreza-vs-internet",
+    "/analisis/empleo-vs-internet",
+    "/pobreza?tipo=Pobreza",
+    "/analisis/correlacion?var_x=SI.POV.DDAY&var_y=IT.NET.USER.ZS",
+    "/tic/series?indicador=inteligente"
+  ],
   "proyecciones": [
     "/prediccion/catalogo",
     "/prediccion/cierre-brecha?indicador=internet",

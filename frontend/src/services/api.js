@@ -3,6 +3,7 @@ import { simulateHousehold } from "./householdInference";
 import dashboardPaths from "./dashboardPaths.json";
 import portadaUrl from "../assets/dashboard-portada.json?url";
 import detallesUrl from "../assets/dashboard-detalles.json?url";
+import tendenciasUrl from "../assets/dashboard-tendencias.json?url";
 import proyeccionesUrl from "../assets/dashboard-proyecciones.json?url";
 import modeloUrl from "../assets/dashboard-modelo.json?url";
 
@@ -11,6 +12,7 @@ const cachedGet = createRequestCache({ ttlMs: 5 * 60_000 });
 const dashboardFiles = {
   portada: portadaUrl,
   detalles: detallesUrl,
+  tendencias: tendenciasUrl,
   proyecciones: proyeccionesUrl,
   modelo: modeloUrl,
 };
