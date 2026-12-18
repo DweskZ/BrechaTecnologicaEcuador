@@ -1,0 +1,67 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage[letterpaper,margin=1in,footskip=35pt]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx,booktabs,longtable,array,amsmath}
+\usepackage{fancyhdr,needspace,titlesec}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks,pdfpagelabels,plainpages=false]{hyperref}
+\hypersetup{pdftitle={Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador},pdfauthor={Luis Emilio Figueroa Arteaga y Carlos Chile Silva}}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\contentsname}{Índice}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}[block]{\centering\normalfont\normalsize\bfseries}{}{0pt}{}
+\titleformat{\subsection}[block]{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}[block]{\normalfont\normalsize\bfseries\itshape}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{8pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+\newcommand{\EntradaBibliografica}{\par\hangindent=0.5in\hangafter=1\noindent}
+\newcommand{\NotaTesis}[1]{\par\noindent #1\par}
+\newcommand{\RotuloTesis}[1]{\par\Needspace{4\baselineskip}\noindent #1\par\nopagebreak}
+\newcommand{\TesisImagen}[3]{\par\Needspace{\dimexpr #3+2\baselineskip\relax}\begingroup\centering\includegraphics[width=#2,height=#3,keepaspectratio]{#1}\par\endgroup\nopagebreak}
+\newenvironment{TesisTabla}{\par\begingroup\singlespacing\fontsize{10.5}{12}\selectfont\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}}{\endgroup\par}
+\begin{document}
+\pagenumbering{roman}
+\renewcommand{\thepage}{\romannumeral\value{page}}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{.63in}
+\textbf{UNIVERSIDAD LAICA ELOY ALFARO DE MANABÍ}\\[12pt]
+\textbf{Facultad de Ciencias de la Vida y Tecnologías}\\[12pt]
+\textbf{Carrera de Ingeniería en Software}\\[12pt]
+\textbf{TRABAJO DE INTEGRACIÓN CURRICULAR}\\[12pt]
+\vspace{.32in}
+\textbf{Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador}\\[.49in]
+\textbf{Autores}\\
+Luis Emilio Figueroa Arteaga\\
+Carlos Chile Silva\\[.32in]
+\textbf{Tutor}\\
+Ing. Jorge Sergio Herrera Tapia\\[.43in]
+2026
+\end{center}
+\clearpage
+\tableofcontents
+\clearpage
+\doublespacing
+\input{resumen}
+\clearpage
+\input{glosario}
+\clearpage
+\pagenumbering{arabic}
+\input{capitulo-1}\clearpage
+\input{capitulo-2}\clearpage
+\input{capitulo-3}\clearpage
+\input{capitulo-4}\clearpage
+\input{capitulo-5}\clearpage
+\input{bibliografia}\clearpage
+\end{document}

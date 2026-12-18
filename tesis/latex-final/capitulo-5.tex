@@ -1,0 +1,81 @@
+\section{Capítulo V — Marco de conclusiones y recomendaciones}
+
+El acceso tecnológico aumentó, aunque el promedio del país oculta diferencias considerables entre grupos y territorios. Las conclusiones reúnen la evidencia correspondiente a cada objetivo y precisan el alcance práctico del sistema.
+
+\subsection{5.1 Conclusiones}
+
+\textbf{Evolución histórica.} El acceso a internet aumentó en hogares y personas. La brecha urbano-rural llegó a su mínimo observado después de una trayectoria irregular, con evidencia limitada de convergencia sostenida.
+
+\textbf{Diagnóstico actual.} El ingreso, la instrucción, la autoidentificación étnica y el área de residencia se relacionan con diferencias de acceso. La descomposición muestra una proporción importante de la brecha territorial que las características observadas no explican. Las estimaciones provinciales requieren considerar su estabilidad.
+
+\textbf{Relación socioeconómica.} El análisis agregado identifica asociaciones en niveles que se debilitan al considerar la tendencia temporal. La evidencia de hogares caracteriza de forma más estable la relación del acceso con el ingreso y la instrucción.
+
+\textbf{Proyección.} Si las tendencias se mantienen, el acceso de hogares y personas continuaría creciendo. La evidencia sobre la trayectoria territorial es insuficiente para estimar una fecha confiable de cierre.
+
+\textbf{Conclusión general y contribución. El acceso a recursos tecnológicos aumentó en el Ecuador y siguió mostrando diferencias por ingreso, instrucción y territorio. La contribución del trabajo es un sistema reproducible que integra fuentes oficiales, hace visibles las diferencias de los cinco quintiles y documenta la incertidumbre de las estimaciones y proyecciones. Como aporte de Ingeniería en Software, la API y el tablero} \textbf{conectan los indicadores con sus datos y métodos de cálculo. Este recorrido permite verificar los hallazgos, actualizarlos cuando se publiquen nuevas olas y orientar diagnósticos focalizados sobre conectividad.}
+
+\subsection{5.2 Limitaciones del estudio}
+
+El vacío de observación durante la pandemia afecta la comparabilidad temporal. Las submuestras provinciales pequeñas y la concentración de peso añaden incertidumbre. El cambio del marco muestral de la ENEMDU del Censo 2010 al de 2022 puede afectar la comparabilidad en olas futuras (Sánchez Pazmiño, 2026). El contraste censal debe leerse considerando las diferencias de definición y de fechas de levantamiento.
+
+\par\Needspace{8\baselineskip}
+\textit{Limitaciones cuantitativas de las fuentes y modelos}
+
+\begin{TesisTabla}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.358491\linewidth-0.716981\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.641509\linewidth-1.283019\tabcolsep\relax}@{}}
+\toprule
+\textbf{\textbf{Componente}} & \textbf{\textbf{Limitación observada}} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{\textbf{Componente}} & \textbf{\textbf{Limitación observada}} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Serie TIC & 11 observaciones anuales. Sin observación en 2021. \\
+Estimaciones provinciales & 4 de 96 estimaciones superan el 40 \% de peso en un sector. Napo 2025: 131 hogares. Morona Santiago: 94 hogares. \\
+Regresión agregada & 17 años. Multicolinealidad y alta influencia del año 2000. Valores p sin corrección por diseño muestral ni autocorrelación. \\
+Clasificador de hogares & AUC cercano a 0,80 y especificidad de 0,44. Regresión penalizada sin errores estándar. \\
+Tipología y descomposición & Tipología de 24 provincias con silueta de 0,35. Remuestreo de Fairlie por conglomerados sin estratos. \\
+\end{longtable}
+\end{TesisTabla}
+
+En el componente prospectivo, la validación retrospectiva se apoya en una ventana de solo dos años, de modo que las diferencias de MAPE entre métodos próximos (Tabla 10) no deben leerse como una jerarquía definitiva; el orden ARIMA se selecciona por AIC entre candidatos con distinta diferenciación, cuyos AIC no son comparables, y Holt y ARIMA tratan 2020 y 2022 como años consecutivos; y los escenarios optimista y pesimista derivan del intervalo de predicción lineal, por lo que no constituyen una distribución probabilística calibrada alrededor del método recomendado. Los métodos empleados extrapolan la tendencia histórica y no incorporan choques externos ni cambios de política.
+
+Las asociaciones deben interpretarse a la luz del diseño observacional. El acceso declarado aproxima la disponibilidad y no mide todas las habilidades y beneficios digitales (Hargittai, 2002; van Dijk, 2020; Núñez-Bernal et al., 2022). El tablero es un producto de investigación con alcance funcional; la adopción institucional aún requiere evaluación.
+
+\subsection{5.3 Recomendaciones}
+
+\textbf{A la política pública (MINTEL y entidades de conectividad). Focalizar la inversión en los grupos y territorios más excluidos: zonas rurales, hogares del quintil de ingresos más bajo, población indígena y, de forma prioritaria, las provincias amazónicas y de la sierra central con mayor rezago (Napo y Morona Santiago, con estimaciones estables; Pastaza requiere antes una estimación mejor medida). Dado que el nivel educativo es el principal eje de desigualdad, las políticas de conectividad deben acompañarse de programas de alfabetización y competencias digitales, abordando no solo el primer nivel de la brecha sino también el segundo. La tipología territorial obtenida mediante agrupamiento permite traducir esta recomendación en una estrategia de focalización diferenciada por perfil, sintetizada en la Tabla 16; la descomposición de Fairlie sugiere distinguir medidas sobre la demanda (ingreso, educación) de medidas sobre la oferta rural, una línea de análisis que requiere datos de cobertura de red para evaluarse, en el marco de la Política Pública de Transformación Digital 2025–2030 (MINTEL, 2025).}
+
+\par\Needspace{8\baselineskip}
+\RotuloTesis{\textbf{Tabla 16}}
+
+\textit{Estrategia de focalización de política sugerida según el perfil territorial identificado}
+
+\begin{TesisTabla}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.250000\linewidth-1.500000\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.250000\linewidth-1.500000\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.250000\linewidth-1.500000\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.250000\linewidth-1.500000\tabcolsep\relax}@{}}
+\toprule
+\textbf{\textbf{Perfil territorial}} & \textbf{\textbf{n}} & \textbf{\textbf{Diagnóstico dominante}} & \textbf{\textbf{Prioridad de intervención}} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{\textbf{Perfil territorial}} & \textbf{\textbf{n}} & \textbf{\textbf{Diagnóstico dominante}} & \textbf{\textbf{Prioridad de intervención}} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Conectividad alta & 10 & Acceso urbano y rural integrados (brecha U-R \ensuremath{\approx} 7 pp) & Universalizar acceso y reforzar habilidades, calidad y asequibilidad. \\
+Conectividad media / rezago rural & 13 & Área rural rezagada (brecha U-R \ensuremath{\approx} 24 pp) & Extender banda ancha y subsidiar hogares rurales de bajo ingreso; priorizar Napo y Morona Santiago. \\
+Perfil atípico (estimación inestable) & 1 & Estimación inestable; acceso bajo y brecha U-R de 56 pp no concluyentes & Mejorar la medición antes de intervenir; incluirla en la focalización amazónica. \\
+\end{longtable}
+\end{TesisTabla}
+
+\NotaTesis{\textit{Nota.} Elaboración propia a partir de los perfiles provinciales obtenidos mediante agrupamiento. U-R = urbano-rural; Pastaza integra el perfil atípico, que depende de una estimación inestable.}
+
+\textbf{A la academia.} Extender el modelado a nivel de hogar hacia diseños longitudinales de panel que permitan aproximarse a relaciones causales; incorporar las dimensiones de habilidades y de resultados del uso, no capturadas por los indicadores de acceso; y refinar la tipología territorial con más rasgos (calidad y asequibilidad del servicio) y unidades de menor escala, usando los tabulados cantonales del Censo 2022 (INEC, 2023), datos de oferta (Estacio Corozo, 2026) y estimación en áreas pequeñas (Fúquene-Patiño, 2025). Ningún estudio revisado mide el uso de IA según ingreso o educación de los hogares en los países andinos; los datos de acceso de esta tesis pueden servir de base para ese diseño.
+
+\textbf{Técnicas y del sistema.} Mantener actualizado el \textit{pipeline} de integración de datos a medida que el INEC y el Banco Mundial publiquen nuevas mediciones; ampliar la validación retrospectiva a ventanas de más de dos años y a una búsqueda más amplia de órdenes ARIMA cuando las series acumulen observaciones, reevaluando periódicamente el método recomendado; y reentrenar los modelos de aprendizaje automático con cada nueva ola de la ENEMDU-TIC, monitoreando su capacidad discriminativa como indicador indirecto de la desestratificación del acceso.
+
+\textbf{Al producto tecnológico.} Preparar una versión desplegable del tablero con documentación de uso, control de versiones de datos, actualización programada de fuentes y pruebas de calidad más amplias, y mantener actualizado el diagrama de arquitectura (Figura 1) como pieza viva de documentación del sistema. Esto permitiría que pase de artefacto académico reproducible a herramienta institucional de consulta y apoyo a decisiones.

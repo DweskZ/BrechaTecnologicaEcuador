@@ -1,0 +1,99 @@
+\section{Capítulo I — Marco del problema}
+
+\subsection{1.1 Introducción}
+
+En Ecuador hay más hogares conectados que hace una década, pero el promedio nacional no describe por igual a una familia urbana y a una rural. En 2025, el 71,3 \% de los hogares tenía acceso a internet (Instituto Nacional de Estadística y Censos [INEC], 2025b). Ese promedio nos llevó a examinar quiénes quedan fuera y cómo se relaciona esa diferencia con el ingreso, la educación y el territorio.
+
+Para responderlo, reunimos indicadores del INEC y del Banco Mundial que se publican en archivos y períodos distintos. El trabajo sigue cuatro preguntas: cómo cambió el acceso, qué brechas se observan hoy, qué asociaciones aparecen en los datos y qué ocurriría si las tendencias continuaran. El sistema de analítica desarrollado para el proyecto organiza ese recorrido: procesa las fuentes, ofrece resultados mediante una interfaz de programación de aplicaciones (API) y los presenta en un tablero. El tablero ayuda a revisar las cifras y los procedimientos; las conclusiones se apoyan en los datos y en sus límites, no en la apariencia de la interfaz.
+
+El trabajo comprende cinco capítulos. El marco del problema presenta el contexto, los objetivos y la justificación. El marco teórico desarrolla los antecedentes y conceptos. El marco metodológico explica cómo se analizaron los datos y el marco propositivo describe el sistema desarrollado. El cuarto capítulo presenta los resultados y el quinto reúne las conclusiones y recomendaciones.
+
+\subsection{1.2 Planteamiento y formulación del problema}
+
+\textbf{Nivel nacional (Ecuador). El acceso a internet es menor en los hogares rurales. La pobreza por ingresos aporta contexto para interpretar esa diferencia. El estudio examina} \textbf{cómo se distribuye el acceso entre grupos de ingreso y territorios y cómo se relaciona con sus condiciones socioeconómicas.}
+
+\par\Needspace{8\baselineskip}
+\textit{Acceso a internet y pobreza en Ecuador}
+
+\begin{TesisTabla}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.458189\linewidth-1.832757\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.165569\linewidth-0.662275\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.376242\linewidth-1.504968\tabcolsep\relax}@{}}
+\toprule
+\textbf{\textbf{Indicador}} & \textbf{\textbf{Estimación}} & \textbf{\textbf{Período y fuente}} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{\textbf{Indicador}} & \textbf{\textbf{Estimación}} & \textbf{\textbf{Período y fuente}} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Hogares urbanos con internet & 76,6 \% & Julio de 2025 (INEC, 2025b) \\
+Hogares rurales con internet & 58,7 \% & Julio de 2025 (INEC, 2025b) \\
+Brecha urbano-rural & 17,9 pp & Julio de 2025 (INEC, 2025b) \\
+Pobreza por ingresos & 21,4 \% & Diciembre de 2025 (INEC, 2025a) \\
+\end{longtable}
+\end{TesisTabla}
+
+\textbf{Nivel internacional. La expansión de internet abre oportunidades educativas, laborales y de participación. Cuando la conectividad y el equipamiento se distribuyen de forma desigual, esas oportunidades también dependen de las condiciones económicas y territoriales de la población.}
+
+\textbf{Nivel regional (América Latina y el Caribe). La CEPAL (2025b) documenta diferencias de acceso por ingreso y área geográfica superiores a 30 puntos porcentuales. También registra un rezago de habilidades digitales básicas en Ecuador, con 24 \% frente al 45 \% regional.}
+
+\textbf{El problema concreto de información. Los datos necesarios para estudiar esta relación se encuentran dispersos en múltiples fuentes institucionales (INEC y Banco Mundial), en formatos heterogéneos que no facilitan su integración ni la correlación entre las variables sociales y la disponibilidad tecnológica. El INEC publica indicadores TIC, de empleo y de pobreza en tabulados separados y con periodicidades distintas, mientras que el Banco Mundial ofrece series comparables internacionalmente pero con rezagos de uno a dos años; ningún producto oficial disponible une ambas fuentes en un dataset analítico único. Esto dificulta responder, con evidencia integrada, en qué medida los factores} \textbf{socioeconómicos se asocian con el acceso tecnológico en el país, y explica por qué los antecedentes nacionales suelen limitarse a un año, una fuente o un sector específico.}
+
+\textbf{Pregunta central.} ¿Cómo se relacionan los factores socioeconómicos con el acceso a recursos tecnológicos en el Ecuador durante el período de estudio?
+
+\textbf{Preguntas directrices.}
+
+\begin{enumerate}
+
+\item ¿Cómo ha evolucionado históricamente el acceso a recursos tecnológicos y la brecha digital urbano-rural en el Ecuador?
+
+\item ¿Cuál es el estado actual de la brecha digital según área, quintil de ingreso, sexo y etnia, y cómo se posiciona el Ecuador frente a la región?
+
+\item ¿Qué relación estadística existe entre los factores socioeconómicos (PIB per cápita, pobreza, gasto en educación, ingreso y educación del jefe del hogar) y el acceso a internet?
+
+\item ¿En qué medida las brechas por ingreso y por área se asocian con diferencias en las características observadas de los hogares y cuánto persiste al igualarlas?
+
+\item ¿Cómo evolucionarían los indicadores de acceso tecnológico y cuándo podría cerrarse la brecha urbano-rural si las tendencias actuales continúan?
+
+\end{enumerate}
+
+\subsection{1.3 Objetivos}
+
+\subsubsection{Objetivo general}
+
+Analizar la relación entre los factores socioeconómicos y el acceso a recursos tecnológicos en el Ecuador, mediante técnicas de analítica de datos aplicadas a fuentes oficiales del INEC y del Banco Mundial, con el fin de caracterizar la brecha digital en su evolución histórica, su situación actual y su proyección.
+
+\subsubsection{Objetivos específicos}
+
+\begin{enumerate}
+
+\item \textbf{Caracterizar} la evolución histórica del acceso a recursos tecnológicos en el Ecuador, identificando tendencias, ritmos de crecimiento y la trayectoria de la brecha digital urbano-rural.
+
+\item \textbf{Diagnosticar} el estado actual de la brecha digital y su asociación con los factores socioeconómicos, desagregando el acceso tecnológico por área, quintil de ingreso, sexo y etnia, y contrastando la posición del Ecuador frente a la región.
+
+\item \textbf{Determinar la relación estadística entre los factores socioeconómicos —aproximados por el PIB per cápita, la pobreza extrema, el gasto en educación, la urbanización y el desempleo en el plano agregado, y por el ingreso, la instrucción del jefe y el área a nivel de hogar— y el acceso a internet, mediante análisis de correlación, un modelo de regresión múltiple y un modelo de hogar.}
+
+\item \textbf{Proyectar} la evolución futura de los principales indicadores de acceso tecnológico y
+
+estimar el horizonte de cierre de la brecha urbano-rural bajo distintos escenarios.
+
+\end{enumerate}
+
+\subsection{1.4 Justificación}
+
+La investigación se justifica, en primer lugar, por la necesidad de comprender cómo se relacionan las condiciones socioeconómicas con el acceso a internet en el Ecuador. Los antecedentes nacionales revisados suelen limitarse a un corte temporal, una fuente o un sector. Por ello, integrar la evolución histórica, el diagnóstico actual, el análisis estadístico y las proyecciones permite examinar si los factores señalados por la literatura internacional también aparecen en el caso ecuatoriano. Este aporte es teórico: amplía la evidencia local sin atribuir causalidad a asociaciones observacionales.
+
+Asimismo, la integración de datos del INEC y del Banco Mundial responde a una necesidad práctica. Sus indicadores se publican por separado y con distintas periodicidades, lo que dificulta comparar dimensiones sociales y tecnológicas. El sistema reproducible, compuesto por una API y un tablero interactivo, facilita actualizar y explorar el diagnóstico cuando se disponga de nuevos datos. De este modo, investigadores, estudiantes y responsables públicos pueden consultar resultados y revisar los procedimientos que los sustentan.
+
+En el plano social, la desagregación por área, quintil de ingreso, sexo, etnia y provincia permite reconocer a los grupos y territorios con menor acceso. Esta evidencia puede orientar la priorización de acciones de conectividad e inclusión digital relacionadas con la Agenda de Transformación Digital del Ecuador 2022-2025; sin embargo, los resultados por sí solos no determinan la eficacia de una intervención concreta.
+
+Por último, el estudio tiene una justificación metodológica: documenta la integración de fuentes oficiales, el análisis de tendencias y asociaciones, el diagnóstico de multicolinealidad y la validación retrospectiva de los modelos de proyección. Esta trazabilidad permite reproducir el análisis y adaptar el procedimiento a otras dimensiones de desigualdad, dentro de los límites de cobertura y comparabilidad de las fuentes empleadas.
+
+\subsection{1.5 Alcance y delimitación}
+
+El análisis utiliza datos secundarios de acceso público. Se escogieron las series de tecnología, empleo y pobreza del INEC (ENEMDU y su módulo TIC) y los indicadores del Banco Mundial porque permiten contrastar la evolución nacional con las diferencias observadas entre hogares. La cobertura abarca 2000–2025 en las series del Banco Mundial, 2014–2025 en las TIC del INEC —sin observación en 2021 por el quiebre metodológico de la pandemia— y 2007–2025 en las de pobreza. El diagnóstico desagregado por quintil, sexo, etnia, instrucción y provincia se realiza sobre la ola más reciente (julio de 2025) y el componente de nivel micro sobre las cuatro olas del módulo TIC.
+
+El alcance conceptual se concentra en el \textbf{primer nivel} de la brecha digital —acceso material de hogares y uso de personas—, por ser el directamente medible con las fuentes disponibles; no se miden habilidades ni resultados del uso, ni la calidad o asequibilidad del servicio. El diseño es no experimental, por lo que los resultados describen asociaciones y no efectos causales. El producto tecnológico se delimita a un artefacto de investigación reproducible y no a una plataforma institucional en producción.
+
+La delimitación temporal y temática establece qué indicadores pueden compararse y orienta la selección de las técnicas desarrolladas en el marco teórico.

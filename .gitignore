@@ -20,3 +20,13 @@ backend/*.log
 
 # Office lock files
 ~$*
+
+# Herramienta local y borradores de tesis
+/Turnitout-Humanizer/
+/tesis/AUDITORIA-APA7.md
+/tesis/AUDITORIA-INTEGRAL.md
+/tesis/GUIA-INTEGRAL-DEFENSA-Y-DATOS-TERRITORIALES.docx
+/tesis/PRUEBA-HUMANIZAR-ES.md
+/tesis/_revision_breve/
+/tesis/compactar_version_estudiantes.py
+/tesis/crear_version_estudiantes.py
