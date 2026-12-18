@@ -31,6 +31,30 @@ def main():
 
         for section, paths in groups.items():
             snapshots = {path: get(path) for path in paths}
+            if section == "correlaciones":
+                indicators = (
+                    "IT.NET.USER.ZS", "IT.CEL.SETS.P2", "IT.NET.BBND.P2",
+                    "NY.GDP.PCAP.CD", "SI.POV.DDAY", "SE.ADT.LITR.ZS",
+                    "SE.XPD.TOTL.GD.ZS", "SL.UEM.TOTL.ZS", "SP.URB.TOTL.IN.ZS",
+                )
+                for left_index, left in enumerate(indicators):
+                    for right in indicators[left_index + 1:]:
+                        path = f"/analisis/correlacion?var_x={left}&var_y={right}"
+                        result = get(path)
+                        snapshots[f"{left}|{right}"] = result
+                        snapshots[f"{right}|{left}"] = {
+                            **result,
+                            "variable_x": right,
+                            "variable_y": left,
+                            "datos": [
+                                {
+                                    "anio": row["anio"],
+                                    right: row[left],
+                                    left: row[right],
+                                }
+                                for row in result["datos"]
+                            ],
+                        }
             if section == "proyecciones":
                 horizon = ForecastService.HORIZONTE_MAXIMO
                 for series in snapshots["/prediccion/catalogo"]:

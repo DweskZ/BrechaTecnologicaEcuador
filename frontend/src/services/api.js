@@ -4,6 +4,7 @@ import dashboardPaths from "./dashboardPaths.json";
 import portadaUrl from "../assets/dashboard-portada.json?url";
 import detallesUrl from "../assets/dashboard-detalles.json?url";
 import tendenciasUrl from "../assets/dashboard-tendencias.json?url";
+import correlacionesUrl from "../assets/dashboard-correlaciones.json?url";
 import proyeccionesUrl from "../assets/dashboard-proyecciones.json?url";
 import modeloUrl from "../assets/dashboard-modelo.json?url";
 
@@ -13,6 +14,7 @@ const dashboardFiles = {
   portada: portadaUrl,
   detalles: detallesUrl,
   tendencias: tendenciasUrl,
+  correlaciones: correlacionesUrl,
   proyecciones: proyeccionesUrl,
   modelo: modeloUrl,
 };
@@ -28,10 +30,19 @@ async function loadDashboard(section) {
 }
 
 async function dashboardSnapshot(path) {
-  const section = path.startsWith("/ml/modelo-acceso?")
+  const correlationMatch = path.match(/^\/analisis\/correlacion\?var_x=([^&]+)&var_y=([^&]+)$/);
+  const section = correlationMatch
+    ? "correlaciones"
+    : path.startsWith("/ml/modelo-acceso?")
     ? "modelo"
     : Object.keys(dashboardPaths).find((key) => dashboardPaths[key].includes(path));
-  return section ? (await loadDashboard(section))?.[path] : undefined;
+  if (!section) return undefined;
+  const snapshots = await loadDashboard(section);
+  if (correlationMatch) {
+    const key = [decodeURIComponent(correlationMatch[1]), decodeURIComponent(correlationMatch[2])].sort().join("|");
+    return snapshots?.[key];
+  }
+  return snapshots?.[path];
 }
 
 async function fetchPrediction(series, horizon) {

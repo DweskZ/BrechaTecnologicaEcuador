@@ -94,7 +94,7 @@ El plan gratuito se suspende tras 15 minutos de inactividad.
 ## Frontend (Dashboard)
 
 El build de producción incluye datos estáticos para la portada, Detalles,
-Tendencias, Proyecciones y Modelo IA. El simulador calcula los perfiles en el navegador a
+Tendencias, Correlaciones, Proyecciones y Modelo IA. El simulador calcula los perfiles en el navegador a
 partir de los parámetros del build y usa la API si no están disponibles.
 Cuando cambien los CSV procesados o las respuestas de esas
 secciones, ejecuta `python backend/export_dashboard.py` desde la raíz, con

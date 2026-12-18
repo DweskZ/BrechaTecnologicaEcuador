@@ -19,6 +19,7 @@
     "/analisis/correlacion?var_x=SI.POV.DDAY&var_y=IT.NET.USER.ZS",
     "/tic/series?indicador=inteligente"
   ],
+  "correlaciones": [],
   "proyecciones": [
     "/prediccion/catalogo",
     "/prediccion/cierre-brecha?indicador=internet",
