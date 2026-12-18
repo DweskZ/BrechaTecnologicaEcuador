@@ -138,6 +138,7 @@ test("official names and provinces switch with the language", () => {
   assert.equal(translate("en", "brand_subtitle"), "Digital Divide · Eloy Alfaro Lay University of Manabi");
   assert.equal(translateText("en", "Failed to fetch"), "Could not connect to the server");
   assert.equal(translateText("es", "Failed to fetch"), "No se pudo conectar con el servidor");
+  assert.equal(translateText("es", ["Failed to fetch"]), "Failed to fetch");
 });
 
 

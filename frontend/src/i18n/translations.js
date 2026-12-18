@@ -695,7 +695,7 @@ export function translateText(language, value) {
   const plain = flattenPlainText(value);
   if (!plain) return value;
   const network = networkErrors[plain];
-  if (network) return network[language] ?? plain;
+  if (network && typeof value === "string" && /^Failed to fetch(?:\s|$)/i.test(value) && value === plain) return network[language] ?? plain;
   if (language === "es") return typeof value === "string" ? value : plain;
   return expandOfficialNames(translateEnglish(plain));
 }
