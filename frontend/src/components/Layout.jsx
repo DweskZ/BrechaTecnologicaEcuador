@@ -1,3 +1,4 @@
+import ResearchGuide from "./ResearchGuide";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { Search, BarChart3, BrainCircuit, GitCompare, TrendingUp, Newspaper, LayoutGrid, Rocket, MapPin, Presentation, Sun, Moon, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { Suspense, useEffect, useRef, useState } from "react";
@@ -123,7 +124,7 @@ export default function Layout() {
           <Masthead section={section ? t(section.key) : t("not_found_title")} />
           <div className="page-body">
             <Suspense fallback={<div className="page-enter"><Loading height={420} /></div>}>
-              <div key={pathname} className="page-enter"><Outlet /></div>
+              <div key={pathname} className="page-enter"><ResearchGuide path={pathname} /><Outlet /></div>
             </Suspense>
           </div>
         </div>

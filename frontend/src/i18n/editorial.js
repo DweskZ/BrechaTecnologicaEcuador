@@ -73,6 +73,8 @@ export const editorialEs = {
   num_word_1: "Uno", num_word_2: "Dos", num_word_3: "Tres", num_word_4: "Cuatro", num_word_5: "Cinco",
   num_word_6: "Seis", num_word_7: "Siete", num_word_8: "Ocho", num_word_9: "Nueve",
 
+  home_thesis_title: "Analítica de datos sobre factores socioeconómicos y su impacto en el acceso a recursos tecnológicos en el Ecuador",
+  home_scope: "Alcance del estudio: el análisis se concentra principalmente en el acceso a internet de los hogares y se complementa con indicadores TIC de equipamiento tecnológico, telefonía móvil y uso de internet, según la disponibilidad de datos de cada fuente.",
   home_kicker: "Hallazgo central · {year}",
   home_h1_a: "{n} de cada diez hogares ya están conectados.",
   home_h1_b: "En el campo, apenas {n}.",
@@ -270,6 +272,8 @@ export const editorialEn = {
   num_word_1: "One", num_word_2: "Two", num_word_3: "Three", num_word_4: "Four", num_word_5: "Five",
   num_word_6: "Six", num_word_7: "Seven", num_word_8: "Eight", num_word_9: "Nine",
 
+  home_thesis_title: "Data analytics on socioeconomic factors and their impact on access to technological resources in Ecuador",
+  home_scope: "Study scope: the analysis focuses primarily on household internet access and is complemented by ICT indicators of technological equipment, mobile telephony and internet use, subject to data availability in each source.",
   home_kicker: "Central finding · {year}",
   home_h1_a: "{n} in every ten households are now connected.",
   home_h1_b: "In the countryside, only {n}.",

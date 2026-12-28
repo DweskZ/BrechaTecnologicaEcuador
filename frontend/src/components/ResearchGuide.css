@@ -1,0 +1,12 @@
+.research-guide {
+  margin: 0 0 1rem;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--ec-border);
+  color: var(--ec-text);
+  font-size: .89rem;
+  line-height: 1.5;
+}
+.research-guide summary { cursor: pointer; }
+.research-guide strong { margin-inline: .35rem .55rem; color: var(--ec-blue-strong); }
+.research-guide p { margin: .65rem 0 .25rem; max-width: 78ch; }
+.research-guide small { color: var(--ec-muted); font-size: .81rem; }

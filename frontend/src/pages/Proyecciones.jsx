@@ -48,6 +48,7 @@ export default function Proyecciones() {
   const [mostrarBase, setMostrarBase] = useState(false);
   const [serieId, setSerieId] = useState("hogares_internet");
   const [horizonte, setHorizonte] = useState(5);
+  const endpointPrediccion = `/prediccion/${encodeURIComponent(serieId)}?horizonte=${horizonte}`;
 
   const catalogo = useApi(() => api.prediccionCatalogo());
   const pred = useApi(() => api.prediccion(serieId, horizonte), [serieId, horizonte]);
@@ -96,11 +97,12 @@ export default function Proyecciones() {
             const unidad = extractUnit(pred.data.nombre);
             const recomendado = pred.data.validacion.metodo_recomendado;
             const fmtValor = (v) => formatConUnidad(formatNumber, language, v, unidad);
+            const tituloIndicador = text(pred.data.nombre);
             // La media móvil es una base ingenua: solo se dibuja si el usuario lo pide.
             const modelos = METODOS.filter((m) => (m.id !== METODO_CORDURA.id || mostrarBase)
               && chartData.some((row) => row[m.clave] != null));
             return (
-              <Card title={`Proyección:  (al )`} endpoint={`/prediccion/?horizonte=`}>
+              <Card title={`Proyección de ${tituloIndicador} hasta ${ultimoAnio + horizonte}`} endpoint={endpointPrediccion}>
                 <ChartNote>
                   Línea sólida: datos históricos · líneas punteadas: proyección de Holt (método central)
                   y de los dos algoritmos de contraste, OLS y ARIMA · banda sombreada: intervalo de
@@ -140,7 +142,7 @@ export default function Proyecciones() {
             );
           })()}
 
-          <Card title="Metodología y validación" endpoint={`/prediccion/?horizonte=`}>
+          <Card title="Metodología y validación" endpoint={endpointPrediccion}>
             <MetodologiaPanel data={pred.data} />
           </Card>
         </div>
@@ -159,7 +161,7 @@ export default function Proyecciones() {
           )}
         </Card>
 
-        <Card title="Modelo explicativo: factores que impulsan el uso de internet" endpoint="/analisis/regresion-multiple">
+        <Card title="Regresión múltiple y factores asociados al uso de internet" endpoint="/analisis/regresion-multiple">
           {regresion.loading ? <Loading /> : regresion.error ? <ErrorMsg message={regresion.error} /> : (
             <RegresionPanel data={regresion.data} />
           )}
@@ -526,6 +528,9 @@ function RegresionPanel({ data }) {
       </table>
       <p style={{ fontSize: 12, color: "var(--ec-muted)", margin: "12px 0 0", lineHeight: 1.5 }}>
         {text(data.interpretacion)}
+      </p>
+      <p role="note" style={{ fontSize: 12, color: "var(--ec-muted)", margin: "10px 0 0", lineHeight: 1.5 }}>
+        {text("Estos coeficientes describen asociaciones observadas en datos agregados. El diseño observacional no permite atribuir un efecto causal a los predictores.")}
       </p>
     </div>
   );

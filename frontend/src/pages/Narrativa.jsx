@@ -51,12 +51,14 @@ export default function Narrativa() {
   return (
     <div>
       <header className="page-head">
+        <h1 className="thesis-cover-title">{t("home_thesis_title")}</h1>
+        <p className="thesis-scope">{t("home_scope")}</p>
         <div className="kicker">{t("home_kicker", { year: last?.anio ?? "" })}</div>
         {tic.error ? (
           <div style={{ marginTop: 16 }}><ErrorMsg message={tic.error} /></div>
         ) : hasHero ? (
           <>
-            <h1>{t("home_h1_a", { n: t(`num_word_${tenths}`) })}{ruralTenths && ruralTenths < tenths && <> <em>{t("home_h1_b", { n: t(`num_word_${ruralTenths}`).toLowerCase() })}</em></>}</h1>
+            <h2 className="home-finding">{t("home_h1_a", { n: t(`num_word_${tenths}`) })}{ruralTenths && ruralTenths < tenths && <> <em>{t("home_h1_b", { n: t(`num_word_${ruralTenths}`).toLowerCase() })}</em></>}</h2>
             <p className="dek">{t("home_dek", { years, mult: last.Total / first.Total > 2 ? t("mult_double") : t("mult_times", { x: fmt(last.Total / first.Total) }) })}</p>
           </>
         ) : <Skeleton height={120} style={{ marginTop: 16 }} />}

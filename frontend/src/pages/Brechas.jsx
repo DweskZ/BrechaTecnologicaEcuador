@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import ThesisResults, { ThesisQuintiles, ThesisTerritorialResources } from "../components/ThesisResults";
+import ThesisRegionalComparison from "../components/ThesisRegionalComparison";
 import { useApi } from "../services/useApi";
 import { api } from "../services/api";
 import { useTranslation } from "../i18n/useTranslation";
@@ -27,6 +28,7 @@ export default function Brechas() {
     { id: "urbano-rural", label: "Urbano vs Rural" },
     { id: "factores", label: t("thesis_factor_tab") },
     { id: "quintil", label: "Por quintil de ingreso" },
+    { id: "regional", label: "Comparación regional" },
     { id: "etnia", label: "Por etnia" },
     { id: "sexo-educacion", label: "Sexo y educación" },
     { id: "resumen", label: "Resumen 2025" },
@@ -64,6 +66,7 @@ export default function Brechas() {
           <BrechaQuintil data={quintil} />
         </>
       )}
+      {tab === "regional" && <ThesisRegionalComparison />}
       {tab === "etnia" && <BrechaEtnia data={etnia} />}
       {tab === "sexo-educacion" && <BrechaSexoEducacion data={desagregaciones} />}
       {tab === "resumen" && <ResumenTic data={resumen} />}
@@ -78,7 +81,7 @@ function ResumenTic({ data }) {
   if (data.error) return <ErrorMsg message={data.error} />;
   return (
     <div style={{ display: "grid", gap: 20 }}>
-      <Card title={`Resumen de indicadores TIC ()`} endpoint="/analisis/resumen-tic">
+      <Card title={`Resumen de indicadores TIC · ${data.data.periodo}`} endpoint="/analisis/resumen-tic">
         <ChartNote>
           Síntesis de los indicadores incluidos en el informe TIC del INEC, con los conteos de referencia publicados para hogares y población.
         </ChartNote>
@@ -144,7 +147,7 @@ function BrechaSexoEducacion({ data }) {
 
   return (
     <div>
-      <Card title={`Desagregación por sexo y nivel educativo ()`} endpoint="/analisis/brecha-desagregaciones" style={{ marginBottom: 20 }}>
+      <Card title={`Desagregación por sexo y nivel educativo · ${data.data.periodo}`} endpoint="/analisis/brecha-desagregaciones" style={{ marginBottom: 20 }}>
         <ChartNote>
           Complemento del informe TIC de julio de 2025: compara cada indicador según sexo del jefe del hogar y nivel educativo.
           Las cifras corresponden al porcentaje de cada grupo.
@@ -254,7 +257,7 @@ function BrechaQuintil({ data }) {
 
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 20 }}>
-      <Card title={`Acceso tecnologico por quintil de ingreso ()`} endpoint="/analisis/brecha-quintil">
+      <Card title={`Acceso tecnológico por quintil de ingreso · ${periodo}`} endpoint="/analisis/brecha-quintil">
         <ChartNote>
           Cada barra contrasta el 20% de hogares mas pobres (Q1) con el 20% mas rico (Q5).
         </ChartNote>
@@ -305,7 +308,7 @@ function BrechaEtnia({ data }) {
   const periodo = periodFromRows(data.data);
 
   return (
-    <Card title={`Acceso tecnologico por autoidentificacion etnica ()`} endpoint="/analisis/brecha-etnia">
+    <Card title={`Acceso tecnológico por autoidentificación étnica · ${periodo}`} endpoint="/analisis/brecha-etnia">
       <ChartNote>
         Acceso a cada tecnologia segun autoidentificacion etnica del hogar; permite ver que grupos quedan rezagados frente al promedio.
       </ChartNote>
@@ -352,7 +355,7 @@ function UsoInternet({ data }) {
 
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", maxWidth: 1240, gap: 20 }}>
-      <Card title={`Razon principal de uso de internet ()`} endpoint="/tic/uso-internet">
+      <Card title={`Razón principal de uso de internet · ${ultimo}`} endpoint="/tic/uso-internet">
         <ChartNote>
           Distribucion porcentual de la primera opcion de uso declarada por la poblacion de 5
           anios y mas que utilizo internet. Aproxima la dimension de aprovechamiento (segundo

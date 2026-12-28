@@ -11,13 +11,14 @@ import {
 } from "recharts";
 import { Link } from "react-router-dom";
 import HogarSimulador from "../components/HogarSimulador";
+import { FAIRLIE } from "../services/defensaData";
 import { useTranslation } from "../i18n/useTranslation";
 import { useInView } from "../hooks/useInView";
 
 const EcuadorMap = lazy(() => import("../components/EcuadorMap"));
 
 export default function ModeloIA() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const [anio, setAnio] = useState(null);
   const [evolucionRef, evolucionVisible] = useInView({ rootMargin: "320px" });
   const [clusteringRef, clusteringVisible] = useInView({ rootMargin: "320px" });
@@ -35,7 +36,10 @@ export default function ModeloIA() {
         <div className="kicker">{t("ai_explainer_kicker")}</div>
         <h2 id="ai-explainer-title">{t("ai_explainer_title")}</h2>
         <p>{t("ai_explainer_body")}</p>
-        <Link to="/proyecciones" className="link-cta">{t("ai_explainer_link")}</Link>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
+          <a href="#fairlie" className="link-cta">{language === "en" ? "View Fairlie decomposition" : "Ver descomposición de Fairlie"}</a>
+          <Link to="/proyecciones" className="link-cta">{t("ai_explainer_link")}</Link>
+        </div>
       </section>
 
       <HogarSimulador />
@@ -47,6 +51,13 @@ export default function ModeloIA() {
           <ContenidoModelo data={modelo.data} anio={anio} setAnio={setAnio} />
         </div>
       )}
+
+      <section id="fairlie" aria-label="Fairlie" style={{ margin: "28px 0" }}>
+        <SectionTitle hint="Descomposición de brechas de acceso en hogares, 2022–2025">
+          Descomposición de Fairlie
+        </SectionTitle>
+        <FairlieResults />
+      </section>
 
       <section ref={evolucionRef}>
         <SectionTitle hint="Regresión logística reentrenada por ola anual">
@@ -69,6 +80,59 @@ export default function ModeloIA() {
           <ClusteringProvincias data={clustering.data} />
         )}
       </section>
+    </div>
+  );
+}
+
+function FairlieResults() {
+  const { text, t } = useTranslation();
+  const rows = [
+    { name: "Zona urbana–rural", ...FAIRLIE.urbanRural },
+    { name: "Quintil Q5–Q1", ...FAIRLIE.quintiles },
+  ];
+  const groups = FAIRLIE.groups.map((row) => ({
+    name: t(`def_s11_g_${row.key}`),
+    "Zona urbana–rural": row.urbanRural,
+    "Quintiles de ingreso": row.quintiles,
+  }));
+  const th = { textAlign: "left", padding: "9px 10px", borderBottom: `1px solid ${colors.border}`, color: colors.faint };
+  const td = { padding: "9px 10px", borderBottom: `1px solid ${colors.border}`, color: colors.text };
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
+      <Card title="Componentes de las brechas">
+        <div role="region" tabIndex={0} aria-label={text("Descomposición de brechas, tabla desplazable")} style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 460 }}>
+            <caption style={{ textAlign: "left", padding: "8px 10px", color: colors.text }}>Diferencias de acceso y descomposición en puntos porcentuales</caption>
+            <thead><tr>{["Comparación", "Brecha total", "Explicada", "Sin explicar", "Proporción explicada"].map((label) => <th scope="col" key={label} style={th}>{label}</th>)}</tr></thead>
+            <tbody>{rows.map((row) => <tr key={row.name}>
+              <th scope="row" style={{ ...td, textAlign: "left" }}>{row.name}</th>
+              <td style={td}>{row.gap.toFixed(1)}</td><td style={td}>{row.explained.toFixed(1)}</td>
+              <td style={td}>{row.unexplained.toFixed(1)}</td><td style={td}>{row.explainedPct}%</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+        <p style={{ color: colors.muted, fontSize: 13, lineHeight: 1.55, margin: "12px 0 0" }}>
+          En la brecha urbana–rural, el componente sin explicar es 9,9 puntos (IC 95 %: 7,4–12,4). La descomposición atribuye partes de una diferencia observada a las características incluidas en el modelo. No identifica efectos causales ni permite concluir que cambiar una característica produzca ese cambio en el acceso.
+        </p>
+        <FuenteNote fuente="INEC, microdatos ENEMDU-TIC; descomposición de Fairlie" periodo="2022–2025" extra="Método de descomposición no lineal para resultados binarios · resultados agregados del estudio" />
+      </Card>
+      <Card title="Contribución de grupos de variables">
+        <ChartNote>Contribuciones a la parte explicada, en puntos porcentuales. Valores negativos reducen el componente explicado neto. Las contribuciones dependen de la especificación y del orden de descomposición.</ChartNote>
+        <ResponsiveContainer width="100%" height={330}>
+          <BarChart data={groups} margin={{ top: 8, right: 18, bottom: 24, left: 8 }}>
+            <CartesianGrid {...gridProps} vertical={false} />
+            <XAxis dataKey="name" {...axisProps} angle={-15} textAnchor="end" interval={0} height={65} />
+            <YAxis {...axisProps} unit=" pp" />
+            <Tooltip formatter={(value, name) => [`${Number(value).toFixed(2)} pp`, name]} />
+            <Legend />
+            <ReferenceLine y={0} stroke={colors.ink} />
+            <Bar dataKey="Zona urbana–rural" fill={chart[0]} isAnimationActive={false} />
+            <Bar dataKey="Quintiles de ingreso" fill={chart[2]} isAnimationActive={false} />
+          </BarChart>
+        </ResponsiveContainer>
+        <ChartDataTable data={groups} caption="Contribución de grupos de variables a la parte explicada, puntos porcentuales" />
+        <FuenteNote fuente="INEC, microdatos ENEMDU-TIC; descomposición de Fairlie" periodo="2022–2025" />
+      </Card>
     </div>
   );
 }
@@ -332,7 +396,7 @@ function ClusteringProvincias({ data }) {
   return (
     <div>
       <div style={{ ...responsiveTwoCol, marginBottom: 24 }}>
-        <Card title={`Mapa de perfiles ()`} endpoint="/ml/clustering-provincias">
+        <Card title={`Mapa de perfiles · ${data.anio}`} endpoint="/ml/clustering-provincias">
           <ChartNote>
             Cada provincia se colorea según el clúster asignado por K-means (k = {data.n_clusters},
             coeficiente de silueta {data.coeficiente_silueta}). Rasgos: acceso total, acceso rural,

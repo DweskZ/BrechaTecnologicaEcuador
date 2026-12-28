@@ -263,6 +263,9 @@ html[data-vt="theme"]::view-transition-group(root) { animation-duration: 280ms; 
   font-size: clamp(1.9rem, 4.4vw, 3.1rem); margin: 10px 0 12px; color: var(--ec-headline); text-wrap: balance;
 }
 .page-head h1 em { font-weight: 700; font-style: italic; }
+.thesis-scope { max-width: 780px; margin: 16px auto 28px; font-size: 1rem; line-height: 1.6; color: var(--ec-muted); text-wrap: pretty; }
+.page-head .home-finding { font-family: var(--ff-display); font-weight: 700; font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.2; margin: 10px 0 12px; color: var(--ec-headline); text-wrap: balance; }
+.home-finding em { font-style: italic; }
 .dek { font-family: var(--ff-serif); font-style: italic; font-size: clamp(1.05rem, 1.7vw, 1.25rem); line-height: 1.45; color: var(--ec-muted); max-width: 760px; margin: 0 auto; text-wrap: pretty; }
 
 .page-enter { animation: rise 320ms var(--m-ease) backwards; }

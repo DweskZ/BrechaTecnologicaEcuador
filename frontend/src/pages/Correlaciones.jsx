@@ -83,9 +83,9 @@ export default function Correlaciones() {
 
       {corr.loading ? <Loading /> : corr.error ? <ErrorMsg message={corr.error} /> : (
         <div className="analysis-two-column refreshable" data-refreshing={corr.refreshing || undefined} aria-busy={corr.refreshing}>
-          <Card title={` vs `} endpoint={`/analisis/correlacion?var_x=&var_y=`}>
+          <Card title={`${text(INDICATOR_LABELS[varX])} vs. ${text(INDICATOR_LABELS[varY])}`} endpoint={`/analisis/correlacion?var_x=${encodeURIComponent(varX)}&var_y=${encodeURIComponent(varY)}`}>
             <ChartNote>
-              Cada punto es un año (su tamaño indica cuál); si los puntos se alinean en diagonal, las dos variables se relacionan. Mira el panel derecho para la fuerza y significancia.
+              Cada punto representa un año y su tamaño permite distinguir el período. Una alineación diagonal sugiere asociación entre las variables. El panel derecho resume la fuerza y la significancia estadística. La correlación no establece causalidad y las tendencias comunes en el tiempo pueden influir en la asociación observada.
             </ChartNote>
             <ResponsiveContainer width="100%" height={400}>
               <ScatterChart>
@@ -100,10 +100,10 @@ export default function Correlaciones() {
                 <Scatter data={corr.data?.datos || []} fill={series.ecuador} fillOpacity={0.7} />
               </ScatterChart>
             </ResponsiveContainer>
-            <FuenteNote fuente="Banco Mundial, WDI" periodo={periodFromDatos(corr.data?.datos)} unidad="segun indicador" extra={`n: ${corr.data?.n_observaciones ?? "N/D"}`} />
+            <FuenteNote fuente="Banco Mundial, WDI" periodo={periodFromDatos(corr.data?.datos)} unidad="según indicador" extra={`n: ${corr.data?.n_observaciones ?? "N/D"}`} />
           </Card>
 
-          <Card title="Resultado del Análisis" endpoint={`/analisis/correlacion?var_x=&var_y=`}>
+          <Card title="Resultado del análisis" endpoint={`/analisis/correlacion?var_x=${encodeURIComponent(varX)}&var_y=${encodeURIComponent(varY)}`}>
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               <div style={{ padding: "14px 16px", background: colors.brandSoftBg, borderRadius: 10, border: `1px solid ${colors.border}` }}>
                 <p style={{ fontSize: 11, fontWeight: 700, margin: "0 0 6px", color: colors.brandStrong, textTransform: "uppercase", letterSpacing: "0.05em" }}>
@@ -126,6 +126,9 @@ export default function Correlaciones() {
                   {text(`N = ${corr.data?.n_observaciones} observaciones`)}
                 </p>
               </div>
+              <p role="note" style={{ fontSize: 12, lineHeight: 1.5, color: "var(--ec-muted)", margin: 0 }}>
+                {text("Las asociaciones observadas no demuestran que una variable cause cambios en la otra. La tendencia compartida de las series y los años disponibles también pueden influir en los resultados.")}
+              </p>
             </div>
           </Card>
         </div>
