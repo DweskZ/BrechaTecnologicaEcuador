@@ -58,7 +58,7 @@ pandoc TESIS-COMPLETA.md -o TESIS-COMPLETA.docx
    real in `data/processed/` or from the API endpoints. Where the exact data is missing,
    a `[INSERT DATA: ...]` or `[PENDING: ...]` marker remains.
 2. **No fabricated reference.** The theoretical framework is built with literature
-   verified (delegate to `deep-research` / `/ars-lit-review`). Only what has been read is cited.
+   verified. Only what has been read is cited.
 3. **Target traceability → result → conclusion** (see matrix below).
 4. **Correlation ≠ causation.** Use "is associated with", "coincides with".
 

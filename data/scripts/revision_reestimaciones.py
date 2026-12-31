@@ -1,5 +1,5 @@
 """
-Reestimaciones de la revisión rigurosa de la tesis (informe REVISION-RIGUROSA.md).
+Reestimaciones de la revisión rigurosa de la tesis (informe tesis/revisiones/REVISION-RIGUROSA.md).
 
 Calcula, de forma reproducible, las cifras que sustituyen a las del borrador:
 

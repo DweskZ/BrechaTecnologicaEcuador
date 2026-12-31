@@ -7,7 +7,7 @@ Research project and analytical dashboard for studying household internet access
 - `frontend/`: React/Vite dashboard with Spanish and English interfaces.
 - `backend/`: FastAPI services for indicators, analysis, forecasts, and microdata.
 - `data/`: acquisition, cleaning, derived datasets, and validation logs.
-- `tesis/`: thesis source documents and figures.
+- `tesis/`: thesis source documents and figures. The latest version (in Spanish) is in `tesis/entrega-final/`.
 
 ## Running the dashboard
 

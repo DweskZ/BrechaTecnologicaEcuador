@@ -1,4 +1,4 @@
-// Slide plan for the thesis defence (GUIA-DEFENSA.md, section 2), compressed to 18 minutes:
+// Slide plan for the thesis defence (tesis/defensa/GUIA-DEFENSA.md, section 2), compressed to 18 minutes:
 // slides 7 and 8 of the guide share a 3:00 budget (map + census check), the socioeconomic
 // relationship slide shrinks to 30 s and the live demos stay under 5 minutes in total.
 // `live` is the dashboard view the speaker may open in a tab for the live demo.

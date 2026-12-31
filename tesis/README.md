@@ -45,12 +45,14 @@ Leyenda: 🟢 listo para refinar · 🟡 estructura puesta, falta contenido/dato
 
 | Archivo | Para qué sirve |
 |---|---|
+| **`entrega-final/Tesis-31-ES.docx` / `.pdf`** | Versión 31 de la tesis, la más reciente |
 | **`TESIS-ESTUDIANTES-SOFTWARE.docx` / `.pdf`** | Tesis de estudiantes, con sección Referencias |
 | **`TESIS-ESTUDIANTES-JUSTIFICADA-BIBLIOGRAFIA.docx` / `.pdf`** | Tesis de estudiantes con cuerpo justificado y sección Bibliografía |
-| `CAMBIOS-PARA-TUTOR.md` / `.docx` | Resumen de cambios y consultas para el tutor |
-| `REVISION-RIGUROSA.md` | Informe de revisión verificado (correcciones aplicadas y preguntas del tribunal) |
-| `GUIA-ESTUDIO.md` / `.docx` | Guía para estudiar la tesis capítulo por capítulo |
-| `GUIA-DEFENSA.md` / `.docx` | Plan de presentación, preguntas del tribunal y números clave |
+| `revisiones/CAMBIOS-PARA-TUTOR.md` / `.docx` | Resumen de cambios y consultas para el tutor |
+| `revisiones/REVISION-RIGUROSA.md` | Informe de revisión verificado (correcciones aplicadas y preguntas del tribunal) |
+| `defensa/GUIA-ESTUDIO.md` / `.docx` | Guía para estudiar la tesis capítulo por capítulo |
+| `defensa/GUIA-DEFENSA.md` / `.docx` | Plan de presentación, preguntas del tribunal y números clave |
+| `versiones-anteriores/` | Versiones previas de la tesis y de la presentación |
 
 ### Generar los documentos
 
@@ -78,8 +80,8 @@ Las figuras del Capítulo IV se regeneran desde la API en ejecución con
 propuesta) no depende de la API y se regenera con
 `python data/scripts/generar_figura_propuesta.py`.
 
-El resultado de la última revisión y los pendientes se documentan en `REVISION-RIGUROSA.md` y
-`CAMBIOS-PARA-TUTOR.md`.
+El resultado de la última revisión y los pendientes se documentan en `revisiones/REVISION-RIGUROSA.md` y
+`revisiones/CAMBIOS-PARA-TUTOR.md`.
 
 > **Estado general (nov-2026):** documento redactado de extremo a extremo con datos reales y
 > referencias verificadas, reorganizado en cinco capítulos, con un módulo de aprendizaje
@@ -96,7 +98,7 @@ El resultado de la última revisión y los pendientes se documentan en `REVISION
    reales en `data/processed/` o de los endpoints de la API. Donde falte el dato exacto,
    queda un marcador `[INSERTAR DATO: ...]` o `[PENDIENTE: ...]`.
 2. **Ninguna referencia fabricada.** El marco teórico se construye con literatura
-   verificada (delegar a `deep-research` / `/ars-lit-review`). Solo se cita lo leído.
+   verificada. Solo se cita lo leído.
 3. **Trazabilidad objetivo → resultado → conclusión** (ver matriz abajo).
 4. **Correlación ≠ causalidad.** Usar "se asocia con", "coincide con".
 

@@ -9,6 +9,10 @@ comparación regional) y **futuro** (proyecciones y modelos explicativos).
 Trabajo de tesis: *"Analítica de datos sobre factores socioeconómicos y su
 impacto en el acceso a recursos tecnológicos en el Ecuador"*.
 
+**Autores:** Luis Emilio Figueroa Arteaga y Carlos Chile Silva  
+**Institución:** Universidad Laica Eloy Alfaro de Manabí (ULEAM)  
+**Documento:** [Tesis en PDF](tesis/entrega-final/Tesis-31-ES.pdf)
+
 ## Estructura del proyecto
 
 ```
@@ -16,7 +20,12 @@ BrechaTecnologicaEcuador/
 ├── backend/          # API REST en FastAPI (Clean Architecture)
 ├── frontend/         # Dashboard interactivo en React + Vite
 ├── data/             # Datos crudos, procesados, scripts y metadatos
-├── tesis/           # Tesis (capítulos, entregables Word/PDF, LaTeX, guías)
+├── tesis/            # Tesis: capítulos, figuras y LaTeX
+│   ├── entrega-final/         # Versión más reciente (Word y PDF)
+│   ├── defensa/               # Guías de estudio y defensa
+│   ├── revisiones/            # Informes de revisión y cambios
+│   └── versiones-anteriores/  # Versiones previas
+├── tools/            # Utilidades de la tesis
 └── docs/            # Documentación técnica (accesibilidad)
 ```
 

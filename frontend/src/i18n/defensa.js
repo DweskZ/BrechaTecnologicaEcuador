@@ -1,6 +1,6 @@
 // Textos del modo defensa (presentación a pantalla completa): ES/EN.
 // Todas las cifras proceden del texto vigente de los capítulos 4 y 5 de la tesis y de
-// tesis/GUIA-DEFENSA.md; las figuras en vivo vienen de la API existente.
+// tesis/defensa/GUIA-DEFENSA.md; las figuras en vivo vienen de la API existente.
 export const defensaEs = {
   nav_defense: "Modo defensa",
   palette_actions: "Acciones",
