@@ -1,157 +1,45 @@
-# Python bytecode cache
+# Python
 __pycache__/
-.venv/
 *.py[cod]
 *$py.class
-
-# Salidas regenerables de la tesis
-tesis/TESIS.docx
-tesis/render_apa70/
-
-# Archivos temporales de herramientas locales
-.superpowers/
-.atl/
-
-# Estado y evidencias locales de herramientas; no forman parte del proyecto.
-.agents/
-.playwright-cli/
-tmp/
-backend/*.log
-
-# Office lock files
-~$*
-
-# Herramienta local y borradores de tesis
-/Turnitout-Humanizer/
-/tesis/AUDITORIA-APA7.md
-/tesis/AUDITORIA-INTEGRAL.md
-/tesis/GUIA-INTEGRAL-DEFENSA-Y-DATOS-TERRITORIALES.docx
-/tesis/PRUEBA-HUMANIZAR-ES.md
-/tesis/_revision_breve/
-/tesis/compactar_version_estudiantes.py
-/tesis/crear_version_estudiantes.py
-
-# Revisiones locales de la tesis y corpus de comparación
-/.revisionlocal/
-/evidence/
-/revision[0-9]/
-/revision[0-9][0-9]/
+.venv/
 .pytest_cache/
 
-# Exportaciones e informes en la raíz
-/Tesis-*.docx
-/Tesis-*.pdf
-/Copia-sin-portada.pdf
-/Fuentes-*.md
-/Informe-*.md
-/Resultados-*.md
-/Revision-gratuita.md
-/Verificacion-bibliografica.md
+# Node
+node_modules/
 
-# Capturas y notas locales
-/apa.png
-/chec5.png
-/check.png
-/check4.png
-/entrega.png
-/final.png
-/portadaver.png
-/pulir3.txt
-/redaccion4.txt
-/ultimavista.png
-/vista[0-9].png
+# Registros y temporales
+*.log
+tmp/
 
-# Resultados de detectores locales
-/afines.json
-/bloques300.json
-/bloques550.json
-/coincidencias.json
-/copy6.json
-/fin5-small300.json
-/fin5-small550.json
-/fin5-tama300.json
-/fin5-tama550.json
-/fin5-ultima300.json
-/fin5-ultima550.json
-/grupo5-300.json
-/grupo5-550.json
-/ia300.json
-/ia550.json
-/intermedia300.json
-/intermedia550.json
-/nuevas.json
-/nuevo300.json
-/nuevo550.json
-/rev300.json
-/rev550.json
-/revcoinc.json
-/sim5.json
-/small300.json
-/small550.json
-/tama300.json
-/tama550.json
-/turnes100.json
-/turnes145.json
-/turntres100.json
-/turntres145.json
-/ultima300.json
-/ultima550.json
-/ultimacoinc.json
+# Sistema operativo y Office
+.DS_Store
+Thumbs.db
+~$*
 
-# Utilidades de revisión y exportación de la tesis
-/actualizar4.py
-/afines.py
-/afinesrapido.py
-/ajustar4.py
-/ajuste3.py
-/apa.py
-/bajar6.py
-/bajarv3.py
-/check.py
-/comparar.py
-/comparar[0-9].py
-/control.py
-/controlentrega.py
-/copia6.py
-/cotejo.py
-/edicion5.py
-/edit.py
-/ejecutar4.py
-/entrega.py
-/exportar[0-9].ps1
-/exportarfinal.ps1
-/extra4.py
-/extracorpus.py
-/fetchdetect.py
-/info6.py
-/informe.py
-/informe[0-9].py
-/look.py
-/mas4.py
-/modelscheck.py
-/ontest.py
-/partsai.py
-/precision4.py
-/pruebas5.py
-/qa.py
-/qaentrega.py
-/qafinal.py
-/readt.py
-/referencias[0-9].py
-/refs.py
-/render.ps1
-/report6.py
-/resultado2.py
-/revisar_final.py
-/texto.py
-/texto[0-9].py
-/turn6.py
-/ubicar.py
-/ubicar[0-9].py
-/validar[0-9].py
-/verify.py
-/visual[0-9].py
-/visualfinal.py
-/wordapa.ps1
-/wordentrega.ps1
-/wordfinal.ps1
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Salidas regenerables de la tesis
+/tesis/TESIS.docx
+/tesis/render_apa70/
+
+# En la raíz solo se versiona lo que forma parte del proyecto
+/*
+!/.gitignore
+!/README.md
+!/README-en.md
+!/PRODUCT.md
+!/PRODUCT-en.md
+!/SECURITY.md
+!/requirements.txt
+!/render.yaml
+!/vercel.json
+!/backend/
+!/data/
+!/docs/
+!/frontend/
+!/tesis/
+!/tools/

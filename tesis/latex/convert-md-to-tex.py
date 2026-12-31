@@ -2,9 +2,9 @@
 """Convierte un capítulo Markdown de la tesis a LaTeX (pandoc) y transforma
 las citas de texto plano a \\parencite/\\textcite (biblatex), anclando en los
 apellidos reales del .bib para no tocar paréntesis que no son citas."""
-import re, subprocess, sys
+import os, re, subprocess, sys
 
-PANDOC = "/Users/figueroa/.local/pandoc/pandoc-3.10-arm64/bin/pandoc"
+PANDOC = os.environ.get("PANDOC", "pandoc")
 A = r"\s+(?:\\&|&|y)\s+"  # separador de autores (pandoc escapa & como \&)
 
 AUTHORS = [

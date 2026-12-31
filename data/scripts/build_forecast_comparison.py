@@ -1,4 +1,5 @@
 import warnings; warnings.filterwarnings("ignore")
+from pathlib import Path
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from statsmodels.tsa.holtwinters import Holt
@@ -6,7 +7,7 @@ from statsmodels.tsa.arima.model import ARIMA
 from scipy.optimize import curve_fit
 from scipy import stats
 
-BASE = "/Users/figueroa/Desktop/Tesis/BrechaTecnologicaEcuador"
+BASE = Path(__file__).resolve().parents[2]
 DATA = f"{BASE}/data/processed/inec_tic_series.csv"
 OUTFIG = f"{BASE}/tesis/figuras/figura7_comparacion_modelos.png"
 TARGET_YEAR = 2030
