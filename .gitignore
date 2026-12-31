@@ -26,6 +26,10 @@ Thumbs.db
 /tesis/TESIS.docx
 /tesis/render_apa70/
 
+# Material de trabajo de los autores
+/tesis/defensa/
+/tesis/revisiones/
+
 # En la raíz solo se versiona lo que forma parte del proyecto
 /*
 !/.gitignore

@@ -22,8 +22,6 @@ BrechaTecnologicaEcuador/
 ├── data/             # Datos crudos, procesados, scripts y metadatos
 ├── tesis/            # Tesis: capítulos, figuras y LaTeX
 │   ├── entrega-final/         # Versión más reciente (Word y PDF)
-│   ├── defensa/               # Guías de estudio y defensa
-│   ├── revisiones/            # Informes de revisión y cambios
 │   └── versiones-anteriores/  # Versiones previas
 ├── tools/            # Utilidades de la tesis
 └── docs/            # Documentación técnica (accesibilidad)
